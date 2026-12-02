@@ -11,9 +11,8 @@ import { cn } from "@/lib/utils"
 // Mirrors the Figma Checkbox component:
 // - State: Default, Read Only (`readOnly`), Disabled (`disabled`)
 // - Active (`checked`) and Indeterminate (`indeterminate`)
-// - Error (`error`): the 3px Border/Danger/Strong ring hugging the box (Figma
-//   Focus Error: 2px outside, 1px over its edge), and the message as Text
-//   Error under the label.
+// - Error (`error`): the 3px Border/Danger/Strong ring 2px away from the box,
+//   like Focus, and the message as Text Error under the label.
 // - Show Label / Label Position / Description / Nested as props
 // The accent fill only applies to an interactive box; Read Only and Disabled
 // keep an outlined box with a tinted mark. Read Only stays in the tab order
@@ -83,7 +82,7 @@ function CheckboxBox({
       className={cn(
         "group/checkbox relative flex size-6 shrink-0 items-center justify-center rounded-sm border-2 border-icon-secondary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
         // Error ring; Focus replaces it while focused.
-        "data-invalid:not-focus-visible:outline-3 data-invalid:not-focus-visible:-outline-offset-1 data-invalid:not-focus-visible:outline-border-danger-strong data-invalid:not-focus-visible:outline-solid",
+        "data-invalid:not-focus-visible:outline-3 data-invalid:not-focus-visible:outline-offset-2 data-invalid:not-focus-visible:outline-border-danger-strong data-invalid:not-focus-visible:outline-solid",
         "not-data-readonly:not-data-disabled:data-checked:border-transparent not-data-readonly:not-data-disabled:data-checked:bg-background-accent-strong not-data-readonly:not-data-disabled:data-checked:text-icon-on-color",
         "not-data-readonly:not-data-disabled:data-indeterminate:border-transparent not-data-readonly:not-data-disabled:data-indeterminate:bg-background-accent-strong not-data-readonly:not-data-disabled:data-indeterminate:text-icon-on-color",
         "data-readonly:border-icon-read-only data-readonly:text-icon-read-only",

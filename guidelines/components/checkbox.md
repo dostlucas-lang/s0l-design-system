@@ -28,7 +28,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the Figma Checkbox component:
 - State: Default, Read Only (`readOnly`), Disabled (`disabled`)
 - Active (`checked`) and Indeterminate (`indeterminate`)
-- Error (`error`): the 3px Border/Danger/Strong ring hugging the box (Figma Focus Error: 2px outside, 1px over its edge), and the message as Text Error under the label.
+- Error (`error`): the 3px Border/Danger/Strong ring 2px away from the box, like Focus, and the message as Text Error under the label.
 - Show Label / Label Position / Description / Nested as props The accent fill only applies to an interactive box; Read Only and Disabled keep an outlined box with a tinted mark. Read Only stays in the tab order with Focus, so keyboard users find its value, but Space doesn't change it.
 Accessibility:
 - The name is the label alone (aria-labelledby); the description and the error message are its description (aria-describedby).
