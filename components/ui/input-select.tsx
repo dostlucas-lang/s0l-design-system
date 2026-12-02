@@ -194,7 +194,14 @@ function InputSelect<Value>({
             />
           )}
         </div>
-        <InputSelectContent {...contentProps}>{children}</InputSelectContent>
+        <InputSelectContent
+          listLabel={
+            ariaLabel ?? (typeof label === "string" ? label : undefined)
+          }
+          {...contentProps}
+        >
+          {children}
+        </InputSelectContent>
       </SelectPrimitive.Root>
       <InputMessage id={base.messageId} error={Boolean(error)}>
         {base.message}
@@ -207,7 +214,11 @@ type InputSelectContentProps = Omit<SelectPrimitive.Popup.Props, "children"> &
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  > & { children?: React.ReactNode }
+  > & {
+    children?: React.ReactNode
+    /** Names the list of options (InputSelect passes its label). */
+    listLabel?: string
+  }
 
 // The Figma Dropdown, as wide as the field and opening below it.
 function InputSelectContent({
@@ -217,6 +228,7 @@ function InputSelectContent({
   sideOffset = 4,
   align = "start",
   alignOffset = 0,
+  listLabel,
   ...props
 }: InputSelectContentProps) {
   return (
@@ -236,6 +248,7 @@ function InputSelectContent({
         >
           <SelectPrimitive.List
             data-slot="input-select-list"
+            aria-label={listLabel}
             className={dropdownBodyClassName}
           >
             {children}

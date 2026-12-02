@@ -32,7 +32,8 @@ type ToastStoryArgs = {
   action1: string
   action2: string
   dismissable: boolean
-  timeout: number
+  /** Vazio: o padrão do componente (5 s, ou 10 s com ação). */
+  timeout?: number
 }
 
 // Each story gets its own manager and Toaster, so the docs page (which
@@ -54,7 +55,7 @@ function ToastStory({
       type: color === "neutral" ? undefined : color,
       title: title || undefined,
       description: description || undefined,
-      timeout,
+      ...(timeout != null && { timeout }),
       actionProps: action1
         ? { children: action1, onClick: () => manager.close(id) }
         : undefined,
@@ -105,7 +106,6 @@ const meta = {
     action1: "Action 1",
     action2: "Action 2",
     dismissable: true,
-    timeout: 5000,
   },
   argTypes: {
     color: { control: "select", options: colors },

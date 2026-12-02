@@ -62,7 +62,7 @@ Mirrors the Figma Dropdown component:
 - Sections → DropdownGroup separated by DropdownSeparator
 - Show Header / Show Footer → `header` / `footer` on DropdownContent
 - Mobile=True → the same parts inside the Bottom Sheet
-Desktop is the Base UI Menu. On mobile every part renders on the Bottom Sheet instead (so it can be dragged down to close), and the items are buttons with the menu roles that redo what the Menu did: close on click (actions only, like Base UI), checked state and arrow-key navigation. Submenus open a nested Bottom Sheet.
+Desktop is the Base UI Menu. On mobile every part renders on the Bottom Sheet instead (so it can be dragged down to close), and the items are buttons with the menu roles that redo what the Menu did: close on click (actions only, like Base UI), checked state and arrow-key navigation. Submenus open a nested Bottom Sheet. With a header or footer, the popup is a dialog and only the sections are the menu: the search field and the actions are reached with Tab (WCAG 4.1.2). The menu is named by the trigger, or by `aria-label` on DropdownContent.
 
 ## Props
 

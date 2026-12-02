@@ -28,9 +28,15 @@ import {
 // buttons with the menu roles that redo what the Menu did: close on click
 // (actions only, like Base UI), checked state and arrow-key navigation.
 // Submenus open a nested Bottom Sheet.
+// With a header or footer, the popup is a dialog and only the sections are
+// the menu: the search field and the actions are reached with Tab (WCAG
+// 4.1.2). The menu is named by the trigger, or by `aria-label` on
+// DropdownContent.
 
 type DropdownContextValue = {
   mobile: boolean
+  /** The trigger's id: names the sheet and the menu. */
+  triggerId?: string
   /** Closes the whole dropdown, from any level. */
   close: () => void
 }
@@ -59,9 +65,10 @@ function Dropdown({
   mobile?: boolean
 }) {
   const actionsRef = React.useRef<BottomSheetPrimitiveActions>(null)
+  const triggerId = React.useId()
   const contextValue = React.useMemo(
-    () => ({ mobile, close: () => actionsRef.current?.close() }),
-    [mobile]
+    () => ({ mobile, triggerId, close: () => actionsRef.current?.close() }),
+    [mobile, triggerId]
   )
 
   return (
@@ -105,19 +112,28 @@ function DropdownPortal({ ...props }: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal data-slot="dropdown-portal" {...props} />
 }
 
+// Its id names the menu (and the sheet on mobile): give the trigger a
+// visible label, or `aria-label` to DropdownContent.
 function DropdownTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
-  const { mobile } = useDropdown()
+  const { mobile, triggerId } = useDropdown()
 
   if (mobile) {
     return (
       <BottomSheetTrigger
         data-slot="dropdown-trigger"
+        id={triggerId}
         {...(props as React.ComponentProps<typeof BottomSheetTrigger>)}
       />
     )
   }
 
-  return <MenuPrimitive.Trigger data-slot="dropdown-trigger" {...props} />
+  return (
+    <MenuPrimitive.Trigger
+      data-slot="dropdown-trigger"
+      id={triggerId}
+      {...props}
+    />
+  )
 }
 
 const popupClassName =
@@ -174,7 +190,12 @@ function DropdownContent({
     /** Figma "Show Footer" (.Dropdown Footer: actions or any slot). */
     footer?: React.ReactNode
   }) {
-  const { mobile } = useDropdown()
+  const { mobile, triggerId } = useDropdown()
+  const hasSlots = Boolean(header || footer)
+  const ariaLabel = props["aria-label"]
+  const name = ariaLabel
+    ? { "aria-label": ariaLabel }
+    : { "aria-labelledby": props["aria-labelledby"] ?? triggerId }
 
   // Bottom Sheet: Search, the sections in the Body and the sheet Footer.
   if (mobile) {
@@ -183,6 +204,7 @@ function DropdownContent({
         data-slot="dropdown-content"
         data-mobile=""
         className={staticClassName(className)}
+        {...name}
       >
         {header && (
           <BottomSheetSearch data-slot="dropdown-header">
@@ -192,6 +214,7 @@ function DropdownContent({
         <BottomSheetBody
           data-slot="dropdown-body"
           role="menu"
+          {...name}
           className="gap-2"
           onKeyDown={moveFocus}
         >
@@ -219,6 +242,10 @@ function DropdownContent({
           data-slot="dropdown-content"
           className={cn(popupClassName, className)}
           {...props}
+          // With a header or footer, the search field and the actions can't
+          // live inside role="menu" (it only holds items): the popup becomes
+          // a dialog and the menu role moves to the sections.
+          {...(hasSlots && { role: "dialog", ...name })}
         >
           {header && (
             <div
@@ -228,7 +255,15 @@ function DropdownContent({
               {header}
             </div>
           )}
-          <div data-slot="dropdown-body" className={bodyClassName}>
+          <div
+            data-slot="dropdown-body"
+            className={bodyClassName}
+            {...(hasSlots && {
+              role: "menu",
+              "aria-orientation": "vertical" as const,
+              ...name,
+            })}
+          >
             {children}
           </div>
           {footer && (

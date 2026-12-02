@@ -1,3 +1,4 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { Button } from "@/components/ui/button"
@@ -6,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import {
   Modal,
   ModalBody,
+  ModalClose,
   ModalContent,
   ModalDescription,
   ModalFooter,
@@ -37,7 +39,10 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
-      description: { component: "Serve para interromper momentaneamente a interação com o restante da tela, voltando a atenção da pessoa usuária para uma informação importante." },
+      description: {
+        component:
+          "Serve para interromper momentaneamente a interação com o restante da tela, voltando a atenção da pessoa usuária para uma informação importante.",
+      },
     },
   },
   args: {
@@ -157,4 +162,36 @@ export const DestructivePrimary: Story = {
 
 export const WithoutFooter: Story = {
   args: { showFooter: false },
+}
+
+// Confirmação destrutiva: `alert` anuncia o modal como alertdialog (clicar
+// fora não fecha) e `initialFocus` começa na ação mais segura, Cancelar.
+export const DestructiveConfirmation: Story = {
+  render: function Render() {
+    const cancelRef = React.useRef<HTMLButtonElement>(null)
+    return (
+      <Modal alert>
+        <ModalTrigger render={<Button variant="secondary" danger />}>
+          Excluir projeto
+        </ModalTrigger>
+        <ModalContent initialFocus={cancelRef}>
+          <ModalHeader showCloseButton={false}>
+            <ModalTitle>Excluir projeto?</ModalTitle>
+          </ModalHeader>
+          <ModalBody>
+            <ModalDescription>
+              O projeto e todos os arquivos dele serão apagados. Essa ação não
+              pode ser desfeita.
+            </ModalDescription>
+          </ModalBody>
+          <ModalFooter>
+            <ModalClose ref={cancelRef} render={<Button variant="secondary" />}>
+              Cancelar
+            </ModalClose>
+            <ModalClose render={<Button danger />}>Excluir</ModalClose>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+    )
+  },
 }

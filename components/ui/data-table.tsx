@@ -217,10 +217,13 @@ type DataTableHeaderProps = Omit<React.ComponentProps<"div">, "title"> &
     searchPlaceholder?: string
     searchValue?: string
     onSearchChange?: (value: string) => void
+    /** Id of the title, which names the table. */
+    titleId?: string
   }
 
 function DataTableHeader({
   title,
+  titleId,
   subtitle,
   info,
   actions = [],
@@ -246,7 +249,9 @@ function DataTableHeader({
       <div className="flex items-center gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1 text-text-primary">
           <div className="flex items-center gap-2">
-            <p className="text-heading-medium">{title}</p>
+            <p id={titleId} className="text-heading-medium">
+              {title}
+            </p>
             {info && (
               // The provider opens it right away, without Base UI's default delay.
               <TooltipProvider>
@@ -622,6 +627,7 @@ function DataTable<Row>({
   ...props
 }: DataTableProps<Row>) {
   const text = { ...defaultLabels, ...labels }
+  const titleId = React.useId()
   const [search, setSearch] = React.useState("")
   const [chosenSort, setChosenSort] = React.useState(defaultSort)
   const [page, setPage] = React.useState(1)
@@ -703,6 +709,7 @@ function DataTable<Row>({
       <div className="flex flex-col gap-6">
         <DataTableHeader
           title={title}
+          titleId={titleId}
           subtitle={subtitle}
           info={info}
           actions={actions}
@@ -734,6 +741,8 @@ function DataTable<Row>({
         )}
       </div>
       <Table
+        // The title names the table (WCAG 1.3.1).
+        aria-labelledby={title ? titleId : undefined}
         loading={loading}
         selectable={selectable}
         selectionLabel={text.selectAll}

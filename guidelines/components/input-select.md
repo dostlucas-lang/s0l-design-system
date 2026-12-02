@@ -44,6 +44,12 @@ Documented props only; every component also accepts the props of the element or 
 | `contentProps?` | `InputSelectContentProps` | Props for the list popup. |
 | `"aria-label"?` | `string` | Accessible name of the field, when it has no `label`. |
 
+`InputSelectContentProps`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `listLabel?` | `string` | Names the list of options (InputSelect passes its label). |
+
 ## Types
 
 `InputSelectContentProps`, `InputSelectProps`

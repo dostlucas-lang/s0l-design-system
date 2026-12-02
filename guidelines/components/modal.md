@@ -65,7 +65,18 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Modal: a centered 496px card with Header (Title + close), a scrolling Body and an optional Footer (.Actions Footer). Content=Text puts a ModalDescription in the Body; Content=Custom puts any content (the Slot).
+Mirrors the Figma Modal: a centered 496px card with Header (Title + close), a scrolling Body and an optional Footer (.Actions Footer). Content=Text puts a ModalDescription in the Body; Content=Custom puts any content (the Slot). Confirming a destructive action: <Modal alert> (role="alertdialog") with `initialFocus` on ModalContent pointing at Cancel.
+`alert` turns it into an alert dialog (role="alertdialog") for confirming destructive or critical actions: clicking outside doesn't close it, and screen readers announce it as urgent. Point `initialFocus` on ModalContent at the safest action (usually Cancel).
+
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`Modal`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `alert?` | `boolean` | Confirms a destructive or critical action (role="alertdialog"). |
 
 ## Rules
 

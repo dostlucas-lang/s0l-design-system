@@ -46,8 +46,8 @@ Documented props only; every component also accepts the props of the element or 
 | `format?` | `string` | The text in the .Icon File Format tag. |
 | `onDownload?` | `() => void` | Shows the Download button while Uploaded. |
 | `onRemove?` | `() => void` | Shows the remove button while Uploaded. |
-| `downloadLabel?` | `string` | Accessible name of the Download button. |
-| `removeLabel?` | `string` | Accessible name of the remove button. |
+| `downloadLabel?` | `string` | Download button's label; its accessible name adds the file name. |
+| `removeLabel?` | `string` | Remove button's label; its accessible name adds the file name. |
 
 `InputFileProps`:
 

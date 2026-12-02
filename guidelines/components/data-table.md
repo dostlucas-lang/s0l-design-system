@@ -65,6 +65,7 @@ Documented props only; every component also accepts the props of the element or 
 | `subtitle?` | `React.ReactNode` | Figma Show Subtitle: shows when there is one. |
 | `info?` | `React.ReactNode` | Figma Show Icon Info, with this content in a tooltip. |
 | `showSearch?` | `boolean` | Figma Show Search. |
+| `titleId?` | `string` | Id of the title, which names the table. |
 
 `DataTableBulkActionBarProps`:
 

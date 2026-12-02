@@ -63,7 +63,11 @@ function CustomSheet({
       <BottomSheetTrigger render={<Button variant="secondary" />}>
         Open bottom sheet
       </BottomSheetTrigger>
-      <BottomSheetContent showHandler={showHandler}>
+      {/* Sem o cabeçalho, aria-label dá o nome ao diálogo. */}
+      <BottomSheetContent
+        showHandler={showHandler}
+        aria-label={showHeader ? undefined : title}
+      >
         {showHeader && (
           <BottomSheetHeader>
             <BottomSheetTitle>{title}</BottomSheetTitle>

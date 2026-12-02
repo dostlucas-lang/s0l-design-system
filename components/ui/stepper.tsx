@@ -17,6 +17,9 @@ import { cn } from "@/lib/utils"
 //   and "Etapa X de Y".
 // Each step's Status comes from `currentStep` (1-based): the steps before it
 // are Success, it is Active and the ones after are Default.
+// Narrow screens: horizontal doesn't wrap (five steps need about 850px), so
+// below that width use `simple`, or `vertical`, to avoid horizontal
+// scrolling (WCAG 1.4.10 Reflow).
 
 type StepStatus = "default" | "active" | "success"
 
@@ -44,6 +47,25 @@ type StepperProps = Omit<React.ComponentProps<"div">, "children"> & {
   onOpenStepsChange?: (openSteps: number[]) => void
   /** Simple: the label under the bars. */
   formatLabel?: (currentStep: number, total: number) => React.ReactNode
+  /**
+   * Screen-reader text after each label: the status that the icon and the
+   * color show. The current step is announced by aria-current="step".
+   */
+  statusLabels?: Partial<Record<"success" | "default", string>>
+}
+
+const defaultStatusLabels = { success: "concluída", default: "pendente" }
+
+// The step's status in text (WCAG 1.1.1): ", concluída" / ", pendente".
+const StatusLabelsContext =
+  React.createContext<Record<"success" | "default", string>>(
+    defaultStatusLabels
+  )
+
+function StatusText({ status }: { status: StepStatus }) {
+  const labels = React.useContext(StatusLabelsContext)
+  if (status === "active" || !labels[status]) return null
+  return <span className="sr-only">, {labels[status]}</span>
 }
 
 const statusOf = (index: number, currentStep: number): StepStatus =>
@@ -110,6 +132,7 @@ function StepText({ status, step }: { status: StepStatus; step: StepperStep }) {
         className={cn("min-h-6 truncate text-label-medium", labelColor[status])}
       >
         {step.label}
+        <StatusText status={status} />
       </span>
       {step.description != null && (
         <span
@@ -143,8 +166,44 @@ function Stepper({
   defaultOpenSteps,
   onOpenStepsChange,
   formatLabel = (current, total) => `Etapa ${current} de ${total}`,
+  statusLabels,
   ...props
 }: StepperProps) {
+  const labels = React.useMemo(
+    () => ({ ...defaultStatusLabels, ...statusLabels }),
+    [statusLabels]
+  )
+  return (
+    <StatusLabelsContext.Provider value={labels}>
+      <StepperLayout
+        className={className}
+        type={type}
+        steps={steps}
+        currentStep={currentStep}
+        accordion={accordion}
+        openSteps={openSteps}
+        defaultOpenSteps={defaultOpenSteps}
+        onOpenStepsChange={onOpenStepsChange}
+        formatLabel={formatLabel}
+        {...props}
+      />
+    </StatusLabelsContext.Provider>
+  )
+}
+
+function StepperLayout({
+  className,
+  type,
+  steps,
+  currentStep,
+  accordion,
+  openSteps,
+  defaultOpenSteps,
+  onOpenStepsChange,
+  formatLabel,
+  ...props
+}: Omit<StepperProps, "statusLabels"> &
+  Required<Pick<StepperProps, "type" | "accordion" | "formatLabel">>) {
   const total = typeof steps === "number" ? steps : steps.length
   const items: readonly StepperStep[] =
     typeof steps === "number"
@@ -224,6 +283,7 @@ function Stepper({
                   )}
                 >
                   {step.label}
+                  <StatusText status={status} />
                 </span>
               </li>
             </React.Fragment>
