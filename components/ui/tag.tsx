@@ -162,7 +162,7 @@ function Tag({
   icon,
   iconOnly = false,
   onDismiss,
-  dismissLabel = "Remove",
+  dismissLabel = "Remover",
   children,
   render,
   ...props

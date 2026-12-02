@@ -47,6 +47,8 @@ type StatsProps = Omit<React.ComponentProps<"div">, "children"> &
      * label, which opens it on hover and focus.
      */
     info?: React.ReactNode
+    /** Accessible name of the info icon. */
+    infoLabel?: string
     /** Figma Show Description: Body/Small in Text/Secondary. */
     description?: React.ReactNode
     /** Figma Show Trend: the direction (Figma Negative=False / True). */
@@ -66,6 +68,7 @@ function Stats({
   value,
   label,
   info,
+  infoLabel = "Mais informações",
   description,
   trend,
   trendValue,
@@ -92,7 +95,7 @@ function Stats({
             <Tooltip>
               <TooltipTrigger
                 data-slot="stats-info"
-                aria-label="More information"
+                aria-label={infoLabel}
                 className="flex shrink-0 rounded-full text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
               >
                 <HugeiconsIcon

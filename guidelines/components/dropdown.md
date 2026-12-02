@@ -23,7 +23,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
     header={
       showHeader && (
         <InputSearch
-          placeholder="Search"
+          placeholder="Buscar"
           onKeyDown={(event) => event.stopPropagation()}
         />
       )

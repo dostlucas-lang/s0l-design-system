@@ -321,6 +321,13 @@ function getSelectedDate(selected: unknown) {
   return undefined
 }
 
+const defaultGridLabels = {
+  previousYear: "Ano anterior",
+  nextYear: "Próximo ano",
+  previousDecade: "Década anterior",
+  nextDecade: "Próxima década",
+}
+
 type CalendarBaseProps = Omit<
   PropsBase,
   | "locale"
@@ -335,6 +342,8 @@ type CalendarBaseProps = Omit<
 > & {
   /** date-fns locale for the captions, week days and labels. */
   locale?: Locale
+  /** Names of the arrows in the Month (year) and Year (decade) grids. */
+  gridLabels?: Partial<typeof defaultGridLabels>
   /**
    * Figma Property 1: Day, Month or Year, the grid it opens on and what is
    * picked. Month and Year can't go down to days and report the pick through
@@ -373,6 +382,7 @@ function Calendar({
   classNames,
   showOutsideDays = true,
   locale = ptBR,
+  gridLabels: gridLabelsProp,
   formatters,
   components,
   month: monthProp,
@@ -434,6 +444,7 @@ function Calendar({
   // Picking days highlights the shown month / year as in Figma; picking a
   // month or year highlights the selection itself.
   const activeDate = type === "day" ? month : selectedDate
+  const gridLabels = { ...defaultGridLabels, ...gridLabelsProp }
 
   if (view === "month") {
     const year = month.getFullYear()
@@ -443,8 +454,8 @@ function Calendar({
         className={className}
         mobile={mobile}
         caption={String(year)}
-        previousLabel="Previous year"
-        nextLabel="Next year"
+        previousLabel={gridLabels.previousYear}
+        nextLabel={gridLabels.nextYear}
         onPrevious={
           isOutOfBounds(new Date(year - 1, 0), new Date(year - 1, 11))
             ? undefined
@@ -483,8 +494,8 @@ function Calendar({
         className={className}
         mobile={mobile}
         caption={`${decade}-${decade + 9}`}
-        previousLabel="Previous decade"
-        nextLabel="Next decade"
+        previousLabel={gridLabels.previousDecade}
+        nextLabel={gridLabels.nextDecade}
         onPrevious={
           isOutOfBounds(new Date(decade - 10, 0), new Date(decade - 1, 11))
             ? undefined

@@ -170,8 +170,8 @@ const TableContext = React.createContext<{
   loading: false,
   fixedColumns: false,
   overflowMethod: "truncate",
-  actionsLabel: "Actions",
-  moreActionsLabel: "More actions",
+  actionsLabel: "Ações",
+  moreActionsLabel: "Mais ações",
 })
 const TableSortContext = React.createContext<{
   sort: TableSortState | null
@@ -212,7 +212,7 @@ function useTableSelection({
   selectedRows,
   defaultSelectedRows = [],
   onSelectedRowsChange,
-  selectionLabel = "Select",
+  selectionLabel = "Selecionar",
 }: Omit<TableSelectionProps, "selectable">) {
   const [uncontrolled, setUncontrolled] = React.useState(defaultSelectedRows)
   const [rows, setRows] = React.useState<Record<string, boolean>>({})
@@ -349,8 +349,8 @@ function Table({
   fixedColumns = false,
   overflowMethod = "truncate",
   actions,
-  actionsLabel = "Actions",
-  moreActionsLabel = "More actions",
+  actionsLabel = "Ações",
+  moreActionsLabel = "Mais ações",
   sort,
   defaultSort,
   onSortChange,
@@ -500,7 +500,7 @@ type TableRowProps = React.ComponentProps<"tr"> & {
 function TableRow({
   disabled = false,
   value,
-  selectLabel = "Select row",
+  selectLabel = "Selecionar linha",
   actions,
   // Read by TableBody, and not an attribute of the <tr>.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -705,6 +705,8 @@ type TableHeadProps = Omit<
     sort?: TableSort
     /** Figma Show Icon Help, with this content in a tooltip. */
     help?: React.ReactNode
+    /** Accessible name of the help icon. */
+    helpLabel?: string
     /** Figma State Disabled. */
     disabled?: boolean
   }
@@ -715,6 +717,7 @@ function TableHead({
   sortKey,
   sort: fixedSort,
   help,
+  helpLabel = "Ajuda",
   disabled = false,
   fixed,
   className,
@@ -748,7 +751,7 @@ function TableHead({
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger
-          aria-label="Help"
+          aria-label={helpLabel}
           disabled={disabled}
           className={cn(
             "pointer-events-auto inline-flex shrink-0 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
@@ -1010,7 +1013,7 @@ function TableCellAccordion({
   title = false,
   open = false,
   onOpenChange,
-  label = "Toggle row",
+  label = "Expandir linha",
   controls,
   ...props
 }: TableCellAccordionProps) {
@@ -1056,7 +1059,7 @@ type TableCellActionsProps = Omit<
 
 function TableCellActions({
   title = false,
-  label = "Actions",
+  label = "Ações",
   children,
   ...props
 }: TableCellActionsProps) {
@@ -1181,7 +1184,7 @@ type TableActionsProps = Omit<React.ComponentProps<"div">, "children"> & {
 function TableActions({
   type = "hidden-actions",
   actions = [],
-  moreLabel = "More actions",
+  moreLabel = "Mais ações",
   className,
   ...props
 }: TableActionsProps) {

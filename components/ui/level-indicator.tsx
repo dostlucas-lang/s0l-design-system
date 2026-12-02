@@ -61,7 +61,7 @@ function LevelIndicatorGroup({
   active = 1,
   color = "accent",
   className,
-  "aria-label": ariaLabel = "Level",
+  "aria-label": ariaLabel = "Nível",
   ...props
 }: LevelIndicatorGroupProps) {
   const size = React.useContext(LevelIndicatorSizeContext)

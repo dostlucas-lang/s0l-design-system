@@ -66,6 +66,7 @@ Documented props only; every component also accepts the props of the element or 
 | `info?` | `React.ReactNode` | Figma Show Icon Info, with this content in a tooltip. |
 | `showSearch?` | `boolean` | Figma Show Search. |
 | `titleId?` | `string` | Id of the title, which names the table. |
+| `infoLabel?` | `string` | Accessible name of the info icon. |
 
 `DataTableBulkActionBarProps`:
 

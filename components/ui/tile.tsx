@@ -157,7 +157,7 @@ function Tile({
 function TileCarousel({
   className,
   children,
-  "aria-label": ariaLabel = "Shortcuts",
+  "aria-label": ariaLabel = "Atalhos",
   ...props
 }: React.ComponentProps<"div">) {
   return (
@@ -173,7 +173,7 @@ function TileCarousel({
       className={cn("flex-row items-center gap-4", className)}
       {...props}
     >
-      <CarouselPrevious label="Previous tiles" />
+      <CarouselPrevious label="Atalhos anteriores" />
       {/* 12px of room above and below, so the Tiles' shadow and focus ring
           aren't cut by the scroll area. */}
       <div className="-my-3 min-w-0 flex-1">
@@ -185,7 +185,7 @@ function TileCarousel({
           )}
         </CarouselContent>
       </div>
-      <CarouselNext label="Next tiles" />
+      <CarouselNext label="Próximos atalhos" />
     </Carousel>
   )
 }

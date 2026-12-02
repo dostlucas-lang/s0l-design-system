@@ -102,6 +102,7 @@ Documented props only; every component also accepts the props of the element or 
 | `sortKey?` | `string` | Identifies the column in the `sortValues` of the rows. |
 | `sort?` | `TableSort` | Figma Arrow, for a column the Table doesn't sort, like a disabled one. |
 | `help?` | `React.ReactNode` | Figma Show Icon Help, with this content in a tooltip. |
+| `helpLabel?` | `string` | Accessible name of the help icon. |
 | `disabled?` | `boolean` | Figma State Disabled. |
 
 `TableCellProps`:

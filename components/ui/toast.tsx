@@ -138,6 +138,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
+      aria-label="Notificações"
       className={cn(
         // Newest toast first in the list, so the column is reversed: the oldest
         // sits on top and the newest at the bottom, 12px apart.
@@ -229,7 +230,7 @@ function ToastClose({
   return (
     <ToastPrimitive.Close
       data-slot="toast-close"
-      aria-label="Close toast"
+      aria-label="Fechar notificação"
       render={render}
       className={cn("shrink-0", className)}
       {...props}
@@ -258,8 +259,11 @@ function ToastIcon({ color }: { color: ToastColor }) {
   )
 }
 
+const ToastCloseLabelContext = React.createContext("Fechar notificação")
+
 function ToastList() {
   const { toasts } = ToastPrimitive.useToastManager<ToastData>()
+  const closeLabel = React.useContext(ToastCloseLabelContext)
 
   return toasts.map((toastItem) => {
     const color = toastColor(toastItem.type)
@@ -324,7 +328,7 @@ function ToastList() {
           </div>
           {data.dismissable !== false && (
             <div className="flex shrink-0 items-start py-2 pr-2">
-              <ToastClose />
+              <ToastClose aria-label={closeLabel} />
             </div>
           )}
         </ToastContent>
@@ -336,14 +340,23 @@ function ToastList() {
 function Toaster({
   children,
   toastManager = toast,
+  label = "Notificações",
+  closeLabel = "Fechar notificação",
   ...props
-}: ToastPrimitive.Provider.Props) {
+}: ToastPrimitive.Provider.Props & {
+  /** Name of the notifications region (F6 moves focus there). */
+  label?: string
+  /** Accessible name of each toast's Button Close. */
+  closeLabel?: string
+}) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
       <ToastPortal>
-        <ToastViewport>
-          <ToastList />
+        <ToastViewport aria-label={label}>
+          <ToastCloseLabelContext.Provider value={closeLabel}>
+            <ToastList />
+          </ToastCloseLabelContext.Provider>
         </ToastViewport>
       </ToastPortal>
     </ToastProvider>

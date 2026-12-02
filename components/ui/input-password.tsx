@@ -17,8 +17,8 @@ type InputPasswordProps = Omit<InputTextProps, "type" | "action"> & {
 }
 
 function InputPassword({
-  showPasswordLabel = "Show password",
-  hidePasswordLabel = "Hide password",
+  showPasswordLabel = "Mostrar senha",
+  hidePasswordLabel = "Ocultar senha",
   disabled,
   ...props
 }: InputPasswordProps) {

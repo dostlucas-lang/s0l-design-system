@@ -43,6 +43,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `locale?` | `Locale` | date-fns locale for the captions, week days and labels. |
+| `gridLabels?` | `Partial<typeof defaultGridLabels>` | Names of the arrows in the Month (year) and Year (decade) grids. |
 | `type?` | `CalendarView` | Figma Property 1: Day, Month or Year, the grid it opens on and what is picked. Month and Year can't go down to days and report the pick through `onPeriodSelect`. The caption still moves up to Month / Year. |
 | `onPeriodSelect?` | `(date: Date) => void` | The month or year picked when `type` is "month" or "year". |
 | `disabledDays?` | `Matcher \| Matcher[]` | Days whose Calendar Button is disabled, like past dates or weekends. |
