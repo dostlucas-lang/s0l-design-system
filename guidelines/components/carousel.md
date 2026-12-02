@@ -21,6 +21,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `opts?` | `CarouselOptions` | Embla options. `loop` is on by default, so the arrows never dead-end. |
+| `getSlideLabel?` | `(index: number, count: number) => string` | Names each slide for screen readers ("1 de 5"), unless the slide has its own aria-label. Pass one in the product's language. |
 
 `CarouselContextProps`:
 

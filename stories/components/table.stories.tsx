@@ -406,6 +406,7 @@ const renderTable = ({
 
   return (
     <Table
+      caption="Lista de exemplo"
       loading={loading}
       overflowMethod={overflowMethod}
       selectable={selectable}
@@ -733,7 +734,7 @@ const longText =
 export const Overflow: Story = {
   parameters: { controls: { include: ["overflowMethod"] } },
   render: ({ overflowMethod }) => (
-    <Table overflowMethod={overflowMethod}>
+    <Table caption="Lista de exemplo" overflowMethod={overflowMethod}>
       <TableHeader>
         <TableRow>
           <TableHead>Título longo que também precisa caber na coluna</TableHead>
@@ -816,6 +817,7 @@ export const CellTypes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Table
+      caption="Lista de exemplo"
       selectable
       selectionType="single"
       selectionLabel="Selecionar"

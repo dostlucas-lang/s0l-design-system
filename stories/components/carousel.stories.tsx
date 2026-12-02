@@ -22,6 +22,7 @@ function CarouselStory({ items, startIndex, loop }: CarouselStoryArgs) {
       // Remounts when the slides change, so Embla starts on startIndex.
       key={`${items}-${startIndex}-${loop}`}
       opts={{ startIndex: Math.min(startIndex, items - 1), loop }}
+      aria-label="Destaques"
       className="w-80"
     >
       <CarouselContent>

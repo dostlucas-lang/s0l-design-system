@@ -31,6 +31,9 @@ import { Spinner } from "@/components/ui/spinner"
 // - Button Close: a Button Inverse (32px, 16px X), 8px from the corner.
 // Toasts shown at the same time are listed, not stacked on top of each other:
 // the oldest on top, the newest at the bottom.
+// Accessibility defaults of toast.add(): with an action, the toast stays 10s
+// instead of 5s (hovering or focusing it pauses it); danger is announced
+// right away (priority "high"). Pass `timeout` or `priority` to override.
 type ToastColor =
   "neutral" | "accent" | "info" | "success" | "warning" | "danger" | "loading"
 
@@ -46,7 +49,35 @@ type ToastData = {
   dismissable?: boolean
 }
 
-const toast = ToastPrimitive.createToastManager<ToastData>()
+type ToastAddOptions = Parameters<
+  ReturnType<typeof ToastPrimitive.createToastManager<ToastData>>["add"]
+>[0]
+
+// Accessibility defaults, kept unless the call sets its own:
+// - With an action, the toast stays 10s (Base UI's 5s is too short to read
+//   it and reach the action). Hovering or focusing it still pauses it.
+// - Danger (and its "error" alias) is announced right away (priority high).
+function withA11yDefaults<T extends ToastAddOptions>(options: T): T {
+  const hasAction = Boolean(
+    options.actionProps || options.data?.secondaryAction
+  )
+  const urgent = options.type === "danger" || options.type === "error"
+  return {
+    ...(hasAction && { timeout: 10000 }),
+    ...(urgent && { priority: "high" as const }),
+    ...options,
+  }
+}
+
+function createToastManager() {
+  const manager = ToastPrimitive.createToastManager<ToastData>()
+  return {
+    ...manager,
+    add: (options: ToastAddOptions) => manager.add(withA11yDefaults(options)),
+  } as typeof manager
+}
+
+const toast = createToastManager()
 
 function toastColor(type: string | undefined): ToastColor {
   if (type === "error") return "danger"
@@ -319,8 +350,17 @@ function Toaster({
   )
 }
 
-const createToastManager = () => ToastPrimitive.createToastManager<ToastData>()
-const useToastManager = ToastPrimitive.useToastManager<ToastData>
+function useToastManager() {
+  const manager = ToastPrimitive.useToastManager<ToastData>()
+  return React.useMemo(
+    () => ({
+      ...manager,
+      add: ((options: ToastAddOptions) =>
+        manager.add(withA11yDefaults(options))) as typeof manager.add,
+    }),
+    [manager]
+  )
+}
 
 export {
   Toaster,

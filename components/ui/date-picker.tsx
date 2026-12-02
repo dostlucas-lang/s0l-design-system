@@ -285,15 +285,22 @@ function DatePickerPanel({
   anchor,
   calendar,
   footer,
+  label,
 }: {
   mobile: boolean
   anchor: HTMLElement | null
   calendar: React.ReactNode
   footer: React.ReactNode
+  // Accessible name of the dialog (the field's label).
+  label: string
 }) {
   if (mobile) {
     return (
-      <BottomSheetContent data-slot="date-picker-content" data-mobile="">
+      <BottomSheetContent
+        data-slot="date-picker-content"
+        data-mobile=""
+        aria-label={label}
+      >
         <BottomSheetBody data-slot="date-picker-body">
           {calendar}
         </BottomSheetBody>
@@ -307,12 +314,23 @@ function DatePickerPanel({
       data-slot="date-picker-content"
       anchor={anchor}
       align="start"
+      aria-label={label}
       className={panelClassName}
     >
       {calendar}
       {footer}
     </PopoverContent>
   )
+}
+
+// The panel's accessible name: "Calendário: Data" or, in a range,
+// "Calendário: Data inicial e Data final".
+function panelLabel(...labels: React.ReactNode[]) {
+  const names = labels.filter(
+    (label): label is string | number =>
+      typeof label === "string" || typeof label === "number"
+  )
+  return names.length > 0 ? `Calendário: ${names.join(" e ")}` : "Calendário"
 }
 
 // Figma Input Date width, kept by each field when Range=True too.
@@ -453,6 +471,7 @@ function SingleDateField({
       <DatePickerPanel
         mobile={mobile}
         anchor={anchor}
+        label={panelLabel(props.label)}
         calendar={
           <Calendar
             {...calendarProps}
@@ -583,6 +602,7 @@ function DateRangeField({
       <DatePickerPanel
         mobile={mobile}
         anchor={anchor}
+        label={panelLabel(label, endLabel)}
         calendar={
           <Calendar
             {...calendarProps}

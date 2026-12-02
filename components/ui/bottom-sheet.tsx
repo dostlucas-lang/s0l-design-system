@@ -5,6 +5,11 @@ import { Drawer as BottomSheetPrimitive } from "@base-ui/react/drawer"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
 import { cn } from "@/lib/utils"
+import {
+  scrollRegionFocusClassName,
+  useDialogNameWarning,
+  useScrollRegion,
+} from "@/lib/use-scroll-region"
 import { Backdrop } from "@/components/ui/backdrop"
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@/components/ui/icon"
@@ -108,6 +113,8 @@ function BottomSheetContent({
   /** Figma Show Handler: also the area that drags the sheet down. */
   showHandler?: boolean
 }) {
+  // Needs a BottomSheetTitle, aria-label or aria-labelledby.
+  const ref = useDialogNameWarning<HTMLDivElement>("BottomSheet")
   return (
     <BottomSheetPrimitive.Portal>
       <BottomSheetOverlay />
@@ -116,6 +123,7 @@ function BottomSheetContent({
         className="pointer-events-none fixed inset-0 z-50"
       >
         <BottomSheetPrimitive.Popup
+          ref={ref}
           data-slot="bottom-sheet-content"
           className={cn(
             surfaceClassName,
@@ -211,13 +219,23 @@ function BottomSheetSearch({
 
 // Figma Body (the Slot): scrolls on overflow with the Figma Scroll Bar
 // colors (Background/Inverse/Default thumb on a Background/Secondary track).
-function BottomSheetBody({ className, ...props }: React.ComponentProps<"div">) {
+// While it overflows it joins the Tab order, so it scrolls by keyboard.
+function BottomSheetBody({
+  className,
+  ref: refProp,
+  ...props
+}: React.ComponentProps<"div">) {
+  const [attachRegion, regionTabIndex] =
+    useScrollRegion<HTMLDivElement>(refProp)
   return (
     <div
       data-slot="bottom-sheet-body"
+      ref={attachRegion}
+      tabIndex={regionTabIndex}
       className={cn(
         "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] flex-col overflow-y-auto overscroll-contain text-body-medium",
         bottomSheetBodyClassName,
+        scrollRegionFocusClassName,
         className
       )}
       {...props}

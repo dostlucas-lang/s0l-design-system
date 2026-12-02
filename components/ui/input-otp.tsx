@@ -91,7 +91,7 @@ function InputOTP({
         aria-describedby={cn(ariaDescribedBy, base.messageId) || undefined}
         spellCheck={false}
         containerClassName={cn(
-          "flex items-center gap-4 has-disabled:cursor-not-allowed",
+          "flex items-center gap-[min(1rem,2.5vw)] has-disabled:cursor-not-allowed",
           containerClassName
         )}
         className="disabled:cursor-not-allowed"
@@ -112,18 +112,20 @@ function InputOTP({
   )
 }
 
-// Figma "Inputs": items 16px apart.
+// Figma "Inputs": items 16px apart, down to 8px on narrow screens.
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"
-      className={cn("flex items-center gap-4", className)}
+      className={cn("flex items-center gap-[min(1rem,2.5vw)]", className)}
       {...props}
     />
   )
 }
 
 // Figma .Input OTP Item: State (Default / Active) × Filled × Error.
+// 56px, shrinking with the screen down to 40px so six fit in 320px
+// (WCAG 1.4.10).
 function InputOTPSlot({
   index,
   className,
@@ -140,7 +142,7 @@ function InputOTPSlot({
       data-active={isActive}
       data-filled={char != null || undefined}
       className={cn(
-        "relative flex size-14 items-center justify-center rounded-md border border-border-primary bg-background-surface text-body-medium text-text-primary transition-colors",
+        "relative flex aspect-square w-[clamp(2.5rem,calc((100vw-5rem)/6),3.5rem)] shrink-0 items-center justify-center rounded-md border border-border-primary bg-background-surface text-body-medium text-text-primary transition-colors",
         "outline-offset-2 outline-border-accent-strong group-data-invalid/input:outline-3 group-data-invalid/input:outline-border-danger-strong group-data-invalid/input:outline-solid group-data-[state=default]/input:data-[active=true]:outline-3 group-data-[state=default]/input:data-[active=true]:outline-solid",
         "group-data-[state=disabled]/input:border-border-disabled-soft group-data-[state=disabled]/input:text-text-disabled group-data-[state=read-only]/input:border-border-disabled-soft group-data-[state=read-only]/input:text-text-read-only",
         className

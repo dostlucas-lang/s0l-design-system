@@ -114,9 +114,9 @@ type FileItemProps = Omit<React.ComponentProps<"div">, "children"> & {
   onDownload?: () => void
   /** Shows the remove button while Uploaded. */
   onRemove?: () => void
-  /** Accessible name of the Download button. */
+  /** Download button's label; its accessible name adds the file name. */
   downloadLabel?: string
-  /** Accessible name of the remove button. */
+  /** Remove button's label; its accessible name adds the file name. */
   removeLabel?: string
 }
 
@@ -136,6 +136,10 @@ function FileItem({
   const itemState = disabled ? "disabled" : state
   const isDisabled = itemState === "disabled"
   const showButtons = itemState === "uploaded" && (onDownload || onRemove)
+  // "Download File_name.pdf", "Remove File_name.pdf": with several files,
+  // each button says which file it acts on.
+  const id = React.useId()
+  const nameId = `${id}-name`
 
   return (
     <div
@@ -156,6 +160,7 @@ function FileItem({
       />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
         <p
+          id={nameId}
           className={cn(
             "truncate text-body-medium",
             isDisabled ? "text-text-disabled" : "text-text-primary"
@@ -181,10 +186,13 @@ function FileItem({
               variant="ghost"
               size="sm"
               iconOnly
-              aria-label={downloadLabel}
+              aria-labelledby={`${id}-download ${nameId}`}
               onClick={onDownload}
             >
               <HugeiconsIcon icon={DownloadIcon} />
+              <span id={`${id}-download`} className="sr-only">
+                {downloadLabel}
+              </span>
             </Button>
           )}
           {onRemove && (
@@ -193,10 +201,13 @@ function FileItem({
               size="sm"
               iconOnly
               danger
-              aria-label={removeLabel}
+              aria-labelledby={`${id}-remove ${nameId}`}
               onClick={onRemove}
             >
               <HugeiconsIcon icon={TrashIcon} />
+              <span id={`${id}-remove`} className="sr-only">
+                {removeLabel}
+              </span>
             </Button>
           )}
         </div>

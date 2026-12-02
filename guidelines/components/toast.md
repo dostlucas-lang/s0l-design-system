@@ -40,7 +40,7 @@ Mirrors the Figma Toast component: Color (Neutral / Accent / Info / Success / Wa
 - Color: the `type` passed to toast.add(). Neutral (no type) has a white icon; the others add a 6px ribbon and tint the icon with Toast/Icon/*. "loading" shows the Spinner as the icon. "error" is kept as an alias of "danger".
 - Decoration: the icon by default, `data.avatar` (a 32px Avatar) or `data.image` (an 80px image along the left edge).
 - Actions: `actionProps` (Action 1) and `data.secondaryAction` (Action 2), as Label/Medium text buttons 16px apart.
-- Button Close: a Button Inverse (32px, 16px X), 8px from the corner. Toasts shown at the same time are listed, not stacked on top of each other: the oldest on top, the newest at the bottom.
+- Button Close: a Button Inverse (32px, 16px X), 8px from the corner. Toasts shown at the same time are listed, not stacked on top of each other: the oldest on top, the newest at the bottom. Accessibility defaults of toast.add(): with an action, the toast stays 10s instead of 5s (hovering or focusing it pauses it); danger is announced right away (priority "high"). Pass `timeout` or `priority` to override.
 
 ## Types
 

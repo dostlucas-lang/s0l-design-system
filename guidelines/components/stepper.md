@@ -21,7 +21,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the three Figma Stepper components in one, picked by `type`:
 - horizontal (Stepper Horizontal, Count 2–5): the steps in a row joined by a Border/Primary line, at least 24px long, 16px from each step.
 - vertical (Stepper Vertical, Steps 2–5, Accordion): the steps in a column with their description; with `accordion` each step opens its `content` below the header.
-- simple (Stepper Simple, Steps 2–5, Current Step): one 4px bar per step and "Etapa X de Y". Each step's Status comes from `currentStep` (1-based): the steps before it are Success, it is Active and the ones after are Default.
+- simple (Stepper Simple, Steps 2–5, Current Step): one 4px bar per step and "Etapa X de Y". Each step's Status comes from `currentStep` (1-based): the steps before it are Success, it is Active and the ones after are Default. Narrow screens: horizontal doesn't wrap (five steps need about 850px), so below that width use `simple`, or `vertical`, to avoid horizontal scrolling (WCAG 1.4.10 Reflow).
 
 ## Props
 
@@ -38,6 +38,7 @@ Documented props only; every component also accepts the props of the element or 
 | `openSteps?` | `number[]` | Vertical accordion: the open steps (indexes from 0). |
 | `defaultOpenSteps?` | `number[]` | Vertical accordion: starts with these steps open; the current one by default. |
 | `formatLabel?` | `(currentStep: number, total: number) => React.ReactNode` | Simple: the label under the bars. |
+| `statusLabels?` | `Partial<Record<"success" \| "default", string>>` | Screen-reader text after each label: the status that the icon and the color show. The current step is announced by aria-current="step". |
 
 ## Types
 

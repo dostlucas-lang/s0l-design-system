@@ -26,6 +26,11 @@ type CarouselProps = {
   opts?: CarouselOptions
   plugins?: CarouselPlugin
   setApi?: (api: CarouselApi) => void
+  /**
+   * Names each slide for screen readers ("1 de 5"), unless the slide has its
+   * own aria-label. Pass one in the product's language.
+   */
+  getSlideLabel?: (index: number, count: number) => string
 }
 
 type CarouselContextProps = {
@@ -78,10 +83,14 @@ function useEmblaValue<T>(
   )
 }
 
+const defaultSlideLabel = (index: number, count: number) =>
+  `${index + 1} de ${count}`
+
 function Carousel({
   opts,
   setApi,
   plugins,
+  getSlideLabel = defaultSlideLabel,
   className,
   children,
   ...props
@@ -118,6 +127,29 @@ function Carousel({
     setApi(api)
   }, [api, setApi])
 
+  // Slide names ("2 de 5"): the slides don't know their own index.
+  React.useEffect(() => {
+    if (!api) return
+    const label = () => {
+      const slides = api.slideNodes()
+      slides.forEach((slide, index) => {
+        if (slide.hasAttribute("aria-labelledby")) return
+        if (slide.dataset.label === "own") return
+        if (slide.hasAttribute("aria-label") && !slide.dataset.label) {
+          slide.dataset.label = "own"
+          return
+        }
+        slide.dataset.label = "auto"
+        slide.setAttribute("aria-label", getSlideLabel(index, slides.length))
+      })
+    }
+    label()
+    api.on("reInit", label)
+    return () => {
+      api.off("reInit", label)
+    }
+  }, [api, getSlideLabel])
+
   const contextValue = React.useMemo(
     () => ({
       carouselRef,
@@ -151,6 +183,8 @@ function Carousel({
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
+        // The region needs a name: pass aria-label (or aria-labelledby).
+        {...(!props["aria-labelledby"] && { "aria-label": "Carrossel" })}
         {...props}
       >
         {children}

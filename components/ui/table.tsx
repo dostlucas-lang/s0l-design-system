@@ -335,6 +335,13 @@ type TableProps = React.ComponentProps<"table"> &
     /** The column sorting the table at first, instead of the first sortable one. */
     defaultSort?: TableSortState
     onSortChange?: (sort: TableSortState) => void
+    /**
+     * Names the table (WCAG 1.3.1): screen readers announce it when they
+     * reach the table. Hidden by default; `showCaption` shows it above.
+     * Or pass aria-label / aria-labelledby.
+     */
+    caption?: React.ReactNode
+    showCaption?: boolean
   }
 
 function Table({
@@ -353,7 +360,10 @@ function Table({
   defaultSelectedRows,
   onSelectedRowsChange,
   selectionLabel,
+  caption,
+  showCaption = false,
   className,
+  children,
   ...props
 }: TableProps) {
   const context = React.useMemo(
@@ -393,7 +403,21 @@ function Table({
         aria-busy={loading || undefined}
         className={cn("w-full border-separate border-spacing-0", className)}
         {...props}
-      />
+      >
+        {caption != null && (
+          <caption
+            data-slot="table-caption"
+            className={
+              showCaption
+                ? "pb-3 text-left text-label-medium text-text-primary"
+                : "sr-only"
+            }
+          >
+            {caption}
+          </caption>
+        )}
+        {children}
+      </table>
     </div>
   )
 

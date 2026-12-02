@@ -74,6 +74,7 @@ Documented props only; every component also accepts the props of the element or 
 | `moreActionsLabel?` | `string` | Accessible name of the Hidden Actions button. |
 | `sort?` | `TableSortState` | The column sorting the table, controlled. |
 | `defaultSort?` | `TableSortState` | The column sorting the table at first, instead of the first sortable one. |
+| `caption?` | `React.ReactNode` | Names the table (WCAG 1.3.1): screen readers announce it when they reach the table. Hidden by default; `showCaption` shows it above. Or pass aria-label / aria-labelledby. |
 
 `TableRowProps`:
 
