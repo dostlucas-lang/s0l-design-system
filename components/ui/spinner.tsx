@@ -39,7 +39,7 @@ function Spinner({
       data-slot="spinner"
       data-size={size}
       role="status"
-      aria-label="Loading"
+      aria-label="Carregando"
       viewBox="0 0 24 24"
       fill="none"
       className={cn(

@@ -96,7 +96,7 @@ function ModalHeader({
   className,
   children,
   showCloseButton = true,
-  closeLabel = "Close",
+  closeLabel = "Fechar",
   ...props
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean

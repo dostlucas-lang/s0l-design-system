@@ -42,6 +42,17 @@ Mirrors the Figma Toast component: Color (Neutral / Accent / Info / Success / Wa
 - Actions: `actionProps` (Action 1) and `data.secondaryAction` (Action 2), as Label/Medium text buttons 16px apart.
 - Button Close: a Button Inverse (32px, 16px X), 8px from the corner. Toasts shown at the same time are listed, not stacked on top of each other: the oldest on top, the newest at the bottom. Accessibility defaults of toast.add(): with an action, the toast stays 10s instead of 5s (hovering or focusing it pauses it); danger is announced right away (priority "high"). Pass `timeout` or `priority` to override.
 
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`Toaster`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label?` | `string` | Name of the notifications region (F6 moves focus there). |
+| `closeLabel?` | `string` | Accessible name of each toast's Button Close. |
+
 ## Types
 
 `ToastColor`, `ToastData`

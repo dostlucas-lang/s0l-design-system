@@ -51,6 +51,7 @@ Documented props only; every component also accepts the props of the element or 
 | `value` | `React.ReactNode` | Figma Value: the number, in the Heading style of the size. |
 | `label?` | `React.ReactNode` | Figma Show Label: Label/Small in Text/Primary. |
 | `info?` | `React.ReactNode` | Figma Show Info Icon: the tooltip text. Shows the Info icon after the label, which opens it on hover and focus. |
+| `infoLabel?` | `string` | Accessible name of the info icon. |
 | `description?` | `React.ReactNode` | Figma Show Description: Body/Small in Text/Secondary. |
 | `trend?` | `ListItemTrend` | Figma Show Trend: the direction (Figma Negative=False / True). |
 | `trendValue?` | `React.ReactNode` | Figma Trend Value: the change next to the trend icon, e.g. "12%". |

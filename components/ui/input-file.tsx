@@ -127,8 +127,8 @@ function FileItem({
   format,
   onDownload,
   onRemove,
-  downloadLabel = "Download",
-  removeLabel = "Remove",
+  downloadLabel = "Baixar",
+  removeLabel = "Remover",
   className,
   ...props
 }: FileItemProps) {

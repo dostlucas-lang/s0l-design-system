@@ -53,6 +53,7 @@ Documented props only; every component also accepts the props of the element or 
 | --- | --- | --- |
 | `label?` | `React.ReactNode` | Figma .Label: Label/Small in Text/Primary. |
 | `labelInfo?` | `React.ReactNode` | Figma .Label Show Icon Info: the tooltip text of the Info icon. |
+| `infoLabel?` | `string` | Accessible name of the info icon. |
 | `value` | `React.ReactNode` | Figma Value: Body/Medium in Text/Primary; wraps when long. |
 | `actions?` | `React.ReactNode` | Figma Show Buttons (with Show Button 2 / 3): one to three `<DataItemAction>`, 8px apart. |
 | `helpText?` | `React.ReactNode` | Figma .Text Help: Body/Small in Text/Secondary. |

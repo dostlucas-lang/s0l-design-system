@@ -39,8 +39,8 @@ const uploadedFileItem: FileItemFields = {
   fileName: "File_name",
   description: "PDF - 32 MB",
   format: "PDF",
-  downloadLabel: "Download",
-  removeLabel: "Remove",
+  downloadLabel: "Baixar",
+  removeLabel: "Remover",
 }
 
 // The three items in Figma.

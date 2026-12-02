@@ -170,7 +170,7 @@ const meta = {
           header={
             showHeader && (
               <InputSearch
-                placeholder="Search"
+                placeholder="Buscar"
                 onKeyDown={(event) => event.stopPropagation()}
               />
             )

@@ -16,7 +16,7 @@ type InputSearchProps = Omit<
 
 function InputSearch({
   className,
-  placeholder = "Search",
+  placeholder = "Buscar",
   "aria-label": ariaLabel,
   ...props
 }: InputSearchProps) {
