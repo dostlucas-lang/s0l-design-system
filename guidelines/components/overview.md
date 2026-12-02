@@ -22,7 +22,7 @@ Every component is a named export of `@lucasdost/design-system`. Read the file o
 | Chart Donut | Serve para destacar a participação relativa de cada categoria em um conjunto de dados, mantendo o valor consolidado em evidência no centro. | [chart-donut.md](./chart-donut.md) | `ChartDonut` |
 | Chart Legend | Mirrors the Figma Chart Legend, shared by the charts: Inline wraps its items and List stacks them, with the values on the right. | [chart-legend.md](./chart-legend.md) | `ChartLegend`, `ChartLegendSwatch` |
 | Chart Line | Serve para representar a variação de um ou mais conjuntos de dados ao longo do tempo. | [chart-line.md](./chart-line.md) | `ChartLine` |
-| Checkbox | Serve para selecionar um ou mais itens de uma lista, ou ativar e desativar um item em particular. | [checkbox.md](./checkbox.md) | `Checkbox`, `CheckboxGroup` |
+| Checkbox | Serve para selecionar um ou mais itens de uma lista, ou ativar e desativar um item em particular. | [checkbox.md](./checkbox.md) | `Checkbox`, `CheckboxGroup`, `CheckboxNestedGroup` |
 | Chip | Serve para selecionar uma ou múltiplas opções dentre uma série de opções disponíveis. | [chip.md](./chip.md) | `Chip`, `ChipGroup`, `ChipMenu` |
 | Data Item | Serve para exibir informações importantes de forma estruturada, legível e não editável. | [data-item.md](./data-item.md) | `DataItem`, `DataItemAction` |
 | Data Table | Serve para exibir dados estruturados em formato tabular, permitindo análise e interação por meio de recursos como ordenação, filtros e seleção. | [data-table.md](./data-table.md) | `DataTable`, `DataTableBulkActionBar`, `DataTableHeader`, `DataTablePagination` |

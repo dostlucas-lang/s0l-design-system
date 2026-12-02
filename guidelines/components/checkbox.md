@@ -3,7 +3,7 @@
 # Checkbox
 
 ```tsx
-import { Checkbox, CheckboxGroup } from "@lucasdost/design-system"
+import { Checkbox, CheckboxGroup, CheckboxNestedGroup } from "@lucasdost/design-system"
 ```
 
 Serve para selecionar um ou mais itens de uma lista, ou ativar e desativar um item em particular.
@@ -28,18 +28,25 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the Figma Checkbox component:
 - State: Default, Read Only (`readOnly`), Disabled (`disabled`)
 - Active (`checked`) and Indeterminate (`indeterminate`)
-- Show Label / Label Position / Description / Nested as props The accent fill only applies to an interactive box; Read Only and Disabled keep an outlined box with a tinted mark. Read Only can't be changed, so it has no Focus and leaves the tab order.
+- Error (`error`): the 3px Border/Danger/Strong ring hugging the box (Figma Focus Error: 2px outside, 1px over its edge), and the message as Text Error under the label.
+- Show Label / Label Position / Description / Nested as props The accent fill only applies to an interactive box; Read Only and Disabled keep an outlined box with a tinted mark. Read Only stays in the tab order with Focus, so keyboard users find its value, but Space doesn't change it.
+Accessibility:
+- The name is the label alone (aria-labelledby); the description and the error message are its description (aria-describedby).
+- Without a label, pass `aria-label` or `aria-labelledby`.
+- While focused, the Focus ring replaces the Error ring, so the focused box stays visible among other boxes in error; the message still describes it.
+- In Windows high contrast (forced colors), Disabled is drawn in GrayText.
 
 ## Props
 
 Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
 
-`Checkbox`:
+`CheckboxProps`:
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label?` | `React.ReactNode` | Figma "Label" (Show Label). Without it only the box renders. |
 | `description?` | `React.ReactNode` | Figma "Description" (Show Description). |
+| `error?` | `React.ReactNode` | Figma Error=True: paints the Error ring and shows this as Text Error. `true` paints the ring alone; give the message somewhere else then. |
 | `labelPosition?` | `"right" \| "left"` | Figma "Label Position". |
 | `nested?` | `boolean` | Figma "Nested": indents the checkbox under a parent one. |
 | `showNestIndicator?` | `boolean` | Figma "Show Nest Indicator": the └ connector of a nested checkbox. |
@@ -49,8 +56,13 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label?` | `React.ReactNode` | Group label (Figma .Label). |
-| `helpText?` | `React.ReactNode` | Figma "Show Text Help". |
+| `helpText?` | `React.ReactNode` | Figma "Show Text Help". Hidden while an error is shown. |
+| `error?` | `React.ReactNode` | The group's error: every checkbox shows the Error ring and this shows as Text Error under them. `true` paints the rings alone. |
 | `direction?` | `"vertical" \| "horizontal"` | Figma "Direction". |
+
+## Types
+
+`CheckboxProps`
 
 ## Rules
 
