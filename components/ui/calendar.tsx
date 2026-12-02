@@ -57,7 +57,7 @@ const capitalize = (text: string) =>
 // with Label/Medium in Button/Primary/Standard/Label; Disabled is
 // Text/Disabled.
 const cellClassName = cn(
-  "group/cell relative isolate flex min-h-10 w-full min-w-10 flex-col items-center justify-center rounded-md text-body-medium text-text-primary outline-none select-none",
+  "group/cell relative isolate flex min-h-10 w-full min-w-9 flex-col items-center justify-center rounded-md text-body-medium text-text-primary outline-none select-none",
   "after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors hover:after:bg-background-hover active:after:bg-background-pressed",
   "focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
   "disabled:pointer-events-none disabled:text-text-disabled",
@@ -100,8 +100,16 @@ function CalendarButton({
   )
 }
 
-// 7 × 40px cells + 16px on each side.
-const panelWidthClassName = "w-78"
+// Desktop cells: 40px, shrinking down to 36px on narrow screens so the
+// panel fits in 320px (WCAG 1.4.10).
+const cellSizeClassName =
+  "[--calendar-cell:clamp(2.25rem,calc((100vw-4rem)/7),2.5rem)]"
+
+// 7 cells + 16px on each side.
+const panelWidthClassName = cn(
+  cellSizeClassName,
+  "w-[calc(7*var(--calendar-cell)+2rem)]"
+)
 
 // Header: Button Left, Button Month Year (Label/Medium + Chevron Down when it
 // switches views) and Button Right.
@@ -272,6 +280,77 @@ function CalendarGridView({
     onSelect: () => void
   }[]
 }) {
+  // Roving tabindex (WCAG 2.1.1, APG Grid): one Tab stop on the selected
+  // month or year (else the first enabled one); arrows move 1 or 4 cells,
+  // Home / End go to the row ends and Page Up / Down change the year or
+  // decade, keeping the position.
+  const cellRefs = React.useRef<(HTMLButtonElement | null)[]>([])
+  const [focused, setFocused] = React.useState<number | null>(null)
+  const pendingFocus = React.useRef<number | null>(null)
+  const enabled = (index: number) =>
+    Boolean(items[index] && !items[index].disabled)
+  const fallback = Math.max(
+    items.findIndex((item) => item.active && !item.disabled),
+    items.findIndex((item) => !item.disabled)
+  )
+  const tabStop = focused != null && enabled(focused) ? focused : fallback
+
+  // After Page Up / Down the cells change: focus the same position.
+  React.useEffect(() => {
+    const position = pendingFocus.current
+    if (position == null) return
+    pendingFocus.current = null
+    const index = enabled(position)
+      ? position
+      : items.findIndex((item) => !item.disabled)
+    cellRefs.current[index]?.focus()
+  })
+
+  const moveInGrid = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const from = cellRefs.current.indexOf(
+      document.activeElement as HTMLButtonElement
+    )
+    if (from < 0) return
+    const columns = 4
+    const page = (go?: () => void) => {
+      if (!go) return
+      pendingFocus.current = from
+      go()
+    }
+    const step: Record<string, number | undefined> = {
+      ArrowRight: 1,
+      ArrowLeft: -1,
+      ArrowDown: columns,
+      ArrowUp: -columns,
+    }
+    let to: number | undefined
+    if (event.key in step) {
+      const delta = step[event.key]!
+      to = from + delta
+      while (to >= 0 && to < items.length && !enabled(to)) to += delta
+    } else if (event.key === "Home") {
+      to = from - (from % columns)
+      while (to < from && !enabled(to)) to += 1
+    } else if (event.key === "End") {
+      to = Math.min(from - (from % columns) + columns - 1, items.length - 1)
+      while (to > from && !enabled(to)) to -= 1
+    } else if (event.key === "PageUp") {
+      event.preventDefault()
+      page(onPrevious)
+      return
+    } else if (event.key === "PageDown") {
+      event.preventDefault()
+      page(onNext)
+      return
+    } else {
+      return
+    }
+    event.preventDefault()
+    if (to != null && to >= 0 && to < items.length && enabled(to)) {
+      cellRefs.current[to]?.focus()
+    }
+  }
+
   return (
     <div
       data-slot="calendar"
@@ -292,14 +371,23 @@ function CalendarGridView({
       />
       <div
         data-slot="calendar-grid"
+        role="group"
+        aria-label={caption}
         className={cn("grid grid-cols-4", !mobile && "px-4 pb-4")}
+        onKeyDown={moveInGrid}
       >
-        {items.map((item) => (
+        {items.map((item, index) => (
           <CalendarButton
             key={item.key}
+            ref={(node) => {
+              cellRefs.current[index] = node
+            }}
             active={item.active}
             aria-pressed={item.active}
             disabled={item.disabled}
+            // One Tab stop, like the day grid: the arrows move inside.
+            tabIndex={index === tabStop ? 0 : -1}
+            onFocus={() => setFocused(index)}
             onClick={item.onSelect}
           >
             {item.label}
@@ -553,7 +641,10 @@ function Calendar({
           ...formatters,
         }}
         classNames={{
-          root: cn(mobile ? "w-full" : "w-fit", defaultClassNames.root),
+          root: cn(
+            mobile ? "w-full" : cn("w-fit", cellSizeClassName),
+            defaultClassNames.root
+          ),
           months: cn("flex flex-col md:flex-row", defaultClassNames.months),
           // The Range halves keep 16px outside and 8px between the months.
           // Mobile: the Bottom Sheet body sets the padding and the 7 columns
@@ -574,13 +665,13 @@ function Calendar({
           weekdays: cn("flex", defaultClassNames.weekdays),
           weekday: cn(
             "flex h-10 items-center justify-center p-0 text-label-medium text-text-primary select-none",
-            mobile ? "min-w-10 flex-1" : "w-10",
+            mobile ? "min-w-10 flex-1" : "w-(--calendar-cell)",
             defaultClassNames.weekday
           ),
           week: cn("flex", defaultClassNames.week),
           day: cn(
             "p-0 text-center",
-            mobile ? "min-w-10 flex-1" : "w-10",
+            mobile ? "min-w-10 flex-1" : "w-(--calendar-cell)",
             defaultClassNames.day
           ),
           hidden: cn("invisible", defaultClassNames.hidden),

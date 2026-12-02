@@ -142,3 +142,56 @@
     }
   }
 }
+
+/*
+ * Reduced motion (S0L-A11Y-014). When the system asks to reduce motion,
+ * the components keep a short fade and drop every slide, zoom and height
+ * animation. Unlayered, so it wins over the component utilities. Spinner
+ * and shimmer handle it themselves; the Carousel jumps between slides.
+ */
+@media (prefers-reduced-motion: reduce) {
+  /* tw-animate-css (animate-in / animate-out): fade only. */
+  [data-slot] {
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: 1;
+    --tw-enter-rotate: 0;
+    --tw-enter-translate-x: 0;
+    --tw-enter-translate-y: 0;
+    --tw-exit-opacity: 0;
+    --tw-exit-scale: 1;
+    --tw-exit-rotate: 0;
+    --tw-exit-translate-x: 0;
+    --tw-exit-translate-y: 0;
+  }
+
+  /* Base UI enter / exit transitions: keep the opacity, drop the movement. */
+  [data-slot="modal-content"]:is([data-starting-style], [data-ending-style]) {
+    scale: none;
+  }
+  [data-slot="drawer-content"]:is([data-starting-style], [data-ending-style]) {
+    translate: none;
+  }
+  [data-slot="toast"]:is([data-starting-style], [data-ending-style]) {
+    transform: none;
+  }
+
+  /* Bottom Sheet: fades in and out; dragging still moves it. */
+  [data-slot="bottom-sheet-content"] {
+    --closed-transform: translate3d(0, var(--drawer-swipe-movement-y, 0px), 0);
+    transition-property: transform, opacity;
+    transition-duration: 200ms;
+  }
+  [data-slot="bottom-sheet-content"]:is(
+    [data-starting-style],
+    [data-ending-style]
+  ) {
+    opacity: 0;
+  }
+
+  /* Accordion and Stepper panels open and close at once. */
+  [data-slot="accordion-content"],
+  [data-slot="stepper-content"] {
+    animation: none;
+    transition: none;
+  }
+}

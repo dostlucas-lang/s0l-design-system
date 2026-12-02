@@ -86,6 +86,20 @@ function useEmblaValue<T>(
 const defaultSlideLabel = (index: number, count: number) =>
   `${index + 1} de ${count}`
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)"
+
+function usePrefersReducedMotion() {
+  return React.useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(reducedMotionQuery)
+      query.addEventListener("change", onChange)
+      return () => query.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false
+  )
+}
+
 function Carousel({
   opts,
   setApi,
@@ -102,11 +116,13 @@ function Carousel({
   const count = useEmblaValue(api, (api) => api.scrollSnapList().length, 0)
   const selectedIndex = useEmblaValue(api, (api) => api.selectedScrollSnap(), 0)
 
-  const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
-  const scrollNext = React.useCallback(() => api?.scrollNext(), [api])
+  // Reduced motion: the arrows jump to the slide instead of sliding.
+  const jump = usePrefersReducedMotion()
+  const scrollPrev = React.useCallback(() => api?.scrollPrev(jump), [api, jump])
+  const scrollNext = React.useCallback(() => api?.scrollNext(jump), [api, jump])
   const scrollTo = React.useCallback(
-    (index: number) => api?.scrollTo(index),
-    [api]
+    (index: number) => api?.scrollTo(index, jump),
+    [api, jump]
   )
 
   const handleKeyDown = React.useCallback(
