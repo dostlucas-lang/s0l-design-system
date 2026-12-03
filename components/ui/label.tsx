@@ -56,6 +56,8 @@ type LabelProps = Omit<React.ComponentProps<"label">, "children"> & {
   requirement?: React.ReactNode
   /** Shows the Info icon next to the label with this content in a tooltip. */
   info?: React.ReactNode
+  /** Accessible name of the info icon. */
+  infoLabel?: string
 }
 
 function Label({
@@ -63,6 +65,7 @@ function Label({
   state = "default",
   requirement,
   info,
+  infoLabel = "Mais informações",
   className,
   ...props
 }: LabelProps) {
@@ -83,7 +86,7 @@ function Label({
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger
-              aria-label="Info"
+              aria-label={infoLabel}
               className={cn(
                 "inline-flex rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
                 infoColor[state]

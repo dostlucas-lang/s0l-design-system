@@ -35,7 +35,7 @@ const meta = {
     showIcon: true,
     actionCount: 2,
     dismissible: true,
-    dismissLabel: "Dismiss",
+    dismissLabel: "Fechar",
     onDismiss: fn(),
   },
   argTypes: {

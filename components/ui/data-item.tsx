@@ -26,6 +26,8 @@ type DataItemProps = Omit<React.ComponentProps<"div">, "children"> & {
   label?: React.ReactNode
   /** Figma .Label Show Icon Info: the tooltip text of the Info icon. */
   labelInfo?: React.ReactNode
+  /** Accessible name of the info icon. */
+  infoLabel?: string
   /** Figma Value: Body/Medium in Text/Primary; wraps when long. */
   value: React.ReactNode
   /**
@@ -46,6 +48,7 @@ function DataItem({
   className,
   label,
   labelInfo,
+  infoLabel = "Mais informações",
   value,
   actions,
   helpText,
@@ -71,7 +74,7 @@ function DataItem({
           {isShown(labelInfo) && (
             <Tooltip>
               <TooltipTrigger
-                aria-label="Info"
+                aria-label={infoLabel}
                 className="inline-flex rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
               >
                 <HugeiconsIcon

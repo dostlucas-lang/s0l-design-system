@@ -79,7 +79,7 @@ function CardMoreActions({
       variant="ghost"
       size="sm"
       iconOnly
-      aria-label="More actions"
+      aria-label="Mais ações"
       onClick={(event) => {
         event.stopPropagation()
         onClick?.(event)

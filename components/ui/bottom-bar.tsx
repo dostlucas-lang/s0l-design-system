@@ -15,7 +15,7 @@ import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
 // Figma: an inset ring, so it takes no space and stacks with the shadow.
 function BottomBar({
   className,
-  "aria-label": ariaLabel = "Main",
+  "aria-label": ariaLabel = "Navegação principal",
   ...props
 }: React.ComponentProps<"nav">) {
   return (

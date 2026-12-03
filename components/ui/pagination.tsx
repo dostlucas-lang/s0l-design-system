@@ -70,8 +70,8 @@ type PaginationLabels = {
 }
 
 const defaultLabels: Required<PaginationLabels> = {
-  previous: "Previous page",
-  next: "Next page",
+  previous: "Página anterior",
+  next: "Próxima página",
   page: "Página",
   to: "a",
   of: "de",
@@ -158,7 +158,7 @@ function Pagination({
   )
 }
 
-// The <nav> landmark is named "pagination". With more than one on a page,
+// The <nav> landmark is named "Paginação". With more than one on a page,
 // give each its own `aria-label` (such as "Resultados, paginação") so they
 // can be told apart.
 function PaginationRoot({
@@ -169,7 +169,7 @@ function PaginationRoot({
   return (
     <PaginationSizeContext.Provider value={size}>
       <nav
-        aria-label="pagination"
+        aria-label="Paginação"
         data-slot="pagination"
         data-size={size}
         className={cn("flex", className)}
@@ -252,7 +252,7 @@ function PaginationPrevious({ children, ...props }: PaginationControlProps) {
     <PaginationControl
       variant="ghost"
       iconOnly
-      aria-label="Previous page"
+      aria-label="Página anterior"
       data-slot="pagination-previous"
       {...props}
     >
@@ -267,7 +267,7 @@ function PaginationNext({ children, ...props }: PaginationControlProps) {
     <PaginationControl
       variant="ghost"
       iconOnly
-      aria-label="Next page"
+      aria-label="Próxima página"
       data-slot="pagination-next"
       {...props}
     >

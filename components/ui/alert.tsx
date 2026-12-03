@@ -63,7 +63,7 @@ function Alert({
   icon,
   actions,
   dismissible = false,
-  dismissLabel = "Dismiss",
+  dismissLabel = "Fechar",
   onDismiss,
   children,
   ...props

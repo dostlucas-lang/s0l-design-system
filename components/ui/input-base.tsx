@@ -188,7 +188,7 @@ function InputAction({
 }
 
 function InputClearButton({
-  label = "Clear",
+  label = "Limpar",
   ...props
 }: Omit<React.ComponentProps<typeof Button>, "children"> & {
   label?: string

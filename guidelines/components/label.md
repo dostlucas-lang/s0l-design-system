@@ -42,6 +42,7 @@ Documented props only; every component also accepts the props of the element or 
 | `label` | `React.ReactNode` | The text of the label. |
 | `requirement?` | `React.ReactNode` | Text after the label, like "(obrigatório)" or "(opcional)". |
 | `info?` | `React.ReactNode` | Shows the Info icon next to the label with this content in a tooltip. |
+| `infoLabel?` | `string` | Accessible name of the info icon. |
 
 ## Types
 

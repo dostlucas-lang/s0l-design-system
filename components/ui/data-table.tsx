@@ -83,6 +83,8 @@ const defaultLabels = {
   emptyTitle: "Nenhum resultado encontrado",
   emptyDescription: "Tente buscar com outro termo.",
   clearSearch: "Limpar busca",
+  info: "Mais informações",
+  help: "Ajuda",
 }
 
 type DataTableLabels = Partial<typeof defaultLabels>
@@ -219,6 +221,8 @@ type DataTableHeaderProps = Omit<React.ComponentProps<"div">, "title"> &
     onSearchChange?: (value: string) => void
     /** Id of the title, which names the table. */
     titleId?: string
+    /** Accessible name of the info icon. */
+    infoLabel?: string
   }
 
 function DataTableHeader({
@@ -226,6 +230,7 @@ function DataTableHeader({
   titleId,
   subtitle,
   info,
+  infoLabel = defaultLabels.info,
   actions = [],
   moreActions = [],
   moreLabel = defaultLabels.moreActions,
@@ -257,7 +262,7 @@ function DataTableHeader({
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger
-                    aria-label="Info"
+                    aria-label={infoLabel}
                     className="inline-flex shrink-0 rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
                   >
                     <HugeiconsIcon
@@ -710,6 +715,7 @@ function DataTable<Row>({
         <DataTableHeader
           title={title}
           titleId={titleId}
+          infoLabel={text.info}
           subtitle={subtitle}
           info={info}
           actions={actions}
@@ -767,6 +773,7 @@ function DataTable<Row>({
                 sortable={isSortable(column)}
                 sortKey={column.key}
                 help={column.help}
+                helpLabel={text.help}
                 align={column.type === "number" ? "right" : "left"}
                 {...columnLayout(index, column)}
               >

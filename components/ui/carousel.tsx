@@ -86,6 +86,20 @@ function useEmblaValue<T>(
 const defaultSlideLabel = (index: number, count: number) =>
   `${index + 1} de ${count}`
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)"
+
+function usePrefersReducedMotion() {
+  return React.useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(reducedMotionQuery)
+      query.addEventListener("change", onChange)
+      return () => query.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false
+  )
+}
+
 function Carousel({
   opts,
   setApi,
@@ -102,11 +116,13 @@ function Carousel({
   const count = useEmblaValue(api, (api) => api.scrollSnapList().length, 0)
   const selectedIndex = useEmblaValue(api, (api) => api.selectedScrollSnap(), 0)
 
-  const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
-  const scrollNext = React.useCallback(() => api?.scrollNext(), [api])
+  // Reduced motion: the arrows jump to the slide instead of sliding.
+  const jump = usePrefersReducedMotion()
+  const scrollPrev = React.useCallback(() => api?.scrollPrev(jump), [api, jump])
+  const scrollNext = React.useCallback(() => api?.scrollNext(jump), [api, jump])
   const scrollTo = React.useCallback(
-    (index: number) => api?.scrollTo(index),
-    [api]
+    (index: number) => api?.scrollTo(index, jump),
+    [api, jump]
   )
 
   const handleKeyDown = React.useCallback(
@@ -223,7 +239,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 // Figma Button Ghost: 40px, 20px arrow in Icon/Primary.
 function CarouselPrevious({
   className,
-  label = "Previous slide",
+  label = "Slide anterior",
   ...props
 }: React.ComponentProps<typeof Button> & { label?: string }) {
   const { scrollPrev, canScrollPrev } = useCarousel()
@@ -247,7 +263,7 @@ function CarouselPrevious({
 
 function CarouselNext({
   className,
-  label = "Next slide",
+  label = "Próximo slide",
   ...props
 }: React.ComponentProps<typeof Button> & { label?: string }) {
   const { scrollNext, canScrollNext } = useCarousel()
@@ -302,7 +318,7 @@ function getIndicatorWindow(count: number, selectedIndex: number) {
 // position from a hidden "Slide 2 of 5" text, announced when it changes.
 function CarouselIndicators({
   className,
-  getLabel = (index, count) => `Slide ${index + 1} of ${count}`,
+  getLabel = (index, count) => `Slide ${index + 1} de ${count}`,
   ...props
 }: React.ComponentProps<"div"> & {
   /** The position read by screen readers, such as "Slide 2 of 5". */
