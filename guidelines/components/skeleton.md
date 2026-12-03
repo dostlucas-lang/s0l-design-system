@@ -3,7 +3,7 @@
 # Skeleton
 
 ```tsx
-import { Skeleton } from "@lucasdost/design-system"
+import { Skeleton, SkeletonGroup } from "@lucasdost/design-system"
 ```
 
 Serve para representar visualmente o carregamento de conteúdo, simulando a estrutura da interface antes que os dados reais sejam exibidos.
@@ -13,18 +13,28 @@ Serve para representar visualmente o carregamento de conteúdo, simulando a estr
 From the Storybook story; names like `args` or `label` are the story controls.
 
 ```tsx
-<div className="flex items-center gap-4">
+<SkeletonGroup className="flex items-center gap-4">
   <Skeleton className="size-12 rounded-full" />
   <div className="flex flex-col gap-2">
     <Skeleton className="h-4 w-48" />
     <Skeleton className="h-4 w-36" />
   </div>
-</div>
+</SkeletonGroup>
 ```
 
 ## Figma notes
 
-Mirrors the Figma Skeleton colors: its two frames go from Background/Disabled/Strong to Background/Disabled/Soft. The pulse fades the Strong fill toward the Soft one instead of reproducing the Figma animation.
+Mirrors the Figma Skeleton colors: its two frames go from Background/Disabled/Strong to Background/Disabled/Soft. The pulse fades the Strong fill toward the Soft one instead of reproducing the Figma animation. Accessibility: a skeleton is decorative (aria-hidden) and, in high contrast (forced colors), outlined so it doesn't vanish. Wrap the placeholders of a region in SkeletonGroup: it marks the region busy and tells screen readers it is loading.
+
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`SkeletonGroup`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label?` | `string` | Read by screen readers while the group shows ("Carregando"). |
 
 ## Rules
 

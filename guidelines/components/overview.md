@@ -52,7 +52,7 @@ Every component is a named export of `@lucasdost/design-system`. Read the file o
 | Popover | Rich content in a floating panel anchored to a trigger. | [popover.md](./popover.md) | `Popover`, `PopoverContent`, `PopoverDescription`, `PopoverHeader`, `PopoverTitle`, `PopoverTrigger` |
 | Progress Bar | Serve para representar visualmente o progresso de uma tarefa em relação a um total conhecido, permitindo entender quanto já foi concluído e quanto ainda falta. | [progress-bar.md](./progress-bar.md) | `ProgressBar` |
 | Radio Button | Serve para selecionar uma única opção dentro de um conjunto de opções mutuamente exclusivas. | [radio-button.md](./radio-button.md) | `RadioButton`, `RadioGroup` |
-| Skeleton | Serve para representar visualmente o carregamento de conteúdo, simulando a estrutura da interface antes que os dados reais sejam exibidos. | [skeleton.md](./skeleton.md) | `Skeleton` |
+| Skeleton | Serve para representar visualmente o carregamento de conteúdo, simulando a estrutura da interface antes que os dados reais sejam exibidos. | [skeleton.md](./skeleton.md) | `Skeleton`, `SkeletonGroup` |
 | Slider | Serve para selecionar valores dentro de um intervalo, por meio de interação direta com um controle deslizante. | [slider.md](./slider.md) | `Slider` |
 | Spinner | Serve para representar visualmente o processamento de uma operação rápida do sistema, em que a duração não importa ou não pode ser prevista. | [spinner.md](./spinner.md) | `Spinner` |
 | Stats | Serve para apresentar indicadores numéricos de alta relevância, permitindo a compreensão rápida de métricas importantes da aplicação. | [stats.md](./stats.md) | `Stats` |

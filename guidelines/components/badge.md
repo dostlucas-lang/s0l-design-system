@@ -23,7 +23,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Badge component: Show Label × Color (Neutral / Accent, named Brand in Figma / Info / Success / Warning / Danger / Inverse / On Color). With a label it's a 16px pill with a 12px Medium count; without one it's an 8px dot centered in a 16px box. Badge Object is BadgeObject.
+Mirrors the Figma Badge component: Show Label × Color (Neutral / Accent, named Brand in Figma / Info / Success / Warning / Danger / Inverse / On Color). With a label it's a 16px pill with a 12px Medium count; without one it's an 8px dot centered in a 16px box. Badge Object is BadgeObject. In high contrast (forced colors) the pill gets an outline and the dot is drawn in CanvasText, so neither disappears.
 
 ## Variants
 
@@ -43,6 +43,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `badge` | `React.ReactNode` | The Badge on the corner. |
+| `label?` | `string` | What the badge means, read with the element (e.g. "1 notificação nova"). |
 
 ## Types
 

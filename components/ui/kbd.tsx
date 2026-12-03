@@ -1,6 +1,16 @@
 import { cn } from "@/lib/utils"
 
-function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
+// A key drawn as an icon (⌘, ⇧) needs its name for screen readers: pass it
+// as `label` ("Command", "Shift"). The icon itself is decorative.
+function Kbd({
+  className,
+  label,
+  children,
+  ...props
+}: React.ComponentProps<"kbd"> & {
+  /** The key's name for screen readers, when it shows an icon. */
+  label?: string
+}) {
   return (
     <kbd
       data-slot="kbd"
@@ -9,7 +19,10 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {label && <span className="sr-only">{label}</span>}
+    </kbd>
   )
 }
 

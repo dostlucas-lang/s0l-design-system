@@ -35,6 +35,7 @@ Documented props only; every component also accepts the props of the element or 
 | `title?` | `React.ReactNode` | Bold Body/Medium in Text/Primary. |
 | `tag?` | `React.ReactNode` | Figma "Show Tag": a Small Accent Soft Tag next to the title. |
 | `actions?` | `React.ReactNode` | Figma "Show Actions": buttons below the text, 16px apart (Figma uses a Medium Button Primary and, with "Show Action 2", a Button Ghost). |
+| `headingLevel?` | `2 \| 3 \| 4 \| 5 \| 6 \| false` | The title's heading level, to fit the page's outline (3 by default). `false` renders it as plain text. |
 
 ## Types
 

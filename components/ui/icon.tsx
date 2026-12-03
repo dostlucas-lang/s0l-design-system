@@ -32,16 +32,23 @@ function withFigmaStroke(icon: IconSvgElement): IconSvgElement {
 /**
  * HugeiconsIcon with the Figma 1.8 stroke (on the 24×24 grid). An explicit
  * `strokeWidth` still wins.
+ *
+ * Accessibility: icons are decorative by default (aria-hidden), since the
+ * text or the control around them carries the meaning. An icon that informs
+ * on its own takes an `aria-label` (or `aria-labelledby`) and is then an
+ * image with that name.
  */
 function HugeiconsIcon({
   icon,
   altIcon,
   ...props
 }: HugeiconsIconProps & React.RefAttributes<SVGSVGElement>) {
+  const named = Boolean(props["aria-label"] || props["aria-labelledby"])
   return (
     <HugeiconsIconBase
       icon={withFigmaStroke(icon)}
       altIcon={altIcon && withFigmaStroke(altIcon)}
+      {...(named ? { role: "img" } : { "aria-hidden": true })}
       {...props}
     />
   )

@@ -14,14 +14,28 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ```tsx
 <div className="flex items-center gap-2">
-  <Kbd {...args}>
+  <Kbd {...args} label="Command">
     <HugeiconsIcon icon={CommandIcon} />
   </Kbd>
-  <Kbd {...args}>
+  <Kbd {...args} label="Shift">
     <HugeiconsIcon icon={ArrowUp02Icon} />
   </Kbd>
 </div>
 ```
+
+## Figma notes
+
+A key drawn as an icon (⌘, ⇧) needs its name for screen readers: pass it as `label` ("Command", "Shift"). The icon itself is decorative.
+
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`Kbd`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label?` | `string` | The key's name for screen readers, when it shows an icon. |
 
 ## Rules
 
