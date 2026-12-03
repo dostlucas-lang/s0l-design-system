@@ -11,7 +11,7 @@ import { figmaIcon, HugeiconsIcon } from "@lucasdost/design-system"
 The Figma icons are drawn with a 1.8 stroke on the 24×24 grid (1.2px at 16px, 1.5px at 20px, 1.8px at 24px); Hugeicons ships 1.5. Import HugeiconsIcon from here instead of @hugeicons/react to get the Figma stroke.
 
 Parts:
-- `HugeiconsIcon`: HugeiconsIcon with the Figma 1.8 stroke (on the 24×24 grid). An explicit `strokeWidth` still wins.
+- `HugeiconsIcon`: HugeiconsIcon with the Figma 1.8 stroke (on the 24×24 grid). An explicit `strokeWidth` still wins. Accessibility: icons are decorative by default (aria-hidden), since the text or the control around them carries the meaning. An icon that informs on its own takes an `aria-label` (or `aria-labelledby`) and is then an image with that name.
 
 ## Types
 

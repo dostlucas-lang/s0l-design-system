@@ -150,7 +150,10 @@ export const Object: Story = {
       dark={darkColors.includes(args.color ?? "")}
       fill={fillCanvas(viewMode)}
     >
-      <BadgeObject badge={<BadgeStory {...args} />}>
+      <BadgeObject
+        badge={<BadgeStory {...args} />}
+        label={args.showLabel ? `${args.label} notificação nova` : "Não lidas"}
+      >
         <Button variant="secondary">Notifications</Button>
       </BadgeObject>
     </Surface>

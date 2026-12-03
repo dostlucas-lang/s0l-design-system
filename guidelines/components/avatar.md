@@ -13,8 +13,8 @@ Serve para representar usuários, contas ou entidades por meio de imagem ou inic
 From the Storybook story; names like `args` or `label` are the story controls.
 
 ```tsx
-<Avatar {...args}>
-  {type === "photo" && <AvatarImage src={src} alt="Avatar" />}
+<Avatar name="Ana Alves" {...args}>
+  {type === "photo" && <AvatarImage src={src} alt="" />}
   <AvatarFallback>{initials}</AvatarFallback>
 </Avatar>
 ```
@@ -31,6 +31,16 @@ Mirrors the Figma Avatar component. Type is implicit: AvatarImage renders Type=P
 | --- | --- | --- |
 | `size` | `xs`, `sm`, `md`, `lg`, `xl` | `md` |
 | `color` | `accent`, `blue`, `green`, `yellow`, `red` | `accent` |
+
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`Avatar`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `name?` | `string` | The person's name, read by screen readers instead of the initials. |
 
 ## Rules
 

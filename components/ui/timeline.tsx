@@ -26,6 +26,11 @@ type TimelineItemProps = Omit<React.ComponentProps<"li">, "title"> & {
    * Medium Button Primary and, with "Show Action 2", a Button Ghost).
    */
   actions?: React.ReactNode
+  /**
+   * The title's heading level, to fit the page's outline (3 by default).
+   * `false` renders it as plain text.
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6 | false
 }
 
 // Mirrors the Figma Timeline Item:
@@ -41,9 +46,11 @@ function TimelineItem({
   title,
   tag,
   actions,
+  headingLevel = 3,
   children,
   ...props
 }: TimelineItemProps) {
+  const Title = headingLevel ? (`h${headingLevel}` as const) : "p"
   return (
     <li
       data-slot="timeline-item"
@@ -73,12 +80,12 @@ function TimelineItem({
           {(title != null || tag != null) && (
             <div className="flex w-full flex-wrap items-center gap-2">
               {title != null && (
-                <h3
+                <Title
                   data-slot="timeline-title"
                   className="text-body-medium font-bold text-text-primary"
                 >
                   {title}
-                </h3>
+                </Title>
               )}
               {tag != null && (
                 <Tag data-slot="timeline-tag" color="accent">

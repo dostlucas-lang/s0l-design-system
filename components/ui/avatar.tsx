@@ -38,17 +38,28 @@ const avatarVariants = cva(
   }
 )
 
+// Accessibility: `name` makes the avatar an image named after the person
+// (the photo and the initials are hidden from screen readers). Without it the
+// avatar is decorative: use that only when the name is written next to it.
 function Avatar({
   className,
   size = "md",
   color = "accent",
+  name,
   ...props
-}: AvatarPrimitive.Root.Props & VariantProps<typeof avatarVariants>) {
+}: AvatarPrimitive.Root.Props &
+  VariantProps<typeof avatarVariants> & {
+    /** The person's name, read by screen readers instead of the initials. */
+    name?: string
+  }) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
       data-size={size}
       data-color={color}
+      {...(name
+        ? { role: "img", "aria-label": name }
+        : { "aria-hidden": true })}
       className={cn(avatarVariants({ size, color }), className)}
       {...props}
     />

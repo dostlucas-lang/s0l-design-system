@@ -39,9 +39,10 @@ const meta = {
     color: { control: "inline-radio", options: colors },
     src: { if: { arg: "type", eq: "photo" } },
   },
+  // `name` dá ao avatar o nome da pessoa para o leitor de tela.
   render: ({ type, src, initials, ...args }) => (
-    <Avatar {...args}>
-      {type === "photo" && <AvatarImage src={src} alt="Avatar" />}
+    <Avatar name="Ana Alves" {...args}>
+      {type === "photo" && <AvatarImage src={src} alt="" />}
       <AvatarFallback>{initials}</AvatarFallback>
     </Avatar>
   ),
@@ -61,8 +62,8 @@ export const Sizes: Story = {
   render: ({ type, src, initials, ...args }) => (
     <div className="flex items-center gap-4">
       {sizes.map((size) => (
-        <Avatar key={size} {...args} size={size}>
-          {type === "photo" && <AvatarImage src={src} alt="Avatar" />}
+        <Avatar key={size} name="Ana Alves" {...args} size={size}>
+          {type === "photo" && <AvatarImage src={src} alt="" />}
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
       ))}
@@ -74,7 +75,7 @@ export const Colors: Story = {
   render: ({ initials, size }) => (
     <div className="flex items-center gap-4">
       {colors.map((color) => (
-        <Avatar key={color} size={size} color={color}>
+        <Avatar key={color} name="Ana Alves" size={size} color={color}>
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
       ))}

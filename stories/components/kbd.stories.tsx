@@ -11,7 +11,10 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
-      description: { component: "Serve para representar teclas ou atalhos de teclado, facilitando a identificação dos comandos disponíveis na interface." },
+      description: {
+        component:
+          "Serve para representar teclas ou atalhos de teclado, facilitando a identificação dos comandos disponíveis na interface.",
+      },
     },
   },
   args: {
@@ -28,10 +31,10 @@ export const Playground: Story = {}
 export const WithIcon: Story = {
   render: (args) => (
     <div className="flex items-center gap-2">
-      <Kbd {...args}>
+      <Kbd {...args} label="Command">
         <HugeiconsIcon icon={CommandIcon} />
       </Kbd>
-      <Kbd {...args}>
+      <Kbd {...args} label="Shift">
         <HugeiconsIcon icon={ArrowUp02Icon} />
       </Kbd>
     </div>
