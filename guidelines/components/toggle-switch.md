@@ -27,7 +27,10 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the Figma Toggle Switch component:
 - State: Default, Read Only (`readOnly`), Disabled (`disabled`)
 - Active (`checked`)
-- Show Label / Label Position / Description as props Default is a 44 × 24px pill with a 3px inset: Background/Disabled/Strong off, Background/Accent/Strong on, and an 18px Icon/On Color button with the Shadows/X-Small shadow. Read Only and Disabled are outlined instead (2px Icon/Read Only or Icon/Disabled) with a 14px button in the same color. Neither can be changed, so they have no Focus and leave the tab order.
+- Show Label / Label Position / Description as props Default is a 44 × 24px pill with a 3px inset: Background/Disabled/Strong off, Background/Accent/Strong on, and an 18px Icon/On Color button with the Shadows/X-Small shadow. Read Only and Disabled are outlined instead (2px Icon/Read Only or Icon/Disabled) with a 14px button in the same color. Read Only stays in the tab order with Focus, so keyboard users find its value (like the Checkbox); Disabled leaves it.
+Accessibility:
+- The name is the label alone (aria-labelledby); the description is its description (aria-describedby). Without a label, pass `aria-label`.
+- In Windows high contrast (forced colors) the pill is outlined and the button is drawn in a system color (Highlight when on), so on and off stay apart; Disabled uses GrayText.
 
 ## Props
 

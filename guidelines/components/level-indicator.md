@@ -54,6 +54,12 @@ Documented props only; every component also accepts the props of the element or 
 | `count?` | `number` | Figma Count: the number of items, 1 to 10. |
 | `active?` | `number` | How many items are active, from the first one. |
 
+`LevelIndicatorGroup`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `getValueText?` | `(active: number, count: number) => string` | The value for screen readers: "2 de 3" by default. |
+
 `LevelIndicatorProps`:
 
 | Prop | Type | Description |

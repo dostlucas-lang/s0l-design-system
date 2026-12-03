@@ -76,11 +76,11 @@ function Slider({
       <SliderPrimitive.Control className="relative flex h-2 w-full touch-none items-center select-none">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative h-2 w-full grow rounded-full bg-background-disabled-soft select-none"
+          className="relative h-2 w-full grow rounded-full bg-background-disabled-soft select-none forced-colors:border forced-colors:border-[CanvasText]"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
-            className="h-full rounded-full bg-background-accent-strong select-none data-disabled:bg-background-disabled-strong"
+            className="h-full rounded-full bg-background-accent-strong select-none forced-colors:bg-[Highlight] forced-colors:forced-color-adjust-none data-disabled:bg-background-disabled-strong forced-colors:data-disabled:bg-[GrayText]"
           />
         </SliderPrimitive.Track>
         {values.map((_, index) => (
@@ -91,7 +91,7 @@ function Slider({
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
             getAriaLabel={getThumbLabel}
-            className="block size-5 shrink-0 cursor-grab rounded-full bg-background-accent-strong shadow-xs select-none active:cursor-grabbing has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-border-accent-strong has-focus-visible:outline-solid data-disabled:cursor-not-allowed data-disabled:bg-background-surface data-disabled:bg-linear-to-r data-disabled:from-background-disabled-strong data-disabled:to-background-disabled-strong data-disabled:shadow-none"
+            className="block size-5 shrink-0 cursor-grab rounded-full bg-background-accent-strong shadow-xs select-none active:cursor-grabbing has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-border-accent-strong has-focus-visible:outline-solid forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none data-disabled:cursor-not-allowed data-disabled:bg-background-surface data-disabled:bg-linear-to-r data-disabled:from-background-disabled-strong data-disabled:to-background-disabled-strong data-disabled:shadow-none forced-colors:data-disabled:bg-[GrayText]"
           />
         ))}
       </SliderPrimitive.Control>

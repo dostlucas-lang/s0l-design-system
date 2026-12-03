@@ -50,6 +50,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  tooltipHitAreaClassName,
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
@@ -263,7 +264,11 @@ function DataTableHeader({
                 <Tooltip>
                   <TooltipTrigger
                     aria-label={infoLabel}
-                    className="inline-flex shrink-0 rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                    description={info}
+                    className={cn(
+                      tooltipHitAreaClassName,
+                      "inline-flex shrink-0 rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                    )}
                   >
                     <HugeiconsIcon
                       icon={InformationCircleIcon}

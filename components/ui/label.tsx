@@ -9,6 +9,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  tooltipHitAreaClassName,
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
@@ -52,9 +53,18 @@ type LabelProps = Omit<React.ComponentProps<"label">, "children"> & {
   /** The text of the label. */
   label: React.ReactNode
   state?: LabelState
-  /** Text after the label, like "(obrigatório)" or "(opcional)". */
+  /**
+   * Text after the label, like "(obrigatório)" or "(opcional)". It is part
+   * of the label, so screen readers read it with the field's name.
+   */
   requirement?: React.ReactNode
-  /** Shows the Info icon next to the label with this content in a tooltip. */
+  /** The field is required: shows "(obrigatório)" unless `requirement` is set. */
+  required?: boolean
+  /**
+   * Shows the Info icon next to the label with this content in a tooltip,
+   * also read by screen readers as the icon's description. A tooltip doesn't
+   * open on touch: keep essential information in the label or the help text.
+   */
   info?: React.ReactNode
   /** Accessible name of the info icon. */
   infoLabel?: string
@@ -63,31 +73,44 @@ type LabelProps = Omit<React.ComponentProps<"label">, "children"> & {
 function Label({
   label,
   state = "default",
-  requirement,
+  requirement: requirementProp,
+  required = false,
   info,
   infoLabel = "Mais informações",
   className,
   ...props
 }: LabelProps) {
+  const requirement =
+    requirementProp ?? (required ? "(obrigatório)" : undefined)
   return (
     <div
       data-slot="label"
       data-state={state}
       className={cn(labelVariants({ state }), className)}
     >
-      <label {...props}>{label}</label>
-      {requirement && (
-        <span data-slot="label-requirement" className={requirementColor[state]}>
-          {requirement}
-        </span>
-      )}
+      <label {...props}>
+        {label}
+        {requirement && (
+          <>
+            {" "}
+            <span
+              data-slot="label-requirement"
+              className={requirementColor[state]}
+            >
+              {requirement}
+            </span>
+          </>
+        )}
+      </label>
       {info && (
         // The provider opens it right away, without Base UI's default delay.
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger
               aria-label={infoLabel}
+              description={info}
               className={cn(
+                tooltipHitAreaClassName,
                 "inline-flex rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
                 infoColor[state]
               )}

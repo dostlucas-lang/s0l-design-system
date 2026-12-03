@@ -9,7 +9,8 @@ import { InputAction, InputClearButton, InputLabel, InputMessage, InputRoot, cle
 ## Figma notes
 
 Pieces shared by the Figma Input components (Input Text, Input Number, Input Search, Input Password, Input Area): Field, Button Clear and Text Help / Text Error, plus the Label component. The root carries data-state (default / disabled / read-only), data-invalid and data-filled for the `group/input` variants below.
-The field draws its hover overlay with ::after under the content, like the stacked fills in Figma, and the Focus / Focus Error ring as an outline 2px away from the border. Read Only can't be edited, so it has no Focus and leaves the tab order.
+The field draws its hover overlay with ::after under the content, like the stacked fills in Figma, and the Focus / Focus Error ring as an outline 2px away from the border. Read Only can't be edited but stays in the tab order with Focus, so keyboard users find its value (like the Checkbox).
+`required` on an input marks the field as required (native `required`, read by screen readers) and shows "(obrigatório)" in the Label, unless `requirement` sets another text. The requirement is part of the label.
 
 ## Props
 
@@ -27,6 +28,12 @@ Documented props only; every component also accepts the props of the element or 
 | `clearable?` | `boolean` | Shows Button Clear while the field is filled. |
 | `clearLabel?` | `string` | Accessible name of Button Clear. |
 | `fieldClassName?` | `string` | Classes for the bordered field, the root takes `className`. |
+
+`InputLabel`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `required?` | `boolean` | Shows "(obrigatório)" unless `requirement` is set. |
 
 ## Types
 

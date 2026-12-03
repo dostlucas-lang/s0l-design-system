@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 
 import { cn } from "@/lib/utils"
@@ -21,9 +22,45 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+// A tooltip is visual: screen readers don't read its content. When the
+// tooltip adds information to the trigger (an Info icon), pass the same
+// content as `description`: it becomes the trigger's accessible description,
+// read on focus even while the tooltip is closed.
+function TooltipTrigger({
+  description,
+  children,
+  "aria-describedby": ariaDescribedBy,
+  ...props
+}: TooltipPrimitive.Trigger.Props & {
+  /** The tooltip's content, for screen readers (aria-describedby). */
+  description?: React.ReactNode
+}) {
+  const descriptionId = React.useId()
+  const hasDescription = description != null && description !== false
+  return (
+    <TooltipPrimitive.Trigger
+      data-slot="tooltip-trigger"
+      aria-describedby={
+        [hasDescription ? descriptionId : undefined, ariaDescribedBy]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
+      {...props}
+    >
+      {children}
+      {hasDescription && (
+        <span id={descriptionId} hidden>
+          {description}
+        </span>
+      )}
+    </TooltipPrimitive.Trigger>
+  )
 }
+
+// A 24 × 24px hit area centered on a small icon trigger (WCAG 2.5.8),
+// without changing the layout.
+const tooltipHitAreaClassName =
+  "relative before:absolute before:top-1/2 before:left-1/2 before:size-6 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']"
 
 // Mirrors the Figma Tooltip component: Pointer Position (Bottom / Top / Left /
 // Right) × Pointer Align (Center / Left / Right).
@@ -89,4 +126,10 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+export {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider,
+  tooltipHitAreaClassName,
+}

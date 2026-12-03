@@ -10,6 +10,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  tooltipHitAreaClassName,
 } from "@/components/ui/tooltip"
 
 // Mirrors the Figma Data Item: a read-only value under the input .Label, with
@@ -75,7 +76,11 @@ function DataItem({
             <Tooltip>
               <TooltipTrigger
                 aria-label={infoLabel}
-                className="inline-flex rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                description={labelInfo}
+                className={cn(
+                  tooltipHitAreaClassName,
+                  "inline-flex rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                )}
               >
                 <HugeiconsIcon
                   icon={InformationCircleIcon}

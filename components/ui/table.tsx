@@ -29,6 +29,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  tooltipHitAreaClassName,
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
@@ -752,8 +753,10 @@ function TableHead({
       <Tooltip>
         <TooltipTrigger
           aria-label={helpLabel}
+          description={help}
           disabled={disabled}
           className={cn(
+            tooltipHitAreaClassName,
             "pointer-events-auto inline-flex shrink-0 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
             disabled ? "text-icon-disabled" : "text-icon-primary"
           )}

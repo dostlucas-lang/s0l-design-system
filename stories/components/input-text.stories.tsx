@@ -97,10 +97,12 @@ export const WithError: Story = {
   args: { defaultValue: "Value", error: "Text Error" },
 }
 
+// `required` marca o campo como obrigatório para o leitor de tela e mostra
+// "(obrigatório)" no Label; `info` vira a descrição do ícone de informação.
 export const RequiredWithInfo: Story = {
   args: {
-    requirement: "(obrigatório)",
-    info: "More about this field",
+    required: true,
+    info: "Usado para enviar o recibo.",
   },
 }
 

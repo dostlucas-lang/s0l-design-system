@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import {
   ArrowDown01Icon,
@@ -89,6 +90,19 @@ const accordionRibbonVariants = cva(
   }
 )
 
+// The trigger's name is its whole visible text (WCAG 2.5.3, so speech users
+// can say any of it); its panel is named by the title alone, so the region
+// doesn't repeat the description and details.
+type AccordionItemContextValue = {
+  labelId: string
+  /** False while the trigger shows custom content (no title to point at). */
+  titled: boolean
+  setTitled: (titled: boolean) => void
+}
+
+const AccordionItemContext =
+  React.createContext<AccordionItemContextValue | null>(null)
+
 function AccordionItem({
   className,
   ribbon = "accent",
@@ -100,22 +114,30 @@ function AccordionItem({
     /** Figma Show Ribbon (Style=Container only). */
     showRibbon?: boolean
   }) {
+  const labelId = React.useId()
+  const [titled, setTitled] = React.useState(true)
+  const context = React.useMemo(
+    () => ({ labelId, titled, setTitled }),
+    [labelId, titled]
+  )
   return (
-    <AccordionPrimitive.Item
-      data-slot="accordion-item"
-      data-ribbon={showRibbon ? ribbon : undefined}
-      className={cn(accordionItemVariants({ showRibbon }), className)}
-      {...props}
-    >
-      {showRibbon && (
-        <span
-          data-slot="accordion-ribbon"
-          aria-hidden="true"
-          className={accordionRibbonVariants({ ribbon })}
-        />
-      )}
-      {children}
-    </AccordionPrimitive.Item>
+    <AccordionItemContext.Provider value={context}>
+      <AccordionPrimitive.Item
+        data-slot="accordion-item"
+        data-ribbon={showRibbon ? ribbon : undefined}
+        className={cn(accordionItemVariants({ showRibbon }), className)}
+        {...props}
+      >
+        {showRibbon && (
+          <span
+            data-slot="accordion-ribbon"
+            aria-hidden="true"
+            className={accordionRibbonVariants({ ribbon })}
+          />
+        )}
+        {children}
+      </AccordionPrimitive.Item>
+    </AccordionItemContext.Provider>
   )
 }
 
@@ -141,11 +163,19 @@ function AccordionTrigger({
   contentLeft,
   ...props
 }: AccordionPrimitive.Trigger.Props & Omit<ListItemContentLeftProps, "label">) {
+  const item = React.useContext(AccordionItemContext)
+  const ownId = React.useId()
+  const labelId = item?.labelId ?? `${ownId}-label`
   const hasCheckbox = checkbox != null && typeof checkbox !== "boolean"
   const custom = contentCustom ?? contentLeft
   // A custom content replaces the checkbox too, as in List Item.
   const checkboxOutside =
     hasCheckbox && (custom == null || typeof custom === "boolean")
+  const titled = custom == null
+  const setTitled = item?.setTitled
+  React.useEffect(() => {
+    setTitled?.(titled)
+  }, [titled, setTitled])
   return (
     <AccordionPrimitive.Header
       className={cn("flex", checkboxOutside && "items-start gap-3")}
@@ -176,7 +206,7 @@ function AccordionTrigger({
         {...props}
       >
         <ListItemContentLeft
-          label={children}
+          label={<span id={labelId}>{children}</span>}
           description={description}
           details={details}
           detailsTrend={detailsTrend}
@@ -205,9 +235,11 @@ function AccordionContent({
   children,
   ...props
 }: AccordionPrimitive.Panel.Props) {
+  const item = React.useContext(AccordionItemContext)
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
+      {...(item?.titled && { "aria-labelledby": item.labelId })}
       className="overflow-hidden data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >

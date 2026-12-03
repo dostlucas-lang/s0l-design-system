@@ -16,7 +16,8 @@ import { cn } from "@/lib/utils"
 // - Narrower than Figma, the groups and the side labels break into lines and the
 //   items shrink.
 const levelIndicatorItemVariants = cva(
-  "h-4 min-w-0 rounded-sm bg-background-disabled-soft",
+  // High contrast: every item is outlined and the active ones are filled.
+  "h-4 min-w-0 rounded-sm bg-background-disabled-soft forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] forced-colors:forced-color-adjust-none forced-colors:data-active:bg-[CanvasText]",
   {
     variants: {
       size: {
@@ -56,24 +57,43 @@ type LevelIndicatorGroupProps = Omit<React.ComponentProps<"div">, "color"> &
     active?: number
   }
 
+// The meter is named by the visible labels of LevelIndicatorLabel around it,
+// or by `aria-label` ("Nível" by default), and its value reads "2 de 3"
+// (`getValueText`).
+const LevelIndicatorLabelContext = React.createContext<string | undefined>(
+  undefined
+)
+
+const defaultValueText = (active: number, count: number) =>
+  `${active} de ${count}`
+
 function LevelIndicatorGroup({
   count = 3,
   active = 1,
   color = "accent",
   className,
-  "aria-label": ariaLabel = "Nível",
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  getValueText = defaultValueText,
   ...props
-}: LevelIndicatorGroupProps) {
+}: LevelIndicatorGroupProps & {
+  /** The value for screen readers: "2 de 3" by default. */
+  getValueText?: (active: number, count: number) => string
+}) {
   const size = React.useContext(LevelIndicatorSizeContext)
+  const labelIds = React.useContext(LevelIndicatorLabelContext)
   const activeItems = Math.min(Math.max(active, 0), count)
+  const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : labelIds)
 
   return (
     <div
       role="meter"
-      aria-label={ariaLabel}
+      aria-label={labelledBy ? undefined : (ariaLabel ?? "Nível")}
+      aria-labelledby={labelledBy}
       aria-valuemin={0}
       aria-valuemax={count}
       aria-valuenow={activeItems}
+      aria-valuetext={getValueText(activeItems, count)}
       data-slot="level-indicator-group"
       data-color={color}
       className={cn("flex w-fit max-w-full items-center gap-1", className)}
@@ -174,38 +194,40 @@ function LevelIndicatorLabel({
     .join(" ")
 
   return (
-    <div
-      role={labelIds ? "group" : undefined}
-      aria-labelledby={labelIds || undefined}
-      data-slot="level-indicator-label"
-      data-position={labelPosition}
-      className={cn(
-        "flex w-fit max-w-full",
-        labelPosition === "side"
-          ? "flex-wrap items-center gap-x-3 gap-y-1"
-          : "flex-col gap-1",
-        className
-      )}
-      {...props}
-    >
-      {labelPosition === "side" ? (
-        <>
-          {left}
-          {children}
-          {right}
-        </>
-      ) : labelPosition === "top" ? (
-        <>
-          {labels}
-          {children}
-        </>
-      ) : (
-        <>
-          {children}
-          {labels}
-        </>
-      )}
-    </div>
+    <LevelIndicatorLabelContext.Provider value={labelIds || undefined}>
+      <div
+        role={labelIds ? "group" : undefined}
+        aria-labelledby={labelIds || undefined}
+        data-slot="level-indicator-label"
+        data-position={labelPosition}
+        className={cn(
+          "flex w-fit max-w-full",
+          labelPosition === "side"
+            ? "flex-wrap items-center gap-x-3 gap-y-1"
+            : "flex-col gap-1",
+          className
+        )}
+        {...props}
+      >
+        {labelPosition === "side" ? (
+          <>
+            {left}
+            {children}
+            {right}
+          </>
+        ) : labelPosition === "top" ? (
+          <>
+            {labels}
+            {children}
+          </>
+        ) : (
+          <>
+            {children}
+            {labels}
+          </>
+        )}
+      </div>
+    </LevelIndicatorLabelContext.Provider>
   )
 }
 

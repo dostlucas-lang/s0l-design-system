@@ -3,7 +3,7 @@
 # Tooltip
 
 ```tsx
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@lucasdost/design-system"
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, tooltipHitAreaClassName } from "@lucasdost/design-system"
 ```
 
 Serve para fornecer informações complementares de forma contextual e temporária, acionado por hover ou foco.
@@ -22,6 +22,16 @@ From the Storybook story; names like `args` or `label` are the story controls.
   </TooltipContent>
 </Tooltip>
 ```
+
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`TooltipTrigger`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `description?` | `React.ReactNode` | The tooltip's content, for screen readers (aria-describedby). |
 
 ## Rules
 
