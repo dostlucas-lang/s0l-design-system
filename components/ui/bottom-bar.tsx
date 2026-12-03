@@ -23,7 +23,9 @@ function BottomBar({
       data-slot="bottom-bar"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center rounded-full bg-background-surface p-2 shadow-lg inset-ring inset-ring-border-secondary",
+        // Up to the Figma width; on narrow screens the items share the width
+        // (down to 64px each), so five fit in 320px (WCAG 1.4.10).
+        "inline-flex max-w-full items-center rounded-full bg-background-surface p-2 shadow-lg inset-ring inset-ring-border-secondary forced-colors:border forced-colors:border-[CanvasText]",
         className
       )}
       {...props}
@@ -40,7 +42,7 @@ function BottomBar({
 // - Disabled is Icon/Disabled and Text/Disabled.
 // - Focus is the 3px Border/Accent/Strong ring, 2px away from the pill.
 const bottomBarItemClassName =
-  "group/bottom-bar-item relative flex h-16 w-22 shrink-0 flex-col items-center justify-center gap-1 rounded-full px-2 text-text-secondary outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid not-data-active:hover:bg-background-pressed not-data-active:active:bg-background-pressed not-data-active:data-pressed:bg-background-pressed data-active:bg-background-accent-hover data-active:text-text-accent-standard data-disabled:pointer-events-none data-disabled:text-text-disabled"
+  "group/bottom-bar-item relative flex h-16 w-22 min-w-16 shrink flex-col items-center justify-center gap-1 rounded-full px-2 text-text-secondary outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid not-data-active:hover:bg-background-pressed not-data-active:active:bg-background-pressed not-data-active:data-pressed:bg-background-pressed data-active:bg-background-accent-hover data-active:text-text-accent-standard forced-colors:data-active:border-2 forced-colors:data-active:border-[Highlight] data-disabled:pointer-events-none data-disabled:text-text-disabled"
 
 type BottomBarItemProps = Omit<
   useRender.ComponentProps<"button">,

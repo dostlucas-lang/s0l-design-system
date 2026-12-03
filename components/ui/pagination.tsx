@@ -19,6 +19,9 @@ import { HugeiconsIcon } from "@/components/ui/icon"
 // - Buttons: Button Ghost arrows, .Pagination Button pages (Button Primary
 //   colors on the current one) and Pagination Ellipsis, 8px apart.
 // - Simple (Medium only): arrows around "Página 1 | 1 a 5 de 50 itens".
+// - Narrow screens: Buttons needs up to ~430px. When its container has less
+//   than 400px, `Pagination` switches to Simple by itself (WCAG 1.4.10);
+//   without `itemCount` the summary reads "Página 4 de 10".
 
 type PaginationSize = "sm" | "md"
 
@@ -109,6 +112,9 @@ function Pagination({
   ...props
 }: PaginationProps) {
   const text = { ...defaultLabels, ...labels }
+  const navRef = React.useRef<HTMLElement>(null)
+  const narrow = useNarrowContainer(navRef, type === "buttons")
+  const simple = type === "simple" || narrow
   const clamp = (next: number) => Math.min(Math.max(next, 1), pageCount)
   const target = (next: number) =>
     getPageHref
@@ -119,7 +125,12 @@ function Pagination({
       : { onClick: () => onPageChange?.(clamp(next)) }
 
   return (
-    <PaginationRoot size={type === "simple" ? "md" : size} {...props}>
+    <PaginationRoot
+      ref={navRef}
+      size={type === "simple" ? "md" : size}
+      data-narrow={narrow || undefined}
+      {...props}
+    >
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
@@ -127,10 +138,17 @@ function Pagination({
             {...target(page - 1)}
           />
         </PaginationItem>
-        {type === "simple" ? (
+        {simple ? (
           <PaginationItem>
             <PaginationSummary
               page={page}
+              pageCount={type === "simple" ? undefined : pageCount}
+              // Narrow: the two halves may wrap instead of overflowing.
+              className={
+                narrow
+                  ? "flex-wrap justify-center whitespace-normal"
+                  : undefined
+              }
               from={Math.min((page - 1) * pageSize + 1, itemCount)}
               to={Math.min(page * pageSize, itemCount)}
               itemCount={itemCount}
@@ -139,7 +157,11 @@ function Pagination({
           </PaginationItem>
         ) : (
           getPaginationRange(page, pageCount).map((value, index) => (
-            <PaginationItem key={`${value}-${index}`}>
+            // Keyed by page: the focused button survives a page change
+            // (WCAG 2.4.3).
+            <PaginationItem
+              key={value === "ellipsis" ? `ellipsis-${index}` : value}
+            >
               {value === "ellipsis" ? (
                 <PaginationEllipsis />
               ) : (
@@ -156,6 +178,27 @@ function Pagination({
       </PaginationContent>
     </PaginationRoot>
   )
+}
+
+// True while the nav's container is narrower than 400px.
+function useNarrowContainer(
+  ref: React.RefObject<HTMLElement | null>,
+  enabled: boolean
+) {
+  const [narrow, setNarrow] = React.useState(false)
+  React.useEffect(() => {
+    const container = ref.current?.parentElement
+    if (!enabled || !container) {
+      setNarrow(false)
+      return
+    }
+    const update = () => setNarrow(container.clientWidth < 400)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [ref, enabled])
+  return narrow
 }
 
 // The <nav> landmark is named "Paginação". With more than one on a page,
@@ -240,7 +283,13 @@ function PaginationLink({
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive || undefined}
-      className={cn("px-1", size === "sm" ? "min-w-8" : "min-w-10", className)}
+      className={cn(
+        "px-1",
+        size === "sm" ? "min-w-8" : "min-w-10",
+        // High contrast: the current page keeps a Highlight border.
+        "forced-colors:data-active:border-2 forced-colors:data-active:border-[Highlight]",
+        className
+      )}
       {...props}
     />
   )
@@ -305,6 +354,7 @@ function PaginationEllipsis({
 function PaginationSummary({
   className,
   page,
+  pageCount,
   from,
   to,
   itemCount,
@@ -312,6 +362,8 @@ function PaginationSummary({
   ...props
 }: React.ComponentProps<"p"> & {
   page: number
+  /** Without items to count: "Página 4 de 10". */
+  pageCount?: number
   from: number
   to: number
   itemCount: number
@@ -331,13 +383,23 @@ function PaginationSummary({
     >
       <span className="flex gap-1.5">
         {text.page} <span className={strong}>{page}</span>
+        {pageCount != null && !itemCount && (
+          <>
+            {" "}
+            {text.of} <span className={strong}>{pageCount}</span>
+          </>
+        )}
       </span>
-      <span aria-hidden className="h-6 w-px bg-border-primary" />
-      <span className="flex gap-1.5">
-        <span className={strong}>{from}</span> {text.to}{" "}
-        <span className={strong}>{to}</span> {text.of}{" "}
-        <span className={strong}>{itemCount}</span> {text.items}
-      </span>
+      {(pageCount == null || itemCount > 0) && (
+        <>
+          <span aria-hidden className="h-6 w-px bg-border-primary" />
+          <span className="flex gap-1.5">
+            <span className={strong}>{from}</span> {text.to}{" "}
+            <span className={strong}>{to}</span> {text.of}{" "}
+            <span className={strong}>{itemCount}</span> {text.items}
+          </span>
+        </>
+      )}
     </p>
   )
 }

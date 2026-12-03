@@ -14,6 +14,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  tooltipHitAreaClassName,
 } from "@/components/ui/tooltip"
 
 // Mirrors the Figma Stats component: Size (Small / Medium / Large) sets the
@@ -96,7 +97,11 @@ function Stats({
               <TooltipTrigger
                 data-slot="stats-info"
                 aria-label={infoLabel}
-                className="flex shrink-0 rounded-full text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                description={info}
+                className={cn(
+                  tooltipHitAreaClassName,
+                  "flex shrink-0 rounded-full text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                )}
               >
                 <HugeiconsIcon
                   icon={InformationCircleIcon}

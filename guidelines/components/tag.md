@@ -43,7 +43,7 @@ Documented props only; every component also accepts the props of the element or 
 | `icon?` | `React.ReactNode` | Figma Show Icon: the 16px leading icon (the only content with Icon Only). |
 | `iconOnly?` | `boolean` | Figma Icon Only: shows just the icon in a circle. Give it an `aria-label`. |
 | `onDismiss?` | `(event: React.MouseEvent<HTMLButtonElement>) => void` | Figma Dismissible: shows the X, which calls this when pressed. |
-| `dismissLabel?` | `string` | Accessible name of the X. |
+| `dismissLabel?` | `string` | The X's label; its accessible name adds the tag's text. |
 
 ## Types
 

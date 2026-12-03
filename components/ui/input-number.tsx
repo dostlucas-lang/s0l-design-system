@@ -73,7 +73,8 @@ function InputNumber({
     error,
     helpText,
   })
-  // The buttons can't change a Read Only value and leave the tab order.
+  // The buttons can't change a Read Only value and leave the tab order; the
+  // field itself stays in it, so keyboard users find the value.
   const buttonProps = {
     disabled: disabled || readOnly,
     ...(readOnly && { tabIndex: -1 }),
@@ -92,6 +93,7 @@ function InputNumber({
         htmlFor={base.inputId}
         label={label}
         requirement={requirement}
+        required={props.required}
         info={info}
       />
       <NumberFieldPrimitive.Root
@@ -126,7 +128,6 @@ function InputNumber({
             <NumberFieldPrimitive.Input
               data-slot="input-number-input"
               placeholder={placeholder}
-              {...(readOnly && { tabIndex: -1 })}
               aria-invalid={base.invalid || undefined}
               aria-describedby={base.messageId}
               className={cn(

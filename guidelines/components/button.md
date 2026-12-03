@@ -24,6 +24,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ## Figma notes
 
 Mirrors the Figma Button Primary / Secondary / Ghost components. Inverse=True is `inverse` for Button Ghost and `secondary-inverse` for Button Secondary. Hover and Pressed are an overlay painted by ::after on top of the fill, like the stacked fills in Figma; -z-10 inside `isolate` keeps it under the label.
+- High contrast (forced colors) drops fills and inset rings: a border keeps the button's edge, and Disabled turns GrayText.
 - The Secondary strokes are Inside in Figma: an inset ring, so they take no room (the other variants have no stroke).
 - Icons and the spinner take the Figma Icon variables (Icon/On Color, Button/.../Icon, Icon/Disabled), not the label's Text ones.
 

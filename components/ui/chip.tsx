@@ -20,8 +20,10 @@ import {
 // Figma ones: 6px (Small) / 10px (Medium) around the content, 2px (Space/100)
 // before the icon and after the chevron, 6px around the label. The Figma
 // stroke sits inside the frame, so it is an inset ring that takes no space.
+// High contrast (forced colors): a border, Highlight when selected, GrayText
+// when disabled.
 const chipVariants = cva(
-  "group/chip relative isolate inline-flex w-fit shrink-0 items-center rounded-full text-label-small whitespace-nowrap transition-colors select-none after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/chip relative isolate inline-flex w-fit shrink-0 items-center rounded-full text-label-small whitespace-nowrap transition-colors select-none after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid forced-colors:border forced-colors:border-[ButtonText] data-disabled:pointer-events-none forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-active:border-2 forced-colors:data-active:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {

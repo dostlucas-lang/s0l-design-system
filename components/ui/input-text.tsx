@@ -91,6 +91,7 @@ function InputText({
         htmlFor={base.inputId}
         label={label}
         requirement={requirement}
+        required={props.required}
         info={info}
       />
       <div
@@ -126,7 +127,6 @@ function InputText({
               defaultValue={defaultValue}
               disabled={disabled}
               readOnly={readOnly}
-              tabIndex={readOnly ? -1 : undefined}
               aria-invalid={base.invalid || undefined}
               aria-describedby={
                 cn(ariaDescribedBy, base.messageId) || undefined

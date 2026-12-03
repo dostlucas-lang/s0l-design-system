@@ -18,7 +18,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Chip component: Size (Small / Medium) × State (Default / Hover / Disabled) × Active × Menu, with Show Icon. The paddings are the Figma ones: 6px (Small) / 10px (Medium) around the content, 2px (Space/100) before the icon and after the chevron, 6px around the label. The Figma stroke sits inside the frame, so it is an inset ring that takes no space.
+Mirrors the Figma Chip component: Size (Small / Medium) × State (Default / Hover / Disabled) × Active × Menu, with Show Icon. The paddings are the Figma ones: 6px (Small) / 10px (Medium) around the content, 2px (Space/100) before the icon and after the chevron, 6px around the label. The Figma stroke sits inside the frame, so it is an inset ring that takes no space. High contrast (forced colors): a border, Highlight when selected, GrayText when disabled.
 
 ## Variants
 

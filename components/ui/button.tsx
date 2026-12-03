@@ -8,12 +8,14 @@ import { Spinner, type SpinnerSize } from "@/components/ui/spinner"
 // is `inverse` for Button Ghost and `secondary-inverse` for Button Secondary.
 // Hover and Pressed are an overlay painted by ::after on top of the fill, like
 // the stacked fills in Figma; -z-10 inside `isolate` keeps it under the label.
+// - High contrast (forced colors) drops fills and inset rings: a border keeps
+//   the button's edge, and Disabled turns GrayText.
 // - The Secondary strokes are Inside in Figma: an inset ring, so they take no
 //   room (the other variants have no stroke).
 // - Icons and the spinner take the Figma Icon variables (Icon/On Color,
 //   Button/.../Icon, Icon/Disabled), not the label's Text ones.
 const buttonVariants = cva(
-  "group/button relative isolate inline-flex shrink-0 items-center justify-center gap-2 rounded-md whitespace-nowrap transition-colors select-none after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 data-loading:[&>svg:not([data-slot=spinner])]:hidden",
+  "group/button relative isolate inline-flex shrink-0 items-center justify-center gap-2 rounded-md whitespace-nowrap transition-colors select-none after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid forced-colors:border forced-colors:border-[ButtonText] data-disabled:pointer-events-none forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:pointer-events-none [&_svg]:shrink-0 forced-colors:data-disabled:[&_svg]:text-[GrayText] data-loading:[&>svg:not([data-slot=spinner])]:hidden",
   {
     variants: {
       variant: {

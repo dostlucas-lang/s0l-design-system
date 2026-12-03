@@ -70,6 +70,8 @@ function ProgressBar({
       data-slot="progress-bar-track"
       className={cn(
         "relative h-2.5 overflow-hidden rounded-full bg-background-disabled-soft",
+        // High contrast: an outlined track with a Highlight fill.
+        "forced-colors:border forced-colors:border-[CanvasText]",
         // Side: 240px like Figma, growing when the root is made wider.
         side ? "min-w-60 flex-1" : "w-full"
       )}
@@ -78,7 +80,7 @@ function ProgressBar({
         data-slot="progress-bar-fill"
         data-color={color}
         className={cn(
-          "h-full rounded-full transition-[width] duration-300",
+          "h-full rounded-full transition-[width] duration-300 forced-colors:bg-[Highlight] forced-colors:bg-none forced-colors:forced-color-adjust-none",
           fillColors[color]
         )}
       />

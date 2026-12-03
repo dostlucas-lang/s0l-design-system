@@ -10,7 +10,9 @@ import { cn } from "@/lib/utils"
 // Mirrors the Figma Link component: Color (Neutral / Accent / Danger /
 // Inverse) × Size (Small / Medium) × State (Default / Hover / Disabled), with
 // Icon Left and Icon Right. Accent and Danger use the Standard text and icon
-// tokens. Hover underlines the label; Focus is the 3px Border/Accent/Strong
+// tokens. The label is always underlined, so a link inside text doesn't rely
+// on color alone (WCAG 1.4.1); Hover thickens the line. Focus is the 3px
+// Border/Accent/Strong
 // ring 2px away, with Border/Radius/Small. Renders an <a>; pass `render` for a
 // router link (e.g. Next's <Link>).
 const linkVariants = cva(
@@ -86,10 +88,10 @@ function Link({
         children: (
           <>
             {iconLeft}
-            {/* Hover: the label is underlined from the font's metrics. */}
+            {/* Underlined from the font's metrics; thicker on Hover. */}
             <span
               data-slot="link-label"
-              className="decoration-from-font [text-underline-position:from-font] group-hover/link:underline"
+              className="underline decoration-from-font [text-underline-position:from-font] group-hover/link:decoration-2"
             >
               {children}
             </span>

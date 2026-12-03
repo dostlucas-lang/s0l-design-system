@@ -91,6 +91,7 @@ function InputArea({
         htmlFor={base.inputId}
         label={label}
         requirement={requirement}
+        required={props.required}
         info={info}
       />
       <div
@@ -116,7 +117,6 @@ function InputArea({
           defaultValue={defaultValue}
           disabled={disabled}
           readOnly={readOnly}
-          tabIndex={readOnly ? -1 : undefined}
           aria-invalid={base.invalid || undefined}
           aria-describedby={cn(ariaDescribedBy, base.messageId) || undefined}
           onChange={(event) => {

@@ -83,7 +83,12 @@ export const States: Story = {
       ).map(([name, state]) => (
         <div key={name} className="flex items-center gap-10">
           {(["off", "on"] as const).map((value) => (
-            <RadioGroup key={value} {...state} defaultValue="on">
+            <RadioGroup
+              key={value}
+              {...state}
+              defaultValue="on"
+              aria-label={`${name} ${value}`}
+            >
               <RadioButton value={value} aria-label={`${name} ${value}`} />
             </RadioGroup>
           ))}
@@ -93,6 +98,7 @@ export const States: Story = {
                 key={`${position}-${value}`}
                 {...state}
                 defaultValue="on"
+                aria-label={`${name}, label ${position}, ${value}`}
               >
                 <RadioButton
                   value={value}
@@ -135,4 +141,15 @@ export const ReadOnly: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true },
+}
+
+// Erro no grupo: anel de 3px em cada opção e a mensagem no lugar da ajuda,
+// anunciada como descrição do grupo.
+export const WithError: Story = {
+  args: {
+    label: "Plano",
+    value: undefined,
+    helpText: "Você pode mudar depois.",
+    error: "Escolha um plano para continuar.",
+  },
 }

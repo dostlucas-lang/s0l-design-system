@@ -149,7 +149,7 @@ type TagProps = Omit<useRender.ComponentProps<"span">, "color"> &
     iconOnly?: boolean
     /** Figma Dismissible: shows the X, which calls this when pressed. */
     onDismiss?: (event: React.MouseEvent<HTMLButtonElement>) => void
-    /** Accessible name of the X. */
+    /** The X's label; its accessible name adds the tag's text. */
     dismissLabel?: string
   }
 
@@ -167,6 +167,9 @@ function Tag({
   render,
   ...props
 }: TagProps) {
+  // The X's name says which tag it removes: "Remover Design" (aria-labelledby
+  // the hidden label and the tag's text).
+  const id = React.useId()
   const content = iconOnly ? (
     <span data-slot="tag-icon" className="flex text-(--tag-icon)">
       {icon}
@@ -178,7 +181,7 @@ function Tag({
           {icon}
         </span>
       )}
-      <span data-slot="tag-label" className="px-1.5">
+      <span id={`${id}-label`} data-slot="tag-label" className="px-1.5">
         {children}
       </span>
       {onDismiss && (
@@ -187,12 +190,15 @@ function Tag({
           <button
             type="button"
             data-slot="tag-dismiss"
-            aria-label={dismissLabel}
+            aria-labelledby={`${id}-dismiss ${id}-label`}
             disabled={disabled || undefined}
             onClick={onDismiss}
             className="flex rounded-full text-(--tag-icon) outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
           >
             <HugeiconsIcon icon={Cancel01Icon} />
+            <span id={`${id}-dismiss`} hidden>
+              {dismissLabel}
+            </span>
           </button>
         </span>
       )}

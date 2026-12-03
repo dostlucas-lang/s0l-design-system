@@ -40,16 +40,24 @@ function TabsList({
 }) {
   return (
     <TabsLevelContext.Provider value={level}>
-      <TabsPrimitive.List
-        data-slot="tabs-list"
-        data-level={level}
-        className={cn(
-          "flex w-fit items-center",
-          level === "primary" ? "border-b border-border-primary" : "gap-2",
-          className
-        )}
-        {...props}
-      />
+      {/* Scrolls sideways when the tabs don't fit (WCAG 1.4.10); the 5px
+          padding keeps the Focus ring (3px, 2px away) inside the scroll area.
+          A focused tab scrolls into view by itself. */}
+      <div
+        data-slot="tabs-scroll"
+        className="-m-[5px] [scrollbar-width:thin] overflow-x-auto overflow-y-hidden p-[5px]"
+      >
+        <TabsPrimitive.List
+          data-slot="tabs-list"
+          data-level={level}
+          className={cn(
+            "flex w-fit items-center",
+            level === "primary" ? "border-b border-border-primary" : "gap-2",
+            className
+          )}
+          {...props}
+        />
+      </div>
     </TabsLevelContext.Provider>
   )
 }
@@ -92,6 +100,12 @@ function TabsTrigger({
         "group/tabs-trigger relative inline-flex shrink-0 items-center whitespace-nowrap text-text-secondary transition-colors outline-none select-none",
         "not-data-active:not-data-disabled:hover:bg-background-hover data-disabled:cursor-not-allowed data-disabled:text-text-disabled data-active:text-text-accent-standard",
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
+        // High contrast: the active tab keeps its ribbon (Primary) or a
+        // border (Secondary) in Highlight, and Disabled turns GrayText.
+        "forced-colors:data-disabled:text-[GrayText] forced-colors:data-active:text-[Highlight]",
+        level === "primary"
+          ? "forced-colors:after:bg-[Highlight] forced-colors:after:forced-color-adjust-none"
+          : "forced-colors:data-active:border-2 forced-colors:data-active:border-[Highlight]",
         styles.tab,
         className
       )}
@@ -147,7 +161,8 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
     <TabsPrimitive.Panel
       data-slot="tabs-content"
       className={cn(
-        "flex-1 text-body-medium text-text-primary outline-none",
+        // The panel takes focus after the tabs (Base UI): it shows the ring.
+        "flex-1 rounded-sm text-body-medium text-text-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
         className
       )}
       {...props}

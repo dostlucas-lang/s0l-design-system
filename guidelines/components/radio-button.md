@@ -35,7 +35,12 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the Figma Radio Button component:
 - State: Default, Read Only (`readOnly`), Disabled (`disabled`)
 - Active (`checked`, from the group value)
-- Show Label / Label Position / Description as props The accent fill only applies to an interactive radio; Read Only and Disabled keep an outlined circle with a tinted bullet. Neither can be changed, so they have no Focus and leave the tab order, whether the state comes from the radio or from its group.
+- Show Label / Label Position / Description as props The accent fill only applies to an interactive radio; Read Only and Disabled keep an outlined circle with a tinted bullet. Read Only stays in the tab order with Focus, so keyboard users find its value (like the Checkbox); Disabled leaves it. Both can come from the radio or its group.
+Accessibility:
+- The name is the label alone (aria-labelledby); the description is its description (aria-describedby).
+- The group is named by its label and described by the help text, or by the error message while there is one; without a label, pass `aria-label` or `aria-labelledby` to the RadioGroup.
+- The group's `error` paints the Error ring on every radio: 3px Border/Danger/Strong 2px away, like Focus, which replaces it while focused.
+- In Windows high contrast (forced colors), the bullet and the ring are drawn in system colors, and Disabled in GrayText.
 
 ## Props
 
@@ -54,7 +59,8 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label?` | `React.ReactNode` | Group label (Figma .Label). |
-| `helpText?` | `React.ReactNode` | Figma "Show Text Help". |
+| `helpText?` | `React.ReactNode` | Figma "Show Text Help". Hidden while an error is shown. |
+| `error?` | `React.ReactNode` | The group's error: every radio shows the Error ring and this shows as Text Error under them. `true` paints the rings alone. |
 | `direction?` | `"vertical" \| "horizontal"` | Figma "Direction". |
 
 ## Rules

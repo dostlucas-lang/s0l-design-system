@@ -15,8 +15,12 @@ import { Label } from "@/components/ui/label"
 //
 // The field draws its hover overlay with ::after under the content, like the
 // stacked fills in Figma, and the Focus / Focus Error ring as an outline 2px
-// away from the border. Read Only can't be edited, so it has no Focus and
-// leaves the tab order.
+// away from the border. Read Only can't be edited but stays in the tab order
+// with Focus, so keyboard users find its value (like the Checkbox).
+//
+// `required` on an input marks the field as required (native `required`, read
+// by screen readers) and shows "(obrigatório)" in the Label, unless
+// `requirement` sets another text. The requirement is part of the label.
 
 type InputBaseProps = {
   /** The .Label above the field. */
@@ -135,10 +139,13 @@ function InputLabel({
   state,
   label,
   requirement,
+  required,
   info,
 }: Pick<InputBaseProps, "label" | "requirement" | "info"> & {
   htmlFor: string
   state: InputState
+  /** Shows "(obrigatório)" unless `requirement` is set. */
+  required?: boolean
 }) {
   if (!label) return null
   return (
@@ -147,6 +154,7 @@ function InputLabel({
       label={label}
       state={state}
       requirement={requirement}
+      required={required}
       info={info}
     />
   )
@@ -155,7 +163,7 @@ function InputLabel({
 const inputFieldClassName = cn(
   "relative isolate w-full rounded-md border border-border-primary bg-background-surface transition-colors after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors",
   "group-data-[state=default]/input:not-focus-within:hover:after:bg-background-hover",
-  "outline-offset-2 outline-border-accent-strong group-data-invalid/input:outline-3 group-data-invalid/input:outline-border-danger-strong group-data-invalid/input:outline-solid group-data-[state=default]/input:focus-within:outline-3 group-data-[state=default]/input:focus-within:outline-solid",
+  "outline-offset-2 outline-border-accent-strong group-data-invalid/input:outline-3 group-data-invalid/input:outline-border-danger-strong group-data-invalid/input:outline-solid group-data-[state=default]/input:focus-within:outline-3 group-data-[state=default]/input:focus-within:outline-solid group-data-[state=read-only]/input:focus-within:outline-3 group-data-[state=read-only]/input:focus-within:outline-solid",
   "group-data-[state=disabled]/input:border-border-disabled-soft group-data-[state=read-only]/input:border-border-disabled-soft"
 )
 
