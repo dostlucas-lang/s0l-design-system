@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "docs", "--", "--port", "5180", "--strictPort"],
+      "port": 5180
+    },
+    {
+      "name": "docs-pages-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "preview", "-c", "docs/vite.config.ts", "--base", "/s0l-design-system/", "--port", "5181", "--strictPort"],
+      "port": 5181
+    }
+  ]
+}
