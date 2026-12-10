@@ -59,7 +59,9 @@
     "typecheck": "tsc --noEmit",
     "tokens": "node scripts/build-tokens.ts",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "docs": "vite -c docs/vite.config.ts",
+    "build-docs": "vite build -c docs/vite.config.ts"
   },
   "peerDependencies": {
     "react": "^19.0.0",

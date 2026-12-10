@@ -1,0 +1,282 @@
+@import "../../styles/globals.css";
+
+/* O Vite roda a partir de docs/: lista também os componentes do pacote para o
+   Tailwind gerar as classes que eles usam. */
+@source "../../components";
+@source "./";
+
+/* Animação do exemplo "Botão com menu" (MenuDoExample). Um ciclo de 6s com
+   o mínimo de movimento: o ponteiro descansa logo à direita do botão, entra
+   nele (hover) e clica (pressed); o menu abre; o ponteiro volta para o mesmo
+   ponto, fora do botão e acima do menu, clica e o menu fecha. Como começa e
+   termina no mesmo ponto, o loop não precisa de movimento de volta. */
+.menu-demo-cursor {
+  animation: menu-demo-cursor 6s ease-in-out infinite;
+}
+.menu-demo-hover {
+  opacity: 0;
+  animation: menu-demo-hover 6s linear infinite;
+}
+.menu-demo-pressed {
+  opacity: 0;
+  animation: menu-demo-pressed 6s linear infinite;
+}
+.menu-demo-menu {
+  opacity: 0;
+  animation: menu-demo-menu 6s ease-out infinite;
+}
+/* O chevron aponta para cima enquanto o menu está aberto. */
+.menu-demo-chevron {
+  animation: menu-demo-chevron 6s ease-in-out infinite;
+}
+
+@keyframes menu-demo-cursor {
+  0%,
+  15% {
+    transform: translate(164px, 46px);
+  }
+  25%,
+  28% {
+    transform: translate(104px, 46px);
+  }
+  30% {
+    transform: translate(104px, 46px) scale(0.85);
+  }
+  32%,
+  55% {
+    transform: translate(104px, 46px);
+  }
+  65%,
+  68% {
+    transform: translate(164px, 46px);
+  }
+  70% {
+    transform: translate(164px, 46px) scale(0.85);
+  }
+  72%,
+  100% {
+    transform: translate(164px, 46px);
+  }
+}
+
+@keyframes menu-demo-hover {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-demo-pressed {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  31% {
+    opacity: 1;
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-demo-menu {
+  0%,
+  31% {
+    opacity: 0;
+    transform: scale(0.95);
+    visibility: hidden;
+  }
+  33%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+    visibility: hidden;
+  }
+}
+
+@keyframes menu-demo-chevron {
+  0%,
+  31% {
+    transform: rotate(0deg);
+  }
+  33%,
+  70% {
+    transform: rotate(180deg);
+  }
+  72%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-demo-cursor,
+  .menu-demo-hover,
+  .menu-demo-pressed,
+  .menu-demo-menu,
+  .menu-demo-chevron {
+    animation: none;
+  }
+  .menu-demo-chevron {
+    transform: rotate(180deg);
+  }
+  .menu-demo-cursor {
+    display: none;
+  }
+  .menu-demo-menu {
+    opacity: 1;
+  }
+}
+
+/* Animação do exemplo "Botão mais ações" (MoreActionsDoExample). Um ciclo
+   de 6s com o mínimo de movimento: o ponteiro descansa logo à direita do
+   botão, entra nele (hover e, logo depois, o Tooltip) e clica (pressed); o
+   menu abre e o Tooltip fica enquanto o ponteiro está no botão. O ponteiro
+   volta para o mesmo ponto, fora do botão e acima do menu, clica e o menu
+   fecha. */
+.more-demo-cursor {
+  animation: more-demo-cursor 6s ease-in-out infinite;
+}
+.more-demo-hover {
+  opacity: 0;
+  animation: more-demo-hover 6s linear infinite;
+}
+.more-demo-pressed {
+  opacity: 0;
+  animation: more-demo-pressed 6s linear infinite;
+}
+.more-demo-tooltip {
+  opacity: 0;
+  animation: more-demo-tooltip 6s linear infinite;
+}
+.more-demo-menu {
+  opacity: 0;
+  animation: more-demo-menu 6s ease-out infinite;
+}
+
+@keyframes more-demo-cursor {
+  0%,
+  15% {
+    transform: translate(60px, 80px);
+  }
+  23%,
+  29% {
+    transform: translate(24px, 80px);
+  }
+  31% {
+    transform: translate(24px, 80px) scale(0.85);
+  }
+  33%,
+  55% {
+    transform: translate(24px, 80px);
+  }
+  63%,
+  68% {
+    transform: translate(60px, 80px);
+  }
+  70% {
+    transform: translate(60px, 80px) scale(0.85);
+  }
+  72%,
+  100% {
+    transform: translate(60px, 80px);
+  }
+}
+
+@keyframes more-demo-hover {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  19%,
+  58% {
+    opacity: 1;
+  }
+  59%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes more-demo-pressed {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  31%,
+  32% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes more-demo-tooltip {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  58% {
+    opacity: 1;
+  }
+  59%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes more-demo-menu {
+  0%,
+  32% {
+    opacity: 0;
+    transform: scale(0.95);
+    visibility: hidden;
+  }
+  34%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-demo-cursor,
+  .more-demo-hover,
+  .more-demo-pressed,
+  .more-demo-tooltip,
+  .more-demo-menu {
+    animation: none;
+  }
+  .more-demo-cursor {
+    display: none;
+  }
+  .more-demo-menu {
+    opacity: 1;
+  }
+}

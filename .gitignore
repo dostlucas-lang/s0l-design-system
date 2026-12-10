@@ -39,3 +39,6 @@ pnpm-debug.log*
 # leftovers of the former Next.js app
 /.next/
 next-env.d.ts
+
+# docs site
+/docs-dist
