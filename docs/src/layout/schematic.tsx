@@ -1,0 +1,246 @@
+import type { ReactNode } from "react"
+
+import { cn } from "@/lib/utils"
+
+// Peças dos exemplos: o Tooltip fixo, as anotações no roxo do Figma e os
+// esqueletos em miniatura (página e modal), desenhados só com formas e
+// tokens do DS, para o exemplo falar da regra e não do conteúdo.
+
+/**
+ * Um Tooltip sempre aberto, preso acima do elemento e centralizado nele, para
+ * os exemplos. O Tooltip do DS é posicionado sobre a página (fora da moldura)
+ * e muda de lado perto das bordas; este fica dentro da moldura e não se move.
+ * Copia o visual do Tooltip do DS (components/ui/tooltip.tsx): fundo
+ * Background/Inverse/Default, raio Medium, Shadow/Small, 32px de altura
+ * mínima, Label/Small, 16px até o elemento e a seta de 12 × 6px.
+ */
+export function StaticTooltip({
+  label,
+  tooltipClassName,
+  children,
+}: {
+  label: ReactNode
+  /** Classes da caixa do Tooltip, por exemplo para animá-la. */
+  tooltipClassName?: string
+  children: ReactNode
+}) {
+  return (
+    <span className="relative inline-flex">
+      {children}
+      <span
+        className={cn(
+          "absolute bottom-full left-1/2 mb-4 flex min-h-8 w-max max-w-60 -translate-x-1/2 items-center justify-center rounded-md bg-background-inverse-default px-3 py-1 text-center text-label-small text-text-inverse shadow-sm",
+          tooltipClassName
+        )}
+      >
+        {label}
+        <span className="absolute top-full left-1/2 h-1.5 w-3 -translate-x-1/2 bg-background-inverse-default [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+      </span>
+    </span>
+  )
+}
+
+// Anotações -------------------------------------------------------------------
+// Peças de anotação no roxo #9747FF do Figma (não é token do DS), como as
+// legendas (AnnotationLabel) e os números (AnnotationNumber) em doc.tsx.
+
+/**
+ * A largura de um container com as margens laterais de 24px marcadas: faixas
+ * roxas claras com uma linha tracejada na borda de fora. O conteúdo fica
+ * centralizado na vertical, entre as margens.
+ */
+export function MarginFrame({
+  align = "start",
+  children,
+}: {
+  align?: "start" | "end"
+  children: ReactNode
+}) {
+  const margin =
+    "absolute inset-y-0 w-6 border-dashed border-[#9747ff] bg-[#9747ff]/20 [border-image:repeating-linear-gradient(to_bottom,#9747ff_0_4px,transparent_4px_8px)_1]"
+  return (
+    <div
+      className={cn(
+        "relative flex h-22 w-95 items-center px-6",
+        align === "end" ? "justify-end" : "justify-start"
+      )}
+    >
+      <span aria-hidden className={cn(margin, "left-0 border-l")} />
+      <span aria-hidden className={cn(margin, "right-0 border-r")} />
+      {children}
+    </div>
+  )
+}
+
+/** Uma seta de anotação na horizontal: uma linha de 1px com a ponta. */
+export function AnnotationArrow({
+  direction,
+  className,
+}: {
+  direction: "left" | "right"
+  className?: string
+}) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "flex items-center text-[#9747ff]",
+        direction === "right" && "-scale-x-100",
+        className
+      )}
+    >
+      <svg
+        viewBox="0 0 4.5 7.4"
+        width={4.5}
+        height={7.4}
+        className="-mr-1 shrink-0"
+      >
+        <path
+          d="M4 .5 .8 3.7 4 6.9"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span className="h-px flex-1 bg-current" />
+    </span>
+  )
+}
+
+// Página em miniatura ---------------------------------------------------------
+// O padrão dos exemplos em esqueleto, como no Figma (Screen): só formas, nos
+// tokens primitivos de cinza do DS (gray-100 a gray-500) e nas cores do
+// Button. A página tem 360 × 228px.
+
+/**
+ * Um botão em miniatura (58 × 20px, label de 39 × 6px): primário cheio,
+ * secundário com borda, ghost só a label. Com `danger`, nas cores do Button
+ * destrutivo. Em espaços estreitos, encolhe; `className` muda a largura.
+ */
+export function MiniButton({
+  variant,
+  danger = false,
+  size = "md",
+  className,
+}: {
+  variant: "primary" | "secondary" | "ghost"
+  danger?: boolean
+  /** `sm`: 48 × 20px com label de 28px, para o modal em miniatura. */
+  size?: "md" | "sm"
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        "flex h-5 min-w-0 items-center justify-center rounded-sm",
+        size === "sm" ? "w-12" : "w-[58px]",
+        variant === "primary" &&
+          (danger
+            ? "bg-button-primary-danger-background"
+            : "bg-button-primary-standard-background"),
+        variant === "secondary" &&
+          (danger
+            ? "border border-button-secondary-danger-border"
+            : "border border-gray-300"),
+        className
+      )}
+    >
+      <span
+        className={cn(
+          "h-1.5 max-w-[calc(100%-1rem)] rounded-[2px]",
+          size === "sm" ? "w-7" : "w-[39px]",
+          variant === "primary"
+            ? "bg-white-alpha-500"
+            : danger
+              ? variant === "ghost"
+                ? "bg-button-ghost-danger-label"
+                : "bg-button-secondary-danger-label"
+              : "bg-gray-300"
+        )}
+      />
+    </span>
+  )
+}
+
+/** Um campo em miniatura: 16px de altura, ou a área de texto (`area`). */
+function MiniField({ area = false }: { area?: boolean }) {
+  return (
+    <span className={cn("rounded-sm bg-gray-100", area ? "h-20" : "h-4")} />
+  )
+}
+
+/** A barra do navegador, com três pontos, e a barra do topo. */
+function MiniChrome() {
+  return (
+    <>
+      <span className="flex h-3 shrink-0 items-center gap-0.5 bg-gray-500 px-2.5">
+        <span className="size-1 rounded-full bg-background-primary" />
+        <span className="size-1 rounded-full bg-background-primary" />
+        <span className="size-1 rounded-full bg-background-primary" />
+      </span>
+      <span className="h-5 shrink-0 bg-gray-100" />
+    </>
+  )
+}
+
+/**
+ * Uma página inteira em miniatura (360 × 228px): a barra do navegador, a
+ * barra do topo e, centralizado, um formulário de 248px com quatro campos,
+ * uma área de texto e as ações (`actions`) no rodapé, a 20px dela.
+ */
+export function MiniPage({
+  actions,
+  overlay,
+}: {
+  actions: ReactNode
+  /** Um overlay sobre a página inteira, como um `MiniModal`, no centro. */
+  overlay?: ReactNode
+}) {
+  return (
+    <div className="relative flex w-90 flex-col overflow-hidden rounded-[6px] border border-gray-200 bg-background-primary">
+      <MiniChrome />
+      <div className="mx-auto flex w-62 max-w-[calc(100%-2rem)] flex-col pt-3 pb-3">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-2.5">
+          <MiniField />
+          <MiniField />
+          <MiniField />
+          <MiniField />
+          <span className="col-span-2 grid">
+            <MiniField area />
+          </span>
+        </div>
+        <div className="mt-5 flex items-center gap-2.5">{actions}</div>
+      </div>
+      {overlay && (
+        <div className="absolute inset-0 flex items-center justify-center bg-background-overlay">
+          {overlay}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/**
+ * Um modal em miniatura (198 × 114px), como no Figma: o título, o X de
+ * fechar, duas linhas de texto e as ações (`actions`, botões `sm`) no rodapé.
+ */
+export function MiniModal({ actions }: { actions: ReactNode }) {
+  return (
+    <div className="flex w-[198px] max-w-[calc(100%-2rem)] flex-col rounded-[6px] bg-background-primary px-3 pt-3.5 pb-3">
+      <div className="flex items-center justify-between">
+        <span className="h-3 w-16 rounded-[2px] bg-gray-300" />
+        <svg
+          viewBox="0 0 6 6"
+          className="mr-1.5 size-1.5 text-gray-400"
+          aria-hidden
+        >
+          <path d="M0 0L6 6M6 0L0 6" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      </div>
+      <span className="mt-2.5 h-2 rounded-[2px] bg-gray-300" />
+      <span className="mt-2 h-2 rounded-[2px] bg-gray-300" />
+      <div className="mt-[22px] flex items-center gap-2.5">{actions}</div>
+    </div>
+  )
+}
