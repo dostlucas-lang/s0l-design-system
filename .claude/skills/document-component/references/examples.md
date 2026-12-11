@@ -37,6 +37,16 @@ código de lá antes de repetir o padrão.
   use `inline-grid` com `justify-items-start`.
 - Componente iconOnly no exemplo precisa de `aria-label` mesmo dentro do
   `inert`, para o código ficar correto se for copiado.
+- **Fotos de pessoas:** use a foto das stories, pelo caminho de
+  `docs/src/examples/avatar-photo.ts` (com o `BASE_URL`, para funcionar no
+  GitHub Pages). Não baixe fotos novas.
+- **Foto distorcida ou mal cortada** (Não fazer do Avatar): o componente
+  real com `overflow-hidden` e a imagem esticada (`w-[150%] shrink-0
+  object-fill`, centralizada com `-left-1/4`) ou ampliada (`scale-[2.2]
+  origin-bottom`). O `shrink-0` é necessário: sem ele o flex do Avatar
+  encolhe a imagem de volta.
+- **Nomes e iniciais:** pessoas inventadas, com nome do meio quando a regra
+  é sobre as iniciais ("Rafael Almeida Costa" → RC).
 
 ## Propriedades numeradas (Estados, Tamanhos, Estilo, Nível)
 
@@ -52,8 +62,24 @@ alinhado à `TermList` do texto. Padrões prontos lá: `NumberedRow` (linha) e
 `NumberedStack` (grupo empilhado). Grade típica:
 `inline-grid grid-cols-[14px_auto] gap-6`.
 
-Uma variante para fundo escuro (Inverse) vai numa faixa
-`bg-background-inverse-default` dentro da mesma moldura (`ButtonStyleExample`).
+**Propriedades numa fileira** (Tamanhos e Cores do Avatar): os itens lado a
+lado, com o número roxo **em cima** de cada um, e os itens alinhados pelo
+topo para ficarem à mesma distância do número. Veja `NumberedRow` em
+`avatar-variants.tsx` (`inline-grid grid-flow-col grid-rows-[auto_auto]
+items-start justify-items-center gap-x-8 gap-y-4`).
+
+**Variantes em faixas de fundo** (`ButtonStyleExample`, `BadgeStyleExample`):
+o `Example` com `className="p-0"` e um bloco `flex w-full flex-col` com uma
+faixa por fundo (`flex justify-center p-10` + a cor). Cada faixa tem a sua
+grade, com **colunas de largura fixa** (`grid-cols-[14px_16px_16px]` no
+Badge) para alinhar entre as faixas, e a numeração continua de uma faixa
+para a outra. Fundos usados:
+- clara: sem cor (o fundo do box, Background/Secondary);
+- branca: `bg-background-primary`, para o que tem a cor do box (o ponto do
+  Neutral do Badge);
+- escura: `bg-background-inverse-default`, para Inverse e On Color juntos.
+
+O `label` do exemplo diz em que faixa está cada variante.
 
 ## Estados de interação fixos
 
@@ -86,6 +112,11 @@ Para funcionar:
 - Medidas feitas com `getBoundingClientRect` dentro do exemplo (cursores,
   marcadores) precisam dividir por `screenScale(el)`; `offsetWidth`,
   `offsetHeight` e `offsetTop` já vêm no tamanho real.
+- **Qualquer transbordo conta.** Um elemento que sai do bloco raiz, mesmo
+  com `transform` ou com `overflow: clip` + `overflow-clip-margin`, entra no
+  `scrollWidth` e faz o box inteiro encolher. Monte o bloco para que tudo
+  caiba dentro dele (posições absolutas dentro de um `relative` com largura
+  e altura fixas), em vez de deixar partes vazarem.
 
 ## Anatomia
 
@@ -116,13 +147,42 @@ as partes na tela e desfazem a redução do box (ver acima). Um marcador novo
 que meça com `getBoundingClientRect` precisa dividir por
 `screenScale(root)` (`docs/src/layout/fit.ts`).
 
-## Cenários com legenda
+- Um número pode se repetir (o 1, Container, aponta para os dois tipos do
+  Badge): os marcadores são identificados pela posição na lista.
+- Uma parte desenhada por pseudo-elemento (o ponto do Badge é um
+  `::before`) não pode ser medida: ponha um `span` invisível do mesmo
+  tamanho sobre ela, com `data-part`, e aponte o marcador para ele. Veja
+  `badge-anatomy.tsx`.
+- Para que os números fiquem numa coluna, ajuste o `length` de cada
+  marcador "start" pela distância no Figma (27px e 23px no Badge).
+- Duas partes que ocupam o mesmo lugar (o Container e a Foto do Avatar)
+  levam dois marcadores no mesmo elemento, um "down" e um "up".
+- **Componente com `z-50`** (a superfície de um overlay): os marcadores
+  ficam atrás dele. Ponha `isolate` no `div` que envolve o componente,
+  para o `z-index` dele não sair desse grupo. Veja `bottom-sheet-anatomy.tsx`.
+- **Barra de rolagem do navegador** (a Scroll Bar do Body) não pode ser
+  medida: um `span` invisível com `data-part="scrollbar"`, **da altura
+  inteira da área que rola** (`absolute inset-y-0`, com setas e trilho, não
+  só a parte escura), e com a borda direita a 8px da área (`right-2 w-0`):
+  com o meio ponto do marcador "end", o ponto cai no centro da barra de
+  10px. Confira num screenshot sem redução (o painel do navegador no
+  tamanho próprio dá mais resolução que a emulação de 1440px).
+- Áreas contornadas à esquerda com números numa coluna comum usam o tipo
+  `"area-start"` de `AnatomyCallouts`.
+
+## Cenários com título
 
 Quando um exemplo precisa mostrar mais de um cenário (ex.: "Horizontal" e
-"Empilhado"), use uma coluna `flex w-90 flex-col gap-10`; cada
-cenário é `flex flex-col gap-6` com `AnnotationLabel` em cima. Veja
-`DestructiveScenarios` e `FooterScenarios`. Para alternativas dentro de um
-mesmo Não fazer, separe com `<AnnotationLabel>ou</AnnotationLabel>`.
+"Empilhado", "Com rodapé" e "Sem rodapé"), use uma coluna
+`flex flex-col gap-10`; cada cenário é `flex flex-col gap-6` com o título
+em `AnnotationLabel` em cima, alinhado à esquerda com o cenário. Isso dá
+24px do título ao cenário e 40px do fim de um cenário ao título do próximo.
+Veja `DestructiveScenarios` e `FooterScenarios` no Button e
+`FooterDoExample` / `FooterDontExample` em `bottom-sheet-guidelines.tsx`.
+Vale também para alternativas dentro de um mesmo Fazer ou Não fazer: cada
+uma com o seu título, **sem "ou"** entre elas. Os cenários do Fazer e do
+Não fazer do mesmo tópico têm a mesma largura. O `label` do exemplo cita os
+títulos.
 
 ## Anotações de layout
 
@@ -137,6 +197,35 @@ Em `schematic.tsx`:
 - `MarginFrame`: uma área com as margens de 24px marcadas em roxo translúcido.
 - `AnnotationArrow`: seta horizontal indicando direção (ordem dos itens).
 Veja `ActionListRow` em "Lista de ações".
+
+## Largura (cotas e moldura do contêiner)
+
+Regras de largura (máximo, mínimo, largura excessiva, muito estreito) usam
+anotações gráficas, **não esqueleto de página**. Veja `WidthDoExample` e
+`WidthDontExample` em `alert-guidelines.tsx` (Figma: nós 74:3482 e 74:3497
+do arquivo de documentação).
+
+- **Cota** (`WidthMeasurement`, o ".Measurements Width Top" do Figma): a
+  legenda em Body/Medium roxo e, 8px abaixo, uma linha de 8px de altura com
+  marcas nas pontas; 40px no total. A legenda é o texto do Figma
+  ("Máximo: 100% do contêiner pai", "Mínimo: 320px"). A cota fica 16px
+  acima do que mede.
+- **Máximo:** o componente real dentro da moldura do contêiner pai
+  (`docs/src/assets/frame-width.svg`, o ".Frame Width": borda tracejada e as
+  áreas de margem roxas a 20%). Como 100% de um contêiner é mais largo que o
+  box, o componente é renderizado numa largura grande e **reduzido na
+  proporção** (`transform: scale(…)`, `origin-top-left`), na mesma escala do
+  Figma. Ache a escala dividindo uma medida do Figma pela real (ex.: padding
+  de 16px que aparece com 6,675px). A largura real é a da tela dividida pela
+  escala. Escreva a escala numa constante com um comentário.
+- **Mínimo:** o componente em tamanho real, com a largura mínima (320px),
+  na direção que ele usa em espaço estreito (Stacked no Alert).
+- **Não fazer:** o mesmo cenário. "Largura excessiva": o componente avança
+  sobre a área de margem da moldura. "Muito estreito": o componente com
+  menos que o mínimo (280px), com o texto quebrando mais.
+- A largura da cota segue o Figma: pode medir o espaço do contêiner ou o
+  componente. Confira nos dados do nó a cada vez.
+- Os blocos ficam numa coluna centralizada de 320px, com 40px entre eles.
 
 ## Esqueletos (página e modal em miniatura)
 
@@ -155,7 +244,22 @@ barra do navegador) e as cores reais do Button.
 Medidas (do Figma): página 360 × 228px, formulário de 248px, botões
 58 × 20px (`sm`: 48 × 20px), modal 198 × 114px. `MiniButton` aceita `danger`.
 Se o componente novo precisar de outra forma em miniatura (uma lista, um
-card), crie-a em `schematic.tsx` no mesmo padrão e escala.
+card), crie-a em `schematic.tsx` no mesmo padrão e escala, e confira depois
+que as páginas que já usam `MiniPage` (Button) continuam iguais.
+
+Slots do `MiniPage` para pôr um componente em miniatura na página (veja
+`alert-guidelines.tsx`):
+- `section` (booleano): desenha um cabeçalho de seção (título, duas linhas
+  de texto e um divisor) acima do formulário, para mostrar "perto do
+  contexto".
+- `beforeForm`: logo acima do formulário, dentro da seção (o lugar certo de
+  um Alert sobre o formulário).
+- `top`: no topo da página, **com as mesmas margens do conteúdo** (a coluna
+  de 248px), não de ponta a ponta.
+- `floating`: no canto inferior direito, sobre a página (Toast).
+
+`MiniAlert` (`color`: info, success, warning, danger) e `MiniToast` são as
+formas do Alert e do Toast nessa escala, com as cores soft do componente.
 
 ## Overlays estáticos
 
@@ -169,6 +273,27 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
 - `DemoMenu` (`button-guidelines.tsx`): a lista do Dropdown, a 12px do botão.
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
+
+**Overlay com peças que pedem contexto** (Bottom Sheet: o Header, o Close
+e os itens do Dropdown só funcionam dentro do `Dropdown`): envolva a cópia
+num `<Dropdown mobile open={false}>`. O contexto existe, nada abre, e as
+peças reais (`BottomSheetHeader`, `DropdownItem`, `DropdownRadioItem`,
+`DropdownCheckboxItem`) renderizam paradas. A superfície usa a classe
+exportada do componente (`bottomSheetPopupClassName`). Veja `StaticSheet`
+e os Bodies prontos (`ActionsBody`, `SingleBody`, `MultipleBody`,
+`DatePickerBody`, `GenericBody`) em `bottom-sheet-static.tsx`.
+
+## Telas de celular (componentes mobile)
+
+Para componentes que cobrem a tela (Bottom Sheet), o cenário é uma "tela de
+celular" sem moldura de aparelho: `PhoneScreen` em
+`bottom-sheet-static.tsx`, um retângulo `relative w-90 overflow-hidden`
+(360px) com o fundo da página (`page`) ou o overlay do componente, e altura
+fixa (`h-[400px]`). O componente fica preso à base
+(`absolute inset-x-0 bottom-0`). Tudo na página do componente usa os mesmos
+360px: o componente avulso, as telas e o Fazer e o Não fazer de cada
+tópico. O que não couber no box (Anatomia, Altura com a cota ao lado) é
+reduzido na proporção pelo `Example`.
 
 ## Animações
 
@@ -217,6 +342,67 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
 - O Não fazer correspondente mostra o mesmo momento-chave; pode ser animado
   quando o erro só aparece em movimento (rolagem interna).
 
+**Overlay numa tela de celular** (Bottom Sheet; veja `OpenCloseDemo`,
+`OverlapDoDemo`, `OverlapDontDemo`, `FooterMultipleDemo` e
+`FooterSingleDemo` em `bottom-sheet-guidelines.tsx`, e os keyframes
+`sheet-demo-*`, `overlap-*` e `footer-*` em `index.css`):
+
+- **Sempre há um Trigger** no centro da tela (`DemoTrigger`, um Button real
+  com texto que combina com o cenário: "Filtrar", "Ordenar", "Mais ações").
+  O ciclo: o ponteiro descansa à direita do Trigger, clica, o overlay
+  aparece e o componente sobe; o ponteiro faz a ação do exemplo; o
+  componente fecha e o ponteiro volta ao ponto de partida. O componente
+  começa fechado, então o loop não tem um "reaparecer" sem motivo.
+- **Movimento do componente:** subir com a curva do componente
+  (`cubic-bezier(0.22, 1, 0.36, 1)`) e descer acelerando
+  (`cubic-bezier(0.32, 0, 0.67, 0)`); escondido em
+  `translateY(calc(100% + 2px))`. O overlay acompanha, em opacidade. Um
+  Não fazer de animação mostra o movimento errado no mesmo ciclo (surgir no
+  lugar, com opacidade e escala, sem subir).
+- **O ponteiro é o `Cursor`** do Button (`button-guidelines.tsx`), com a
+  ponta a 1px do canto: o `translate` do keyframe é a posição do alvo menos
+  1px. O clique é um `scale(0.85)` de 1% do ciclo. Meça os alvos no
+  navegador (posição relativa à tela, sem a redução) antes de escrever os
+  keyframes.
+- **Hover e pressed em tudo que o ponteiro toca:**
+  - Button (Trigger, Aplicar): camadas `span` com
+    `bg-background-hover` e `bg-background-pressed`, `absolute inset-0
+    -z-10 rounded-[inherit]`, dentro do botão, com opacidade animada
+    (`DemoTrigger`, `ButtonStateLayers`). São as cores do `after` do Button.
+  - Item do Dropdown: o `background-color` animado direto no item (ou na
+    célula que o envolve), com `var(--s0l-background-hover)` e
+    `var(--s0l-background-pressed)`.
+  - O hover liga quando a **ponta** do ponteiro entra no elemento (antes de
+    chegar ao ponto do clique) e desliga quando ela sai ou quando o overlay
+    passa a cobrir o elemento. O pressed dura o clique.
+  - Um item que chega **sob o ponteiro parado** (o conteúdo trocou, o
+    componente subiu por baixo) fica em hover, como no navegador. Quando o
+    componente desce e os itens passam sob o ponteiro, sem hover (não
+    pisca).
+  - Os tempos vêm de um varrimento do ciclo (veja "Verificação" na skill),
+    escritos num comentário acima de cada keyframe.
+- **Marcar uma opção no meio do ciclo:** duas camadas na mesma célula de
+  um grid, o item desmarcado e, por cima, o mesmo item marcado, com a
+  opacidade animada (`AnimatedOption`). O hover fica na célula, para os
+  fundos das duas camadas não somarem. As marcas somem com o componente
+  fechado.
+- **Trocar o conteúdo dentro do mesmo componente** (um item com subitens):
+  os dois conteúdos na mesma célula de um grid; um sai para a esquerda e o
+  outro entra pela direita (`translateX` de 24px + opacidade). Com a mesma
+  altura, o componente não se mexe.
+- **Ordem de empilhamento:** a superfície do overlay tem `z-50`; um segundo
+  overlay ou o ponteiro depois dela também precisam de `z-50` (a ordem no
+  DOM decide).
+- Ciclos de 7s a 12s, conforme o número de passos; cada animação com o seu
+  nome de classe, todas as partes no mesmo ciclo.
+- Movimento reduzido: o componente aberto no momento-chave (as opções
+  marcadas, os dois empilhados no Não fazer), overlay visível, sem ponteiro
+  e sem hover.
+- **Ao mudar a largura da tela**, recalcule os `translate` do ponteiro e
+  confira o hover de novo: alvos centralizados (Trigger, ponto de
+  descanso) e à direita (Close, Aplicar) mudam; os itens alinhados à
+  esquerda não.
+
 ## Checklist de um exemplo
 
 - [ ] Medidas e cores conferem com o Figma (medidas no navegador).
@@ -224,6 +410,11 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
 - [ ] `label` descreve a imagem completa.
 - [ ] Do e Don't mostram o mesmo cenário, mudando só a regra.
 - [ ] Um bloco raiz com largura fixa (320px por padrão), sem `max-w-full`; em 1024px e mobile aparece reduzido, sem rolar nem cortar.
+- [ ] Em 1440px o box não está reduzido (nada transborda do bloco raiz); medido depois de recarregar a página.
+- [ ] Componentes em linha não quebram linha sem querer; se quebram, encurte o texto.
 - [ ] Espaços do padrão (40px) e estilos internos do componente intactos.
 - [ ] Animação: altura do box constante no ciclo e versão para movimento reduzido.
+- [ ] Animação com ponteiro: começa por um Trigger; cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
+- [ ] Mais de um cenário no box: título roxo em cada um (24px até o cenário, 40px entre cenários), sem "ou".
+- [ ] Slot só na Anatomia; nos outros exemplos, conteúdo genérico com componentes do DS, sem rolar.
 - [ ] Comentário curto no topo do exemplo dizendo o que ele mostra e de onde veio (nó do Figma).
