@@ -280,3 +280,1155 @@
     opacity: 1;
   }
 }
+
+/* Animação do Comportamento do Bottom Sheet (BehaviorDoExample). Um ciclo de
+   7s: o ponteiro descansa à direita do Trigger, entra nele e clica; o overlay
+   aparece e o Bottom Sheet entra subindo (move in), com a curva e os 450ms do
+   componente; o ponteiro vai até o X e clica; o Bottom Sheet sai descendo
+   (move out) e o overlay some; o ponteiro volta ao ponto de partida. As
+   posições são as da tela de 360 × 400px: o Trigger no centro (180, 200), o X
+   no Header do Bottom Sheet aberto (85% da altura). A ponta do ponteiro fica
+   a 1px do canto dele. */
+.sheet-demo-cursor {
+  animation: sheet-demo-cursor 7s ease-in-out infinite;
+}
+.sheet-demo-overlay {
+  opacity: 0;
+  animation: sheet-demo-overlay 7s linear infinite;
+}
+.sheet-demo-slide {
+  transform: translateY(calc(100% + 2px));
+  animation: sheet-demo-slide 7s infinite;
+}
+
+@keyframes sheet-demo-cursor {
+  0%,
+  8% {
+    transform: translate(245px, 203px);
+  }
+  16%,
+  18% {
+    transform: translate(185px, 203px);
+  }
+  20% {
+    transform: translate(185px, 203px) scale(0.85);
+  }
+  22%,
+  34% {
+    transform: translate(185px, 203px);
+  }
+  44%,
+  46% {
+    transform: translate(326px, 112px);
+  }
+  48% {
+    transform: translate(326px, 112px) scale(0.85);
+  }
+  50%,
+  60% {
+    transform: translate(326px, 112px);
+  }
+  72%,
+  100% {
+    transform: translate(245px, 203px);
+  }
+}
+
+@keyframes sheet-demo-overlay {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  26%,
+  50% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Entra com a curva do componente; sai acelerando, como ao ser fechado. */
+@keyframes sheet-demo-slide {
+  0%,
+  21% {
+    transform: translateY(calc(100% + 2px));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  27.5%,
+  49% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  55%,
+  100% {
+    transform: translateY(calc(100% + 2px));
+  }
+}
+
+/* Não fazer: o mesmo ciclo, mas o Bottom Sheet surge no lugar, aparecendo e
+   crescendo a partir do centro, e some do mesmo jeito, sem movimento
+   vertical. */
+.sheet-demo-pop {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: sheet-demo-pop 7s ease-out infinite;
+}
+
+@keyframes sheet-demo-pop {
+  0%,
+  21% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  26%,
+  49% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  54%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-demo-cursor,
+  .sheet-demo-overlay,
+  .sheet-demo-slide,
+  .sheet-demo-pop {
+    animation: none;
+  }
+  .sheet-demo-cursor {
+    display: none;
+  }
+  .sheet-demo-overlay,
+  .sheet-demo-pop {
+    opacity: 1;
+  }
+  .sheet-demo-slide,
+  .sheet-demo-pop {
+    transform: none;
+  }
+}
+
+/* Animações de Sobreposição do Bottom Sheet (OverlapDoDemo e
+   OverlapDontDemo). Ciclo de 9s na tela de 360 × 400px: o ponteiro descansa
+   à direita de Mais ações (no centro), clica e o Bottom Sheet de ações sobe;
+   clica em Ordenar; clica em Mais antigos, que aplica e fecha.
+   - Fazer: Ordenar tem subitens, e o conteúdo é recarregado no mesmo Bottom
+     Sheet: as ações saem para a esquerda e as opções entram pela direita.
+   - Não fazer: o de ordenação sobe por cima, com um segundo overlay, e ainda
+     é preciso clicar fora para fechar o de ações.
+   Ordenar fica a 264px do topo e Mais antigos a 312px; a ponta do ponteiro
+   fica a 1px do canto dele. Subir usa a curva do componente; descer
+   acelera. */
+.overlap-do-cursor {
+  animation: overlap-do-cursor 9s ease-in-out infinite;
+}
+.overlap-dont-cursor {
+  animation: overlap-dont-cursor 9s ease-in-out infinite;
+}
+.overlap-do-overlay,
+.overlap-dont-overlay,
+.overlap-dont-overlay2 {
+  opacity: 0;
+}
+.overlap-do-overlay {
+  animation: overlap-do-overlay 9s linear infinite;
+}
+.overlap-dont-overlay {
+  animation: overlap-dont-overlay 9s linear infinite;
+}
+.overlap-dont-overlay2 {
+  animation: overlap-dont-overlay2 9s linear infinite;
+}
+.overlap-do-sheet,
+.overlap-dont-a,
+.overlap-dont-b {
+  transform: translateY(calc(100% + 2px));
+}
+.overlap-do-sheet {
+  animation: overlap-do-sheet 9s infinite;
+}
+.overlap-do-main {
+  animation: overlap-do-main 9s ease-in-out infinite;
+}
+.overlap-do-sub {
+  opacity: 0;
+  animation: overlap-do-sub 9s ease-in-out infinite;
+}
+.overlap-dont-a {
+  animation: overlap-dont-a 9s infinite;
+}
+.overlap-dont-b {
+  animation: overlap-dont-b 9s infinite;
+}
+
+@keyframes overlap-do-cursor {
+  0%,
+  6% {
+    transform: translate(261px, 202px);
+  }
+  12%,
+  13% {
+    transform: translate(195px, 204px);
+  }
+  14% {
+    transform: translate(195px, 204px) scale(0.85);
+  }
+  15%,
+  20% {
+    transform: translate(195px, 204px);
+  }
+  27%,
+  29% {
+    transform: translate(109px, 265px);
+  }
+  30% {
+    transform: translate(109px, 265px) scale(0.85);
+  }
+  31%,
+  45% {
+    transform: translate(109px, 265px);
+  }
+  52%,
+  56% {
+    transform: translate(109px, 313px);
+  }
+  57% {
+    transform: translate(109px, 313px) scale(0.85);
+  }
+  58%,
+  64% {
+    transform: translate(109px, 313px);
+  }
+  76%,
+  100% {
+    transform: translate(261px, 202px);
+  }
+}
+
+@keyframes overlap-do-overlay {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  17%,
+  58% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes overlap-do-sheet {
+  0%,
+  14% {
+    transform: translateY(calc(100% + 2px));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  19%,
+  57% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  61%,
+  100% {
+    transform: translateY(calc(100% + 2px));
+  }
+}
+
+/* A troca de conteúdo depois do clique em Ordenar (30%). O conteúdo de
+   ações volta ao lugar com o Bottom Sheet já fechado. */
+@keyframes overlap-do-main {
+  0%,
+  31% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  34%,
+  64% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  65%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlap-do-sub {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  36%,
+  64% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes overlap-dont-cursor {
+  0%,
+  6% {
+    transform: translate(261px, 202px);
+  }
+  12%,
+  13% {
+    transform: translate(195px, 204px);
+  }
+  14% {
+    transform: translate(195px, 204px) scale(0.85);
+  }
+  15%,
+  20% {
+    transform: translate(195px, 204px);
+  }
+  27%,
+  29% {
+    transform: translate(109px, 265px);
+  }
+  30% {
+    transform: translate(109px, 265px) scale(0.85);
+  }
+  31%,
+  45% {
+    transform: translate(109px, 265px);
+  }
+  52%,
+  56% {
+    transform: translate(109px, 313px);
+  }
+  57% {
+    transform: translate(109px, 313px) scale(0.85);
+  }
+  58%,
+  62% {
+    transform: translate(109px, 313px);
+  }
+  67%,
+  69% {
+    transform: translate(261px, 119px);
+  }
+  70% {
+    transform: translate(261px, 119px) scale(0.85);
+  }
+  71%,
+  74% {
+    transform: translate(261px, 119px);
+  }
+  86%,
+  100% {
+    transform: translate(261px, 202px);
+  }
+}
+
+@keyframes overlap-dont-overlay {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  17%,
+  71% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes overlap-dont-overlay2 {
+  0%,
+  31% {
+    opacity: 0;
+  }
+  34%,
+  58% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes overlap-dont-a {
+  0%,
+  14% {
+    transform: translateY(calc(100% + 2px));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  19%,
+  71% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  75%,
+  100% {
+    transform: translateY(calc(100% + 2px));
+  }
+}
+
+@keyframes overlap-dont-b {
+  0%,
+  31% {
+    transform: translateY(calc(100% + 2px));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  36%,
+  57% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  61%,
+  100% {
+    transform: translateY(calc(100% + 2px));
+  }
+}
+
+/* Movimento reduzido: o momento-chave parado, sem ponteiro. No Fazer, o
+   Bottom Sheet com as opções de ordenação; no Não fazer, os dois
+   empilhados. */
+@media (prefers-reduced-motion: reduce) {
+  .overlap-do-cursor,
+  .overlap-dont-cursor,
+  .overlap-do-overlay,
+  .overlap-dont-overlay,
+  .overlap-dont-overlay2,
+  .overlap-do-sheet,
+  .overlap-do-main,
+  .overlap-do-sub,
+  .overlap-dont-a,
+  .overlap-dont-b {
+    animation: none;
+  }
+  .overlap-do-cursor,
+  .overlap-dont-cursor,
+  .overlap-do-main {
+    display: none;
+  }
+  .overlap-do-overlay,
+  .overlap-dont-overlay,
+  .overlap-dont-overlay2,
+  .overlap-do-sub {
+    opacity: 1;
+  }
+  .overlap-do-sheet,
+  .overlap-do-sub,
+  .overlap-dont-a,
+  .overlap-dont-b {
+    transform: none;
+  }
+}
+
+/* Hover e pressed do botão que abre o Bottom Sheet (DemoTrigger), nas
+   animações de Animação (sheet-demo, 7s) e de Sobreposição (overlap, 9s). O
+   hover aparece quando o ponteiro chega ao botão e some quando ele sai; o
+   pressed, no clique. */
+.sheet-demo-hover,
+.sheet-demo-pressed,
+.overlap-hover,
+.overlap-pressed {
+  opacity: 0;
+}
+.sheet-demo-hover {
+  animation: sheet-demo-hover 7s linear infinite;
+}
+.sheet-demo-pressed {
+  animation: sheet-demo-pressed 7s linear infinite;
+}
+.overlap-hover {
+  animation: overlap-hover 9s linear infinite;
+}
+.overlap-pressed {
+  animation: overlap-pressed 9s linear infinite;
+}
+
+/* O ponteiro entra no Trigger em 10,5% (chega ao ponto do clique em 16%),
+   e clica em 20%; o hover some no fim do clique, quando o overlay e o Bottom
+   Sheet passam a cobrir o botão, como no navegador. */
+@keyframes sheet-demo-hover {
+  0%,
+  10.25% {
+    opacity: 0;
+  }
+  10.5%,
+  21.5% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-demo-pressed {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  21% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* O ponteiro entra em Mais ações em 8% (chega ao ponto do clique em 12%),
+   e clica em 14%; o hover some no fim do clique, como acima. */
+@keyframes overlap-hover {
+  0%,
+  7.75% {
+    opacity: 0;
+  }
+  8%,
+  15.5% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes overlap-pressed {
+  0%,
+  13% {
+    opacity: 0;
+  }
+  14%,
+  15% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-demo-hover,
+  .sheet-demo-pressed,
+  .overlap-hover,
+  .overlap-pressed {
+    animation: none;
+  }
+}
+
+/* Hover e pressed dos itens nas animações de Sobreposição (9s), com as cores
+   do item do Dropdown. Os tempos são os da ponta do ponteiro sobre cada item
+   visível: Ordenar de 24,25% a 32,25% (clique em 30%; depois o conteúdo
+   troca, no Fazer, ou o de ordenação cobre o item, no Não fazer); Mais
+   recentes, que fica sob o ponteiro depois disso, até 48%; Mais antigos de
+   48,75% a 59% (clique em 57%; depois o Bottom Sheet desce). */
+.overlap-ordenar {
+  animation: overlap-ordenar 9s linear infinite;
+}
+.overlap-do-recentes {
+  animation: overlap-do-recentes 9s linear infinite;
+}
+.overlap-dont-recentes {
+  animation: overlap-dont-recentes 9s linear infinite;
+}
+.overlap-antigos {
+  animation: overlap-antigos 9s linear infinite;
+}
+
+@keyframes overlap-ordenar {
+  0%,
+  24% {
+    background-color: transparent;
+  }
+  24.25%,
+  29.75% {
+    background-color: var(--s0l-background-hover);
+  }
+  30%,
+  31% {
+    background-color: var(--s0l-background-pressed);
+  }
+  31.25%,
+  32.25% {
+    background-color: var(--s0l-background-hover);
+  }
+  32.5%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* No Fazer, Mais recentes aparece sob o ponteiro com a troca de conteúdo. */
+@keyframes overlap-do-recentes {
+  0%,
+  34% {
+    background-color: transparent;
+  }
+  34.25%,
+  48% {
+    background-color: var(--s0l-background-hover);
+  }
+  48.25%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* No Não fazer, ele chega sob o ponteiro com o segundo Bottom Sheet. */
+@keyframes overlap-dont-recentes {
+  0%,
+  32.5% {
+    background-color: transparent;
+  }
+  32.75%,
+  48% {
+    background-color: var(--s0l-background-hover);
+  }
+  48.25%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes overlap-antigos {
+  0%,
+  48.5% {
+    background-color: transparent;
+  }
+  48.75%,
+  56.75% {
+    background-color: var(--s0l-background-hover);
+  }
+  57%,
+  58% {
+    background-color: var(--s0l-background-pressed);
+  }
+  58.25%,
+  59% {
+    background-color: var(--s0l-background-hover);
+  }
+  59.25%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlap-ordenar,
+  .overlap-do-recentes,
+  .overlap-dont-recentes,
+  .overlap-antigos {
+    animation: none;
+  }
+}
+
+/* Animações do Rodapé do Bottom Sheet (FooterMultipleDemo e
+   FooterSingleDemo), na tela de 360 × 400px. O ponteiro descansa à direita
+   do Trigger (no centro), clica nele e o Bottom Sheet sobe, desmarcado.
+   - footer-multi (12s): clica em Filtrar (12%), marca Concluídas (25%),
+     marca Pendentes (35%), clica em Aplicar (46%) e o Bottom Sheet desce.
+   - footer-single (9s): clica em Ordenar (14%), marca Mais recentes (33%) e
+     o Bottom Sheet desce.
+   As opções ficam a 199px (Concluídas), 247px (Pendentes) e 264px (Mais
+   recentes) do topo, e o Aplicar a 368px; a ponta do ponteiro fica a 1px do
+   canto dele. As marcas somem com o Bottom Sheet fechado. Subir usa a curva
+   do componente; descer acelera. */
+.footer-multi-cursor {
+  animation: footer-multi-cursor 12s ease-in-out infinite;
+}
+.footer-single-cursor {
+  animation: footer-single-cursor 9s ease-in-out infinite;
+}
+.footer-multi-sheet,
+.footer-single-sheet {
+  transform: translateY(calc(100% + 2px));
+}
+.footer-multi-sheet {
+  animation: footer-multi-sheet 12s infinite;
+}
+.footer-single-sheet {
+  animation: footer-single-sheet 9s infinite;
+}
+.footer-multi-overlay,
+.footer-single-overlay {
+  opacity: 0;
+}
+.footer-multi-overlay {
+  animation: footer-multi-overlay 12s linear infinite;
+}
+.footer-single-overlay {
+  animation: footer-single-overlay 9s linear infinite;
+}
+.footer-multi-1-check {
+  animation: footer-multi-1-check 12s linear infinite;
+}
+.footer-multi-2-check {
+  animation: footer-multi-2-check 12s linear infinite;
+}
+.footer-single-1-check {
+  animation: footer-single-1-check 9s linear infinite;
+}
+
+@keyframes footer-multi-cursor {
+  0%,
+  5% {
+    transform: translate(261px, 202px);
+  }
+  10%,
+  11% {
+    transform: translate(183px, 203px);
+  }
+  12% {
+    transform: translate(183px, 203px) scale(0.85);
+  }
+  13%,
+  15% {
+    transform: translate(183px, 203px);
+  }
+  22%,
+  24% {
+    transform: translate(99px, 198px);
+  }
+  25% {
+    transform: translate(99px, 198px) scale(0.85);
+  }
+  26% {
+    transform: translate(99px, 198px);
+  }
+  32%,
+  34% {
+    transform: translate(99px, 246px);
+  }
+  35% {
+    transform: translate(99px, 246px) scale(0.85);
+  }
+  36% {
+    transform: translate(99px, 246px);
+  }
+  43%,
+  45% {
+    transform: translate(296px, 367px);
+  }
+  46% {
+    transform: translate(296px, 367px) scale(0.85);
+  }
+  47%,
+  55% {
+    transform: translate(296px, 367px);
+  }
+  68%,
+  100% {
+    transform: translate(261px, 202px);
+  }
+}
+
+@keyframes footer-multi-sheet {
+  0%,
+  12% {
+    transform: translateY(calc(100% + 2px));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  17%,
+  47% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  52%,
+  100% {
+    transform: translateY(calc(100% + 2px));
+  }
+}
+
+@keyframes footer-multi-overlay {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  16%,
+  47% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-multi-1-check {
+  0%,
+  24.9% {
+    opacity: 0;
+  }
+  25%,
+  60% {
+    opacity: 1;
+  }
+  60.1%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-multi-2-check {
+  0%,
+  34.9% {
+    opacity: 0;
+  }
+  35%,
+  60% {
+    opacity: 1;
+  }
+  60.1%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-single-cursor {
+  0%,
+  6% {
+    transform: translate(261px, 202px);
+  }
+  12%,
+  13% {
+    transform: translate(183px, 203px);
+  }
+  14% {
+    transform: translate(183px, 203px) scale(0.85);
+  }
+  15%,
+  18% {
+    transform: translate(183px, 203px);
+  }
+  30%,
+  32% {
+    transform: translate(99px, 263px);
+  }
+  33% {
+    transform: translate(99px, 263px) scale(0.85);
+  }
+  34%,
+  42% {
+    transform: translate(99px, 263px);
+  }
+  56%,
+  100% {
+    transform: translate(261px, 202px);
+  }
+}
+
+@keyframes footer-single-sheet {
+  0%,
+  14% {
+    transform: translateY(calc(100% + 2px));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  19%,
+  34% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  40%,
+  100% {
+    transform: translateY(calc(100% + 2px));
+  }
+}
+
+@keyframes footer-single-overlay {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  18%,
+  34% {
+    opacity: 1;
+  }
+  39%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-single-1-check {
+  0%,
+  32.9% {
+    opacity: 0;
+  }
+  33%,
+  60% {
+    opacity: 1;
+  }
+  60.1%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Hover e pressed no Rodapé: enquanto a ponta do ponteiro está sobre o
+   Trigger, a opção ou o Aplicar (com as cores do Button e do item do
+   Dropdown), e pressed no clique. Na seleção múltipla, Concluídas sobe para
+   baixo do ponteiro com o Bottom Sheet. Quando o Bottom Sheet desce, os
+   itens passam sob o ponteiro parado sem hover. */
+.footer-multi-hover,
+.footer-multi-pressed,
+.footer-single-hover,
+.footer-single-pressed,
+.footer-multi-apply-hover,
+.footer-multi-apply-pressed {
+  opacity: 0;
+}
+.footer-multi-hover {
+  animation: footer-multi-hover 12s linear infinite;
+}
+.footer-multi-pressed {
+  animation: footer-multi-pressed 12s linear infinite;
+}
+.footer-single-hover {
+  animation: footer-single-hover 9s linear infinite;
+}
+.footer-single-pressed {
+  animation: footer-single-pressed 9s linear infinite;
+}
+.footer-multi-1 {
+  animation: footer-multi-1 12s linear infinite;
+}
+.footer-multi-2 {
+  animation: footer-multi-2 12s linear infinite;
+}
+.footer-multi-apply-hover {
+  animation: footer-multi-apply-hover 12s linear infinite;
+}
+.footer-multi-apply-pressed {
+  animation: footer-multi-apply-pressed 12s linear infinite;
+}
+.footer-single-1 {
+  animation: footer-single-1 9s linear infinite;
+}
+
+/* Filtrar: o ponteiro entra em 7,5% e clica em 12%; o overlay o cobre. */
+@keyframes footer-multi-hover {
+  0%,
+  7.4% {
+    opacity: 0;
+  }
+  7.5%,
+  12.2% {
+    opacity: 1;
+  }
+  12.3%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-multi-pressed {
+  0%,
+  11.9% {
+    opacity: 0;
+  }
+  12%,
+  12.2% {
+    opacity: 1;
+  }
+  12.3%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Ordenar: entra em 8,5% e clica em 14%; na volta, o ponteiro passa por
+   cima dele (51% a 51,75%). */
+@keyframes footer-single-hover {
+  0%,
+  8.4% {
+    opacity: 0;
+  }
+  8.5%,
+  14.2% {
+    opacity: 1;
+  }
+  14.3%,
+  50.9% {
+    opacity: 0;
+  }
+  51%,
+  51.7% {
+    opacity: 1;
+  }
+  51.8%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-single-pressed {
+  0%,
+  13.9% {
+    opacity: 0;
+  }
+  14%,
+  14.2% {
+    opacity: 1;
+  }
+  14.3%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Concluídas: sob o ponteiro de 16% a 28,75%, com o clique em 25%. */
+@keyframes footer-multi-1 {
+  0%,
+  15.9% {
+    background-color: transparent;
+  }
+  16%,
+  24.9% {
+    background-color: var(--s0l-background-hover);
+  }
+  25%,
+  26% {
+    background-color: var(--s0l-background-pressed);
+  }
+  26.1%,
+  28.7% {
+    background-color: var(--s0l-background-hover);
+  }
+  28.8%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Pendentes: de 29,5% a 38%, com o clique em 35%. */
+@keyframes footer-multi-2 {
+  0%,
+  29.4% {
+    background-color: transparent;
+  }
+  29.5%,
+  34.9% {
+    background-color: var(--s0l-background-hover);
+  }
+  35%,
+  36% {
+    background-color: var(--s0l-background-pressed);
+  }
+  36.1%,
+  37.9% {
+    background-color: var(--s0l-background-hover);
+  }
+  38%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Aplicar: de 41,25% até o Bottom Sheet descer (47%), clique em 46%. */
+@keyframes footer-multi-apply-hover {
+  0%,
+  41.2% {
+    opacity: 0;
+  }
+  41.25%,
+  46.9% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes footer-multi-apply-pressed {
+  0%,
+  45.9% {
+    opacity: 0;
+  }
+  46%,
+  46.9% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Mais recentes: de 25,25% até o Bottom Sheet descer (34%), clique em
+   33%. */
+@keyframes footer-single-1 {
+  0%,
+  25.2% {
+    background-color: transparent;
+  }
+  25.25%,
+  32.9% {
+    background-color: var(--s0l-background-hover);
+  }
+  33%,
+  33.9% {
+    background-color: var(--s0l-background-pressed);
+  }
+  34%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Movimento reduzido: o momento-chave parado, sem ponteiro: o Bottom Sheet
+   aberto, com as duas opções marcadas na seleção múltipla e a primeira na
+   única. */
+@media (prefers-reduced-motion: reduce) {
+  .footer-multi-cursor,
+  .footer-single-cursor,
+  .footer-multi-sheet,
+  .footer-single-sheet,
+  .footer-multi-overlay,
+  .footer-single-overlay,
+  .footer-multi-1-check,
+  .footer-multi-2-check,
+  .footer-single-1-check,
+  .footer-multi-hover,
+  .footer-multi-pressed,
+  .footer-single-hover,
+  .footer-single-pressed,
+  .footer-multi-1,
+  .footer-multi-2,
+  .footer-single-1,
+  .footer-multi-apply-hover,
+  .footer-multi-apply-pressed {
+    animation: none;
+  }
+  .footer-multi-cursor,
+  .footer-single-cursor {
+    display: none;
+  }
+  .footer-multi-sheet,
+  .footer-single-sheet {
+    transform: none;
+  }
+  .footer-multi-overlay,
+  .footer-single-overlay,
+  .footer-multi-1-check,
+  .footer-multi-2-check,
+  .footer-single-1-check {
+    opacity: 1;
+  }
+}

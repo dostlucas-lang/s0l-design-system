@@ -1,6 +1,10 @@
 import type { ComponentType } from "react"
 
 import { AccordionPage } from "./pages/accordion"
+import { AlertPage } from "./pages/alert"
+import { AvatarPage } from "./pages/avatar"
+import { BadgePage } from "./pages/badge"
+import { BottomSheetPage } from "./pages/bottom-sheet"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -34,12 +38,12 @@ export const nav: NavGroup[] = [
     label: "Components",
     items: [
       { slug: "accordion", label: "Accordion", page: AccordionPage },
-      { slug: "alert", label: "Alert" },
-      { slug: "avatar", label: "Avatar" },
+      { slug: "alert", label: "Alert", page: AlertPage },
+      { slug: "avatar", label: "Avatar", page: AvatarPage },
       { slug: "backdrop", label: "Backdrop" },
-      { slug: "badge", label: "Badge" },
+      { slug: "badge", label: "Badge", page: BadgePage },
       { slug: "bottom-bar", label: "Bottom Bar" },
-      { slug: "bottom-sheet", label: "Bottom Sheet" },
+      { slug: "bottom-sheet", label: "Bottom Sheet", page: BottomSheetPage },
       { slug: "breadcrumb", label: "Breadcrumb" },
       { slug: "button", label: "Button", page: ButtonPage },
       { slug: "calendar", label: "Calendar" },

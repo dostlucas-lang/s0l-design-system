@@ -366,14 +366,21 @@ export function TermList({
   items,
   start,
 }: {
-  items: { term: string; description: ReactNode }[]
+  /** Sem `description`, o item é só o termo, sem os dois-pontos. */
+  items: { term: string; description?: ReactNode }[]
   start?: number
 }) {
   return (
     <ol start={start} className="flex list-decimal flex-col gap-1 pl-5">
       {items.map(({ term, description }) => (
         <li key={term}>
-          <strong className="font-semibold">{term}:</strong> {description}
+          {description === undefined ? (
+            <strong className="font-semibold">{term}</strong>
+          ) : (
+            <>
+              <strong className="font-semibold">{term}:</strong> {description}
+            </>
+          )}
         </li>
       ))}
     </ol>

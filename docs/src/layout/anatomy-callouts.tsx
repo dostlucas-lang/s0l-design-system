@@ -15,15 +15,17 @@ import type { AnatomyTarget } from "./anatomy-pointer"
 // - "end": ponto na borda direita da parte, na altura do meio; a linha vai
 //   até uma coluna comum de números à direita.
 // - "start": número à esquerda; a linha vai até o ponto na borda esquerda.
-// - "area-top" / "area-end": um contorno em volta da parte (uma área, como o
-//   Header) e uma linha sem ponto saindo de cima ou da direita do contorno.
+// - "area-top" / "area-end" / "area-start": um contorno em volta da parte
+//   (uma área, como o Header) e uma linha sem ponto saindo de cima, da
+//   direita ou da esquerda do contorno. Os números de "area-start" ficam
+//   numa coluna comum à esquerda.
 //
 // As linhas têm 1px e o ponto 5,33px, como os vetores do Figma. O roxo
 // #9747FF é a cor de anotação do Figma, não um token do Design System.
 
 export type Callout = {
   number: number
-  kind: "top" | "end" | "start" | "area-top" | "area-end"
+  kind: "top" | "end" | "start" | "area-top" | "area-end" | "area-start"
   target: AnatomyTarget
   /**
    * Comprimento da linha. Em "top" e "end" é o mínimo: o marcador mais perto
@@ -124,17 +126,29 @@ export function AnatomyCallouts({
     )
   )
 
+  const starts = measured.filter((c) => c.kind === "area-start")
+  const lineStart = Math.min(
+    ...starts.map((c) =>
+      c.rect
+        ? c.rect.left - (c.length ?? defaultLength(c.kind))
+        : Number.POSITIVE_INFINITY
+    )
+  )
+
   return (
     <div ref={ref} className={cn("relative", className)}>
       {children}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {measured.map(({ number, kind, rect, length }) => {
+        {measured.map(({ number, kind, rect, length }, i) => {
           if (!rect) return null
           const midY = (rect.top + rect.bottom) / 2
           const midX = (rect.left + rect.right) / 2
-          const area = kind === "area-top" || kind === "area-end"
+          const area =
+            kind === "area-top" || kind === "area-end" || kind === "area-start"
           return (
-            <span key={number}>
+            // A posição, não o número: um número pode se repetir (o 1 do
+            // Container do Badge aponta para os dois tipos).
+            <span key={i}>
               {area && (
                 <span
                   className="absolute border border-solid"
@@ -179,6 +193,18 @@ export function AnatomyCallouts({
                     x={lineEnd + GAP_H}
                     y={midY}
                     align="start"
+                  />
+                </>
+              )}
+
+              {kind === "area-start" && (
+                <>
+                  <Line x={lineStart} y={midY} length={rect.left - lineStart} />
+                  <CalloutNumber
+                    value={number}
+                    x={lineStart - GAP_H}
+                    y={midY}
+                    align="end"
                   />
                 </>
               )}
