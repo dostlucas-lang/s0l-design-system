@@ -397,7 +397,7 @@ export function DestructiveDontExample() {
  * O ponteiro do mouse da animação. É a seta do sistema, não uma peça do DS:
  * preto com contorno branco, para aparecer sobre qualquer fundo.
  */
-function Cursor({ className }: { className?: string }) {
+export function Cursor({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 16 24"

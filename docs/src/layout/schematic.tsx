@@ -192,15 +192,49 @@ function MiniChrome() {
 export function MiniPage({
   actions,
   overlay,
+  top,
+  beforeForm,
+  floating,
+  section = false,
 }: {
   actions: ReactNode
   /** Um overlay sobre a página inteira, como um `MiniModal`, no centro. */
   overlay?: ReactNode
+  /**
+   * Logo abaixo da barra do topo, nas margens do conteúdo: na coluna de
+   * 248px, como a seção e o formulário (ex.: `MiniAlert`).
+   */
+  top?: ReactNode
+  /** Dentro do formulário, logo acima dos campos, a 10px deles. */
+  beforeForm?: ReactNode
+  /** Flutuando sobre a página, no canto inferior direito (ex.: `MiniToast`). */
+  floating?: ReactNode
+  /**
+   * Uma seção de conteúdo (título e duas linhas de texto) entre o topo e o
+   * formulário, para afastar o formulário do topo da página.
+   */
+  section?: boolean
 }) {
   return (
     <div className="relative flex w-90 flex-col overflow-hidden rounded-[6px] border border-gray-200 bg-background-primary">
       <MiniChrome />
+      {top && (
+        <div className="mx-auto flex w-62 max-w-[calc(100%-2rem)] flex-col gap-1.5 pt-3">
+          {top}
+        </div>
+      )}
+      {section && (
+        <div className="mx-auto flex w-62 max-w-[calc(100%-2rem)] flex-col gap-2 pt-3 pb-2">
+          <span className="h-3 w-24 rounded-[2px] bg-gray-300" />
+          <span className="h-2 rounded-[2px] bg-gray-200" />
+          <span className="h-2 w-3/4 rounded-[2px] bg-gray-200" />
+          <span className="mt-2 h-px bg-gray-200" />
+        </div>
+      )}
       <div className="mx-auto flex w-62 max-w-[calc(100%-2rem)] flex-col pt-3 pb-3">
+        {beforeForm && (
+          <div className="mb-2.5 flex flex-col gap-1.5">{beforeForm}</div>
+        )}
         <div className="grid grid-cols-2 gap-x-2 gap-y-2.5">
           <MiniField />
           <MiniField />
@@ -212,6 +246,9 @@ export function MiniPage({
         </div>
         <div className="mt-5 flex items-center gap-2.5">{actions}</div>
       </div>
+      {floating && (
+        <div className="absolute right-3 bottom-3 flex">{floating}</div>
+      )}
       {overlay && (
         <div className="absolute inset-0 flex items-center justify-center bg-background-overlay">
           {overlay}
@@ -242,5 +279,61 @@ export function MiniModal({ actions }: { actions: ReactNode }) {
       <span className="mt-2 h-2 rounded-[2px] bg-gray-300" />
       <div className="mt-[22px] flex items-center gap-2.5">{actions}</div>
     </div>
+  )
+}
+
+// Alert e Toast em miniatura --------------------------------------------------
+
+const miniAlertColors = {
+  info: "border-border-info-soft bg-background-info-soft [--dot:var(--color-icon-info-standard)]",
+  success:
+    "border-border-success-soft bg-background-success-soft [--dot:var(--color-icon-success-standard)]",
+  warning:
+    "border-border-warning-soft bg-background-warning-soft [--dot:var(--color-icon-warning-standard)]",
+  danger:
+    "border-border-danger-soft bg-background-danger-soft [--dot:var(--color-icon-danger-standard)]",
+}
+
+/**
+ * Um Alert em miniatura (20px de altura): a caixa nas cores do Alert do DS
+ * (Background e Border Soft), o ícone como um ponto e o texto como uma barra.
+ * Ocupa a largura de onde está, como o Alert.
+ */
+export function MiniAlert({
+  color = "danger",
+  className,
+}: {
+  color?: keyof typeof miniAlertColors
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        "flex h-5 w-full items-center gap-1.5 rounded-[3px] border px-2",
+        miniAlertColors[color],
+        className
+      )}
+    >
+      <span className="size-1.5 shrink-0 rounded-full bg-(--dot)" />
+      <span className="h-1.5 w-1/2 rounded-[2px] bg-(--dot) opacity-60" />
+    </span>
+  )
+}
+
+/**
+ * Um Toast em miniatura (120 × 28px): o fundo Inverse do Toast do DS, com
+ * sombra, o ícone como um ponto e o texto como uma barra.
+ */
+export function MiniToast({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "flex h-7 w-30 items-center gap-1.5 rounded-[3px] bg-background-inverse-default px-2 shadow-md",
+        className
+      )}
+    >
+      <span className="size-1.5 shrink-0 rounded-full bg-toast-icon-success" />
+      <span className="h-1.5 flex-1 rounded-[2px] bg-white-alpha-500" />
+    </span>
   )
 }
