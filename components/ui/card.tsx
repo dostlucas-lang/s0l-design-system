@@ -16,13 +16,13 @@ import {
 } from "@/components/ui/list-item"
 import { Tag } from "@/components/ui/tag"
 
-// Mirrors the Figma Card: State (Default / Pressed / Disabled) + Focus, with
-// the .Card Body and .Card Footer partials as props.
+// Mirrors the Figma Card: State (Default / Hover / Pressed / Disabled) +
+// Focus, with the .Card Body and .Card Footer partials as props.
 // - The stroke is Inside in Figma: painted by ::before over the content, so it
 //   takes no room.
-// - Pressed is Background/Hover, an overlay painted by ::after on top of the
-//   surface (like the stacked Figma fills). It shows on hover and press, and
-//   only when the card is clickable; `data-pressed` forces it.
+// - Hover is Background/Hover and Pressed is Background/Pressed: overlays
+//   painted by ::after on top of the surface (like the stacked Figma fills).
+//   They show only when the card is clickable; `data-pressed` forces Pressed.
 // - Disabled is the whole card at 50% opacity, without the shadow.
 // - Focus is the 3px Border/Accent/Strong ring, 2px away from the card. It
 //   shows on the card when its action (see CardAction) has keyboard focus.
@@ -31,7 +31,7 @@ import { Tag } from "@/components/ui/tag"
 //   covers the surface, under the content, and the content lets clicks through
 //   to it except on its own controls.
 const cardVariants = cva(
-  "group/card relative isolate flex flex-col overflow-hidden rounded-md bg-background-surface text-left shadow-xs outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-border-secondary after:pointer-events-none after:absolute after:inset-0 after:-z-10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid has-[>[data-slot=card-action]:focus-visible]:outline-3 has-[>[data-slot=card-action]:focus-visible]:outline-offset-2 has-[>[data-slot=card-action]:focus-visible]:outline-border-accent-strong has-[>[data-slot=card-action]:focus-visible]:outline-solid data-clickable:hover:after:bg-background-hover data-clickable:active:after:bg-background-hover data-pressed:after:bg-background-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-disabled:shadow-none"
+  "group/card relative isolate flex flex-col overflow-hidden rounded-md bg-background-surface text-left shadow-xs outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-border-secondary after:pointer-events-none after:absolute after:inset-0 after:-z-10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid has-[>[data-slot=card-action]:focus-visible]:outline-3 has-[>[data-slot=card-action]:focus-visible]:outline-offset-2 has-[>[data-slot=card-action]:focus-visible]:outline-border-accent-strong has-[>[data-slot=card-action]:focus-visible]:outline-solid data-clickable:hover:after:bg-background-hover data-clickable:active:after:bg-background-pressed data-pressed:after:bg-background-pressed data-disabled:pointer-events-none data-disabled:opacity-50 data-disabled:shadow-none"
 )
 
 // On a clickable card the content sits over CardAction: plain text lets the
@@ -97,7 +97,7 @@ type CardProps = Omit<useRender.ComponentProps<"div">, "children"> &
     disabled?: boolean
     /**
      * Makes the whole surface clickable: `onClick` fires on it and it shows
-     * Pressed on hover and press. A transparent <button> covers the card and
+     * Hover on hover and Pressed on press. A transparent <button> covers the card and
      * takes the click, the keyboard focus and the accessible name (the
      * `label`, or `aria-label` when there's no label), so More Actions and the
      * footer Buttons stay separate controls. Defaults to true when `onClick`

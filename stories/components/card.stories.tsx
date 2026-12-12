@@ -149,7 +149,7 @@ const meta = {
   argTypes: {
     clickable: {
       description:
-        "`clickable`: the whole surface is clickable, with Pressed on hover and press. Off: no hover, only the nested Buttons respond.",
+        "`clickable`: the whole surface is clickable, with Hover on hover and Pressed on press. Off: no hover, only the nested Buttons respond.",
       control: "boolean",
       table: {
         type: { summary: "boolean" },

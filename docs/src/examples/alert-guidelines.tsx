@@ -3,10 +3,15 @@ import { Alert02Icon } from "@hugeicons/core-free-icons"
 
 import { Alert, AlertAction } from "@/components/ui/alert"
 import { HugeiconsIcon } from "@/components/ui/icon"
-import { cn } from "@/lib/utils"
 
 import { AnnotationLabel, Example } from "../layout/doc"
-import { MiniAlert, MiniButton, MiniPage, MiniToast } from "../layout/schematic"
+import {
+  MiniAlert,
+  MiniButton,
+  MiniPage,
+  MiniToast,
+  WidthMeasurement,
+} from "../layout/schematic"
 
 import frameWidth from "../assets/frame-width.svg"
 
@@ -68,31 +73,6 @@ function PlanAlert({
     >
       Renove em até 3 dias para manter acesso aos relatórios
     </Alert>
-  )
-}
-
-/**
- * .Measurements Width Top: a legenda (Body/Medium) e, 8px abaixo, a cota de
- * 8px com marcas nas pontas, na largura do pai. 40px de altura.
- */
-function WidthMeasurement({
-  label,
-  className,
-}: {
-  label: string
-  className?: string
-}) {
-  return (
-    <div className={cn("flex flex-col items-center gap-2", className)}>
-      <p className="text-body-medium leading-[1.5] whitespace-nowrap text-[#9747ff]">
-        {label}
-      </p>
-      <span className="relative block h-2 w-full">
-        <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#9747ff]" />
-        <span className="absolute inset-y-0 left-0 w-px bg-[#9747ff]" />
-        <span className="absolute inset-y-0 right-0 w-px bg-[#9747ff]" />
-      </span>
-    </div>
   )
 }
 

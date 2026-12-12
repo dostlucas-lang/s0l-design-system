@@ -18,8 +18,10 @@ import { useEffect } from "react"
 const PSEUDO_TO_ATTRIBUTE: [RegExp, string][] = [
   [/(?<!\\):hover\b/g, "[data-force-hover]"],
   [/(?<!\\):active\b/g, "[data-force-active]"],
+  // O Focus por teclado (o contorno dos links do Breadcrumb).
+  [/(?<!\\):focus-visible\b/g, "[data-force-focus]"],
 ]
-const HAS_PSEUDO = /(?<!\\):(hover|active)\b/
+const HAS_PSEUDO = /(?<!\\):(hover|active|focus-visible)\b/
 const MARK = "data-force-"
 
 type RuleContainer = CSSStyleSheet | CSSGroupingRule | CSSStyleRule
@@ -77,9 +79,10 @@ let users = 0
 let observer: MutationObserver | undefined
 
 /**
- * Liga os atributos data-force-hover e data-force-active na página enquanto
- * algum exemplo que os usa estiver na tela. Refaz as cópias quando os estilos
- * mudam (o Vite troca as folhas de estilo ao editar o CSS).
+ * Liga os atributos data-force-hover, data-force-active e data-force-focus
+ * na página enquanto algum exemplo que os usa estiver na tela. Refaz as
+ * cópias quando os estilos mudam (o Vite troca as folhas de estilo ao editar
+ * o CSS).
  */
 export function useForcedStates() {
   useEffect(() => {

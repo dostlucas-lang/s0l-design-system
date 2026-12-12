@@ -82,12 +82,12 @@ export function BadgePage() {
               {
                 term: "Inverse",
                 description:
-                  "Use para dar destaque à badge sobre fundo contrastante em relação ao fundo do tema (ex: fundo escuro no Light Mode, fundo claro no Dark Mode).",
+                  "Use para dar destaque à Badge sobre fundo contrastante em relação ao fundo do tema (ex: fundo escuro no Light Mode, fundo claro no Dark Mode).",
               },
               {
                 term: "On Color",
                 description:
-                  "Use para dar destaque à badge sobre fundo colorido.",
+                  "Use para dar destaque à Badge sobre fundo colorido.",
               },
             ]}
           />

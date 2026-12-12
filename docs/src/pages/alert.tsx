@@ -277,7 +277,7 @@ export function AlertPage() {
           <GuidanceLabel kind="dont" />
           <BulletList
             items={[
-              "Não solicite ações como “corrija isso” ou “revise os dados” sem fornecer um botão ou link funcional para facilitar a ação.",
+              "Não solicite ações como “corrija isso” ou “revise os dados” sem fornecer um botão ou Link funcional para facilitar a ação.",
             ]}
           />
         </DocRow>

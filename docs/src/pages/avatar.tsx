@@ -38,7 +38,7 @@ export function AvatarPage() {
             items={[
               {
                 term: "Container",
-                description: "Área circular que delimita o avatar.",
+                description: "Área circular que delimita o Avatar.",
               },
               {
                 term: "Foto (opcional)",
@@ -57,7 +57,7 @@ export function AvatarPage() {
       <DocTopic title="Tamanhos">
         <DocRow example={<AvatarSizesExample />}>
           <p>
-            Escolha o tamanho do avatar conforme a necessidade de cada cenário
+            Escolha o tamanho do Avatar conforme a necessidade de cada cenário
           </p>
           <TermList
             items={[
@@ -128,7 +128,7 @@ export function AvatarPage() {
           <GuidanceLabel kind="dont" />
           <BulletList
             items={[
-              "Não deixe o avatar vazio de conteúdo",
+              "Não deixe o Avatar vazio de conteúdo",
               "Não use iniciais diferentes do recomendado",
             ]}
           />

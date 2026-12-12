@@ -21,12 +21,12 @@ import { IconColors, iconColorsVariants } from "@/components/ui/icon-colors"
 import { Tag, type TagProps } from "@/components/ui/tag"
 
 // Mirrors the Figma List Item: Type (Discreet / Divider / Container) × State
-// (Default / Pressed / Disabled) + Focus, with the .List Item Content Left and
-// .List Item Content Right partials as props.
-// - Pressed is Background/Hover: a fill on Divider, an overlay painted by
-//   ::after on top of the surface on Container (like the stacked Figma fills).
-//   Figma has no Pressed Discreet. It shows on hover and press, and only when
-//   the item is clickable; `data-pressed` forces it.
+// (Default / Hover / Pressed / Disabled) + Focus, with the .List Item Content
+// Left and .List Item Content Right partials as props.
+// - Hover is Background/Hover and Pressed is Background/Pressed: a fill on
+//   Divider, an overlay painted by ::after on top of the surface on Container
+//   (like the stacked Figma fills). Figma has no Hover or Pressed Discreet.
+//   They show only when the item is clickable; `data-pressed` forces Pressed.
 // - The Divider and Container strokes are Inside in Figma: painted by ::before
 //   over the content, so they take no room. The ribbon sits flush against the
 //   edge under the stroke, and the content starts 16px after the ribbon (or
@@ -48,9 +48,9 @@ const listItemVariants = cva(
         discreet:
           "focus-visible:rounded-focus has-[>[data-slot=list-item-action]:focus-visible]:rounded-focus",
         divider:
-          "py-3 before:pointer-events-none before:absolute before:inset-0 before:border-b before:border-border-secondary focus-visible:rounded-focus has-[>[data-slot=list-item-action]:focus-visible]:rounded-focus data-clickable:hover:bg-background-hover data-clickable:active:bg-background-hover data-pressed:bg-background-hover",
+          "py-3 before:pointer-events-none before:absolute before:inset-0 before:border-b before:border-border-secondary focus-visible:rounded-focus has-[>[data-slot=list-item-action]:focus-visible]:rounded-focus data-clickable:hover:bg-background-hover data-clickable:active:bg-background-pressed data-pressed:bg-background-pressed",
         container:
-          "overflow-hidden rounded-md bg-background-surface shadow-xs before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-border-secondary after:pointer-events-none after:absolute after:inset-0 after:-z-10 data-clickable:hover:after:bg-background-hover data-clickable:active:after:bg-background-hover data-pressed:after:bg-background-hover data-disabled:shadow-none",
+          "overflow-hidden rounded-md bg-background-surface shadow-xs before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-border-secondary after:pointer-events-none after:absolute after:inset-0 after:-z-10 data-clickable:hover:after:bg-background-hover data-clickable:active:after:bg-background-pressed data-pressed:after:bg-background-pressed data-disabled:shadow-none",
       },
     },
     defaultVariants: {
@@ -251,7 +251,7 @@ type ListItemProps = Omit<useRender.ComponentProps<"div">, "children"> &
     disabled?: boolean
     /**
      * Makes the whole item clickable: `onClick` fires on it and it shows
-     * Pressed on hover and press. A transparent <button> covers the item and
+     * Hover on hover and Pressed on press. A transparent <button> covers the item and
      * takes the click, the keyboard focus and the accessible name (the
      * `label`, or `aria-label` when there's no label), so a checkbox and the
      * action Buttons stay separate controls. Defaults to true when `onClick`

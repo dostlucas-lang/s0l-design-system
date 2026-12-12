@@ -20,7 +20,16 @@ dentro de outros (Avatar, Button, Tabs). A página do Bottom Sheet
 (`docs/src/pages/bottom-sheet.tsx`) é a referência de componente mobile em
 tela de celular, cópias estáticas de um overlay com as peças reais,
 animações com Trigger, ponteiro e estados de hover e pressed, cenários com
-título roxo e conteúdo genérico no lugar do Slot.
+título roxo e conteúdo genérico no lugar do Slot. A página do Breadcrumb
+(`docs/src/pages/breadcrumb.tsx`) é a referência de componente em linha
+que não pode quebrar, estado Focus fixo, marcadores por baixo na anatomia,
+regra que o componente não aplica sozinho (truncar em 200px) e telas
+pequenas sem moldura de aparelho. A página do Card
+(`docs/src/pages/card.tsx`) é a referência de anatomia de variantes com a
+mesma estrutura num bloco só, áreas de interação medidas (`TapAreas`),
+tópico de modo de interação (clicável ou não), comparação com outros
+componentes do DS (List Item, Tile) e conteúdo comum da página num arquivo
+próprio (`card-content.tsx`).
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -33,12 +42,14 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/examples/<slug>-anatomy.tsx` | Exemplo da Anatomia |
 | `docs/src/examples/<slug>-variants.tsx` | Exemplos das propriedades (Estados, Tamanhos, Estilo...) |
 | `docs/src/examples/<slug>-guidelines.tsx` | Exemplos de Fazer / Cuidado / Não fazer |
-| `docs/src/assets/cursor-default.svg` | O cursor do Figma (Cursors / General), para animações e área de interação |
+| `docs/src/examples/<slug>-content.tsx` | Conteúdo comum dos exemplos da página (dados e o componente já preenchido, como `ProjectCard` em `card-content.tsx`), quando ele se repete entre os arquivos |
+| `docs/src/layout/cursor.tsx` | `Cursor`: o ponteiro de mão do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o único cursor da documentação, em animações e áreas de interação |
 | `docs/src/assets/frame-width.svg` | A moldura do contêiner pai (.Frame Width do Figma), para exemplos de largura |
 | `docs/src/layout/doc.tsx` | Peças da página: `DocPage`, `DocTopic`, `DocRow`, `Example`, `RowLabel`, `GuidanceLabel`, `BulletList`, `TermList`, `AnnotationNumber`, `AnnotationLabel` |
-| `docs/src/layout/schematic.tsx` | `StaticTooltip`, anotações (`MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
+| `docs/src/layout/schematic.tsx` | `StaticTooltip`, anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
 | `docs/src/layout/anatomy-pointer.tsx` | `AnatomyDiagram` com marcadores que medem as partes reais |
 | `docs/src/layout/anatomy-callouts.tsx` | `AnatomyCallouts`: marcadores com linhas variáveis, áreas e números alinhados |
+| `docs/src/layout/tap-areas.tsx` | `TapAreas`: áreas de interação em roxo medidas sobre as partes reais, com a mão do `Cursor` tocando cada uma |
 | `docs/src/layout/fit.ts` | `screenScale`: desfaz a redução proporcional do `Example` em medidas da tela |
 | `docs/src/layout/forced-states.ts` | `useForcedStates` para mostrar Hover/Pressed fixos |
 | `docs/src/layout/accessibility.tsx` | `AccessibilityDoc`, `Code` e os tipos `Principle`/`Criterion` |
@@ -47,7 +58,7 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `styles/tokens.css` | Tokens: consulte aqui antes de usar qualquer cor, raio ou espaço |
 
 Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
-`DemoMenu`, `Cursor`) e o novo componente também precisa dela, mova-a para
+`DemoMenu`) e o novo componente também precisa dela, mova-a para
 `docs/src/layout/` e importe dos dois lugares, em vez de copiar.
 
 ## Fluxo
@@ -79,14 +90,37 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
        Single" e não "Selection Simple"), também dentro das regras.
      Um comentário no código registra cada diferença da fonte, e a resposta
      lista todas, para a pessoa saber o que mudou.
+   - **Vale também para texto já aprovado.** Se, ao montar os exemplos, o
+     componente desmentir um texto aprovado (o ícone de tendência do Card
+     só tem alta e queda, não "estabilidade"), corrija o texto pelo
+     componente, comente e diga na resposta.
    - **Texto que falta** (uma parte ou variante que entrou pelo componente,
      um item só com o nome, como o Neutral do Badge) você propõe e mostra
      para aprovação antes de usar, de preferência com a prévia do texto na
      própria pergunta. A posição do item novo na lista segue a ordem do
      componente (o Search entre o Header e o Body). Só o texto é pergunta;
      se o item entra, não.
+   - **Regra que o componente não aplica sozinho** (o Breadcrumb não
+     limita os itens a 200px nem trunca; a lista quebra linha): o texto da
+     regra fica como está, e o exemplo aplica a regra por classes, como
+     quem usa o componente faria (`max-w-50` e `truncate`). Comente isso
+     no código e diga na resposta, como algo a revisar no componente.
+   - **Erros de gramática** na fonte ("Não omite") são corrigidos sem
+     perguntar; registre num comentário e diga na resposta.
    - **Erros de digitação** no nome de uma variante ("Sucess") são
      corrigidos para o nome da prop, sem perguntar; diga na resposta.
+   - **Nome de componente no meio do texto começa com maiúscula**, como
+     nome próprio: Breadcrumb, Button, Bottom Sheet, Tooltip, Date Picker,
+     inclusive no plural ("Breadcrumbs", "Modais"). Vale para os textos da
+     página e para os `label` dos exemplos, mesmo quando a fonte escreve em
+     minúscula; corrija sem perguntar. Não vale para:
+     - palavras em português que não são o nome ("botão", "menu
+       flutuante");
+     - partes de um componente que não são componentes do DS (header,
+       footer, item, ícone);
+     - texto que é conteúdo do exemplo ("Copiar link") e valores de props
+       (`variant="divider"`);
+     - um link de um Breadcrumb, que é um item dele e não o Link do DS.
    - **Erros de cópia nas fontes** (um Não fazer que repete o de outro
      tópico) não são copiados: proponha um texto e diga de onde veio o
      engano.
@@ -95,6 +129,15 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      proposto para aprovação.
    - Texto que a pessoa revisar depois da síntese fica como ela escreveu,
      com um comentário dizendo que difere da fonte.
+   - **Uma regra da fonte que o componente contradiz** (o board do Card
+     proibia botões num Card clicável, e o componente foi feito para
+     aceitá-los) é decisão da pessoa: mostre o conflito na síntese, com as
+     saídas possíveis. No Card, a proibição virou um Cuidado e a diferença
+     entre os modos ganhou um tópico próprio ("Modo de interação").
+   - **Prop que muda o comportamento** (o `clickable` do Card, da List
+     Item) merece um tópico próprio que explique os modos, antes dos
+     Estados, quando os estados dependem dele ("Hover, Pressed e Focus só
+     aparecem no modo Clicável").
    - **Regras que a pessoa manda no meio do trabalho** ("adicione a regra:
      …") entram literalmente, na lista do bloco indicado, com um comentário
      "Regra enviada pela pessoa". Se o exemplo do bloco deixar de mostrar a
@@ -138,6 +181,34 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
    `accessibility` ao `DocPage` (a aba fica "em construção") e diga isso na
    resposta.
 5. **Verifique** (seção final). Não faça commit a menos que peçam.
+
+## Correção no componente e na documentação
+
+Quando a pessoa corrige o componente no Figma (o Hover que faltava no Card
+e na List Item: antes o Pressed fazia o papel dos dois) e pede para
+replicar no código e na documentação:
+
+1. Leia o nó do componente no arquivo do DS (`get_metadata` para ver as
+   variantes, `get_design_context` nas variantes novas) e anote os tokens
+   de cada estado (Hover = Background/Hover, Pressed = Background/Pressed).
+2. Mude só o que o Figma mudou no `components/ui/<nome>.tsx`, com os
+   tokens do DS, e atualize o comentário do topo (a lista de estados) e o
+   JSDoc das props que descrevem o comportamento. Variantes que o Figma
+   não tem continuam sem (a List Item Discreet segue sem Hover e Pressed).
+3. Procure o texto antigo nas stories (`stories/components/<nome>.stories.tsx`,
+   as descrições dos controles) e na documentação (`grep` pelo nome do
+   estado em `docs/src`) e corrija tudo o que ficou errado.
+4. Na página: o estado novo entra no texto e no exemplo, na ordem do
+   Figma, com a numeração refeita; as frases que diziam o contrário saem.
+   O texto do estado novo é escrito por você: mostre-o na resposta para a
+   pessoa revisar, com um comentário no código dizendo de onde veio.
+5. Meça no site (`getComputedStyle`, com `data-force-hover` /
+   `data-pressed` aplicados no elemento) e compare com o Figma. Uma
+   variante sem exemplo em nenhuma página é conferida pela regra no CSS
+   carregado.
+6. Diga na resposta se outro componente tem o mesmo problema (o Card e a
+   List Item têm o mesmo padrão de Pressed) e se o board da documentação
+   também precisa ser atualizado.
 
 ## Estrutura da página
 
@@ -210,6 +281,12 @@ export function XPage() {
   Content Left), use uma `DocRow` para cada um, com o título em `RowLabel`
   no texto à esquerda (o mesmo estilo de "Fazer"), em vez de títulos roxos
   dentro do box. Para a numeração continuar, `<TermList start={6} …>`.
+- **Variantes com a mesma estrutura ficam num bloco só.** Quando as
+  anatomias se repetem (o Default e o Custom do Card têm o mesmo
+  Container), uma `DocRow` com uma lista só, numeração contínua (o Slot do
+  Custom é o 11), sem `RowLabel`, e os diagramas **no mesmo box cinza**,
+  um embaixo do outro, 40px entre eles. A parte comum mantém o número nos
+  dois diagramas (o Container é o 1 nos dois).
 - O `id` de cada tópico sai de `slugify(title)`; é o que a verificação usa
   para achar a seção.
 - Um exemplo ainda não feito usa `ExamplePlaceholder` com o mesmo `kind`.
@@ -231,8 +308,18 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 - **Conteúdo genérico, não de um negócio.** Prefira textos que servem a
   qualquer produto ("Concluídas" / "Pendentes", "Filtro", nomes de pessoas
   inventados) a termos de um domínio específico, mesmo que venham do Figma
-  ("Protestados" / "Negativações" foram trocados no Badge). Troque também
-  os ícones para combinarem com o texto novo e comente o texto original.
+  ("Protestados" / "Negativações" foram trocados no Badge; as contas
+  bancárias do Card viraram projetos de uma equipe, e Pix / Transferir /
+  Pagar / Cobrar viraram Documentos / Agenda / Mensagens / Relatórios).
+  Troque também os ícones para combinarem com o texto novo e comente o
+  texto original. Quando o mesmo conteúdo se repete em vários arquivos de
+  exemplo, ponha os dados e o componente preenchido num
+  `<slug>-content.tsx` (`ProjectCard` em `card-content.tsx`).
+- **Comparação com outro componente** ("Card ou List Item?", "Card ou
+  Tile?"): os dois lados com os componentes reais do DS, com o mesmo tipo
+  de conteúdo, na largura do board (360px no Card). As medidas do outro
+  componente valem como estão (o Tile Large tem no máximo 144px, não os
+  168px do board); diga na resposta o que ficou diferente.
 - **Componente dentro de outros:** quando a regra é sobre onde o componente
   fica (Badge no Avatar, no Button, nas Tabs), use os componentes reais e
   as peças que eles já têm para isso (`BadgeObject`, a prop `badge` da
@@ -262,6 +349,11 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   Body do Accordion).
 - **Espaços do padrão:** 40px entre blocos dentro do box (`gap-10`) e o
   padding do `Example` (40px; 72px no topo com `kind`). Não invente outros.
+- **Componentes em linha não quebram linha no exemplo** (Breadcrumb,
+  trilhas, grupos de botões em linha): a lista sem quebra
+  (`flex-nowrap`) e o bloco raiz com `w-max` (ou uma largura fixa),
+  para o `Example` reduzir na proporção em vez de a linha quebrar. Só o
+  Não fazer que mostra a quebra de linha quebra de propósito.
 - **Exemplos não rolam:** o `Example` reduz na proporção o que não cabe.
   Conteúdo com um elemento raiz e larguras fixas, sem `max-w-full`
   (detalhes em `references/examples.md`).
@@ -297,6 +389,15 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   Receitas em `references/examples.md`. Não anime por conta própria uma
   regra que é de medida: "redimensione o Máximo" quis dizer reduzir o
   componente na proporção, não animar a largura. Na dúvida, pergunte.
+- **O cursor é sempre a mão** (`Cursor` de `layout/cursor.tsx`), nunca
+  a seta, em animações, áreas de interação e exemplos com ponteiro. Não
+  use o `img` do asset direto: o `Cursor` já põe a ponta do dedo no
+  ponto (1, 1) da posição e encolhe em volta dela no clique.
+- **Áreas de interação estáticas** usam `TapAreas` (`layout/tap-areas.tsx`):
+  ele mede cada parte clicável, pinta a área em roxo com os mesmos cantos
+  e põe a mão onde a fração indicada cair, sem posições calculadas à mão.
+  A mão fica num canto vazio da área (`{ x: 0.85, y: 0.8 }` num Card
+  inteiro), nunca em cima do texto. Receita em `references/examples.md`.
 - **Animações de overlay começam por um Trigger** no centro da tela: o
   ponteiro clica nele para abrir, mesmo que o pedido só descreva o que
   acontece depois. **Todo elemento que o ponteiro passa por cima ou clica
@@ -331,15 +432,16 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    (`figure [inert] > div` sem `transform`). Na resposta, diga o que bateu e
    as diferenças que sobraram (ex.: 40px do padrão contra 41px do Figma).
 4. Teste 1440px, 1024px (coluna de exemplo estreita) e mobile
-   (`resize_window`): nenhum box rola nem corta; o que não cabe aparece
+   (`resize_window`): nenhum box rola nem corta, e componentes em linha
+   continuam numa linha só (compare o `top` dos itens); o que não cabe aparece
    reduzido na proporção, com marcadores e cursores no lugar. Volte o
    viewport para `desktop` no fim.
 5. Para animações, pause em pontos do ciclo com `document.getAnimations()` e
    `currentTime` e tire screenshots. Meça a altura do box a cada quadro
    (`requestAnimationFrame`) durante um ciclo inteiro: não pode variar.
    Nas animações com ponteiro (keyframes), confira também:
-   - em cada clique, se a ponta do ponteiro (1px dentro do canto do
-     `Cursor`) está dentro do alvo;
+   - em cada clique, se a ponta do dedo do `Cursor` (no ponto (1, 1) da
+     posição dele) está dentro do alvo;
    - num varrimento do ciclo em passos de 0,25%, se o hover de cada
      elemento liga quando a ponta entra nele e desliga quando sai ou quando
      o overlay o cobre. Use os tempos medidos nos keyframes, não os

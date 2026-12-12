@@ -89,7 +89,7 @@ export function AccordionPage() {
               {
                 term: "Media (opcional)",
                 description:
-                  "Elemento visual complementar, como ícone, avatar ou imagem, utilizado para facilitar identificação do conteúdo.",
+                  "Elemento visual complementar, como ícone, Avatar ou imagem, utilizado para facilitar identificação do conteúdo.",
               },
               {
                 // "Title" no Notion do WEB.
