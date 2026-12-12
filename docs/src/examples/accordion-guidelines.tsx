@@ -8,8 +8,7 @@ import {
 } from "@/components/ui/accordion"
 import { cn } from "@/lib/utils"
 
-import cursorDefault from "../assets/cursor-default.svg"
-
+import { Cursor } from "../layout/cursor"
 import { Example } from "../layout/doc"
 import { useForcedStates } from "../layout/forced-states"
 
@@ -255,22 +254,6 @@ export function ScrollDontExample() {
 // interação pintada em roxo #9747FF a 30% (cor de anotação, não é token) e o
 // cursor do Figma (Cursors / General) sobre ela.
 
-/** O cursor do Figma (24 × 24px), posicionado por `className`. */
-function Cursor({ className }: { className: string }) {
-  return (
-    <img
-      src={cursorDefault}
-      alt=""
-      width={24}
-      height={24}
-      className={cn(
-        "pointer-events-none absolute size-6 max-w-none",
-        className
-      )}
-    />
-  )
-}
-
 /** O item "Prazos de entrega" expandido, com classes no trigger. */
 function DeliveryItem({ triggerClassName }: { triggerClassName: string }) {
   const [item] = faq
@@ -295,7 +278,8 @@ export function InteractionAreaDoExample() {
       <div className="relative w-80">
         {/* O trigger ocupa o header inteiro (320 × 64px): a área o cobre. */}
         <DeliveryItem triggerClassName="relative rounded-none after:pointer-events-none after:absolute after:inset-0 after:bg-[#9747ff]/30" />
-        <Cursor className="top-5 left-[131px]" />
+        {/* A ponta do dedo onde ficava a ponta da seta do Figma. */}
+        <Cursor className="absolute top-6 left-[138px]" />
       </div>
     </Example>
   )
@@ -310,8 +294,9 @@ export function InteractionAreaDontExample() {
       <div className="relative w-80">
         {/* A área é só o chevron (20 × 20px). */}
         <DeliveryItem triggerClassName="[&_[data-slot=accordion-trigger-icon]]:bg-[#9747ff]/30" />
-        {/* No Figma, 1px à direita e 11px abaixo do canto do chevron. */}
-        <Cursor className="top-[33px] -right-[5px]" />
+        {/* A ponta do dedo onde ficava a ponta da seta do Figma, sobre o
+            chevron. */}
+        <Cursor className="absolute top-[37px] left-[308px]" />
       </div>
     </Example>
   )
@@ -485,15 +470,11 @@ function AccordionDemo({ mode }: { mode: DemoMode }) {
           </Accordion>
         </div>
         {!reduced && shown && (
-          <img
-            src={cursorDefault}
-            alt=""
-            width={24}
-            height={24}
-            className="pointer-events-none absolute top-0 left-0 size-6 max-w-none origin-[8px_5px] transition-transform duration-[600ms] ease-in-out"
+          <Cursor
+            className="absolute top-0 left-0 transition-transform duration-[600ms] ease-in-out"
             style={{
-              // A ponta da seta fica em (8, 5) no desenho de 24 × 24px.
-              transform: `translate(${cursor.x - 8}px, ${cursor.y - 5}px) scale(${cursor.pressed ? 0.85 : 1})`,
+              // A ponta do dedo fica em (1, 1) do Cursor.
+              transform: `translate(${cursor.x - 1}px, ${cursor.y - 1}px) scale(${cursor.pressed ? 0.85 : 1})`,
               transitionDuration: cursor.pressed ? "100ms" : undefined,
             }}
           />

@@ -18,8 +18,8 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma List Item: Type (Discreet / Divider / Container) × State (Default / Pressed / Disabled) + Focus, with the .List Item Content Left and .List Item Content Right partials as props.
-- Pressed is Background/Hover: a fill on Divider, an overlay painted by ::after on top of the surface on Container (like the stacked Figma fills). Figma has no Pressed Discreet. It shows on hover and press, and only when the item is clickable; `data-pressed` forces it.
+Mirrors the Figma List Item: Type (Discreet / Divider / Container) × State (Default / Hover / Pressed / Disabled) + Focus, with the .List Item Content Left and .List Item Content Right partials as props.
+- Hover is Background/Hover and Pressed is Background/Pressed: a fill on Divider, an overlay painted by ::after on top of the surface on Container (like the stacked Figma fills). Figma has no Hover or Pressed Discreet. They show only when the item is clickable; `data-pressed` forces Pressed.
 - The Divider and Container strokes are Inside in Figma: painted by ::before over the content, so they take no room. The ribbon sits flush against the edge under the stroke, and the content starts 16px after the ribbon (or after the edge when the ribbon is hidden).
 - Disabled is the whole item at 50% opacity (Container also drops its shadow).
 - Focus is the 3px Border/Accent/Strong ring, 2px away from the item, with the Border/Radius/Focus corners on the square types. It shows on the item when its action (see `clickable`) has keyboard focus.
@@ -65,7 +65,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `disabled?` | `boolean` | Figma State=Disabled. |
-| `clickable?` | `boolean` | Makes the whole item clickable: `onClick` fires on it and it shows Pressed on hover and press. A transparent <button> covers the item and takes the click, the keyboard focus and the accessible name (the `label`, or `aria-label` when there's no label), so a checkbox and the action Buttons stay separate controls. Defaults to true when `onClick` is set. When false, the item does nothing and has no hover; nested Buttons and Checkboxes stay clickable. |
+| `clickable?` | `boolean` | Makes the whole item clickable: `onClick` fires on it and it shows Hover on hover and Pressed on press. A transparent <button> covers the item and takes the click, the keyboard focus and the accessible name (the `label`, or `aria-label` when there's no label), so a checkbox and the action Buttons stay separate controls. Defaults to true when `onClick` is set. When false, the item does nothing and has no hover; nested Buttons and Checkboxes stay clickable. |
 | `showRibbon?` | `boolean` | Figma Show Ribbon (Type=Container only). |
 | `textRight?` | `React.ReactNode` | Figma Show Text Right: Body/Medium in Text/Secondary. |
 | `textRightTrend?` | `ListItemTrend` | Figma Show Trend Icon: the trend icon before the right text. |

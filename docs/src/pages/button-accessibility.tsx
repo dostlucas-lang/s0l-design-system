@@ -188,7 +188,7 @@ const principles: Principle[] = [
         level: "AA",
         application: (
           <>
-            Em Loading, o spinner tem <Code>role="status"</Code> e o nome
+            Em Loading, o Spinner tem <Code>role="status"</Code> e o nome
             “Carregando”. O resultado da ação (sucesso ou erro) deve ser
             anunciado pelo produto, por exemplo com um Toast.
           </>

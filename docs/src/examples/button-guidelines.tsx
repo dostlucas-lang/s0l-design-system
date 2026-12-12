@@ -23,6 +23,7 @@ import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
 import { TrashIcon } from "@/components/ui/input-file"
 import { cn } from "@/lib/utils"
 
+import { Cursor } from "../layout/cursor"
 import { AnnotationLabel, Example } from "../layout/doc"
 import {
   AnnotationArrow,
@@ -343,7 +344,7 @@ export function DestructiveDoExample() {
   return (
     <Example
       kind="do"
-      label="Num modal de confirmação para excluir um contato, a ação destrutiva Excluir é o botão primário vermelho, com ícone de lixeira, ao lado de Voltar. Numa página com um formulário, a ação destrutiva é um botão ghost vermelho, ao lado do botão primário"
+      label="Num Modal de confirmação para excluir um contato, a ação destrutiva Excluir é o botão primário vermelho, com ícone de lixeira, ao lado de Voltar. Numa página com um formulário, a ação destrutiva é um botão ghost vermelho, ao lado do botão primário"
     >
       <DestructiveScenarios
         modalLabel="Confirmação → Botão destrutivo primário"
@@ -369,7 +370,7 @@ export function DestructiveDontExample() {
   return (
     <Example
       kind="dont"
-      label="Num modal de confirmação para excluir um contato, a ação destrutiva Excluir aparece como botão ghost. Numa página com um formulário, a ação destrutiva aparece como botão primário vermelho"
+      label="Num Modal de confirmação para excluir um contato, a ação destrutiva Excluir aparece como botão ghost. Numa página com um formulário, a ação destrutiva aparece como botão primário vermelho"
     >
       <DestructiveScenarios
         modalLabel="Confirmação → Botão destrutivo ghost"
@@ -392,30 +393,6 @@ export function DestructiveDontExample() {
 }
 
 // Botão com menu ------------------------------------------------------------
-
-/**
- * O ponteiro do mouse da animação. É a seta do sistema, não uma peça do DS:
- * preto com contorno branco, para aparecer sobre qualquer fundo.
- */
-export function Cursor({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 16 24"
-      width={16}
-      height={24}
-      aria-hidden
-      className={className}
-    >
-      <path
-        d="M1 1v19.5l5-4.8 3.3 7.3 3-1.3-3.3-7.2H16z"
-        fill="#000"
-        stroke="#fff"
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
 
 const exportOptions = ["PDF", "Planilha (CSV)", "Imagem (PNG)"]
 
@@ -723,7 +700,7 @@ export function FooterDoExample() {
   return (
     <Example
       kind="do"
-      label="Na horizontal, numa página e num modal aberto sobre ela, o botão ghost no canto esquerdo e o secundário e o primário no canto direito. Empilhadas, num modal Publicar relatório, as ações em largura total de cima para baixo: Publicar agora (primário), Agendar publicação (secundário) e Visualizar prévia (ghost, com ícone)"
+      label="Na horizontal, numa página e num Modal aberto sobre ela, o botão ghost no canto esquerdo e o secundário e o primário no canto direito. Empilhadas, num Modal Publicar relatório, as ações em largura total de cima para baixo: Publicar agora (primário), Agendar publicação (secundário) e Visualizar prévia (ghost, com ícone)"
     >
       <FooterScenarios
         horizontal={
@@ -755,7 +732,7 @@ export function FooterDontExample() {
   return (
     <Example
       kind="dont"
-      label="Na horizontal, numa página, a ordem invertida: primário e secundário no canto esquerdo e o ghost no canto direito. Empilhadas, num modal Publicar relatório, a ordem invertida: Visualizar prévia (ghost) em cima, Agendar publicação (secundário) e Publicar agora (primário) embaixo"
+      label="Na horizontal, numa página, a ordem invertida: primário e secundário no canto esquerdo e o ghost no canto direito. Empilhadas, num Modal Publicar relatório, a ordem invertida: Visualizar prévia (ghost) em cima, Agendar publicação (secundário) e Publicar agora (primário) embaixo"
     >
       <FooterScenarios
         horizontal={

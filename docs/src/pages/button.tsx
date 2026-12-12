@@ -255,7 +255,7 @@ export function ButtonPage() {
           <BulletList
             items={[
               "Use para destacar ações que causam perda permanente de dados, ou que têm impacto negativo no sistema ou negócio.",
-              "Represente a ação destrutiva como botão primário em modais de confirmação.",
+              "Represente a ação destrutiva como botão primário em Modais de confirmação.",
               "Represente a ação destrutiva como botão ghost em todos os outros casos.",
             ]}
           />
@@ -265,8 +265,8 @@ export function ButtonPage() {
           <BulletList
             items={[
               "Não use o botão destrutivo para ações comuns ou sem risco.",
-              "Não represente a ação destrutiva como botão ghost em modais de confirmação.",
-              "Não represente a ação destrutiva como botão primário fora de modais de confirmação.",
+              "Não represente a ação destrutiva como botão ghost em Modais de confirmação.",
+              "Não represente a ação destrutiva como botão primário fora de Modais de confirmação.",
             ]}
           />
         </DocRow>
@@ -298,7 +298,7 @@ export function ButtonPage() {
           <BulletList
             items={[
               "Listas de ações podem ser agrupadas em um botão com ícone more-horizontal para economizar espaço em tela.",
-              "Quando o botão é clicado, as ações são exibidas em um dropdown.",
+              "Quando o botão é clicado, as ações são exibidas em um Dropdown.",
             ]}
           />
         </DocRow>

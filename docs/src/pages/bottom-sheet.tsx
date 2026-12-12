@@ -118,7 +118,7 @@ export function BottomSheetPage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Use Bottom Sheet quando a interface estiver em mobile ou telas pequenas e for necessário substituir componentes como dropdown, date picker, time picker e menus flutuantes em geral.",
+              "Use Bottom Sheet quando a interface estiver em mobile ou telas pequenas e for necessário substituir componentes como Dropdown, Date Picker, Time Picker e menus flutuantes em geral.",
             ]}
           />
         </DocRow>
@@ -207,8 +207,8 @@ export function BottomSheetPage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Use o footer em cenários em que é preciso uma confirmação para aplicar a seleção realizada (ex: seleção múltipla, date picker range).",
-              "Quando não existir footer, a seleção é aplicada assim que a seleção é concluída (ex: seleção simples, date picker de seleção única).",
+              "Use o footer em cenários em que é preciso uma confirmação para aplicar a seleção realizada (ex: seleção múltipla, Date Picker range).",
+              "Quando não existir footer, a seleção é aplicada assim que a seleção é concluída (ex: seleção simples, Date Picker de seleção única).",
             ]}
           />
         </DocRow>

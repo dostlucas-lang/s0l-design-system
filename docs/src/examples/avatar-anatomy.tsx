@@ -28,7 +28,7 @@ const markers: AnatomyMarker[] = [
 
 export function AvatarAnatomyExample() {
   return (
-    <Example label="Anatomia do Avatar, com dois avatares lado a lado: à esquerda, com foto, 1. Container, o círculo, e 2. Foto; à direita, sem foto, 3. Iniciais, AA">
+    <Example label="Anatomia do Avatar, com dois Avatares lado a lado: à esquerda, com foto, 1. Container, o círculo, e 2. Foto; à direita, sem foto, 3. Iniciais, AA">
       <AnatomyDiagram markers={markers} className="flex items-center gap-16">
         <Avatar size="xl">
           <AvatarImage src={avatarPhoto} alt="" />

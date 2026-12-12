@@ -164,7 +164,7 @@ const meta = {
   argTypes: {
     clickable: {
       description:
-        "`clickable`: the whole item is clickable, with Pressed on hover and press. Off: no hover, only the nested Buttons and Checkboxes respond.",
+        "`clickable`: the whole item is clickable, with Hover on hover and Pressed on press. Off: no hover, only the nested Buttons and Checkboxes respond.",
       control: "boolean",
       table: {
         type: { summary: "boolean" },

@@ -12,6 +12,8 @@ import type { AnatomyTarget } from "./anatomy-pointer"
 //
 // - "top": número numa linha comum acima do componente; a linha desce até a
 //   borda de cima da parte e termina num ponto.
+// - "bottom": o contrário de "top": número numa linha comum abaixo do
+//   componente; a linha sobe até a borda de baixo da parte (.Pointer Top).
 // - "end": ponto na borda direita da parte, na altura do meio; a linha vai
 //   até uma coluna comum de números à direita.
 // - "start": número à esquerda; a linha vai até o ponto na borda esquerda.
@@ -25,10 +27,11 @@ import type { AnatomyTarget } from "./anatomy-pointer"
 
 export type Callout = {
   number: number
-  kind: "top" | "end" | "start" | "area-top" | "area-end" | "area-start"
+  kind:
+    "top" | "bottom" | "end" | "start" | "area-top" | "area-end" | "area-start"
   target: AnatomyTarget
   /**
-   * Comprimento da linha. Em "top" e "end" é o mínimo: o marcador mais perto
+   * Comprimento da linha. Em "top", "bottom" e "end" é o mínimo: o marcador mais perto
    * da linha/coluna de números usa esse valor e os outros se esticam até ela.
    * Padrão: 24px (36px em "area-top").
    */
@@ -117,6 +120,15 @@ export function AnatomyCallouts({
         : Number.POSITIVE_INFINITY
     )
   )
+  const bottoms = measured.filter((c) => c.kind === "bottom")
+  const lineBottom = Math.max(
+    ...bottoms.map((c) =>
+      c.rect
+        ? c.rect.bottom + (c.length ?? defaultLength(c.kind))
+        : Number.NEGATIVE_INFINITY
+    )
+  )
+
   const ends = measured.filter((c) => c.kind === "end" || c.kind === "area-end")
   const lineEnd = Math.max(
     ...ends.map((c) =>
@@ -175,6 +187,24 @@ export function AnatomyCallouts({
                     value={number}
                     x={midX}
                     y={lineTop - GAP_V - NUMBER_HEIGHT / 2}
+                    align="center"
+                  />
+                </>
+              )}
+
+              {kind === "bottom" && (
+                <>
+                  <Dot x={midX} y={rect.bottom + DOT / 2} />
+                  <Line
+                    x={midX}
+                    y={rect.bottom + DOT}
+                    length={lineBottom - rect.bottom - DOT}
+                    vertical
+                  />
+                  <CalloutNumber
+                    value={number}
+                    x={midX}
+                    y={lineBottom + GAP_V + NUMBER_HEIGHT / 2}
                     align="center"
                   />
                 </>

@@ -41,7 +41,7 @@ export function PhotoProportionDontExample() {
   return (
     <Example
       kind="dont"
-      label="Dois avatares X-Large com a mesma foto. Distorcida: a foto esticada na horizontal para preencher o círculo. Cortada incorretamente: a foto ampliada, mostrando só o queixo e a camiseta"
+      label="Dois Avatares X-Large com a mesma foto. Distorcida: a foto esticada na horizontal para preencher o círculo. Cortada incorretamente: a foto ampliada, mostrando só o queixo e a camiseta"
     >
       <div className="flex items-end gap-10">
         <LabeledAvatar label="Distorcida">
@@ -85,7 +85,7 @@ export function InitialsDoExample() {
   return (
     <Example
       kind="do"
-      label="Duas pessoas sem foto, com o avatar e o nome ao lado: RC, de Rafael Almeida Costa, e AS, de Ana Beatriz Souza, com as iniciais do nome e do último sobrenome"
+      label="Duas pessoas sem foto, com o Avatar e o nome ao lado: RC, de Rafael Almeida Costa, e AS, de Ana Beatriz Souza, com as iniciais do nome e do último sobrenome"
     >
       <div className="flex w-60 flex-col gap-4">
         <Person
@@ -113,7 +113,7 @@ export function InitialsDontExample() {
   return (
     <Example
       kind="dont"
-      label="As mesmas duas pessoas sem foto: Rafael Almeida Costa com o avatar vazio, só o círculo colorido, e Ana Beatriz Souza com as iniciais AB, do nome e do segundo nome"
+      label="As mesmas duas pessoas sem foto: Rafael Almeida Costa com o Avatar vazio, só o círculo colorido, e Ana Beatriz Souza com as iniciais AB, do nome e do segundo nome"
     >
       <div className="flex w-60 flex-col gap-4">
         <Person

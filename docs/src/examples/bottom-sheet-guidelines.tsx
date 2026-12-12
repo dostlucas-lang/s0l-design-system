@@ -22,7 +22,7 @@ import {
 import { HugeiconsIcon } from "@/components/ui/icon"
 
 import { AnnotationLabel, Example } from "../layout/doc"
-import { Cursor } from "./button-guidelines"
+import { Cursor } from "../layout/cursor"
 import {
   ActionsBody,
   PhoneScreen,

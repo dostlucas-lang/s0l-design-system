@@ -17,15 +17,18 @@ import { cn } from "@/lib/utils"
 export function StaticTooltip({
   label,
   tooltipClassName,
+  className,
   children,
 }: {
   label: ReactNode
+  /** Classes de quem recebe o Tooltip (o elemento e a caixa juntos). */
+  className?: string
   /** Classes da caixa do Tooltip, por exemplo para animá-la. */
   tooltipClassName?: string
   children: ReactNode
 }) {
   return (
-    <span className="relative inline-flex">
+    <span className={cn("relative inline-flex", className)}>
       {children}
       <span
         className={cn(
@@ -43,6 +46,40 @@ export function StaticTooltip({
 // Anotações -------------------------------------------------------------------
 // Peças de anotação no roxo #9747FF do Figma (não é token do DS), como as
 // legendas (AnnotationLabel) e os números (AnnotationNumber) em doc.tsx.
+
+/**
+ * Uma cota de largura: a linha de 8px de altura com marcas nas pontas, na
+ * largura do pai, e a legenda (Body/Medium) 8px acima (.Measurements Width
+ * Top, 40px de altura) ou abaixo (`labelBelow`, .Measurements Width Bottom).
+ */
+export function WidthMeasurement({
+  label,
+  labelBelow = false,
+  className,
+}: {
+  label: string
+  labelBelow?: boolean
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-2",
+        labelBelow ? "flex-col-reverse" : "flex-col",
+        className
+      )}
+    >
+      <p className="text-body-medium leading-[1.5] whitespace-nowrap text-[#9747ff]">
+        {label}
+      </p>
+      <span className="relative block h-2 w-full">
+        <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#9747ff]" />
+        <span className="absolute inset-y-0 left-0 w-px bg-[#9747ff]" />
+        <span className="absolute inset-y-0 right-0 w-px bg-[#9747ff]" />
+      </span>
+    </div>
+  )
+}
 
 /**
  * A largura de um container com as margens laterais de 24px marcadas: faixas

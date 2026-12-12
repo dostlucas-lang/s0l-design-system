@@ -47,6 +47,15 @@ código de lá antes de repetir o padrão.
   encolhe a imagem de volta.
 - **Nomes e iniciais:** pessoas inventadas, com nome do meio quando a regra
   é sobre as iniciais ("Rafael Almeida Costa" → RC).
+- **Conteúdo livre (Custom) fora da Anatomia:** um conteúdo de verdade com
+  componentes do DS que caiba no componente. No Card, o progresso de um
+  projeto com a Progress Bar (`ProgressContent` em `card-content.tsx`).
+  Componentes com largura fixa por padrão (a Progress Bar tem 240px)
+  levam `w-full` para ocupar o espaço.
+- **Cards lado a lado com a mesma altura** (Transbordo): o Card não
+  iguala sozinho; o exemplo usa `flex items-stretch` na linha e
+  `[&>[data-slot=card-body]]:flex-1` no Card, para o Footer ficar no pé.
+  É uma regra que o componente não aplica: comente e diga na resposta.
 
 ## Propriedades numeradas (Estados, Tamanhos, Estilo, Nível)
 
@@ -86,13 +95,26 @@ O `label` do exemplo diz em que faixa está cada variante.
 ```tsx
 export function XStatesExample() {
   useForcedStates()
-  return <X data-force-hover="" /> /* e data-force-active="" */
+  return <X data-force-hover="" /> /* data-force-active, data-force-focus */
 }
 ```
 
-O hook copia as regras `:hover`/`:active` do CSS real para esses atributos,
+O hook copia as regras `:hover`/`:active`/`:focus-visible` do CSS real
+para esses atributos (`data-force-focus` mostra o contorno de foco por
+teclado, como no Estado Focus do Breadcrumb),
 então o exemplo acompanha mudanças no DS. Disabled e Loading usam as props
 reais do componente.
+
+- Quando o componente tem um atributo próprio para forçar um estado (o
+  `data-pressed` do Card, da List Item e do Tile), use-o em vez de
+  `data-force-active`.
+- Componente clicável que só mostra Hover e Pressed com `data-clickable`
+  (Card, List Item): o exemplo precisa da ação (`onClick={noop}`), senão o
+  estado forçado não aparece.
+- O Focus do Card fica na própria raiz: `data-force-focus` nela mostra o
+  contorno, mesmo que o foco real esteja no `<button>` interno.
+- Hover com alfa baixo (Background/Hover tem 6%) fica discreto no exemplo:
+  é assim no Figma; meça a cor em vez de julgar pela imagem.
 
 ## Redução proporcional (todos os boxes)
 
@@ -118,6 +140,34 @@ Para funcionar:
   caiba dentro dele (posições absolutas dentro de um `relative` com largura
   e altura fixas), em vez de deixar partes vazarem.
 
+## Componentes em linha (sem quebra)
+
+Componentes que são uma linha (Breadcrumb) não podem quebrar quando o box
+estreita: a linha quebrada é justamente o erro de alguns Não fazer.
+
+- A lista sem quebra (`flex-nowrap`, por `className`) e o bloco raiz
+  com `w-max` (ou uma largura fixa, como `w-90`): o conteúdo tem a
+  largura dele, e o `Example` reduz tudo na proporção quando falta espaço.
+- `w-fit` não serve: ele encolhe até o espaço disponível e a linha quebra.
+- Para truncar um item (Transbordo): largura máxima no item
+  (`max-w-50`), o texto num `span` com `truncate` e `min-w-0` em quem
+  estiver entre os dois (o `li`, o `StaticTooltip`). Para mostrar a
+  quebra de propósito (Não fazer), `h-auto` no item e `min-w-0` no `li`.
+- Confira no celular (`resize_window` mobile) que o `top` dos itens é o
+  mesmo e que o box tem `transform: scale(…)`.
+- Veja `Trail` em `breadcrumb-trail.tsx`, que recebe as classes da lista,
+  dos links e da página.
+
+## Telas pequenas sem aparelho
+
+Regras de responsividade (trocar o componente em tela pequena) mostram uma
+tela de 360px com o fundo da página (`bg-background-primary`), padding de
+24px e 12px entre o componente e o título da página (Heading/Medium), sem
+moldura de celular. Veja `SmallScreen` e `PageTitle` em
+`breadcrumb-trail.tsx`. Um Não fazer de "não caber" mostra o componente
+inteiro com o que ele faz de errado (truncagens excessivas), em vez de
+cortado na borda.
+
 ## Anatomia
 
 `button-anatomy.tsx`. O componente real dentro de `AnatomyDiagram`, com
@@ -136,8 +186,10 @@ Ache as partes por `data-slot` e `data-icon` do componente (abra
 Um diagrama por `Example`: quando o componente tem um detalhe com anatomia
 própria (o Content Left do Accordion), ele vai num segundo bloco, com o
 título no texto à esquerda (`RowLabel`) e a lista continuando a numeração.
+A exceção são variantes com a mesma estrutura (o Default e o Custom do
+Card): um bloco e um box só, com os dois diagramas (ver abaixo).
 Slots livres do componente aparecem como a área tracejada roxa "Slot" do
-Figma (`SlotPlaceholder` em `accordion-anatomy.tsx`). Para ponteiros com
+Figma (`SlotPlaceholder`, exportado de `bottom-sheet-static.tsx`). Para ponteiros com
 linhas de tamanhos diferentes, áreas contornadas e números alinhados numa
 linha ou coluna, use `AnatomyCallouts` e confira cada número com o Figma.
 
@@ -169,6 +221,28 @@ que meça com `getBoundingClientRect` precisa dividir por
   tamanho próprio dá mais resolução que a emulação de 1440px).
 - Áreas contornadas à esquerda com números numa coluna comum usam o tipo
   `"area-start"` de `AnatomyCallouts`.
+- Número **abaixo** do componente, com a linha subindo até a parte (o
+  ".Pointer Top" do Figma): tipo `"bottom"`, o espelho de `"top"`. Os
+  números de `"bottom"` ficam numa linha comum. Para o bloco ter a altura
+  dos números e das linhas, dê padding em cima e embaixo ao
+  `AnatomyCallouts` (`pt-14 pb-15` no Breadcrumb, com `length` de 28px e
+  32px). Veja `breadcrumb-anatomy.tsx`.
+- Componente em linha na anatomia: `w-max` no `AnatomyCallouts` e a
+  lista sem quebra, para reduzir na proporção (ver "Componentes em linha").
+- **Dois diagramas no mesmo box** (variantes com a mesma estrutura, como o
+  Default e o Custom do Card): um `Example` só, com
+  `flex flex-col items-start gap-10` e um `AnatomyCallouts` por variante.
+  Os componentes se alinham à esquerda: dê o mesmo padding esquerdo aos
+  dois diagramas e encurte o `length` do marcador "start" que não couber
+  (o 1 do Custom tem 14px). O `label` descreve os dois diagramas. Veja
+  `card-anatomy.tsx`.
+- **Sem padding sobrando**: o padding do `AnatomyCallouts` é só o espaço
+  dos números e linhas (`pl-9 pr-12 pt-14` no Card de 320px). Se o box
+  aparecer reduzido em 1440px (`transform` diferente de `none`), corte o
+  padding antes de mexer no componente.
+- Duas partes na mesma altura (o ícone de tendência e o Details do Card):
+  uma aponta pela esquerda ("start") e a outra pela direita ("end", com
+  `byText` no texto, para a linha começar onde o texto acaba).
 
 ## Cenários com título
 
@@ -189,9 +263,33 @@ títulos.
 Roxo `#9747FF` (não é token).
 
 **Área de interação** (frames "Click Area" do Figma): a área clicável pintada
-em roxo a 30% (`bg-[#9747ff]/30`, sem tracejado e sem legenda) e o cursor do
-Figma (`docs/src/assets/cursor-default.svg`) sobre ela. Veja
+em roxo a 30% (`bg-[#9747ff]/30`, sem tracejado e sem legenda) e o `Cursor`
+(a mão, `layout/cursor.tsx`) sobre ela, com a ponta do dedo no alvo. Veja
 `InteractionAreaDoExample` em `accordion-guidelines.tsx`.
+
+Com várias áreas ou partes que não dá para pintar por classe (um Button já
+usa o `::after` para o hover), use `TapAreas` (`layout/tap-areas.tsx`):
+
+```tsx
+const areas: TapArea[] = [
+  { selector: "[data-slot=card]", cursor: { x: 0.85, y: 0.8 } },
+  { selector: "[data-slot=card-more-actions]" }, // área sem a mão
+]
+
+<TapAreas areas={areas} className="w-full">
+  <Card … />
+</TapAreas>
+```
+
+- `areas` declarado fora do componente (precisa ser estável).
+- Cada área copia o `border-radius` da parte; as medidas desfazem a redução
+  do `Example`.
+- `cursor` é a fração da largura e da altura da parte onde a ponta do dedo
+  toca. Ponha a mão num canto vazio, nunca em cima do texto.
+- Uma área sem `cursor` marca uma parte clicável sem a mão (o Recusar ao
+  lado do Aprovar).
+- Veja `card-guidelines.tsx` (Ações e área de interação) e
+  `CardInteractionModeExample` em `card-variants.tsx`.
 
 Em `schematic.tsx`:
 - `MarginFrame`: uma área com as margens de 24px marcadas em roxo translúcido.
@@ -209,7 +307,9 @@ do arquivo de documentação).
   legenda em Body/Medium roxo e, 8px abaixo, uma linha de 8px de altura com
   marcas nas pontas; 40px no total. A legenda é o texto do Figma
   ("Máximo: 100% do contêiner pai", "Mínimo: 320px"). A cota fica 16px
-  acima do que mede.
+  acima do que mede. Com `labelBelow`, é o ".Measurements Width Bottom":
+  a linha em cima e a legenda embaixo, para medir um item logo abaixo dele
+  (os 200px do item truncado do Breadcrumb, 4px abaixo do item).
 - **Máximo:** o componente real dentro da moldura do contêiner pai
   (`docs/src/assets/frame-width.svg`, o ".Frame Width": borda tracejada e as
   áreas de margem roxas a 20%). Como 100% de um contêiner é mais largo que o
@@ -268,6 +368,10 @@ Tooltip, Dropdown, Modal, Popover do DS são posicionados fora da moldura
 estáticas que reproduzem as medidas e tokens do componente real (leia o
 `components/ui/<nome>.tsx` para pegar classes e espaçamentos):
 - `StaticTooltip` (`schematic.tsx`): preso acima e centralizado no filho.
+  `className` vai para quem recebe o Tooltip: `min-w-0` deixa o filho
+  encolher e truncar dentro de um item com largura máxima. Reserve em cima
+  a altura do Tooltip mais os 16px até o filho (`pt-[66px]` para duas
+  linhas), medida no navegador.
 - `StaticModal` (`button-guidelines.tsx`): título, X, texto e ações; `stacked`
   empilha as ações em largura total.
 - `DemoMenu` (`button-guidelines.tsx`): a lista do Dropdown, a 12px do botão.
@@ -304,8 +408,8 @@ rolar). Duas formas:
 componente muda de tamanho, como o Accordion). Veja `AccordionDemo` em
 `accordion-guidelines.tsx`:
 - Um loop assíncrono muda o estado do componente (`value`) e o hover forçado
-  (`data-force-hover` + `useForcedStates`); o cursor do Figma é um `img`
-  com `transform` e transição.
+  (`data-force-hover` + `useForcedStates`); o `Cursor` recebe
+  `transform` e transição por `style` (`translate` do ponto menos 1px).
 - As posições do cursor são **medidas** nos elementos reais (divididas por
   `screenScale`), então acompanham o layout.
 - O cursor começa e volta **ao lado** do componente (à direita), não abaixo,
@@ -333,7 +437,7 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
 
 - Um ciclo de 6s em loop, com classes `<nome>-demo-<parte>` e keyframes de
   mesmo nome; todas as partes no mesmo ciclo, sincronizadas por porcentagem.
-- O cursor (`Cursor`, a seta do sistema) se move o mínimo possível e começa e
+- O cursor (`Cursor`, a mão) se move o mínimo possível e começa e
   termina no mesmo ponto, para o loop não ter movimento de volta.
 - Hover e pressed são camadas (spans) sobrepostas ao componente com opacidade
   animada; o tooltip fica visível enquanto o cursor está sobre o elemento.
@@ -359,8 +463,8 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
   `translateY(calc(100% + 2px))`. O overlay acompanha, em opacidade. Um
   Não fazer de animação mostra o movimento errado no mesmo ciclo (surgir no
   lugar, com opacidade e escala, sem subir).
-- **O ponteiro é o `Cursor`** do Button (`button-guidelines.tsx`), com a
-  ponta a 1px do canto: o `translate` do keyframe é a posição do alvo menos
+- **O ponteiro é o `Cursor`** (`layout/cursor.tsx`), com a ponta do dedo
+  no ponto (1, 1) da posição: o `translate` do keyframe é a posição do alvo menos
   1px. O clique é um `scale(0.85)` de 1% do ciclo. Meça os alvos no
   navegador (posição relativa à tela, sem a redução) antes de escrever os
   keyframes.
@@ -409,6 +513,7 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
 - [ ] Só tokens do DS (exceto anotação roxa e o que o Figma marca como não-token, com comentário).
 - [ ] `label` descreve a imagem completa.
 - [ ] Do e Don't mostram o mesmo cenário, mudando só a regra.
+- [ ] Componente em linha: `flex-nowrap` e `w-max`; no celular continua numa linha só, reduzido.
 - [ ] Um bloco raiz com largura fixa (320px por padrão), sem `max-w-full`; em 1024px e mobile aparece reduzido, sem rolar nem cortar.
 - [ ] Em 1440px o box não está reduzido (nada transborda do bloco raiz); medido depois de recarregar a página.
 - [ ] Componentes em linha não quebram linha sem querer; se quebram, encurte o texto.
@@ -417,4 +522,6 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
 - [ ] Animação com ponteiro: começa por um Trigger; cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
 - [ ] Mais de um cenário no box: título roxo em cada um (24px até o cenário, 40px entre cenários), sem "ou".
 - [ ] Slot só na Anatomia; nos outros exemplos, conteúdo genérico com componentes do DS, sem rolar.
+- [ ] Área de interação: medida com `TapAreas`, mão num canto vazio da área, nunca sobre o texto.
+- [ ] Variantes com a mesma estrutura: um box só, 40px entre os diagramas, componentes alinhados.
 - [ ] Comentário curto no topo do exemplo dizendo o que ele mostra e de onde veio (nó do Figma).
