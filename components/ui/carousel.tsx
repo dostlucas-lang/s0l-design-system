@@ -210,13 +210,19 @@ function Carousel({
 }
 
 // Figma Slot: the slides, 16px apart when more than one is in view.
+//
+// The viewport clips the slides out of view, but it reaches 8px past the
+// Slot on every side (-m-2 p-2, so the layout doesn't move) and doesn't cut
+// what sits there: shadows (Card), focus outlines. The 16px between slides
+// keeps the next one out of that 8px. Embla measures the container, not the
+// viewport, so the padding doesn't shift the snaps.
 function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   const { carouselRef } = useCarousel()
 
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      className="-m-2 overflow-hidden p-2"
       data-slot="carousel-content"
     >
       <div className={cn("-ml-4 flex", className)} {...props} />

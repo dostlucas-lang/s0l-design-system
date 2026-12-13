@@ -29,7 +29,12 @@ pequenas sem moldura de aparelho. A página do Card
 mesma estrutura num bloco só, áreas de interação medidas (`TapAreas`),
 tópico de modo de interação (clicável ou não), comparação com outros
 componentes do DS (List Item, Tile) e conteúdo comum da página num arquivo
-próprio (`card-content.tsx`).
+próprio (`card-content.tsx`). A página do Carousel
+(`docs/src/pages/carousel.tsx`) é a referência de animações controladas
+pela API do componente (Embla), com a mão parada sobre o alvo e o hover
+seguindo a ponta do dedo, de outro componente do DS como conteúdo (Cards
+de projetos como itens), de redução proporcional por cenário (`FitWidth`)
+e de board de outra marca adaptado ao componente real.
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -50,6 +55,7 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/layout/anatomy-pointer.tsx` | `AnatomyDiagram` com marcadores que medem as partes reais |
 | `docs/src/layout/anatomy-callouts.tsx` | `AnatomyCallouts`: marcadores com linhas variáveis, áreas e números alinhados |
 | `docs/src/layout/tap-areas.tsx` | `TapAreas`: áreas de interação em roxo medidas sobre as partes reais, com a mão do `Cursor` tocando cada uma |
+| `docs/src/layout/fit-width.tsx` | `FitWidth`: reduz na proporção só uma parte do box (cada Carousel da Responsividade), deixando títulos e anotações no tamanho real |
 | `docs/src/layout/fit.ts` | `screenScale`: desfaz a redução proporcional do `Example` em medidas da tela |
 | `docs/src/layout/forced-states.ts` | `useForcedStates` para mostrar Hover/Pressed fixos |
 | `docs/src/layout/accessibility.tsx` | `AccessibilityDoc`, `Code` e os tipos `Principle`/`Criterion` |
@@ -121,6 +127,12 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      - texto que é conteúdo do exemplo ("Copiar link") e valores de props
        (`variant="divider"`);
      - um link de um Breadcrumb, que é um item dele e não o Link do DS.
+   - **Nas listas de termos (`TermList`), o texto depois dos dois-pontos
+     sempre começa com maiúscula**: na Anatomia ("Item: Conteúdo
+     exibido", não "Item: conteúdo exibido") e nas propriedades
+     ("Accent: Cor padrão." nas Cores do Avatar), mesmo quando a fonte
+     escreve em minúscula (o board do Carousel). Corrija sem perguntar e
+     registre no comentário de diferenças da página.
    - **Erros de cópia nas fontes** (um Não fazer que repete o de outro
      tópico) não são copiados: proponha um texto e diga de onde veio o
      engano.
@@ -209,6 +221,17 @@ replicar no código e na documentação:
 6. Diga na resposta se outro componente tem o mesmo problema (o Card e a
    List Item têm o mesmo padrão de Pressed) e se o board da documentação
    também precisa ser atualizado.
+
+**Defeito visto ao documentar** (o Carousel cortava a sombra dos Cards):
+corrija no componente, não no exemplo, quando a pessoa pedir. Antes de
+mudar, leia como a biblioteca por trás mede o layout (o Embla mede a
+faixa dos itens, não o viewport, então um padding no viewport não mexe
+nas posições). Prefira soluções que não mudam o layout (`-m-2 p-2` no
+elemento que recorta dá 8px de folga para sombras e contornos de foco),
+explique a causa num comentário no componente e meça no site que o
+tamanho, o alinhamento depois de navegar e os outros exemplos da página
+ficaram iguais. Se rodar `npm run guidelines` e os arquivos mudarem só
+por quebra de linha (CRLF), descarte essas mudanças.
 
 ## Estrutura da página
 
@@ -366,6 +389,16 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   entre eles: 24px do título ao cenário (`gap-6`) e 40px de um cenário ao
   título do próximo (`gap-10`). Títulos curtos que dizem a diferença ("Com
   rodapé" / "Sem rodapé", "Ações com rodapé").
+  - **Os títulos não fixam valores que variam conforme a necessidade:**
+    "Tela grande", "Tela média", "Tela pequena, com swipe", não "Tela
+    grande: 3 itens por vez". O exemplo mostra a quantidade; o `label`
+    pode citá-la.
+  - **Um cenário só não leva título** (o Não fazer da Responsividade do
+    Carousel): o componente direto no box.
+  - **Cenários de larguras diferentes no mesmo box** (Tela grande / média
+    / pequena) são reduzidos um a um com `FitWidth`, e os títulos ficam no
+    tamanho real; o box inteiro não encolhe. Receita em "Redução
+    proporcional" de `references/examples.md`.
 - **Anotações em roxo `#9747FF`**, nunca em cores do DS.
 - **Variantes que pedem outro fundo vão em faixas de ponta a ponta**, como
   no `ButtonStyleExample`, nunca num fundo só em volta da linha: uma faixa
@@ -389,6 +422,26 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   Receitas em `references/examples.md`. Não anime por conta própria uma
   regra que é de medida: "redimensione o Máximo" quis dizer reduzir o
   componente na proporção, não animar a largura. Na dúvida, pergunte.
+  Um **fluxo desenhado** no board (clique → seta "Navega para o próximo
+  item" → resultado) vira uma animação quando a pessoa pedir, com o
+  componente real fazendo o que o fluxo descreve.
+- **A mão se move o mínimo:** aparece já sobre o primeiro alvo, fica
+  parada sobre ele entre um clique e outro e só se desloca para trocar de
+  alvo, em linha reta (na horizontal, quando os alvos estão na mesma
+  linha). Nada de subir para um "ponto de descanso" e descer de novo a
+  cada clique. Enquanto a ponta do dedo está sobre um Button, ele fica em
+  hover.
+- **Todo clique sobre um componente que tem estado Pressed mostra o
+  Pressed** durante o clique (enquanto a mão está encolhida), em qualquer
+  animação, com as cores do próprio componente: `data-force-active` (o
+  `:active`) com `useForcedStates` nas animações em JavaScript, ou a
+  camada `<nome>-pressed` nas de keyframes. Antes de animar, confira no
+  componente se ele tem Pressed (`active:` ou `data-pressed` no
+  `components/ui/<nome>.tsx`): o Button, os itens do Dropdown e o Card
+  clicável têm; o trigger do Accordion e os indicadores do Carousel não.
+- **Só tem hover o que é controle no componente.** Os indicadores do
+  Carousel não são clicáveis e não ganham hover, mesmo num Não fazer em
+  que a mão clica neles.
 - **O cursor é sempre a mão** (`Cursor` de `layout/cursor.tsx`), nunca
   a seta, em animações, áreas de interação e exemplos com ponteiro. Não
   use o `img` do asset direto: o `Cursor` já põe a ponta do dedo no
@@ -448,4 +501,11 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
      estimados.
    Ao mudar a largura da tela, recalcule as posições do ponteiro: alvos
    centralizados e à direita mudam de lugar, os alinhados à esquerda não.
+   Nas animações controladas por JavaScript (sem keyframes), amostre o
+   ciclo a cada quadro (`requestAnimationFrame`, ~10s): leia a posição da
+   mão na matriz do `transform` do `Cursor` e confira que o `y` não muda
+   quando os alvos estão na mesma linha, que cada clique (`scale` < 0,95)
+   cai no alvo certo e que o componente responde (o indicador destacado
+   muda), e conte os quadros em que o hover (`data-force-hover`) não bate
+   com a ponta do dedo: no máximo um quadro em cada entrada e saída.
 6. Confira o console sem erros e a aba Acessibilidade renderizando.

@@ -140,6 +140,33 @@ Para funcionar:
   caiba dentro dele (posições absolutas dentro de um `relative` com largura
   e altura fixas), em vez de deixar partes vazarem.
 
+**Redução por cenário (`FitWidth`, `layout/fit-width.tsx`).** Quando o box
+tem cenários de larguras diferentes com títulos (a Responsividade do
+Carousel: 600px, 440px e 320px), reduzir o box inteiro encolhe os títulos
+junto. Em vez disso, cada cenário encolhe sozinho até caber, e o resto fica
+no tamanho real:
+
+```tsx
+{/* w-full + max-w-max: centralizado quando cabe; quando não cabe, a
+    coluna fica na largura do box, e cada Carousel encolhe nela. */}
+<div className="flex w-full max-w-max flex-col gap-10">
+  <Scenario title="Tela grande">
+    <FitWidth>
+      <ProjectCarousel itemClassName="basis-1/3" className="w-150" />
+    </FitWidth>
+  </Scenario>
+  …
+</div>
+```
+
+- A coluna não tem `items-start`: os cenários precisam esticar até a
+  largura dela, senão o `FitWidth` (`w-full`) não tem largura para medir.
+- O `FitWidth` tem `overflow-hidden`, para a largura natural do filho não
+  entrar no `scrollWidth` do box (o `Example` reduziria tudo de novo).
+- Efeito colateral a avisar na resposta: cenários reduzidos para a mesma
+  largura perdem o tamanho relativo (a tela grande aparece menor que a
+  média).
+
 ## Componentes em linha (sem quebra)
 
 Componentes que são uma linha (Breadcrumb) não podem quebrar quando o box
@@ -256,7 +283,9 @@ Veja `DestructiveScenarios` e `FooterScenarios` no Button e
 Vale também para alternativas dentro de um mesmo Fazer ou Não fazer: cada
 uma com o seu título, **sem "ou"** entre elas. Os cenários do Fazer e do
 Não fazer do mesmo tópico têm a mesma largura. O `label` do exemplo cita os
-títulos.
+títulos. Os títulos dizem o caso, não valores que variam ("Tela grande",
+não "Tela grande: 3 itens por vez"), e um cenário sozinho no box não leva
+título.
 
 ## Anotações de layout
 
@@ -420,6 +449,30 @@ componente muda de tamanho, como o Accordion). Veja `AccordionDemo` em
   (`absolute`).
 - Com `prefers-reduced-motion`: o estado final parado, sem cursor.
 
+**Com o componente real, pela API dele** (Carousel; veja `NavigationDemo`
+em `carousel-guidelines.tsx`). Quando o componente expõe uma API (o
+`setApi` do Embla), o loop clica e chama a API (`scrollNext`,
+`scrollPrev`, `scrollTo(i)`; com `jump` = `true` para o salto sem
+deslizar de um Não fazer ou Cuidado):
+- A sequência de alvos é um array (`["next", "next", "previous",
+  "previous"]`, `[2, 4, 0]` para indicadores) que termina onde começou,
+  para o loop não ter salto.
+- A mão **aparece já sobre o primeiro alvo**, fica parada entre cliques
+  (~900ms) e só se move para trocar de alvo (transição de 500ms). O ponto
+  do clique é medido no alvo real (`measureTarget`, a 75% da largura e da
+  altura, para a mão não cobrir o ícone ou o ponto).
+- **O hover segue a ponta do dedo** durante o deslocamento: um
+  `requestAnimationFrame` lê a posição animada do `Cursor`
+  (`new DOMMatrix(getComputedStyle(cursor).transform)`) e liga o hover da
+  seta em que a ponta está (`followTip`); parado, o hover fica no alvo.
+  Pare esse acompanhamento também ao desmontar (no cleanup do efeito).
+- Clique: `scale(0.85)` por 150ms (transição de 100ms), com o Pressed
+  da seta (`data-force-active`, o `:active` do Button) durante o mesmo
+  tempo, depois a chamada da API.
+- Os itens têm a mesma altura (Cards com o mesmo conteúdo), então a altura
+  do box não muda.
+- Movimento reduzido: o componente parado, sem a mão.
+
 **Rolagem** (`useScrollLoop` e `ScrollBar` em `accordion-guidelines.tsx`):
 uma área de altura fixa (`overflow-hidden`) e o conteúdo movido com a Web
 Animations API. Ritmo de rolagem real: **um único impulso** que arranca
@@ -519,7 +572,10 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
 - [ ] Componentes em linha não quebram linha sem querer; se quebram, encurte o texto.
 - [ ] Espaços do padrão (40px) e estilos internos do componente intactos.
 - [ ] Animação: altura do box constante no ciclo e versão para movimento reduzido.
-- [ ] Animação com ponteiro: começa por um Trigger; cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
+- [ ] Animação com ponteiro: começa por um Trigger (overlays); cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
+- [ ] Clique sobre componente com Pressed: o Pressed aparece durante o clique, junto com a mão encolhida.
+- [ ] A mão se move o mínimo: parada sobre o alvo entre cliques, sem subir e descer a cada clique; hover só no que é controle.
+- [ ] Cenários de larguras diferentes: `FitWidth` em cada um, títulos no tamanho real; títulos sem valores que variam; cenário único sem título.
 - [ ] Mais de um cenário no box: título roxo em cada um (24px até o cenário, 40px entre cenários), sem "ou".
 - [ ] Slot só na Anatomia; nos outros exemplos, conteúdo genérico com componentes do DS, sem rolar.
 - [ ] Área de interação: medida com `TapAreas`, mão num canto vazio da área, nunca sobre o texto.
