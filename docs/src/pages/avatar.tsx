@@ -23,7 +23,8 @@ import {
 // - Tamanhos: a fonte lista XX-Large, que o componente não tem (vai até
 //   X-Large, prop `size` xs–xl). Ficam só os 5 (aprovado).
 // - Cores: não é tópico na fonte. Vem da prop `color`; texto escrito e
-//   aprovado.
+//   aprovado. "Accent: cor padrão." passou a "Cor padrão.", pela regra da
+//   skill de documentação (texto depois dos dois-pontos com maiúscula).
 
 export function AvatarPage() {
   return (
@@ -80,7 +81,7 @@ export function AvatarPage() {
           </p>
           <TermList
             items={[
-              { term: "Accent", description: "cor padrão." },
+              { term: "Accent", description: "Cor padrão." },
               { term: "Blue" },
               { term: "Green" },
               { term: "Yellow" },

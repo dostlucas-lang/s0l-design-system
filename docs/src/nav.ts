@@ -7,6 +7,7 @@ import { BadgePage } from "./pages/badge"
 import { BottomSheetPage } from "./pages/bottom-sheet"
 import { BreadcrumbPage } from "./pages/breadcrumb"
 import { CardPage } from "./pages/card"
+import { CarouselPage } from "./pages/carousel"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -50,7 +51,7 @@ export const nav: NavGroup[] = [
       { slug: "button", label: "Button", page: ButtonPage },
       { slug: "calendar", label: "Calendar" },
       { slug: "card", label: "Card", page: CardPage },
-      { slug: "carousel", label: "Carousel" },
+      { slug: "carousel", label: "Carousel", page: CarouselPage },
       { slug: "chart-bar", label: "Chart Bar" },
       { slug: "chart-donut", label: "Chart Donut" },
       { slug: "chart-line", label: "Chart Line" },
