@@ -57,6 +57,33 @@ código de lá antes de repetir o padrão.
   `[&>[data-slot=card-body]]:flex-1` no Card, para o Footer ficar no pé.
   É uma regra que o componente não aplica: comente e diga na resposta.
 
+## Não fazer que o componente impede
+
+Quando o componente não deixa errar (a ordem das barras segue os valores,
+a Legend sempre acompanha as linhas, o Tooltip segue a ordem das séries),
+o Não fazer é montado com as **peças reais**, nunca com formas desenhadas:
+
+- **Esconda a parte certa e ponha outra ao lado.** A Legend interna sai
+  por classe (`[&_[data-slot=chart-legend]]:hidden`) e uma `ChartLegend`
+  real entra à parte, com o mesmo espaço do componente (16px no Chart
+  Line). Veja `DonutByHand` em `chart-donut-guidelines.tsx` e
+  `LineWithLegend` em `chart-line-content.tsx`.
+- **Use as props do componente para o erro.** Uma linha com várias cores
+  são trechos de uma linha só, cada um uma série com `null` fora do
+  trecho; o Tooltip fora de ordem são as séries passadas ao contrário,
+  com as cores fixas (`color`); um segmento com a cor errada é o `color`
+  do item.
+- **O que nem as props fazem** (vários Nodes destacados ao mesmo tempo)
+  é desenhado por cima, nas posições **medidas no próprio componente**
+  (`measureNodes` liga cada Node e lê o indicador), com as mesmas classes
+  da peça real (`size-4 border-2 border-border-inverse-strong`).
+- Uma prop que colide com o nome que você quer (`legend` do Chart Donut
+  é a posição) pede outro nome no helper (`legendItems`) e `Omit` da
+  prop original no tipo.
+- **Valores em reais não quebram linha**: `Intl` põe um espaço sem
+  quebra depois de "R$". Para um Não fazer que mostra a quebra, troque
+  por um espaço comum (`breakable` em `chart-bar-content.tsx`).
+
 ## Propriedades numeradas (Estados, Tamanhos, Estilo, Nível)
 
 Estados que andam juntos ficam **agrupados sob o mesmo número**: no
@@ -270,6 +297,17 @@ que meça com `getBoundingClientRect` precisa dividir por
 - Duas partes na mesma altura (o ícone de tendência e o Details do Card):
   uma aponta pela esquerda ("start") e a outra pela direita ("end", com
   `byText` no texto, para a linha começar onde o texto acaba).
+- **Parte que aparece depois de montar** (o Node e o Tooltip do Chart
+  Line, ligados por um evento de ponteiro): o `AnatomyCallouts` mede de
+  novo quando um elemento entra (`MutationObserver`); basta ligar o
+  estado num `useEffect`.
+- **Ponto que não é um elemento** (o fim de uma linha num SVG): leia a
+  posição no próprio desenho (`path.getPointAtLength(path.getTotalLength())`)
+  e ponha ali um `span` sem tamanho com `data-anatomy`, renderizado só
+  depois de medido, para o marcador apontar. Veja `chart-line-anatomy.tsx`.
+- Num gráfico, o primeiro item costuma ser desenhado **por último** (fica
+  por cima): confira a ordem no DOM antes de escolher o seletor
+  (`[...querySelectorAll()].at(-1)`).
 
 ## Cenários com título
 
@@ -559,6 +597,19 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
   confira o hover de novo: alvos centralizados (Trigger, ponto de
   descanso) e à direita (Close, Aplicar) mudam; os itens alinhados à
   esquerda não.
+
+**Com o componente real, por eventos de ponteiro** (o Tooltip do Chart
+Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
+`chart-line-guidelines.tsx`:
+- As posições dos alvos são medidas uma vez, ligando cada Node
+  (`measureNodes`), antes de a mão aparecer.
+- A ponta do dedo fica **sobre o ponto** tocado; a mão encolhe (clique) e
+  só então um `pointerdown` na coluna do Node liga o estado (`pointAt`).
+- A sequência volta ao início sem saltos (`[1, 3, 5, 3]`), como no
+  Carousel.
+- Com movimento reduzido, a versão parada com o estado ligado.
+- Na verificação, amostre a cada quadro o rótulo ativo do componente e a
+  escala do `Cursor`: o rótulo muda logo depois de cada clique.
 
 ## Checklist de um exemplo
 

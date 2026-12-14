@@ -100,11 +100,16 @@ export function AnatomyCallouts({
     const observer = new ResizeObserver(measure)
     observer.observe(root)
     root.querySelectorAll("*").forEach((el) => observer.observe(el))
+    // Partes que aparecem depois (o Node e o Tooltip do Chart Line, ligados
+    // após a montagem) também são medidas.
+    const mutations = new MutationObserver(measure)
+    mutations.observe(root, { childList: true, subtree: true })
     let active = true
     document.fonts?.ready.then(() => active && measure())
     return () => {
       active = false
       observer.disconnect()
+      mutations.disconnect()
     }
   }, [callouts])
 

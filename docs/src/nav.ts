@@ -8,6 +8,9 @@ import { BottomSheetPage } from "./pages/bottom-sheet"
 import { BreadcrumbPage } from "./pages/breadcrumb"
 import { CardPage } from "./pages/card"
 import { CarouselPage } from "./pages/carousel"
+import { ChartBarPage } from "./pages/chart-bar"
+import { ChartDonutPage } from "./pages/chart-donut"
+import { ChartLinePage } from "./pages/chart-line"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -52,9 +55,9 @@ export const nav: NavGroup[] = [
       { slug: "calendar", label: "Calendar" },
       { slug: "card", label: "Card", page: CardPage },
       { slug: "carousel", label: "Carousel", page: CarouselPage },
-      { slug: "chart-bar", label: "Chart Bar" },
-      { slug: "chart-donut", label: "Chart Donut" },
-      { slug: "chart-line", label: "Chart Line" },
+      { slug: "chart-bar", label: "Chart Bar", page: ChartBarPage },
+      { slug: "chart-donut", label: "Chart Donut", page: ChartDonutPage },
+      { slug: "chart-line", label: "Chart Line", page: ChartLinePage },
       { slug: "checkbox", label: "Checkbox" },
       { slug: "chip", label: "Chip" },
       { slug: "data-item", label: "Data Item" },
