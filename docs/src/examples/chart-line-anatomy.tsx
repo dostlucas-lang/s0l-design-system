@@ -7,7 +7,7 @@ import { cashFlow, Line, pointAt, semester } from "./chart-line-content"
 
 // Figma: Documentações DS APP (Rascunho), Anatomia do Chart Line (node
 // 2480:15517). Como no board: o 1 e o 2 contornam o X Axis e o Y Axis, o 3
-// aponta o fim da linha de Saídas, o 4 o Node de Entradas em fevereiro, o 5
+// aponta o fim da linha de Saídas, o 4 a linha do Node de fevereiro, o 5
 // o Tooltip e o 6 contorna a Legend. O board escreve "Axis X" e "Axis Y";
 // aqui são X Axis e Y Axis, os nomes do componente.
 //
@@ -39,12 +39,8 @@ const callouts: Callout[] = [
   {
     number: 4,
     kind: "top",
-    above: by("[data-slot=chart-line]"),
-    // A primeira linha é desenhada por último: o último indicador é o de
-    // Entradas.
-    target: (root) =>
-      [...root.querySelectorAll("[data-slot=chart-line-indicator]")].at(-1) ??
-      null,
+    // A linha tracejada do Node ativo, não o ponto (pedido da pessoa).
+    target: by("[data-slot=chart-line-divider].stroke-border-strong"),
   },
   {
     number: 5,
@@ -119,7 +115,7 @@ function AnatomyLine() {
 
 export function ChartLineAnatomyExample() {
   return (
-    <Example label="Anatomia do Chart Line, com as linhas de Entradas e Saídas de janeiro a junho e fevereiro selecionado: 1. X Axis, os meses abaixo do gráfico; 2. Y Axis, a escala de valores à esquerda; 3. Lines, as linhas de cada série; 4. Node, o ponto destacado de Entradas em fevereiro; 5. Tooltip, o quadro com os valores de fevereiro, R$ 30.000,00 e R$ 25.000,00; 6. Legend, as séries com cor e total, abaixo do gráfico">
+    <Example label="Anatomia do Chart Line, com as linhas de Entradas e Saídas de janeiro a junho e fevereiro selecionado: 1. X Axis, os meses abaixo do gráfico; 2. Y Axis, a escala de valores à esquerda; 3. Lines, as linhas de cada série; 4. Node, a linha tracejada de fevereiro, com os pontos destacados das duas séries; 5. Tooltip, o quadro com os valores de fevereiro, R$ 30.000,00 e R$ 25.000,00; 6. Legend, as séries com cor e total, abaixo do gráfico">
       <AnatomyCallouts callouts={callouts} className="w-max pt-14 pr-10 pl-12">
         <AnatomyLine />
       </AnatomyCallouts>
