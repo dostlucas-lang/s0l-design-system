@@ -11,6 +11,7 @@ import { CarouselPage } from "./pages/carousel"
 import { ChartBarPage } from "./pages/chart-bar"
 import { ChartDonutPage } from "./pages/chart-donut"
 import { ChartLinePage } from "./pages/chart-line"
+import { CheckboxPage } from "./pages/checkbox"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -58,7 +59,7 @@ export const nav: NavGroup[] = [
       { slug: "chart-bar", label: "Chart Bar", page: ChartBarPage },
       { slug: "chart-donut", label: "Chart Donut", page: ChartDonutPage },
       { slug: "chart-line", label: "Chart Line", page: ChartLinePage },
-      { slug: "checkbox", label: "Checkbox" },
+      { slug: "checkbox", label: "Checkbox", page: CheckboxPage },
       { slug: "chip", label: "Chip" },
       { slug: "data-item", label: "Data Item" },
       { slug: "data-table", label: "Data Table" },

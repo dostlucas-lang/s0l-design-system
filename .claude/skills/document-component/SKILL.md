@@ -42,6 +42,11 @@ montados à mão com as peças reais quando o componente impede o erro, de
 estado interativo ligado pelo próprio componente nos exemplos parados (o
 Node e o Tooltip do Chart Line) e de conteúdo comum compartilhado entre
 páginas (`chart-bar-content.tsx`).
+A página do Checkbox (`docs/src/pages/checkbox.tsx`) é a referência de
+estados em grade (colunas de valor × linhas de estado), de controles de
+formulário comparados (Radio Button, Toggle Switch, Dropdown), de Não
+fazer que o grupo do componente impede montados fora do grupo, de cópia
+estática do Dropdown e de área de seleção com cotas de largura e altura.
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -177,6 +182,22 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      diga na resposta.
    - **O rótulo e o box divergem** (um bloco chamado "Não fazer" num box
      de Cuidado): siga o tipo do box e diga na resposta.
+   - **Texto de estado que contradiz o exemplo** (o board do Checkbox
+     dizia "Default: item não selecionado", mas o Default aparece também
+     marcado): proponha um texto que valha para todas as colunas ("Item
+     disponível para interação.").
+   - **Um valor que o componente tem e o board não mostra** (o
+     Indeterminate do Checkbox, com o Inactive e o Active do board) entra
+     como **coluna** da grade de Estados, e um estado novo (Error) entra
+     como **linha**, com o texto proposto.
+   - **Medida do board que o componente não tem** (os 40px da área de
+     seleção do Checkbox, que no componente tem 24px): pergunte na síntese
+     se o exemplo mostra a medida real ou aplica a do board por classe.
+     No Checkbox, a pessoa escolheu aplicar por classe (`py-2`), com as
+     cotas do board; diga na resposta como algo a revisar no componente.
+   - **Nome do board que é outro componente do DS** ("Menu" no board é o
+     Dropdown do DS; "Radio" é o Radio Button): use o nome do componente
+     no título e no texto, sem perguntar, e diga na resposta.
    - **Variante dos exemplos pedida pela pessoa** ("use o Medium em vez do
      Large"): vale para todos os exemplos da página, inclusive os que
      vêm de outra página; o exemplo compartilhado ganha uma prop
@@ -397,6 +418,14 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   componente**, com um evento de ponteiro no conteúdo `inert`
   (`pointAt` em `chart-line-content.tsx`), e repita ao mudar de tamanho.
   Não redesenhe o overlay à mão.
+- **Cópias de overlay sem divisões inventadas:** uma lista de opções numa
+  cópia do Dropdown fica **numa seção só**, salvo quando o board ou a
+  regra pedem seções. A largura da cópia é a que cabe o conteúdo e o
+  rodapé sem apertar: no Checkbox, 320px (`w-80`), não o mínimo de 268px
+  do componente, para Limpar, Voltar e Aplicar caberem inteiros.
+- **Controles sem grupo no DS** (o Toggle Switch): a label do conjunto
+  usa o estilo e o espaço da label do grupo de um componente irmão
+  (`GroupByHand` em `checkbox-content.tsx`), e isso fica comentado.
 - **Defeito do componente visto ao montar** (o X-Small do Chart Donut
   mostra 100% sem `total`): contorne no exemplo com as props que o
   componente já tem (`total`), não mude o componente sem pedido, e diga na
