@@ -80,6 +80,15 @@ o Não fazer é montado com as **peças reais**, nunca com formas desenhadas:
 - Uma prop que colide com o nome que você quer (`legend` do Chart Donut
   é a posição) pede outro nome no helper (`legendItems`) e `Omit` da
   prop original no tipo.
+- **O grupo do componente não deixa errar** (o RadioGroup marca um só; o
+  CheckboxGroup atualiza o pai): monte o grupo à mão, com a label no
+  estilo da label do grupo (`GroupByHand` em `checkbox-content.tsx`), e
+  ponha cada peça no seu próprio grupo (um RadioGroup por Radio Button
+  marcado) ou fora dele (o "Todos" indeterminado com tudo desmarcado).
+- **Erro de layout forçado por classes** no componente real: a label
+  truncada (`[&_[data-slot=checkbox-label]]:truncate` com `min-w-0`), a
+  caixa centralizada (`items-center` no campo), a linha horizontal que
+  não quebra (`[&>div]:flex-nowrap` no grupo).
 - **Valores em reais não quebram linha**: `Intl` põe um espaço sem
   quebra depois de "R$". Para um Não fazer que mostra a quebra, troque
   por um espaço comum (`breakable` em `chart-bar-content.tsx`).
@@ -194,6 +203,18 @@ no tamanho real:
   largura perdem o tamanho relativo (a tela grande aparece menor que a
   média).
 
+## Estados em grade
+
+Quando o estado combina com outro valor (Inactive / Active / Indeterminate
+do Checkbox), use uma grade com os valores nas colunas, com títulos roxos
+(`AnnotationLabel`), e os estados nas linhas, numeradas
+(`AnnotationNumber`): `inline-grid grid-cols-[14px_repeat(3,auto)]` com
+`items-start` (a mensagem de erro deixa a linha mais alta). O Focus é o do
+componente, com `data-force-focus` e `useForcedStates`. Se a grade não
+couber sem redução, encurte o conteúdo (a mensagem de erro virou
+"Obrigatório.") e o espaço entre colunas (`gap-x-5`) antes de aceitar a
+redução. Veja `checkbox-variants.tsx`.
+
 ## Componentes em linha (sem quebra)
 
 Componentes que são uma linha (Breadcrumb) não podem quebrar quando o box
@@ -305,6 +326,17 @@ que meça com `getBoundingClientRect` precisa dividir por
   posição no próprio desenho (`path.getPointAtLength(path.getTotalLength())`)
   e ponha ali um `span` sem tamanho com `data-anatomy`, renderizado só
   depois de medido, para o marcador apontar. Veja `chart-line-anatomy.tsx`.
+- **Os números não ficam sobre o componente.** Quando a parte apontada por
+  um "top" está no meio dele (o Node e o Tooltip do Chart Line), passe
+  `above` com o componente inteiro (`by("[data-slot=chart-line]")`): a
+  linha dos números sobe para cima dele e a linha desce até a parte.
+- **Aponte a parte que se lê melhor.** O Node do Chart Line é apontado
+  pela linha tracejada da coluna ativa (o topo dela), não pelo ponto no
+  meio das linhas (pedido da pessoa).
+- **Área de uma faixa inteira** (o X Axis do Chart Line de ponta a ponta
+  do componente): um `span` invisível com a largura do componente
+  (`absolute inset-x-0`) e a altura e a posição da parte, medidas nela, e
+  o marcador "area-start" apontando para ele.
 - Num gráfico, o primeiro item costuma ser desenhado **por último** (fica
   por cima): confira a ordem no DOM antes de escolher o seletor
   (`[...querySelectorAll()].at(-1)`).
@@ -394,6 +426,13 @@ do arquivo de documentação).
   componente. Confira nos dados do nó a cada vez.
 - Os blocos ficam numa coluna centralizada de 320px, com 40px entre eles.
 
+**Cotas de largura e altura juntas** (a área de seleção do Checkbox): uma
+grade de duas colunas, `inline-grid grid-cols-[auto_auto] gap-2`, com a
+`WidthMeasurement` em cima do componente e a `HeightMeasurement`
+(`schematic.tsx`) à esquerda; as duas pegam o tamanho da célula. A área
+em roxo e a mão vêm do `TapAreas`. Veja `AreaDoExample` em
+`checkbox-guidelines.tsx`.
+
 ## Esqueletos (página e modal em miniatura)
 
 Para regras de layout em que o conteúdo distrai. Só formas, tokens primitivos
@@ -442,6 +481,10 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
 - `StaticModal` (`button-guidelines.tsx`): título, X, texto e ações; `stacked`
   empilha as ações em largura total.
 - `DemoMenu` (`button-guidelines.tsx`): a lista do Dropdown, a 12px do botão.
+- `StaticDropdown` (`checkbox-guidelines.tsx`): o Dropdown de seleção
+  múltipla aberto, com o Checkbox real em cada item, numa seção só, e o
+  rodapé Limpar (Ghost, à esquerda) / Voltar / Aplicar. 320px de largura,
+  para o rodapé caber inteiro.
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
 

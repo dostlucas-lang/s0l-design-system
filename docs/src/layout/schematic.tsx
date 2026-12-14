@@ -82,6 +82,32 @@ export function WidthMeasurement({
 }
 
 /**
+ * A cota vertical, o espelho de `WidthMeasurement`: a medida à esquerda e a
+ * linha com as pontas, da altura do elemento ao lado (a área de seleção do
+ * Checkbox).
+ */
+export function HeightMeasurement({
+  label,
+  className,
+}: {
+  label: string
+  className?: string
+}) {
+  return (
+    <div className={cn("flex items-center gap-2", className)}>
+      <p className="text-body-medium leading-[1.5] whitespace-nowrap text-[#9747ff]">
+        {label}
+      </p>
+      <span className="relative block h-full w-2 self-stretch">
+        <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#9747ff]" />
+        <span className="absolute inset-x-0 top-0 h-px bg-[#9747ff]" />
+        <span className="absolute inset-x-0 bottom-0 h-px bg-[#9747ff]" />
+      </span>
+    </div>
+  )
+}
+
+/**
  * A largura de um container com as margens laterais de 24px marcadas: faixas
  * roxas claras com uma linha tracejada na borda de fora. O conteúdo fica
  * centralizado na vertical, entre as margens.
