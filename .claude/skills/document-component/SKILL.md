@@ -35,6 +35,13 @@ pela API do componente (Embla), com a mão parada sobre o alvo e o hover
 seguindo a ponta do dedo, de outro componente do DS como conteúdo (Cards
 de projetos como itens), de redução proporcional por cenário (`FitWidth`)
 e de board de outra marca adaptado ao componente real.
+As páginas dos gráficos (`chart-bar.tsx`, `chart-donut.tsx`,
+`chart-line.tsx`) são a referência de família de componentes (o mesmo
+conteúdo, os mesmos títulos e a comparação entre eles), de Não fazer
+montados à mão com as peças reais quando o componente impede o erro, de
+estado interativo ligado pelo próprio componente nos exemplos parados (o
+Node e o Tooltip do Chart Line) e de conteúdo comum compartilhado entre
+páginas (`chart-bar-content.tsx`).
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -146,6 +153,35 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      aceitá-los) é decisão da pessoa: mostre o conflito na síntese, com as
      saídas possíveis. No Card, a proibição virou um Cuidado e a diferença
      entre os modos ganhou um tópico próprio ("Modo de interação").
+   - **Regra que o componente já garante** (a ordem e as cores do Chart
+     Bar, uma cor por linha e um Node ativo por vez no Chart Line): o
+     texto da regra fica, e o Não fazer é montado à mão com as peças reais
+     (veja "Não fazer que o componente impede" em
+     `references/examples.md`). Se não há como montar (o Chart Line tem
+     um eixo Y só, então "escalas diferentes" não tem exemplo), a regra
+     fica só no texto; diga isso na síntese. Pergunte na síntese se a
+     pessoa prefere tirar a regra: nos gráficos, ela escolheu manter.
+   - **Regra que o componente contradiz no detalhe** (o centro do Chart
+     Donut nunca quebra linha, corta; o total central é abreviado): proponha
+     o texto reescrito pelo componente na síntese, com a recomendação, e as
+     saídas possíveis quando houver mais de uma (aceitar a abreviação ou
+     pedir o valor completo).
+   - **Nome de parte que é outro componente do DS** (o "Tooltip" do Chart
+     Line é o overlay do componente, não o Tooltip do DS): decisão da
+     pessoa. Nos gráficos, ficou o nome do board, como parte do
+     componente, com um comentário no código dizendo que não é o
+     componente do DS.
+   - **O título de um cenário e o nome da camada divergem** no board
+     (o texto "Linha com múltiplas cores" numa camada "Mais de 4 linhas",
+     num exemplo de seis linhas): siga o que o exemplo mostra, comente e
+     diga na resposta.
+   - **O rótulo e o box divergem** (um bloco chamado "Não fazer" num box
+     de Cuidado): siga o tipo do box e diga na resposta.
+   - **Variante dos exemplos pedida pela pessoa** ("use o Medium em vez do
+     Large"): vale para todos os exemplos da página, inclusive os que
+     vêm de outra página; o exemplo compartilhado ganha uma prop
+     (`donutSize` em `BarOrDonutDoExample`), e a página de origem continua
+     como estava.
    - **Prop que muda o comportamento** (o `clickable` do Card, da List
      Item) merece um tópico próprio que explique os modos, antes dos
      Estados, quando os estados dependem dele ("Hover, Pressed e Focus só
@@ -299,6 +335,10 @@ export function XPage() {
   direção Stacked) e "Uso de ação" virou "Ação". No Bottom Sheet,
   "Comportamento" virou "Animação" (o movimento de abrir e fechar), e a
   regra de não empilhar foi para um tópico próprio, "Sobreposição".
+  Nos gráficos, "Comportamento" virou "Ordem, proporção e cor" (Chart Bar e
+  Donut) e "Cor e destaque" (Chart Line), e "Valores" virou "Unidade dos
+  valores". **Componentes da mesma família usam os mesmos títulos** para as
+  mesmas regras: confira a página irmã antes de propor.
 - **Um bloco por exemplo, título à esquerda.** Quando um tópico tem mais de um
   diagrama ou cenário com regra própria (ex.: Anatomia do Accordion e do
   Content Left), use uma `DocRow` para cada um, com o título em `RowLabel`
@@ -343,6 +383,24 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   de conteúdo, na largura do board (360px no Card). As medidas do outro
   componente valem como estão (o Tile Large tem no máximo 144px, não os
   168px do board); diga na resposta o que ficou diferente.
+- **Família de componentes** (Chart Bar, Chart Donut, Chart Line): os
+  mesmos dados em todas as páginas, num `<slug>-content.tsx` importado
+  pelas outras (`expenses`, `budget`, `channels` e `money` de
+  `chart-bar-content.tsx`), os mesmos títulos de tópico e o tópico de
+  comparação ("Chart Line ou Chart Bar?") com os dois componentes reais.
+  Um exemplo de comparação que já existe na página irmã é reaproveitado,
+  não copiado. Nos gráficos, os meios de pagamento do board viraram
+  canais de venda (Loja física, Site, Aplicativo…), "Conta Corrente"
+  virou "Vendas", e os valores são em reais com centavos.
+- **Estado que só aparece com o ponteiro** (o Node ativo e o Tooltip do
+  Chart Line): nos exemplos parados, ligue o estado **pelo próprio
+  componente**, com um evento de ponteiro no conteúdo `inert`
+  (`pointAt` em `chart-line-content.tsx`), e repita ao mudar de tamanho.
+  Não redesenhe o overlay à mão.
+- **Defeito do componente visto ao montar** (o X-Small do Chart Donut
+  mostra 100% sem `total`): contorne no exemplo com as props que o
+  componente já tem (`total`), não mude o componente sem pedido, e diga na
+  resposta como algo a revisar.
 - **Componente dentro de outros:** quando a regra é sobre onde o componente
   fica (Badge no Avatar, no Button, nas Tabs), use os componentes reais e
   as peças que eles já têm para isso (`BadgeObject`, a prop `badge` da
