@@ -12,9 +12,12 @@ import { cashFlow, Line, pointAt, semester } from "./chart-line-content"
 // aqui são X Axis e Y Axis, os nomes do componente.
 //
 // O Node e o Tooltip só aparecem com o ponteiro: o Node de fevereiro é ligado
-// por um evento de ponteiro no próprio gráfico (`pointAt`). O fim da linha
-// não é um elemento: um marcador sem tamanho é posto no último ponto do
-// traço de Saídas, lido no próprio SVG.
+// por um evento de ponteiro no próprio gráfico (`pointAt`). Os números 4 e 5
+// ficam acima do gráfico (`above`), para não cobrir as linhas (pedido da
+// pessoa). O fim da linha não é um elemento: um marcador sem tamanho é posto
+// no último ponto do traço de Saídas, lido no próprio SVG. A área do 1 vai
+// de ponta a ponta do componente (pedido da pessoa), na altura dos meses:
+// outro marcador, com a largura do gráfico e a altura dos rótulos.
 
 const by =
   (selector: string): AnatomyTarget =>
@@ -25,7 +28,7 @@ const callouts: Callout[] = [
   {
     number: 1,
     kind: "area-start",
-    target: by("[data-slot=chart-line-x-axis]"),
+    target: by("[data-anatomy=x-axis]"),
   },
   {
     number: 2,
@@ -36,13 +39,19 @@ const callouts: Callout[] = [
   {
     number: 4,
     kind: "top",
+    above: by("[data-slot=chart-line]"),
     // A primeira linha é desenhada por último: o último indicador é o de
     // Entradas.
     target: (root) =>
       [...root.querySelectorAll("[data-slot=chart-line-indicator]")].at(-1) ??
       null,
   },
-  { number: 5, kind: "top", target: by("[data-slot=chart-line-overlay]") },
+  {
+    number: 5,
+    kind: "top",
+    above: by("[data-slot=chart-line]"),
+    target: by("[data-slot=chart-line-overlay]"),
+  },
   { number: 6, kind: "area-start", target: by("[data-slot=chart-legend]") },
 ]
 
@@ -52,6 +61,7 @@ const NODE = 1
 function AnatomyLine() {
   const ref = useRef<HTMLDivElement>(null)
   const [end, setEnd] = useState<{ left: number; top: number } | null>(null)
+  const [axis, setAxis] = useState<{ top: number; height: number } | null>(null)
 
   useEffect(() => {
     const root = ref.current
@@ -63,6 +73,16 @@ function AnatomyLine() {
     )
     if (!plot || !path) return
     const { y } = path.getPointAtLength(path.getTotalLength())
+    // Os rótulos dos meses: a mesma altura e posição em todos.
+    const label = root.querySelector<HTMLElement>(
+      "[data-slot=chart-line-x-axis] p"
+    )
+    if (label) {
+      setAxis({
+        top: plot.offsetTop + label.parentElement!.offsetTop + label.offsetTop,
+        height: label.offsetHeight,
+      })
+    }
     setEnd({
       left: plot.offsetLeft + plot.offsetWidth,
       top: plot.offsetTop + y,
@@ -77,6 +97,14 @@ function AnatomyLine() {
   return (
     <div ref={ref} className="relative">
       <Line lines={cashFlow} xLabels={semester} />
+      {axis && (
+        <span
+          data-anatomy="x-axis"
+          aria-hidden="true"
+          className="absolute inset-x-0"
+          style={axis}
+        />
+      )}
       {end && (
         <span
           data-anatomy="line-end"

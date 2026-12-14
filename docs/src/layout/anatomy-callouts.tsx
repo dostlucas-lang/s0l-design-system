@@ -36,6 +36,12 @@ export type Callout = {
    * Padrão: 24px (36px em "area-top").
    */
   length?: number
+  /**
+   * Em "top": a linha de números fica acima desta parte (o componente
+   * inteiro), a `length` dela, para o número não cair sobre o componente
+   * quando a parte apontada está no meio dele (o Node do Chart Line).
+   */
+  above?: AnatomyTarget
 }
 
 const COLOR = "#9747ff"
@@ -81,6 +87,7 @@ export function AnatomyCallouts({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [rects, setRects] = useState<(Rect | null)[]>([])
+  const [aboves, setAboves] = useState<(Rect | null)[]>([])
 
   useLayoutEffect(() => {
     const root = ref.current
@@ -92,6 +99,12 @@ export function AnatomyCallouts({
       setRects(
         callouts.map(({ target }) => {
           const part = target(root)
+          return part ? rectOf(part, origin, k) : null
+        })
+      )
+      setAboves(
+        callouts.map(({ above }) => {
+          const part = above?.(root)
           return part ? rectOf(part, origin, k) : null
         })
       )
@@ -122,6 +135,11 @@ export function AnatomyCallouts({
     ...tops.map((c) =>
       c.rect
         ? c.rect.top - (c.length ?? defaultLength(c.kind))
+        : Number.POSITIVE_INFINITY
+    ),
+    ...measured.map((c, i) =>
+      (c.kind === "top" || c.kind === "area-top") && aboves[i]
+        ? aboves[i].top - (c.length ?? defaultLength(c.kind))
         : Number.POSITIVE_INFINITY
     )
   )
