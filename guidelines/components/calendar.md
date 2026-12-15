@@ -18,7 +18,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year / Range. Day is the DayPicker grid; its caption button opens Month, whose caption opens Year. Range (mode="range", two months) has a plain caption and its own arrows on each month, as in Figma. The panel surface (border, radius, shadow) comes from the Popover, so the Calendar stays flat.
+Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year / Range. Day is the DayPicker grid; its caption button opens Month, whose caption opens Year. Range (mode="range", two months) has a plain caption and its own arrows on each month, as in Figma. The two months stay side by side, never stacked: when the screen is too narrow for both (under 640px), Range shows one month instead (`fitScreen`). The panel surface (border, radius, shadow) comes from the Popover, so the Calendar stays flat.
 
 ## Props
 
@@ -48,6 +48,7 @@ Documented props only; every component also accepts the props of the element or 
 | `onPeriodSelect?` | `(date: Date) => void` | The month or year picked when `type` is "month" or "year". |
 | `disabledDays?` | `Matcher \| Matcher[]` | Days whose Calendar Button is disabled, like past dates or weekends. |
 | `mobile?` | `boolean` | Layout for the Bottom Sheet: fills its container with no padding of its own, and Range shows one month with the Month / Year caption. |
+| `fitScreen?` | `boolean` | Range: the two months are always side by side. When the screen is narrower than 640px, where they don't fit, only one month is shown (with the Month / Year caption, like `mobile`). Set false to always show the two months, like a documentation example that scales the whole panel down. |
 
 ## Types
 

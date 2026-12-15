@@ -8,9 +8,30 @@ import { DatePicker } from "@lucasdost/design-system"
 
 Serve para selecionar uma data ou intervalo de datas.
 
+## Example
+
+From the Storybook story; names like `args` or `label` are the story controls.
+
+```tsx
+<DatePicker
+  mobile={args.mobile}
+  value={date}
+  onValueChange={setDate}
+  trigger={
+    <Chip
+      menu
+      icon={<HugeiconsIcon icon={Calendar04Icon} />}
+      values={date ? [format(date, "dd/MM/yyyy")] : undefined}
+    >
+      Data
+    </Chip>
+  }
+/>
+```
+
 ## Figma notes
 
-Mirrors the Figma Input Date and Input Date Range components: an Input Text typed as DD/MM/AAAA, with Button Clear and an Action Inset (Calendar icon) that opens the Date Picker panel (Calendar in a Popover) below the field. Type picks a Day, Month or Year (the panel opens on that grid); Range=True is the Input Date Range, two fields sharing the two-month panel. Show Footer adds Cancelar / Aplicar: the panel then keeps a draft that only Aplicar commits. Without it, picking a date commits and closes.
+Mirrors the Figma Input Date and Input Date Range components: an Input Text typed as DD/MM/AAAA, with Button Clear and an Action Inset (Calendar icon) that opens the Date Picker panel (Calendar in a Popover) below the field. Type picks a Day, Month or Year (the panel opens on that grid); Range=True is the Input Date Range, two fields sharing the two-month panel (one month when the screen is under 640px: the Calendar `fitScreen`). `singleField` puts the range in one field, Período, when two don't fit. `trigger` swaps the field for another element (a Chip, a Button) that opens the same panel. Show Footer adds Cancelar / Aplicar: the panel then keeps a draft that only Aplicar commits. Without it, picking a date commits and closes.
 
 ## Props
 
@@ -37,6 +58,7 @@ Documented props only; every component also accepts the props of the element or 
 | `resetLabel?` | `React.ReactNode` | Mobile only: the ghost action that clears the picked date. |
 | `cancelLabel?` | `React.ReactNode` | "Cancelar" by default, "Voltar" on mobile. |
 | `calendarLabel?` | `string` | Accessible name of the calendar button. |
+| `trigger?` | `React.ReactElement` | Replaces the field with this element (a Chip, a Button), which opens the panel. Show the picked date on it yourself (a Chip's `values`) and give it an accessible name: the field props (`label`, `error`…) go unused. |
 | `calendarProps?` | `Omit< CalendarProps, "range" \| "selected" \| "onSelect" \| "type" \| "onPeriodSelect" \| "mobile" >` | Extra Calendar props: `disabledDays`, `startMonth`, `endMonth`… |
 
 `DatePickerSingleProps`:
@@ -50,8 +72,9 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `range` | `true` | Figma Range=True: Data inicial and Data final with a two-month panel. |
+| `range` | `true` | Figma Range=True: Data inicial and Data final with a two-month panel, one month when the screen is under 640px (`calendarProps.fitScreen`). |
 | `type?` | `"day"` | Range picks days only. |
+| `singleField?` | `boolean` | One field for both dates ("DD/MM/AAAA – DD/MM/AAAA", label Período), when two fields don't fit. `label`, `error`, `helpText` and `name` go to it, and the `end…` props go unused. |
 | `endLabel?` | `React.ReactNode` | `label`, `error`, `helpText` and `name` go to Data inicial; these to Data final. |
 
 ## Types

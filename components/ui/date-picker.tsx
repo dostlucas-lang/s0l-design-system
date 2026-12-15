@@ -402,7 +402,7 @@ function DatePickerPanel({
   label,
 }: {
   mobile: boolean
-  /** The field; undefined anchors to the trigger. */
+  // The field; undefined anchors to the trigger.
   anchor: HTMLElement | null | undefined
   calendar: React.ReactNode
   footer: React.ReactNode

@@ -19,6 +19,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ## Figma notes
 
 Mirrors the Figma Chip component: Size (Small / Medium) × State (Default / Hover / Disabled) × Active × Menu, with Show Icon. The paddings are the Figma ones: 6px (Small) / 10px (Medium) around the content, 2px (Space/100) before the icon and after the chevron, 6px around the label. The Figma stroke sits inside the frame, so it is an inset ring that takes no space. High contrast (forced colors): a border, Highlight when selected, GrayText when disabled.
+Width (usage rules): hug contents; in a Chip Group, at most ¾ of the group. A label that doesn't fit is truncated with "…" and never wraps; the "+X" of a Menu chip stays visible. The chip itself is at most as wide as its parent (`max-w-full`); the ¾ is set by the Chip Group on each item of its row, whose width is known. On the chip, 75% would resolve against any parent that hugs its contents (w-max, absolute, an inline-flex wrapper such as a Tooltip trigger) and truncate even short labels. A chip outside a group takes a max width by class (`max-w-*`) when its space is narrow.
 
 ## Variants
 
@@ -42,6 +43,7 @@ Documented props only; every component also accepts the props of the element or 
 | `menu?` | `boolean` | Figma Menu: shows the Chevron Down. Render the chip as the trigger of a Dropdown, Popover or Bottom Sheet (`render={<Chip menu />}`), or use ChipMenu for the multiple-selection Dropdown. |
 | `values?` | `readonly string[]` | Menu: the picked options' labels. They replace the label (`children`), joined by ", " up to `maxLength` characters, then "+X". |
 | `maxLength?` | `number` | Characters of `values` shown before "+X". |
+| `value?` | `string` | The option this chip stands for in a Chip Group with `selection`: the group marks it Active and toggles it on click. |
 
 `ChipMenu`:
 
@@ -52,16 +54,24 @@ Documented props only; every component also accepts the props of the element or 
 | `header?` | `React.ReactNode` | Dropdown Show Header (a search field or any slot). |
 | `footer?` | `React.ReactNode` | Dropdown Show Footer (actions or any slot). |
 
-`ChipGroup`:
+`ChipGroupProps`:
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label?` | `React.ReactNode` | Group label (Figma .Label). |
 | `helpText?` | `React.ReactNode` | Figma "Show Text Help". |
+| `overflow?` | `"scroll" \| "wrap"` | When the chips don't fit: "scroll" (default) keeps one line that scrolls sideways; "wrap" breaks into rows (avoid it for long groups). |
+| `selection?` | `"single" \| "multiple"` | The group keeps the selection of its chips (those with `value`): "single" marks one at a time, "multiple" any number. Without it, each chip keeps its own `active` (e.g. a bar of Menu chips). |
+| `value?` | `readonly string[]` | Selected chips' `value`s. |
+| `allLabel?` | `React.ReactNode` | Single selection only: a first chip (usually "Todos") that is Active while nothing else is, and clears the selection. |
+| `clearable?` | `boolean` | Multiple selection only: the Ghost "Limpar" button at the end of the list, disabled while nothing is selected. Single selection uses `allLabel` instead. |
+| `clearLabel?` | `React.ReactNode` | The clear button's text. |
+| `onClear?` | `() => void` | Without `selection` (chips with their own state, like Menu chips): shows the clear button and runs this on click. |
+| `clearDisabled?` | `boolean` | Without `selection`: disables the clear button (nothing to clear). |
 
 ## Types
 
-`ChipMenuOption`, `ChipProps`
+`ChipGroupProps`, `ChipMenuOption`, `ChipProps`
 
 ## Rules
 

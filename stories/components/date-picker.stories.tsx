@@ -98,29 +98,28 @@ export const RangeSingleField: Story = {
   },
 }
 
-// A Chip as the trigger: it shows the picked date in its values.
-function ChipTriggerStory({ mobile }: { mobile?: boolean }) {
-  const [date, setDate] = React.useState<Date>()
-  return (
-    <DatePicker
-      mobile={mobile}
-      value={date}
-      onValueChange={setDate}
-      trigger={
-        <Chip
-          menu
-          icon={<HugeiconsIcon icon={Calendar04Icon} />}
-          values={date ? [format(date, "dd/MM/yyyy")] : undefined}
-        >
-          Data
-        </Chip>
-      }
-    />
-  )
-}
-
+// A Chip as the trigger: it shows the picked date in its values. The JSX
+// stays in `render`, which build-guidelines copies as the usage example.
 export const ChipTrigger: Story = {
-  render: (args) => <ChipTriggerStory mobile={args.mobile} />,
+  render: function Render(args) {
+    const [date, setDate] = React.useState<Date>()
+    return (
+      <DatePicker
+        mobile={args.mobile}
+        value={date}
+        onValueChange={setDate}
+        trigger={
+          <Chip
+            menu
+            icon={<HugeiconsIcon icon={Calendar04Icon} />}
+            values={date ? [format(date, "dd/MM/yyyy")] : undefined}
+          >
+            Data
+          </Chip>
+        }
+      />
+    )
+  },
   parameters: { controls: { include: ["mobile"] } },
 }
 
