@@ -20,8 +20,13 @@ const PSEUDO_TO_ATTRIBUTE: [RegExp, string][] = [
   [/(?<!\\):active\b/g, "[data-force-active]"],
   // O Focus por teclado (o contorno dos links do Breadcrumb).
   [/(?<!\\):focus-visible\b/g, "[data-force-focus]"],
+  // O Active / Focus dos campos (o contorno do Input Text, que vem do
+  // :focus-within). Só fora de um :not(): as regras de hover que usam
+  // :not(:focus-within) continuam iguais na cópia.
+  [/(?<!\\)(?<!:not\():focus-within\b/g, "[data-force-focus-within]"],
 ]
-const HAS_PSEUDO = /(?<!\\):(hover|active|focus-visible)\b/
+const HAS_PSEUDO =
+  /(?<!\\)(?<!:not\():(hover|active|focus-visible|focus-within)\b/
 const MARK = "data-force-"
 
 type RuleContainer = CSSStyleSheet | CSSGroupingRule | CSSStyleRule

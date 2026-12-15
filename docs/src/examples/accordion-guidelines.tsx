@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 import { Cursor } from "../layout/cursor"
 import { Example } from "../layout/doc"
 import { useForcedStates } from "../layout/forced-states"
+import { usePrefersReducedMotion, wait } from "../layout/motion"
 
 // Exemplos de "Fazer" / "Não fazer" do Accordion. Todos usam o Accordion real
 // no estilo padrão (Divider), com as perguntas de uma central de ajuda.
@@ -313,24 +314,6 @@ export function InteractionAreaDontExample() {
 // Com movimento reduzido, mostra o estado final parado, sem cursor.
 
 type DemoMode = "multiple" | "single"
-
-const wait = (ms: number, timers: number[]) =>
-  new Promise<void>((resolve) => {
-    timers.push(window.setTimeout(resolve, ms))
-  })
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const onChange = () => setReduced(query.matches)
-    query.addEventListener("change", onChange)
-    return () => query.removeEventListener("change", onChange)
-  }, [])
-  return reduced
-}
 
 /** Onde o cursor para: sobre o título, a 40% do header, no meio da altura. */
 function pointOnHeader(root: HTMLElement, index: number) {

@@ -80,10 +80,18 @@ export function AnatomyCallouts({
   callouts,
   children,
   className,
+  startColumn = false,
 }: {
   callouts: Callout[]
   children: ReactNode
   className?: string
+  /**
+   * Os números de "start" na mesma coluna dos de "area-start" (a Anatomia
+   * do Date Picker, com partes em profundidades diferentes do painel): a
+   * linha de cada um se estica até a coluna. Sem isto, cada "start" tem a
+   * própria `length`.
+   */
+  startColumn?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [rects, setRects] = useState<(Rect | null)[]>([])
@@ -161,7 +169,9 @@ export function AnatomyCallouts({
     )
   )
 
-  const starts = measured.filter((c) => c.kind === "area-start")
+  const starts = measured.filter(
+    (c) => c.kind === "area-start" || (startColumn && c.kind === "start")
+  )
   const lineStart = Math.min(
     ...starts.map((c) =>
       c.rect
@@ -262,7 +272,24 @@ export function AnatomyCallouts({
                 </>
               )}
 
-              {kind === "start" && (
+              {kind === "start" && startColumn && (
+                <>
+                  <Dot x={rect.left - DOT / 2} y={midY} />
+                  <Line
+                    x={lineStart}
+                    y={midY}
+                    length={rect.left - DOT - lineStart}
+                  />
+                  <CalloutNumber
+                    value={number}
+                    x={lineStart - GAP_H}
+                    y={midY}
+                    align="end"
+                  />
+                </>
+              )}
+
+              {kind === "start" && !startColumn && (
                 <>
                   <Dot x={rect.left - DOT / 2} y={midY} />
                   <Line

@@ -5,6 +5,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
 
+import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@/components/ui/icon"
 import { cn } from "@/lib/utils"
 import {
@@ -22,8 +23,17 @@ import {
 // stroke sits inside the frame, so it is an inset ring that takes no space.
 // High contrast (forced colors): a border, Highlight when selected, GrayText
 // when disabled.
+//
+// Width (usage rules): hug contents; in a Chip Group, at most ¾ of the group.
+// A label that doesn't fit is truncated with "…" and never wraps; the "+X"
+// of a Menu chip stays visible. The chip itself is at most as wide as its
+// parent (`max-w-full`); the ¾ is set by the Chip Group on each item of its
+// row, whose width is known. On the chip, 75% would resolve against any
+// parent that hugs its contents (w-max, absolute, an inline-flex wrapper
+// such as a Tooltip trigger) and truncate even short labels. A chip outside
+// a group takes a max width by class (`max-w-*`) when its space is narrow.
 const chipVariants = cva(
-  "group/chip relative isolate inline-flex w-fit shrink-0 items-center rounded-full text-label-small whitespace-nowrap transition-colors select-none after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid forced-colors:border forced-colors:border-[ButtonText] data-disabled:pointer-events-none forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-active:border-2 forced-colors:data-active:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/chip relative isolate inline-flex w-fit max-w-full shrink-0 items-center rounded-full text-label-small whitespace-nowrap transition-colors select-none after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid forced-colors:border forced-colors:border-[ButtonText] data-disabled:pointer-events-none forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-active:border-2 forced-colors:data-active:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
@@ -91,7 +101,28 @@ type ChipProps = ButtonPrimitive.Props &
     values?: readonly string[]
     /** Characters of `values` shown before "+X". */
     maxLength?: number
+    /**
+     * The option this chip stands for in a Chip Group with `selection`:
+     * the group marks it Active and toggles it on click.
+     */
+    value?: string
   }
+
+// Selection of a Chip Group with `selection`, read by its chips.
+type ChipGroupSelection = {
+  selection: "single" | "multiple"
+  value: readonly string[]
+  toggle: (value: string) => void
+}
+
+const ChipGroupContext = React.createContext<ChipGroupSelection | null>(null)
+
+// A truncated label shows the whole text as a tooltip on hover.
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const label = event.currentTarget
+  label.title =
+    label.scrollWidth > label.clientWidth ? (label.textContent ?? "") : ""
+}
 
 function Chip({
   className,
@@ -101,11 +132,19 @@ function Chip({
   icon,
   values,
   maxLength = 40,
+  value,
+  onClick,
   children,
   ...props
 }: ChipProps) {
+  const group = React.useContext(ChipGroupContext)
+  // In a selection group, the group decides Active (not for Menu chips,
+  // which keep their own options).
+  const selectable = group && value !== undefined && !menu ? group : null
   const picked = menu && values && values.length > 0 ? values : undefined
-  const active = activeProp ?? !!picked
+  const active = selectable
+    ? selectable.value.includes(value!)
+    : (activeProp ?? !!picked)
   const { text, rest } = picked
     ? formatChipValues(picked, maxLength)
     : { text: undefined, rest: 0 }
@@ -114,6 +153,10 @@ function Chip({
     <ButtonPrimitive
       data-slot="chip"
       data-active={active || undefined}
+      onClick={(event) => {
+        onClick?.(event)
+        if (selectable && !event.defaultPrevented) selectable.toggle(value!)
+      }}
       // A plain chip is a toggle (filter); a Menu chip opens a menu, so its
       // trigger (Popover / Dropdown) sets aria-expanded instead.
       aria-pressed={menu ? undefined : active}
@@ -132,14 +175,21 @@ function Chip({
           {icon}
         </span>
       )}
-      <span data-slot="chip-label" className="px-1.5">
-        {picked ? (
-          <>
-            {text}
-            {rest > 0 && <span data-slot="chip-rest"> +{rest}</span>}
-          </>
-        ) : (
-          children
+      {/* min-w-0: the label shrinks inside the chip's max width; the text
+          truncates and the "+X" stays whole. */}
+      <span data-slot="chip-label" className="flex min-w-0 px-1.5">
+        <span
+          data-slot="chip-text"
+          className="truncate"
+          onPointerEnter={showFullTextIfTruncated}
+        >
+          {picked ? text : children}
+        </span>
+        {rest > 0 && (
+          <span data-slot="chip-rest" className="shrink-0 whitespace-pre">
+            {" "}
+            +{rest}
+          </span>
         )}
       </span>
       {menu && (
@@ -235,21 +285,107 @@ function ChipMenu({
   )
 }
 
-// Mirrors the Figma Chip Group: label, help text and the wrapping chips
-// (12px between rows, 8px between chips).
-function ChipGroup({
-  label,
-  helpText,
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"div"> & {
+type ChipGroupProps = Omit<
+  React.ComponentProps<"div">,
+  "defaultValue" | "onChange"
+> & {
   /** Group label (Figma .Label). */
   label?: React.ReactNode
   /** Figma "Show Text Help". */
   helpText?: React.ReactNode
-}) {
+  /**
+   * When the chips don't fit: "scroll" (default) keeps one line that
+   * scrolls sideways; "wrap" breaks into rows (avoid it for long groups).
+   */
+  overflow?: "scroll" | "wrap"
+  /**
+   * The group keeps the selection of its chips (those with `value`):
+   * "single" marks one at a time, "multiple" any number. Without it, each
+   * chip keeps its own `active` (e.g. a bar of Menu chips).
+   */
+  selection?: "single" | "multiple"
+  /** Selected chips' `value`s. */
+  value?: readonly string[]
+  defaultValue?: readonly string[]
+  onValueChange?: (value: string[]) => void
+  /**
+   * Single selection only: a first chip (usually "Todos") that is Active
+   * while nothing else is, and clears the selection.
+   */
+  allLabel?: React.ReactNode
+  /**
+   * Multiple selection only: the Ghost "Limpar" button at the end of the
+   * list, disabled while nothing is selected. Single selection uses
+   * `allLabel` instead.
+   */
+  clearable?: boolean
+  /** The clear button's text. */
+  clearLabel?: React.ReactNode
+  /**
+   * Without `selection` (chips with their own state, like Menu chips):
+   * shows the clear button and runs this on click.
+   */
+  onClear?: () => void
+  /** Without `selection`: disables the clear button (nothing to clear). */
+  clearDisabled?: boolean
+}
+
+// Mirrors the Figma Chip Group: label, help text and the chips (8px between
+// chips, 12px between rows when wrapping).
+//
+// Usage rules applied here: one horizontal line that scrolls by default
+// (`overflow`), one kind of selection per group (`selection`), "Todos" only
+// in single selection and "Limpar" only in multiple, never both, and
+// "Limpar" disabled while nothing is selected.
+function ChipGroup({
+  label,
+  helpText,
+  overflow = "scroll",
+  selection,
+  value: valueProp,
+  defaultValue = [],
+  onValueChange,
+  allLabel,
+  clearable = false,
+  clearLabel = "Limpar",
+  onClear,
+  clearDisabled,
+  className,
+  children,
+  ...props
+}: ChipGroupProps) {
   const labelId = React.useId()
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
+  const value = valueProp ?? uncontrolled
+
+  const change = (next: string[]) => {
+    setUncontrolled(next)
+    onValueChange?.(next)
+  }
+
+  const context: ChipGroupSelection | null = selection
+    ? {
+        selection,
+        value,
+        toggle: (item) => {
+          const on = value.includes(item)
+          if (selection === "single") {
+            // With "Todos", a chip stays picked until another one (or
+            // "Todos") is clicked, like a radio.
+            if (on && allLabel) return
+            change(on ? [] : [item])
+          } else {
+            change(on ? value.filter((v) => v !== item) : [...value, item])
+          }
+        },
+      }
+    : null
+
+  const showAll = selection === "single" && allLabel != null
+  const showClear =
+    selection === "multiple" ? clearable : !selection && onClear != null
+  const clearIsDisabled =
+    selection === "multiple" ? value.length === 0 : clearDisabled
 
   return (
     <div
@@ -267,8 +403,42 @@ function ChipGroup({
       {helpText && (
         <p className="text-body-small text-text-secondary">{helpText}</p>
       )}
-      <div className="flex w-full flex-wrap items-center gap-x-2 gap-y-3">
-        {children}
+      <div
+        data-slot="chip-group-chips"
+        data-overflow={overflow}
+        className={cn(
+          // Each item (a Chip, or a wrapper around one) is at most ¾ of the row
+          // and never shrinks: the Chip inside truncates its label instead.
+          "flex w-full items-center gap-x-2 gap-y-3 *:max-w-[75%] *:shrink-0",
+          overflow === "wrap"
+            ? "flex-wrap"
+            : // One line that scrolls sideways, without a scrollbar (swipe,
+              // trackpad or focus moves it). The 8px of padding, taken back by
+              // the negative margin, keeps focus rings and the Hover fill from
+              // being clipped without changing the layout.
+              "-m-2 w-[calc(100%+1rem)] [scrollbar-width:none] flex-nowrap overflow-x-auto p-2 [&::-webkit-scrollbar]:hidden"
+        )}
+      >
+        <ChipGroupContext.Provider value={context}>
+          {showAll && (
+            <Chip active={value.length === 0} onClick={() => change([])}>
+              {allLabel}
+            </Chip>
+          )}
+          {children}
+        </ChipGroupContext.Provider>
+        {showClear && (
+          <Button
+            data-slot="chip-group-clear"
+            variant="ghost"
+            size="sm"
+            className="shrink-0"
+            disabled={clearIsDisabled}
+            onClick={() => (selection ? change([]) : onClear?.())}
+          >
+            {clearLabel}
+          </Button>
+        )}
       </div>
     </div>
   )
@@ -280,6 +450,7 @@ export {
   ChipMenu,
   chipVariants,
   formatChipValues,
+  type ChipGroupProps,
   type ChipMenuOption,
   type ChipProps,
 }

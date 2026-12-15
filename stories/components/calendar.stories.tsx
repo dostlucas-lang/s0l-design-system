@@ -12,6 +12,7 @@ import {
 // keeps one state per variant.
 type CalendarStoryArgs = {
   range: boolean
+  fitScreen: boolean
   type: CalendarView
   showOutsideDays: boolean
 }
@@ -56,11 +57,19 @@ const meta = {
   },
   args: {
     range: false,
+    fitScreen: true,
     type: "day",
     showOutsideDays: true,
   },
   argTypes: {
     range: { control: "boolean" },
+    // Only Range has two months to fit.
+    fitScreen: {
+      control: "boolean",
+      description:
+        "Range: under 640px, where the two months don't fit side by side, shows one month. Off: always two months.",
+      if: { arg: "range" },
+    },
     type: {
       control: "inline-radio",
       options: ["day", "month", "year"],

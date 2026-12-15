@@ -26,7 +26,9 @@ import { HugeiconsIcon } from "@/components/ui/icon"
 // Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year / Range.
 // Day is the DayPicker grid; its caption button opens Month, whose caption
 // opens Year. Range (mode="range", two months) has a plain caption and its
-// own arrows on each month, as in Figma. The panel surface (border, radius,
+// own arrows on each month, as in Figma. The two months stay side by side,
+// never stacked: when the screen is too narrow for both (under 640px), Range
+// shows one month instead (`fitScreen`). The panel surface (border, radius,
 // shadow) comes from the Popover, so the Calendar stays flat.
 
 type CalendarView = "day" | "month" | "year"
@@ -447,6 +449,32 @@ type CalendarBaseProps = Omit<
    * own, and Range shows one month with the Month / Year caption.
    */
   mobile?: boolean
+  /**
+   * Range: the two months are always side by side. When the screen is
+   * narrower than 640px, where they don't fit, only one month is shown
+   * (with the Month / Year caption, like `mobile`). Set false to always
+   * show the two months, like a documentation example that scales the
+   * whole panel down.
+   */
+  fitScreen?: boolean
+}
+
+// Range keeps two months side by side only from 640px up: 2 × 7 cells of
+// 40px and the paddings make 608px, 610px with the Popover border, plus
+// the margins around it.
+const twoMonthsQuery = "(min-width: 40rem)"
+
+function useMediaQuery(query: string) {
+  return React.useSyncExternalStore(
+    (onChange) => {
+      const list = window.matchMedia(query)
+      list.addEventListener("change", onChange)
+      return () => list.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia(query).matches,
+    // On the server, the desktop layout.
+    () => true
+  )
 }
 
 type CalendarProps = CalendarBaseProps &
@@ -482,6 +510,7 @@ function Calendar({
   onPeriodSelect,
   disabledDays,
   mobile = false,
+  fitScreen = true,
   range = false,
   selected,
   onSelect,
@@ -500,8 +529,11 @@ function Calendar({
   }
 
   // Only the single-month calendar switches views; the two-month Range
-  // keeps Day. Mobile shows Range in one month, so it switches too.
-  const numberOfMonths = range && !mobile ? 2 : 1
+  // keeps Day. Mobile, and Range on a narrow screen, show one month, so
+  // they switch too.
+  const twoMonthsFit = useMediaQuery(twoMonthsQuery)
+  const numberOfMonths =
+    range && !mobile && (twoMonthsFit || !fitScreen) ? 2 : 1
   const canChangeView = numberOfMonths === 1
   const [uncontrolledView, setView] = React.useState<CalendarView>(type)
   const view = canChangeView ? uncontrolledView : "day"
@@ -645,7 +677,8 @@ function Calendar({
             mobile ? "w-full" : cn("w-fit", cellSizeClassName),
             defaultClassNames.root
           ),
-          months: cn("flex flex-col md:flex-row", defaultClassNames.months),
+          // Range: the months side by side, never stacked.
+          months: cn("flex", defaultClassNames.months),
           // The Range halves keep 16px outside and 8px between the months.
           // Mobile: the Bottom Sheet body sets the padding and the 7 columns
           // share its width.
