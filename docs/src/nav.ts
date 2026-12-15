@@ -15,6 +15,7 @@ import { CheckboxPage } from "./pages/checkbox"
 import { ChipPage } from "./pages/chip"
 import { DataItemPage } from "./pages/data-item"
 import { DatePickerPage } from "./pages/date-picker"
+import { DropdownPage } from "./pages/dropdown"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -69,7 +70,7 @@ export const nav: NavGroup[] = [
       { slug: "date-picker", label: "Date Picker", page: DatePickerPage },
       { slug: "divider", label: "Divider" },
       { slug: "drawer", label: "Drawer" },
-      { slug: "dropdown", label: "Dropdown" },
+      { slug: "dropdown", label: "Dropdown", page: DropdownPage },
       { slug: "empty-state", label: "Empty State" },
       { slug: "icon-colors", label: "Icon Colors" },
       { slug: "input-area", label: "Input Area" },
