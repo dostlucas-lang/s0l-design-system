@@ -2,28 +2,23 @@ import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Chip, ChipGroup } from "@/components/ui/chip"
-import {
-  Dropdown,
-  DropdownCheckboxItem,
-  dropdownBodyClassName,
-  dropdownPopupClassName,
-} from "@/components/ui/dropdown"
+import { DropdownCheckboxItem } from "@/components/ui/dropdown"
 import { cn } from "@/lib/utils"
 
 import { Cursor } from "../layout/cursor"
 import { useForcedStates } from "../layout/forced-states"
 import { usePrefersReducedMotion, wait } from "../layout/motion"
+import { StaticDropdown } from "../layout/static-dropdown"
 import { menuOptions } from "./chip-content"
 
 // Chip com Menu no Dropdown (pedido da pessoa: no lugar do Bottom Sheet do
 // board, e animado no lugar do fluxo desenhado).
 //
-// O Dropdown real abre num portal, fora da moldura: `MenuDropdown` é uma
-// cópia parada com a superfície do componente (`dropdownPopupClassName`),
-// os itens reais (`DropdownCheckboxItem`, no contexto de um `Dropdown`
-// fechado) e o rodapé Limpar / Voltar / Aplicar com as classes do
-// `DropdownContent`. 320px, como a cópia do Checkbox: o rodapé cabe inteiro
-// (o mínimo do componente é 268px).
+// O Dropdown real abre num portal, fora da moldura: `MenuDropdown` é a
+// cópia parada do Dropdown (`StaticDropdown`, em layout/static-dropdown.tsx)
+// com os itens reais (`DropdownCheckboxItem`) e o rodapé Limpar / Voltar /
+// Aplicar. 320px, como a cópia do Checkbox: o rodapé cabe inteiro (o mínimo
+// do componente é 268px).
 
 /** As partes que a mão toca; cada uma tem o `data-demo` com a chave. */
 type Key = "chip" | "clear" | "back" | "apply" | `item-${number}`
@@ -48,32 +43,11 @@ export function MenuDropdown({
   className?: string
 }) {
   return (
-    <Dropdown mobile open={false}>
-      <div
-        data-slot="dropdown-content"
-        className={cn(dropdownPopupClassName, "w-80", className)}
-      >
-        <div
-          data-slot="dropdown-body"
-          role="menu"
-          aria-label="Tipo de arquivo"
-          className={dropdownBodyClassName}
-        >
-          {options.map((option, index) => (
-            <DropdownCheckboxItem
-              key={option}
-              checked={checked.includes(option)}
-              data-demo={`item-${index}`}
-              {...forced(`item-${index}`)}
-            >
-              {option}
-            </DropdownCheckboxItem>
-          ))}
-        </div>
-        <div
-          data-slot="dropdown-footer"
-          className="flex shrink-0 items-center justify-end gap-4 border-t border-border-primary px-4 py-3"
-        >
+    <StaticDropdown
+      label="Tipo de arquivo"
+      className={cn("w-80", className)}
+      footer={
+        <>
           {clear && (
             <Button
               variant="ghost"
@@ -96,9 +70,20 @@ export function MenuDropdown({
           <Button size="sm" data-demo="apply" {...forced("apply")}>
             Aplicar
           </Button>
-        </div>
-      </div>
-    </Dropdown>
+        </>
+      }
+    >
+      {options.map((option, index) => (
+        <DropdownCheckboxItem
+          key={option}
+          checked={checked.includes(option)}
+          data-demo={`item-${index}`}
+          {...forced(`item-${index}`)}
+        >
+          {option}
+        </DropdownCheckboxItem>
+      ))}
+    </StaticDropdown>
   )
 }
 

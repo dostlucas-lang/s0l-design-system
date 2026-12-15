@@ -27,6 +27,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 Mirrors the Figma Input Select component: State (Default / Hover / Active / Disabled / Read Only) × Filled × Error. It shares the label, field, Focus ring and messages with Input Text; Active is the open list, shown with the Focus ring and Chevron Up. The list itself is the Figma Dropdown with .Dropdown Item Single rows.
 The trigger fills the field so the whole field opens the list. Button Clear can't live inside the trigger button, so it sits on top of a spacer that keeps the value clear of it.
+`multiple` is the Dropdown's multiple selection: the value is an array, the field lists the selected labels separated by commas, the items take a leading Checkbox (.Dropdown Item Multiple) and the list stays open while selecting.
 
 ## Props
 

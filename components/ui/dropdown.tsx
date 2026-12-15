@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-import { ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import {
+  ArrowRight01Icon,
+  MinusSignIcon,
+  Tick02Icon,
+} from "@hugeicons/core-free-icons"
 
 import { HugeiconsIcon } from "@/components/ui/icon"
 import { cn } from "@/lib/utils"
@@ -32,6 +36,17 @@ import {
 // the menu: the search field and the actions are reached with Tab (WCAG
 // 4.1.2). The menu is named by the trigger, or by `aria-label` on
 // DropdownContent.
+//
+// Usage rules (docs page):
+// - 12px between the trigger and the popup; at least 160px wide, otherwise
+//   as wide as the trigger.
+// - Actions and single selection close on click; single selection stays open
+//   when the footer has the actions (an "Aplicar" button). Multiple selection
+//   stays open.
+// - Labels and descriptions wrap up to 2 lines; longer text is truncated and
+//   the whole text shows as a tooltip on hover.
+// - "Selecionar todos": DropdownCheckboxItem takes `indeterminate` while only
+//   some options are selected.
 
 type DropdownContextValue = {
   mobile: boolean
@@ -47,6 +62,10 @@ const DropdownContext = React.createContext<DropdownContextValue>({
 })
 
 const useDropdown = () => React.useContext(DropdownContext)
+
+// Whether the open content has a footer: single selection then waits for its
+// actions instead of closing on click.
+const DropdownFooterContext = React.createContext(false)
 
 // Base UI accepts a className function; the mobile buttons take strings.
 const staticClassName = (className: unknown) =>
@@ -137,7 +156,7 @@ function DropdownTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
 }
 
 const popupClassName =
-  "z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-67 origin-(--transform-origin) flex-col overflow-hidden rounded-md border border-border-secondary bg-background-primary text-text-primary shadow-md outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
+  "z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) flex-col overflow-hidden rounded-md border border-border-secondary bg-background-primary text-text-primary shadow-md outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
 
 // Sections: 8px padding and 8px between items, scrolling with the Figma
 // Scroll Bar colors when the list is taller than the available space.
@@ -174,7 +193,7 @@ function DropdownContent({
   align = "start",
   alignOffset = 0,
   side = "bottom",
-  sideOffset = 4,
+  sideOffset = 12,
   header,
   footer,
   className,
@@ -218,7 +237,9 @@ function DropdownContent({
           className="gap-2"
           onKeyDown={moveFocus}
         >
-          {children}
+          <DropdownFooterContext.Provider value={Boolean(footer)}>
+            {children}
+          </DropdownFooterContext.Provider>
         </BottomSheetBody>
         {footer && (
           <BottomSheetFooter data-slot="dropdown-footer">
@@ -264,7 +285,9 @@ function DropdownContent({
               ...name,
             })}
           >
-            {children}
+            <DropdownFooterContext.Provider value={Boolean(footer)}>
+              {children}
+            </DropdownFooterContext.Provider>
           </div>
           {footer && (
             <div
@@ -400,6 +423,16 @@ function toSheetItemProps(
   }
 }
 
+// Text past 2 lines is truncated, so the browser tooltip shows it all (like
+// the Chip label).
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const text = event.currentTarget
+  text.title =
+    text.scrollHeight > text.clientHeight ? (text.textContent ?? "") : ""
+}
+
+// Label and description wrap up to 2 lines each, then truncate with "…". A
+// word wider than the item breaks instead of being cut off.
 function ItemText({
   children,
   description,
@@ -411,14 +444,16 @@ function ItemText({
     <span className="flex min-w-0 flex-1 flex-col">
       <span
         data-slot="dropdown-item-label"
-        className="text-body-medium text-text-primary group-data-[destructive=true]/dropdown-item:text-text-danger-standard group-data-disabled/dropdown-item:text-text-disabled"
+        className="line-clamp-2 text-body-medium wrap-break-word text-text-primary group-data-[destructive=true]/dropdown-item:text-text-danger-standard group-data-disabled/dropdown-item:text-text-disabled"
+        onPointerEnter={showFullTextIfTruncated}
       >
         {children}
       </span>
       {description && (
         <span
           data-slot="dropdown-item-description"
-          className="text-body-small text-text-secondary group-data-[destructive=true]/dropdown-item:text-text-danger-standard group-data-disabled/dropdown-item:text-text-disabled"
+          className="line-clamp-2 text-body-small wrap-break-word text-text-secondary group-data-[destructive=true]/dropdown-item:text-text-danger-standard group-data-disabled/dropdown-item:text-text-disabled"
+          onPointerEnter={showFullTextIfTruncated}
         >
           {description}
         </span>
@@ -645,12 +680,13 @@ function DropdownSubContent({
 }
 
 // The Figma Checkbox: Icon/Secondary border, Background/Accent/Strong fill
-// with an Icon/On Color tick when checked.
+// with an Icon/On Color tick when checked (data-checked in the Menu,
+// data-selected in Input Select), or a minus when indeterminate.
 function CheckboxBox({ children }: { children?: React.ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-6 shrink-0 items-center justify-center rounded-sm border-2 border-icon-secondary text-icon-on-color group-data-checked/dropdown-item:border-transparent group-data-checked/dropdown-item:bg-background-accent-strong group-data-disabled/dropdown-item:border-icon-disabled group-data-disabled/dropdown-item:bg-transparent group-data-disabled/dropdown-item:text-icon-disabled"
+      className="flex size-6 shrink-0 items-center justify-center rounded-sm border-2 border-icon-secondary text-icon-on-color group-data-indeterminate/dropdown-item:border-transparent group-data-indeterminate/dropdown-item:bg-background-accent-strong group-data-[selected]/dropdown-item:border-transparent group-data-[selected]/dropdown-item:bg-background-accent-strong group-data-checked/dropdown-item:border-transparent group-data-checked/dropdown-item:bg-background-accent-strong group-data-disabled/dropdown-item:border-icon-disabled group-data-disabled/dropdown-item:bg-transparent group-data-disabled/dropdown-item:text-icon-disabled"
     >
       {children}
     </span>
@@ -666,17 +702,37 @@ const checkIcon = (
   />
 )
 
+const indeterminateIcon = (
+  <span className="flex">
+    <HugeiconsIcon
+      icon={MinusSignIcon}
+      size={16}
+      strokeWidth={2.4}
+      absoluteStrokeWidth
+    />
+  </span>
+)
+
+// Indeterminate ("Selecionar todos" with only some options selected): the
+// minus replaces the tick and assistive tech reads "mixed".
+const indeterminateProps = (indeterminate: boolean) =>
+  indeterminate
+    ? { "aria-checked": "mixed" as const, "data-indeterminate": "" }
+    : {}
+
 // Mobile checkbox item: keeps its own state when uncontrolled.
 function SheetCheckboxItem({
   checked: checkedProp,
   defaultChecked = false,
   onCheckedChange,
+  indeterminate = false,
   children,
   ...props
 }: Omit<React.ComponentProps<typeof SheetItem>, "onChange"> & {
   checked?: boolean
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void
+  indeterminate?: boolean
 }) {
   const [uncontrolled, setUncontrolled] = React.useState(defaultChecked)
   const checked = checkedProp ?? uncontrolled
@@ -685,8 +741,9 @@ function SheetCheckboxItem({
     <SheetItem
       role="menuitemcheckbox"
       aria-checked={checked}
-      data-checked={checked || undefined}
-      data-unchecked={!checked || undefined}
+      data-checked={(checked && !indeterminate) || undefined}
+      data-unchecked={(!checked && !indeterminate) || undefined}
+      {...indeterminateProps(indeterminate)}
       {...props}
       onClick={(event) => {
         setUncontrolled(!checked)
@@ -695,7 +752,9 @@ function SheetCheckboxItem({
       }}
     >
       <CheckboxBox>
-        {checked && <span className="flex">{checkIcon}</span>}
+        {indeterminate
+          ? indeterminateIcon
+          : checked && <span className="flex">{checkIcon}</span>}
       </CheckboxBox>
       {children}
     </SheetItem>
@@ -711,8 +770,14 @@ function DropdownCheckboxItem({
   checked,
   defaultChecked,
   onCheckedChange,
+  indeterminate = false,
   ...props
-}: MenuPrimitive.CheckboxItem.Props & ItemContentProps) {
+}: MenuPrimitive.CheckboxItem.Props &
+  ItemContentProps & {
+    /** Figma Checkbox Indeterminate: "Selecionar todos" with only some
+     * options selected. Overrides `checked` in the visual. */
+    indeterminate?: boolean
+  }) {
   const { mobile } = useDropdown()
   const content = (
     <>
@@ -734,6 +799,7 @@ function DropdownCheckboxItem({
         onCheckedChange={
           onCheckedChange as ((checked: boolean) => void) | undefined
         }
+        indeterminate={indeterminate}
         {...buttonProps}
         closeOnClick={closeOnClick}
       >
@@ -749,12 +815,17 @@ function DropdownCheckboxItem({
       checked={checked}
       defaultChecked={defaultChecked}
       onCheckedChange={onCheckedChange}
+      {...indeterminateProps(indeterminate)}
       {...props}
     >
       <CheckboxBox>
-        <MenuPrimitive.CheckboxItemIndicator className="flex">
-          {checkIcon}
-        </MenuPrimitive.CheckboxItemIndicator>
+        {indeterminate ? (
+          indeterminateIcon
+        ) : (
+          <MenuPrimitive.CheckboxItemIndicator className="flex">
+            {checkIcon}
+          </MenuPrimitive.CheckboxItemIndicator>
+        )}
       </CheckboxBox>
       {content}
     </MenuPrimitive.CheckboxItem>
@@ -895,9 +966,13 @@ function DropdownRadioItem({
   description,
   children,
   value,
+  closeOnClick,
   ...props
 }: MenuPrimitive.RadioItem.Props & ItemContentProps) {
   const { mobile } = useDropdown()
+  // Single selection closes on click, unless the footer has the actions.
+  const hasFooter = React.useContext(DropdownFooterContext)
+  const closes = closeOnClick ?? !hasFooter
   const content = (
     <>
       <ItemIcon icon={icon} />
@@ -906,16 +981,13 @@ function DropdownRadioItem({
   )
 
   if (mobile) {
-    const { closeOnClick, buttonProps } = toSheetItemProps(
-      { ...props, className },
-      false
-    )
+    const { buttonProps } = toSheetItemProps({ ...props, className }, closes)
     return (
       <SheetRadioItem
         data-slot="dropdown-radio-item"
         value={value}
         {...buttonProps}
-        closeOnClick={closeOnClick}
+        closeOnClick={closes}
       >
         {content}
       </SheetRadioItem>
@@ -927,6 +999,7 @@ function DropdownRadioItem({
       data-slot="dropdown-radio-item"
       className={cn(itemClassName, className)}
       value={value}
+      closeOnClick={closes}
       {...props}
     >
       {content}
@@ -961,6 +1034,8 @@ export {
   ItemCheck as DropdownItemCheck,
   ItemIcon as DropdownItemIcon,
   ItemText as DropdownItemText,
+  CheckboxBox as DropdownCheckboxBox,
+  checkIcon as dropdownCheckIcon,
   type ItemContentProps as DropdownItemContentProps,
   Dropdown,
   DropdownPortal,

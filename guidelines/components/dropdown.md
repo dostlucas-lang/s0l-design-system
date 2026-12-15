@@ -3,7 +3,7 @@
 # Dropdown
 
 ```tsx
-import { dropdownPopupClassName, dropdownBodyClassName, dropdownItemClassName, DropdownItemCheck, DropdownItemIcon, DropdownItemText, Dropdown, DropdownPortal, DropdownTrigger, DropdownContent, DropdownGroup, DropdownItem, DropdownCheckboxItem, DropdownRadioGroup, DropdownRadioItem, DropdownSeparator, DropdownSub, DropdownSubTrigger, DropdownSubContent } from "@lucasdost/design-system"
+import { dropdownPopupClassName, dropdownBodyClassName, dropdownItemClassName, DropdownItemCheck, DropdownItemIcon, DropdownItemText, DropdownCheckboxBox, dropdownCheckIcon, Dropdown, DropdownPortal, DropdownTrigger, DropdownContent, DropdownGroup, DropdownItem, DropdownCheckboxItem, DropdownRadioGroup, DropdownRadioItem, DropdownSeparator, DropdownSub, DropdownSubTrigger, DropdownSubContent } from "@lucasdost/design-system"
 ```
 
 Serve para exibir uma lista de opções ou ações de forma contextual, permitindo seleção única, múltipla ou execução de ações.
@@ -63,6 +63,11 @@ Mirrors the Figma Dropdown component:
 - Show Header / Show Footer → `header` / `footer` on DropdownContent
 - Mobile=True → the same parts inside the Bottom Sheet
 Desktop is the Base UI Menu. On mobile every part renders on the Bottom Sheet instead (so it can be dragged down to close), and the items are buttons with the menu roles that redo what the Menu did: close on click (actions only, like Base UI), checked state and arrow-key navigation. Submenus open a nested Bottom Sheet. With a header or footer, the popup is a dialog and only the sections are the menu: the search field and the actions are reached with Tab (WCAG 4.1.2). The menu is named by the trigger, or by `aria-label` on DropdownContent.
+Usage rules (docs page):
+- 12px between the trigger and the popup; at least 160px wide, otherwise as wide as the trigger.
+- Actions and single selection close on click; single selection stays open when the footer has the actions (an "Aplicar" button). Multiple selection stays open.
+- Labels and descriptions wrap up to 2 lines; longer text is truncated and the whole text shows as a tooltip on hover.
+- "Selecionar todos": DropdownCheckboxItem takes `indeterminate` while only some options are selected.
 
 ## Props
 
@@ -94,6 +99,12 @@ Documented props only; every component also accepts the props of the element or 
 | --- | --- | --- |
 | `destructive?` | `boolean` | Figma "Destructive". |
 | `nested?` | `boolean` | Figma "Nested": indents the item 20px. |
+
+`DropdownCheckboxItem`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `indeterminate?` | `boolean` | Figma Checkbox Indeterminate: "Selecionar todos" with only some options selected. Overrides `checked` in the visual. |
 
 ## Types
 

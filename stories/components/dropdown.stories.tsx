@@ -51,14 +51,7 @@ function Items({
     }
 
     if (type === "single") {
-      return (
-        <DropdownRadioItem
-          key={key}
-          value={key}
-          closeOnClick={false}
-          {...content}
-        />
-      )
+      return <DropdownRadioItem key={key} value={key} {...content} />
     }
 
     if (type === "multiple") {
@@ -222,6 +215,85 @@ export const HeaderAndFooter: Story = {
 
 export const IconsAndDescriptions: Story = {
   args: { showIcon: true, showDescription: true },
+}
+
+const projects = ["Site institucional", "Aplicativo", "Campanhas"]
+
+// Usage rule: "Selecionar todos" in the first section, indeterminate while
+// only some options are selected.
+export const SelectAll: Story = {
+  args: { type: "multiple" },
+  render: function Render({ side, align, ...args }) {
+    const [checked, setChecked] = React.useState<string[]>([projects[0]])
+    const all = checked.length === projects.length
+
+    return (
+      <Dropdown mobile={args.mobile}>
+        <DropdownTrigger render={<Button variant="secondary" />}>
+          Projetos
+        </DropdownTrigger>
+        <DropdownContent side={side} align={align}>
+          <DropdownGroup>
+            <DropdownCheckboxItem
+              checked={all}
+              indeterminate={checked.length > 0 && !all}
+              onCheckedChange={() => setChecked(all ? [] : projects)}
+            >
+              Selecionar todos
+            </DropdownCheckboxItem>
+          </DropdownGroup>
+          <DropdownSeparator />
+          <DropdownGroup>
+            {projects.map((project) => (
+              <DropdownCheckboxItem
+                key={project}
+                checked={checked.includes(project)}
+                onCheckedChange={(next) =>
+                  setChecked((current) =>
+                    next
+                      ? [...current, project]
+                      : current.filter((item) => item !== project)
+                  )
+                }
+              >
+                {project}
+              </DropdownCheckboxItem>
+            ))}
+          </DropdownGroup>
+        </DropdownContent>
+      </Dropdown>
+    )
+  },
+}
+
+// Usage rule: labels and descriptions wrap up to 2 lines, then truncate; the
+// whole text shows as a tooltip on hover.
+export const LongText: Story = {
+  render: function Render({ side, align, ...args }) {
+    return (
+      <Dropdown mobile={args.mobile}>
+        <DropdownTrigger render={<Button variant="secondary" />}>
+          Autenticação
+        </DropdownTrigger>
+        <DropdownContent side={side} align={align}>
+          <DropdownRadioGroup defaultValue="sms">
+            <DropdownRadioItem
+              value="sms"
+              description="Envia um código de 6 dígitos por SMS para o celular cadastrado na sua conta, válido por 10 minutos"
+            >
+              Autenticação com verificação por SMS
+            </DropdownRadioItem>
+            <DropdownRadioItem
+              value="email"
+              description="Envia um código de validação para o e-mail cadastrado"
+            >
+              Autenticação com verificação por e-mail
+            </DropdownRadioItem>
+          </DropdownRadioGroup>
+        </DropdownContent>
+      </Dropdown>
+    )
+  },
 }
 
 // Figma Dropdown on Bottom Sheet.

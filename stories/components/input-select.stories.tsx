@@ -222,6 +222,36 @@ export const Groups: Story = {
   },
 }
 
+// The Dropdown's multiple selection: the value is an array and the list
+// stays open while selecting.
+export const Multiple: Story = {
+  render: function Render({ showIcon, icon, onValueChange, ...args }) {
+    const [value, setValue] = React.useState<string[]>(["apple", "banana"])
+
+    return (
+      <InputSelect<string, true>
+        {...(args as Omit<
+          typeof args,
+          | "value"
+          | "defaultValue"
+          | "multiple"
+          | "itemToStringLabel"
+          | "itemToStringValue"
+          | "isItemEqualToValue"
+          | "onValueChange"
+        >)}
+        value={value}
+        multiple
+        icon={getLeadingIcon({ showIcon, icon })}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next.join(", "))
+        }}
+      />
+    )
+  },
+}
+
 export const Disabled: Story = {
   args: { disabled: true },
 }
