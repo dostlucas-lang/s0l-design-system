@@ -351,6 +351,50 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   componente inteiro na proporção, e a página mostra sempre o mesmo
   desenho em qualquer tela. A regra ganha uma frase no tópico, aprovada
   pela pessoa.
+- **Medida do board diferente do componente** (o Dropdown: offset de 12px
+  contra 4px, largura de 160px a 400px contra mínimo de 268px, altura
+  máxima de 320px contra o espaço disponível): pergunte uma a uma, com as
+  saídas (mudar o componente, aplicar por classe só no exemplo, tirar da
+  documentação). No Dropdown, o offset e o mínimo foram para o componente,
+  o máximo saiu da documentação e a altura ficou por classe no exemplo.
+  - Um offset novo vale também para o componente que usa a mesma lista
+    (o Input Select, cuja lista é o Dropdown). Diga isso na resposta.
+  - Uma regra que sai da documentação sai do texto, das cotas e dos dois
+    exemplos; o Não fazer que dizia "maior ou menor" passa a falar só do
+    que sobrou ("Não use a largura menor do que o mínimo recomendado").
+  - As cópias paradas usam a superfície do componente: um mínimo novo
+    (`min-w-40`) vale nelas, e o Não fazer abaixo do mínimo precisa de
+    `min-w-0`.
+- **Comportamento que depende de outra parte** (a seleção única fecha ao
+  clicar, salvo com o botão "Aplicar" no footer): um contexto da parte que
+  decide (`DropdownFooterContext`, dado pelo `DropdownContent`) e o padrão
+  da prop calculado nele (`closeOnClick ?? !hasFooter`), no desktop e no
+  mobile. Quem passa a prop continua mandando.
+- **Estado que o board desenha e o item não tem** (o "Selecionar todos"
+  indeterminado): uma prop no item (`indeterminate`), com o desenho do
+  componente irmão (o traço do Checkbox) e `aria-checked="mixed"`. No
+  Base UI, as props de quem usa vêm depois das internas: o `aria-checked`
+  passado sobrescreve o do item.
+- **Truncagem com o texto completo** (label e description em até 2
+  linhas): `line-clamp-2` e `wrap-break-word` no texto, e o `title` posto
+  no `pointerenter` só quando trunca (`scrollHeight > clientHeight`), como
+  a label do Chip faz com a largura. O exemplo pode desenhar o
+  `StaticTooltip` no lugar do tooltip do navegador; diga isso no
+  comentário. O Cuidado que mostra o texto longo tira a truncagem por
+  classe (`[&_[data-slot=...]]:line-clamp-none`).
+- **Modo múltiplo num campo** (o Input Select com `multiple`): o genérico
+  do Base UI (`Root.Props<Value, Multiple>`) passa para o componente, o
+  valor vira lista (vazio é `[]`, inclusive no Limpar) e os itens leem um
+  contexto para trocar a marca (o Checkbox na frente em vez do check no
+  fim). O Base UI marca o item com `data-selected=""`, e a variante
+  `data-selected` do projeto espera `="true"`: use o seletor de atributo
+  (`group-data-[selected]/...`). Teste no Storybook: abrir, marcar, a
+  lista seguir aberta, o texto do campo e o Limpar.
+- Depois de mexer no componente, **teste no Storybook** (abrir com um
+  clique de verdade, `computer` `left_click`: o `click()` do script não
+  abre o Menu do Base UI) e meça: a distância até o trigger, a largura, o
+  `aria-checked` de cada item e se o popup fecha. Se a porta do Storybook
+  estiver com o servidor de outra sessão na mesma pasta, use esse.
 
 ## Estrutura da página
 
@@ -645,6 +689,10 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    npx tsc --noEmit        # demora: rode em segundo plano
    ```
    Remova imports e peças que ficaram sem uso; o ESLint acusa.
+   Com outras sessões trabalhando na mesma pasta, passe ao Prettier só os
+   arquivos que você mudou: na pasta inteira ele troca a quebra de linha
+   (CRLF → LF) de arquivos alheios. Se aparecerem arquivos mudados só por
+   isso (`git diff --ignore-cr-at-eol --quiet` sem diferença), descarte.
 2. Abra o site: `preview_start` com o nome `docs` (porta 5180, ou a que ele
    informar se a 5180 estiver ocupada) e vá para
    `http://localhost:<porta>/#/components/<slug>`. **Recarregue a página
