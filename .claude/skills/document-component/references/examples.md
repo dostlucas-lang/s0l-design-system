@@ -92,6 +92,11 @@ o Não fazer é montado com as **peças reais**, nunca com formas desenhadas:
 - **Valores em reais não quebram linha**: `Intl` põe um espaço sem
   quebra depois de "R$". Para um Não fazer que mostra a quebra, troque
   por um espaço comum (`breakable` em `chart-bar-content.tsx`).
+- **Regra que o componente aplica sozinho** (a truncagem em 2 linhas do
+  Dropdown): o Cuidado ou Não fazer que mostra o texto sem a regra a
+  desliga por classe no exemplo (`[&_[data-slot=dropdown-item-description]]:line-clamp-none`).
+  Um item marcado é mais estreito (a marca ocupa espaço): para contar
+  linhas iguais nos dois itens, deixe o grupo sem valor (`value={null}`).
 
 ## Propriedades numeradas (Estados, Tamanhos, Estilo, Nível)
 
@@ -316,6 +321,9 @@ que meça com `getBoundingClientRect` precisa dividir por
 - **Componente com `z-50`** (a superfície de um overlay): os marcadores
   ficam atrás dele. Ponha `isolate` no `div` que envolve o componente,
   para o `z-index` dele não sair desse grupo. Veja `bottom-sheet-anatomy.tsx`.
+  Vale também para as cópias paradas (o `StaticDropdown` tem o `z-50` da
+  superfície): ponha `isolate` no próprio componente do exemplo
+  (`SelectWithMenu className="isolate"` em `dropdown-anatomy.tsx`).
 - **Barra de rolagem do navegador** (a Scroll Bar do Body) não pode ser
   medida: um `span` invisível com `data-part="scrollbar"`, **da altura
   inteira da área que rola** (`absolute inset-y-0`, com setas e trilho, não
@@ -369,6 +377,9 @@ que meça com `getBoundingClientRect` precisa dividir por
 - Num gráfico, o primeiro item costuma ser desenhado **por último** (fica
   por cima): confira a ordem no DOM antes de escolher o seletor
   (`[...querySelectorAll()].at(-1)`).
+- **Marcador no fim do texto de um item** (a Label e a Description do
+  Dropdown): `byText` precisa de um nó de texto; pegue o
+  `firstChild` do slot e converta (`as Text | null`).
 
 ## Cenários com título
 
@@ -514,14 +525,25 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   múltipla aberto, com o Checkbox real em cada item, numa seção só, e o
   rodapé Limpar (Ghost, à esquerda) / Voltar / Aplicar. 320px de largura,
   para o rodapé caber inteiro.
-- `MenuDropdown` (`chip-menu-demo.tsx`): a mesma cópia feita com as
-  peças do próprio Dropdown: a superfície `dropdownPopupClassName`, a
-  seção `dropdownBodyClassName` e os `DropdownCheckboxItem` reais dentro
-  de um `<Dropdown mobile open={false}>` (o contexto dos itens, sem abrir
-  nada), e o rodapé com as classes do `DropdownContent`. Recebe
-  `forced` para o hover e o Pressed de cada parte numa animação.
-  Prefira esta às cópias com o Checkbox avulso. Aberto sob um Chip ou
-  Trigger, fica 4px abaixo dele, alinhado à esquerda, como o real.
+- `StaticDropdown` (`docs/src/layout/static-dropdown.tsx`): a cópia
+  parada do Dropdown, compartilhada. Feita com as peças do próprio
+  componente: a superfície `dropdownPopupClassName`, a seção
+  `dropdownBodyClassName` e os itens reais (`DropdownItem`,
+  `DropdownRadioItem`, `DropdownCheckboxItem`, `DropdownGroup`,
+  `DropdownSeparator`) dentro de um `<Dropdown mobile open={false}>` (o
+  contexto dos itens, sem abrir nada). Props: `header` e `footer` (com as
+  classes do `DropdownContent`), `label` (o nome do menu), `className`,
+  `bodyClassName` e `bodyRef`. Fora do portal não há `--anchor-width`:
+  a largura padrão é 268px (`w-67`); passe outra em `className`. Abre 12px
+  abaixo do trigger (`gap-3`, o `sideOffset` do componente), alinhado à
+  esquerda. Use esta, não uma cópia nova.
+- `MenuDropdown` (`chip-menu-demo.tsx`): o `StaticDropdown` do Chip com
+  Menu, 320px, com o rodapé Limpar / Voltar / Aplicar e `forced` para o
+  hover e o Pressed de cada parte numa animação.
+- `SelectWithMenu` e `MoreWithMenu` (`dropdown-content.tsx`): o trigger
+  real parado (o Input Select fechado, com `clearable={false}`, ou o
+  Button de reticências) com o `StaticDropdown` embaixo, a 12px. O valor
+  do Input Select é o texto que o campo mostra.
 - `StaticPanel` / `DayPanel` (`date-picker-content.tsx`): o painel do
   Date Picker com a superfície do `PopoverContent`, o Calendar real e o
   footer com os Buttons reais. Fica 12px abaixo do campo ou do trigger
