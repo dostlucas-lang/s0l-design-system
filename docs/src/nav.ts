@@ -12,6 +12,9 @@ import { ChartBarPage } from "./pages/chart-bar"
 import { ChartDonutPage } from "./pages/chart-donut"
 import { ChartLinePage } from "./pages/chart-line"
 import { CheckboxPage } from "./pages/checkbox"
+import { ChipPage } from "./pages/chip"
+import { DataItemPage } from "./pages/data-item"
+import { DatePickerPage } from "./pages/date-picker"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -60,10 +63,10 @@ export const nav: NavGroup[] = [
       { slug: "chart-donut", label: "Chart Donut", page: ChartDonutPage },
       { slug: "chart-line", label: "Chart Line", page: ChartLinePage },
       { slug: "checkbox", label: "Checkbox", page: CheckboxPage },
-      { slug: "chip", label: "Chip" },
-      { slug: "data-item", label: "Data Item" },
+      { slug: "chip", label: "Chip", page: ChipPage },
+      { slug: "data-item", label: "Data Item", page: DataItemPage },
       { slug: "data-table", label: "Data Table" },
-      { slug: "date-picker", label: "Date Picker" },
+      { slug: "date-picker", label: "Date Picker", page: DatePickerPage },
       { slug: "divider", label: "Divider" },
       { slug: "drawer", label: "Drawer" },
       { slug: "dropdown", label: "Dropdown" },

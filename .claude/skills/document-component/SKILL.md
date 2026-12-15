@@ -47,6 +47,21 @@ estados em grade (colunas de valor × linhas de estado), de controles de
 formulário comparados (Radio Button, Toggle Switch, Dropdown), de Não
 fazer que o grupo do componente impede montados fora do grupo, de cópia
 estática do Dropdown e de área de seleção com cotas de largura e altura.
+A página do Chip (`docs/src/pages/chip.tsx`) é a referência de regras de
+uso levadas para o componente (largura máxima, rolagem e seleção no Chip
+Group), de animações em JavaScript com vários alvos e o hover seguindo o
+dedo (o Menu no Dropdown, a seleção misturada), de gesto de rolagem com o
+ponto de toque (`TouchPoint`) e de uma animação por arquivo
+(`chip-menu-demo.tsx`, `chip-selection-demo.tsx`,
+`chip-overflow-demo.tsx`).
+A página do Date Picker (`docs/src/pages/date-picker.tsx`) é a
+referência de overlay que abre de um campo (o painel como cópia parada
+que abre e fecha embaixo do trigger), de animações que mexem no
+componente real pelos próprios cliques (`date-picker-month-year-demo.tsx`),
+de fluxos do board animados, de regras levadas ao componente como props
+(`singleField`, `trigger`, `fitScreen`), de comportamento responsivo do
+componente desligado nos exemplos e de redução item a item numa lista
+numerada, com folga para a sombra (Tipos).
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -60,7 +75,9 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/examples/<slug>-variants.tsx` | Exemplos das propriedades (Estados, Tamanhos, Estilo...) |
 | `docs/src/examples/<slug>-guidelines.tsx` | Exemplos de Fazer / Cuidado / Não fazer |
 | `docs/src/examples/<slug>-content.tsx` | Conteúdo comum dos exemplos da página (dados e o componente já preenchido, como `ProjectCard` em `card-content.tsx`), quando ele se repete entre os arquivos |
-| `docs/src/layout/cursor.tsx` | `Cursor`: o ponteiro de mão do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o único cursor da documentação, em animações e áreas de interação |
+| `docs/src/examples/<slug>-<regra>-demo.tsx` | Uma animação em JavaScript (estado, medidas e loop), quando ela passa de algumas linhas: `chip-menu-demo.tsx`, `chip-overflow-demo.tsx` |
+| `docs/src/layout/cursor.tsx` | `Cursor`: a mão apontando do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o cursor dos cliques, em animações e áreas de interação. `TouchPoint`: o ponto de toque, o cursor dos gestos de rolagem e de arrastar |
+| `docs/src/layout/motion.ts` | `wait` (a espera cancelável entre os passos) e `usePrefersReducedMotion`, das animações em JavaScript |
 | `docs/src/assets/frame-width.svg` | A moldura do contêiner pai (.Frame Width do Figma), para exemplos de largura |
 | `docs/src/layout/doc.tsx` | Peças da página: `DocPage`, `DocTopic`, `DocRow`, `Example`, `RowLabel`, `GuidanceLabel`, `BulletList`, `TermList`, `AnnotationNumber`, `AnnotationLabel` |
 | `docs/src/layout/schematic.tsx` | `StaticTooltip`, anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
@@ -123,6 +140,9 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      regra fica como está, e o exemplo aplica a regra por classes, como
      quem usa o componente faria (`max-w-50` e `truncate`). Comente isso
      no código e diga na resposta, como algo a revisar no componente.
+     Quando a pessoa pede para levar a regra ao componente, veja "Regras
+     de uso no componente" em "Correção no componente e na
+     documentação".
    - **Erros de gramática** na fonte ("Não omite") são corrigidos sem
      perguntar; registre num comentário e diga na resposta.
    - **Erros de digitação** no nome de uma variante ("Sucess") são
@@ -195,6 +215,10 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      se o exemplo mostra a medida real ou aplica a do board por classe.
      No Checkbox, a pessoa escolheu aplicar por classe (`py-2`), com as
      cotas do board; diga na resposta como algo a revisar no componente.
+     No Date Picker, a pessoa escolheu a medida real (o offset de 4px do
+     Popover contra os 12px do board) e depois mandou mudar o componente
+     para 12px: aí a medida muda no componente (só nele, não no Popover
+     compartilhado) e em todos os exemplos, cotas e textos da página.
    - **Nome do board que é outro componente do DS** ("Menu" no board é o
      Dropdown do DS; "Radio" é o Radio Button): use o nome do componente
      no título e no texto, sem perguntar, e diga na resposta.
@@ -289,6 +313,44 @@ explique a causa num comentário no componente e meça no site que o
 tamanho, o alinhamento depois de navegar e os outros exemplos da página
 ficaram iguais. Se rodar `npm run guidelines` e os arquivos mudarem só
 por quebra de linha (CRLF), descarte essas mudanças.
+
+**Regras de uso no componente** ("revise o componente com base nas
+regras que ainda não estão aplicadas", no Chip): a largura máxima, a
+rolagem e a seleção do Chip Group passaram do exemplo para o componente.
+- A regra vira prop com o padrão da regra (`overflow="scroll"`), e as
+  combinações que a regra proíbe deixam de existir na API (`allLabel` só
+  com `selection="single"`, `clearable` só com `"multiple"`).
+  Atualize o comentário do topo, o JSDoc e a story (controles que somem
+  quando não têm efeito).
+- Nos exemplos, tire as classes que aplicavam a regra à mão e monte os
+  Não fazer que o componente passou a impedir com as peças fora da API
+  (um grupo sem `selection`, `w-full` num Chip fora do grupo).
+- **Largura máxima em porcentagem** (`max-w-[75%]`) não vai no item:
+  num pai que se ajusta ao conteúdo (`w-max`, `absolute`, um
+  `inline-flex` em volta), os 75% são calculados sobre a largura do
+  próprio item, que trunca sem motivo (o "Período" da Anatomia do Chip).
+  Ponha o limite nos filhos do contêiner de largura conhecida
+  (`*:max-w-[75%]` na linha do Chip Group) e `max-w-full` no item.
+  Um embrulho com `display: contents` não recebe o limite: nos exemplos,
+  use `Fragment`.
+- Diga na resposta o que muda para quem já usa o componente (o padrão
+  passou de quebra de linha para rolagem) e o que o Figma do DS precisa
+  acompanhar.
+- **Itens "a revisar no componente"** que a pessoa manda resolver (o campo
+  único para o intervalo e o Chip como trigger do Date Picker): pergunte,
+  item a item, como resolver, com as saídas possíveis (uma prop, um
+  componente novo, deixar como está) e uma prévia da API. No Date Picker,
+  viraram `singleField` (no Range) e `trigger` (um elemento qualquer que
+  abre o painel; mostrar a data nele fica com quem usa). Os exemplos que
+  montavam a regra à mão passam a usar a prop, e as stories ganham uma
+  história para cada uma.
+- **Regra de layout responsivo** (os dois meses do Range sempre lado a
+  lado e um só quando não cabem): o componente aplica a regra sozinho
+  (`fitScreen`, ligado por padrão) e ganha uma prop para desligá-la.
+  Nos exemplos, desligue (`fitScreen={false}`): o `Example` reduz o
+  componente inteiro na proporção, e a página mostra sempre o mesmo
+  desenho em qualquer tela. A regra ganha uma frase no tópico, aprovada
+  pela pessoa.
 
 ## Estrutura da página
 
@@ -486,6 +548,13 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     / pequena) são reduzidos um a um com `FitWidth`, e os títulos ficam no
     tamanho real; o box inteiro não encolhe. Receita em "Redução
     proporcional" de `references/examples.md`.
+- **Itens de larguras diferentes numa lista numerada** (os Tipos do Date
+  Picker: Day, Month e Year com um mês, Range com dois) também são
+  reduzidos um a um, por padrão: só o item que não cabe encolhe (em geral
+  o mais largo), e os números ficam no tamanho real. O box inteiro só
+  encolhe quando os itens têm a mesma largura. Itens com sombra precisam
+  de folga em volta, porque o `FitWidth` corta o que passa dele (receita
+  em "Redução proporcional").
 - **Anotações em roxo `#9747FF`**, nunca em cores do DS.
 - **Variantes que pedem outro fundo vão em faixas de ponta a ponta**, como
   no `ButtonStyleExample`, nunca num fundo só em volta da linha: uma faixa
@@ -510,8 +579,20 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   regra que é de medida: "redimensione o Máximo" quis dizer reduzir o
   componente na proporção, não animar a largura. Na dúvida, pergunte.
   Um **fluxo desenhado** no board (clique → seta "Navega para o próximo
-  item" → resultado) vira uma animação quando a pessoa pedir, com o
-  componente real fazendo o que o fluxo descreve.
+  item" → resultado) vira uma animação **por padrão**, sem a pessoa
+  precisar pedir, com o componente real fazendo o que o fluxo descreve
+  (no Date Picker: a abertura e a seleção, a troca de mês e ano e o Chip
+  como trigger). A versão parada fica só para o movimento reduzido.
+- **Uma animação de clique em JavaScript fica num arquivo próprio**
+  (`<slug>-<regra>-demo.tsx`) e usa `wait` e `usePrefersReducedMotion`
+  de `layout/motion.ts` e o `followTip` de `chip-menu-demo.tsx` (o
+  hover da parte sob a ponta do dedo, pelas partes marcadas com
+  `data-demo`). Não copie esses helpers para o arquivo novo.
+- **O loop termina onde começou**, sem salto e sem o estado voltando
+  sozinho: a sequência de cliques desfaz o que fez (no Chip com Menu, abre,
+  marca e aplica, depois abre, limpa e aplica; na seleção misturada,
+  Documentos, Imagens e Vídeos voltam ao início). Sumir e reaparecer para
+  repor o estado só quando não houver gesto que o desfaça.
 - **A mão se move o mínimo:** aparece já sobre o primeiro alvo, fica
   parada sobre ele entre um clique e outro e só se desloca para trocar de
   alvo, em linha reta (na horizontal, quando os alvos estão na mesma
@@ -529,10 +610,18 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 - **Só tem hover o que é controle no componente.** Os indicadores do
   Carousel não são clicáveis e não ganham hover, mesmo num Não fazer em
   que a mão clica neles.
-- **O cursor é sempre a mão** (`Cursor` de `layout/cursor.tsx`), nunca
-  a seta, em animações, áreas de interação e exemplos com ponteiro. Não
-  use o `img` do asset direto: o `Cursor` já põe a ponta do dedo no
-  ponto (1, 1) da posição e encolhe em volta dela no clique.
+- **O cursor segue o gesto** (os dois em `layout/cursor.tsx`), nunca a
+  seta:
+  - **Clique** (apertar, marcar, abrir, áreas de interação): a mão
+    apontando, o `Cursor`. É o cursor padrão. Não use o `img` do asset
+    direto: o `Cursor` já põe a ponta do dedo no ponto (1, 1) da
+    posição e encolhe em volta dela no clique.
+  - **Rolagem e arrastar** (swipe numa linha de Chips, rolar uma lista,
+    arrastar um Bottom Sheet): o ponto de toque, o `TouchPoint`, um
+    círculo de 40px centrado em `left`/`top`. Ele aparece ao tocar,
+    o conteúdo acompanha o dedo enquanto ele arrasta, e ao soltar o
+    círculo cresce e some (o conteúdo pode seguir por inércia). Receita
+    em `references/examples.md` ("Gesto de rolagem").
 - **Áreas de interação estáticas** usam `TapAreas` (`layout/tap-areas.tsx`):
   ele mede cada parte clicável, pinta a área em roxo com os mesmos cantos
   e põe a mão onde a fração indicada cair, sem posições calculadas à mão.
@@ -594,5 +683,16 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    quando os alvos estão na mesma linha, que cada clique (`scale` < 0,95)
    cai no alvo certo e que o componente responde (o indicador destacado
    muda), e conte os quadros em que o hover (`data-force-hover`) não bate
-   com a ponta do dedo: no máximo um quadro em cada entrada e saída.
+   com a ponta do dedo: no máximo dois quadros em cada entrada e saída
+   (o tempo de o React atualizar a tela). No root, procure a mão pelo pai
+   do `img[aria-hidden]`, não por `.relative` (os componentes também
+   têm essa classe). Confira também que o estado mostrado bate com o
+   passo (no Date Picker, o dia 16 aparece marcado quando o painel
+   reabre). Com o painel do navegador escondido, o
+   `requestAnimationFrame` para e o script não termina: amostre com
+   `setInterval` (a cada 100ms) para medir a altura do box nesse caso.
+   Nos gestos de rolagem, amostre a cada quadro o `left` do
+   `TouchPoint` e o `scrollLeft` da área: com o dedo encostado,
+   `left + scrollLeft` fica constante (o conteúdo acompanha o dedo); no
+   fim do ciclo, a rolagem volta a 0.
 6. Confira o console sem erros e a aba Acessibilidade renderizando.

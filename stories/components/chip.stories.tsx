@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Calendar03Icon } from "@hugeicons/core-free-icons"
 import { fn } from "storybook/test"
 
-import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Chip, ChipGroup, ChipMenu } from "@/components/ui/chip"
 import { HugeiconsIcon } from "@/components/ui/icon"
@@ -265,35 +264,139 @@ export const Disabled: Story = {
   args: { disabled: true },
 }
 
-// Figma Chip Group: Medium chips without icons, the first one Active, and a
-// Ghost "Limpar" that clears the selection.
-export const Group: Story = {
+type GroupStoryArgs = Pick<
+  React.ComponentProps<typeof ChipGroup>,
+  "selection" | "overflow" | "clearable"
+> & {
+  label: string
+  helpText: string
+  allLabel: string
+}
+
+const groupChips = ["Chip 1", "Chip 2", "Chip 3", "Chip 4", "Chip 5", "Chip 6"]
+
+// The Chip args don't apply to the group: hidden from its panel.
+const hiddenChipArgs = Object.fromEntries(
+  ["size", "active", "disabled", "menu", "values", "maxLength", "icon"].map(
+    (name) => [name, { table: { disable: true } }]
+  )
+)
+
+// Figma Chip Group. The group keeps the selection (`selection`): Single
+// with a "Todos" chip first (`allLabel`), Multiple with a Ghost "Limpar" at
+// the end (`clearable`), disabled while nothing is picked. By default the
+// chips stay on one line that scrolls sideways (`overflow`).
+export const Group: StoryObj<GroupStoryArgs> = {
+  args: {
+    label: "Label",
+    helpText: "Text Help",
+    selection: "multiple",
+    overflow: "scroll",
+    allLabel: "Todos",
+    clearable: true,
+  },
+  argTypes: {
+    ...hiddenChipArgs,
+    label: {
+      description: "Figma .Label: the group label.",
+      control: "text",
+      table: { type: { summary: "ReactNode" } },
+    },
+    helpText: {
+      description: 'Figma "Show Text Help": empty to hide.',
+      control: "text",
+      table: { type: { summary: "ReactNode" } },
+    },
+    selection: {
+      description:
+        "How many chips can be Active at once: one (Single) or any (Multiple). The group marks and toggles the chips with `value`.",
+      control: "inline-radio",
+      options: ["single", "multiple"],
+      table: { type: { summary: '"single" | "multiple"' } },
+    },
+    overflow: {
+      description:
+        'When the chips don\'t fit: one line that scrolls sideways ("scroll", default) or rows ("wrap").',
+      control: "inline-radio",
+      options: ["scroll", "wrap"],
+      table: {
+        type: { summary: '"scroll" | "wrap"' },
+        defaultValue: { summary: '"scroll"' },
+      },
+    },
+    allLabel: {
+      description:
+        'Single: the first chip, Active while nothing else is ("Todos"). Empty to hide.',
+      control: "text",
+      if: { arg: "selection", eq: "single" },
+      table: { type: { summary: "ReactNode" } },
+    },
+    clearable: {
+      description:
+        'Multiple: the Ghost "Limpar" at the end, disabled while nothing is selected.',
+      control: "boolean",
+      if: { arg: "selection", eq: "multiple" },
+      table: { type: { summary: "boolean" } },
+    },
+  },
+  render: ({ label, helpText, selection, overflow, allLabel, clearable }) => (
+    <ChipGroup
+      // A new selection when the kind of selection changes.
+      key={selection}
+      label={label}
+      helpText={helpText || undefined}
+      selection={selection}
+      defaultValue={selection === "single" ? [] : ["Chip 1"]}
+      overflow={overflow}
+      allLabel={allLabel || undefined}
+      clearable={clearable}
+      className="w-[394px]"
+    >
+      {groupChips.map((chip) => (
+        <Chip key={chip} value={chip}>
+          {chip}
+        </Chip>
+      ))}
+    </ChipGroup>
+  ),
+}
+
+// A bar of Menu chips: each keeps its own options, so the group has no
+// `selection`; "Limpar" comes from `onClear`, disabled while no menu has a
+// pick (`clearDisabled`).
+export const GroupMenus: Story = {
   parameters: { controls: { disable: true } },
   render: function Render() {
-    const chips = ["Chip 1", "Chip 2", "Chip 3", "Chip 4", "Chip 5", "Chip 6"]
-    const [selected, setSelected] = React.useState<string[]>(["Chip 1"])
+    const [status, setStatus] = React.useState<string[]>(["concluido"])
+    const [owner, setOwner] = React.useState<string[]>([])
 
     return (
-      <ChipGroup label="Label" helpText="Text Help" className="w-[394px]">
-        {chips.map((chip) => (
-          <Chip
-            key={chip}
-            active={selected.includes(chip)}
-            onClick={() =>
-              setSelected((current) =>
-                current.includes(chip)
-                  ? current.filter((value) => value !== chip)
-                  : [...current, chip]
-              )
-            }
-          >
-            {chip}
-          </Chip>
-        ))}
-        <Button variant="ghost" size="sm" onClick={() => setSelected([])}>
-          Limpar
-        </Button>
+      <ChipGroup
+        label="Filtros"
+        className="w-[394px]"
+        onClear={() => {
+          setStatus([])
+          setOwner([])
+        }}
+        clearDisabled={status.length === 0 && owner.length === 0}
+      >
+        <ChipMenu
+          options={menuOptions}
+          value={status}
+          onValueChange={setStatus}
+        >
+          Status
+        </ChipMenu>
+        <ChipMenu options={people} value={owner} onValueChange={setOwner}>
+          Responsável
+        </ChipMenu>
       </ChipGroup>
     )
   },
 }
+
+const people = [
+  { value: "ana", label: "Ana Souza" },
+  { value: "bruno", label: "Bruno Lima" },
+  { value: "carla", label: "Carla Dias" },
+]

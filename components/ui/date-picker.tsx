@@ -24,7 +24,11 @@ import { Popover, PopoverContent } from "@/components/ui/popover"
 // typed as DD/MM/AAAA, with Button Clear and an Action Inset (Calendar icon)
 // that opens the Date Picker panel (Calendar in a Popover) below the field.
 // Type picks a Day, Month or Year (the panel opens on that grid); Range=True
-// is the Input Date Range, two fields sharing the two-month panel.
+// is the Input Date Range, two fields sharing the two-month panel (one month
+// when the screen is under 640px: the Calendar `fitScreen`).
+// `singleField` puts the range in one field, Período, when two don't fit.
+// `trigger` swaps the field for another element (a Chip, a Button) that
+// opens the same panel.
 // Show Footer adds Cancelar / Aplicar: the panel then keeps a draft that
 // only Aplicar commits. Without it, picking a date commits and closes.
 
@@ -66,6 +70,65 @@ const formatDate = (date: Date | undefined, type: DatePickerType) =>
 const sameDate = (a: Date | undefined, b: Date | undefined) =>
   a?.getTime() === b?.getTime()
 
+// What a field holds and how it's typed: a date of one Type, or the whole
+// range in one field.
+type FieldFormat<T> = {
+  placeholder: string
+  maxLength: number
+  /** Keeps only digits and adds the separators. */
+  mask: (text: string) => string
+  /** The value of a full, valid text; undefined while it isn't. */
+  parse: (text: string) => T | undefined
+  format: (value: T | undefined) => string
+  same: (a: T | undefined, b: T | undefined) => boolean
+}
+
+function dateFormat(type: DatePickerType): FieldFormat<Date> {
+  return {
+    placeholder: FORMATS[type].placeholder,
+    maxLength: FORMATS[type].pattern.length,
+    mask: (text) => maskDate(text, type),
+    parse: (text) => parseDate(text, type),
+    format: (date) => formatDate(date, type),
+    same: sameDate,
+  }
+}
+
+const DATE_FORMATS = {
+  day: dateFormat("day"),
+  month: dateFormat("month"),
+  year: dateFormat("year"),
+} satisfies Record<DatePickerType, FieldFormat<Date>>
+
+// Range in one field: "16/01/2026 – 13/02/2026". The start alone ("16/01/2026")
+// already counts; the end must not come before it.
+const RANGE_SEPARATOR = " – "
+
+const RANGE_FORMAT: FieldFormat<DateRange> = {
+  placeholder: `DD/MM/AAAA${RANGE_SEPARATOR}DD/MM/AAAA`,
+  maxLength: 2 * FORMATS.day.pattern.length + RANGE_SEPARATOR.length,
+  mask: (text) => {
+    const digits = text.replace(/\D/g, "")
+    const from = maskDate(digits.slice(0, 8), "day")
+    const to = maskDate(digits.slice(8, 16), "day")
+    return to ? from + RANGE_SEPARATOR + to : from
+  },
+  parse: (text) => {
+    const [fromText, toText] = text.split(RANGE_SEPARATOR)
+    const from = parseDate(fromText, "day")
+    if (!from) return undefined
+    if (toText === undefined) return { from, to: undefined }
+    const to = parseDate(toText, "day")
+    return to && to >= from ? { from, to } : undefined
+  },
+  format: (range) =>
+    [range?.from, range?.to]
+      .filter((date) => date !== undefined)
+      .map((date) => formatDate(date, "day"))
+      .join(RANGE_SEPARATOR),
+  same: (a, b) => sameDate(a?.from, b?.from) && sameDate(a?.to, b?.to),
+}
+
 function useControllableState<T>(
   value: T | undefined,
   defaultValue: T | undefined,
@@ -82,37 +145,51 @@ function useControllableState<T>(
 
 type DateFieldProps = Omit<
   InputTextProps,
-  "value" | "defaultValue" | "onChange" | "action" | "type" | "prefix" | "icon"
+  | "value"
+  | "defaultValue"
+  | "onChange"
+  | "onValueChange"
+  | "action"
+  | "type"
+  | "prefix"
+  | "icon"
 > & {
   /** Figma Show Icon: the leading Calendar icon. */
   icon?: boolean
 }
 
-// An Input Text that holds a typed date. Partial text stays in the field
-// until it's a full valid date; on blur it falls back to the last one.
-function DateField({
-  type,
-  date,
-  onDateChange,
+// An Input Text that holds a typed date (or range). Partial text stays in
+// the field until it's full and valid; on blur it falls back to the last
+// value.
+function DateField<T>({
+  textFormat,
+  fieldValue,
+  onFieldValueChange,
   trigger,
   icon,
   onBlur,
   ...props
 }: DateFieldProps & {
-  type: DatePickerType
-  date: Date | undefined
-  onDateChange: (date: Date | undefined) => void
+  textFormat: FieldFormat<T>
+  fieldValue: T | undefined
+  onFieldValueChange: (value: T | undefined) => void
   /** The calendar button: a `PopoverPrimitive.Trigger`. */
   trigger: React.ReactNode
 }) {
-  const [text, setText] = React.useState(() => formatDate(date, type))
-  const [synced, setSynced] = React.useState({ date, type })
+  const [text, setText] = React.useState(() => textFormat.format(fieldValue))
+  const [synced, setSynced] = React.useState({ value: fieldValue, textFormat })
 
   // Follows dates picked in the calendar or set from outside.
-  if (!sameDate(date, synced.date) || type !== synced.type) {
-    setSynced({ date, type })
-    if (type !== synced.type || !sameDate(parseDate(text, type), date)) {
-      setText(formatDate(date, type))
+  if (
+    !textFormat.same(fieldValue, synced.value) ||
+    textFormat !== synced.textFormat
+  ) {
+    setSynced({ value: fieldValue, textFormat })
+    if (
+      textFormat !== synced.textFormat ||
+      !textFormat.same(textFormat.parse(text), fieldValue)
+    ) {
+      setText(textFormat.format(fieldValue))
     }
   }
 
@@ -120,20 +197,22 @@ function DateField({
     <InputText
       inputMode="numeric"
       autoComplete="off"
-      maxLength={FORMATS[type].pattern.length}
-      placeholder={FORMATS[type].placeholder}
+      maxLength={textFormat.maxLength}
+      placeholder={textFormat.placeholder}
       icon={icon ? Calendar04Icon : undefined}
       value={text}
       onChange={(event) => {
-        const next = maskDate(event.currentTarget.value, type)
+        const next = textFormat.mask(event.currentTarget.value)
         setText(next)
-        const parsed = parseDate(next, type)
-        if (next === "") onDateChange(undefined)
-        else if (parsed && !sameDate(parsed, date)) onDateChange(parsed)
+        const parsed = textFormat.parse(next)
+        if (next === "") onFieldValueChange(undefined)
+        else if (parsed && !textFormat.same(parsed, fieldValue)) {
+          onFieldValueChange(parsed)
+        }
       }}
       onBlur={(event) => {
-        if (text !== "" && !parseDate(text, type)) {
-          setText(formatDate(date, type))
+        if (text !== "" && !textFormat.parse(text)) {
+          setText(textFormat.format(fieldValue))
         }
         onBlur?.(event)
       }}
@@ -193,6 +272,41 @@ function DatePickerTrigger({
     >
       <HugeiconsIcon icon={Calendar04Icon} />
     </PopoverPrimitive.Trigger>
+  )
+}
+
+// `trigger`: the element itself opens the panel, which opens below it. On
+// mobile it opens the Bottom Sheet.
+function DatePickerCustomTrigger({
+  trigger,
+  disabled,
+  mobile,
+  onOpen,
+}: {
+  trigger: React.ReactElement
+  disabled?: boolean
+  mobile: boolean
+  onOpen: () => void
+}) {
+  if (mobile) {
+    return React.cloneElement(trigger, {
+      "aria-haspopup": "dialog",
+      onClick: (event: React.MouseEvent<HTMLElement>) => {
+        const { onClick } = trigger.props as {
+          onClick?: React.MouseEventHandler<HTMLElement>
+        }
+        onClick?.(event)
+        if (!disabled) onOpen()
+      },
+    } as React.HTMLAttributes<HTMLElement>)
+  }
+
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="date-picker-trigger"
+      disabled={disabled}
+      render={trigger}
+    />
   )
 }
 
@@ -288,7 +402,8 @@ function DatePickerPanel({
   label,
 }: {
   mobile: boolean
-  anchor: HTMLElement | null
+  // The field; undefined anchors to the trigger.
+  anchor: HTMLElement | null | undefined
   calendar: React.ReactNode
   footer: React.ReactNode
   // Accessible name of the dialog (the field's label).
@@ -314,6 +429,8 @@ function DatePickerPanel({
       data-slot="date-picker-content"
       anchor={anchor}
       align="start"
+      // Figma Date Picker: 12px between the field (or trigger) and the panel.
+      sideOffset={12}
       aria-label={label}
       className={panelClassName}
     >
@@ -335,6 +452,9 @@ function panelLabel(...labels: React.ReactNode[]) {
 
 // Figma Input Date width, kept by each field when Range=True too.
 const fieldWidthClassName = "w-60"
+
+// The range in one field: wide enough for "DD/MM/AAAA – DD/MM/AAAA".
+const rangeFieldWidthClassName = "w-80"
 
 // The Date Picker panel: no padding of its own, the Calendar sets it.
 const panelClassName = "w-auto gap-0 overflow-hidden p-0"
@@ -363,6 +483,12 @@ type DatePickerCommonProps = DateFieldProps & {
   applyLabel?: React.ReactNode
   /** Accessible name of the calendar button. */
   calendarLabel?: string
+  /**
+   * Replaces the field with this element (a Chip, a Button), which opens the
+   * panel. Show the picked date on it yourself (a Chip's `values`) and give
+   * it an accessible name: the field props (`label`, `error`…) go unused.
+   */
+  trigger?: React.ReactElement
   /** Extra Calendar props: `disabledDays`, `startMonth`, `endMonth`… */
   calendarProps?: Omit<
     CalendarProps,
@@ -381,13 +507,22 @@ type DatePickerSingleProps = DatePickerCommonProps & {
 }
 
 type DatePickerRangeProps = DatePickerCommonProps & {
-  /** Figma Range=True: Data inicial and Data final with a two-month panel. */
+  /**
+   * Figma Range=True: Data inicial and Data final with a two-month panel,
+   * one month when the screen is under 640px (`calendarProps.fitScreen`).
+   */
   range: true
   /** Range picks days only. */
   type?: "day"
   value?: DateRange
   defaultValue?: DateRange
   onValueChange?: (range: DateRange | undefined) => void
+  /**
+   * One field for both dates ("DD/MM/AAAA – DD/MM/AAAA", label Período), when
+   * two fields don't fit. `label`, `error`, `helpText` and `name` go to it,
+   * and the `end…` props go unused.
+   */
+  singleField?: boolean
   /** `label`, `error`, `helpText` and `name` go to Data inicial; these to
    * Data final. */
   endLabel?: React.ReactNode
@@ -418,6 +553,7 @@ function SingleDateField({
   applyLabel = "Aplicar",
   calendarLabel = "Abrir calendário",
   calendarProps,
+  trigger,
   className,
   disabled,
   readOnly,
@@ -448,29 +584,38 @@ function SingleDateField({
 
   return (
     <DatePickerRoot mobile={mobile} open={open} onOpenChange={changeOpen}>
-      <DateField
-        ref={anchorRef}
-        data-slot="date-picker"
-        type={type}
-        date={value}
-        onDateChange={setValue}
-        disabled={disabled}
-        readOnly={readOnly}
-        trigger={
-          <DatePickerTrigger
-            label={calendarLabel}
-            disabled={disabled}
-            readOnly={readOnly}
-            mobile={mobile}
-            onOpen={() => changeOpen(true)}
-          />
-        }
-        {...props}
-        className={cn(fieldWidthClassName, className)}
-      />
+      {trigger ? (
+        <DatePickerCustomTrigger
+          trigger={trigger}
+          disabled={disabled || readOnly}
+          mobile={mobile}
+          onOpen={() => changeOpen(true)}
+        />
+      ) : (
+        <DateField
+          ref={anchorRef}
+          data-slot="date-picker"
+          textFormat={DATE_FORMATS[type]}
+          fieldValue={value}
+          onFieldValueChange={setValue}
+          disabled={disabled}
+          readOnly={readOnly}
+          trigger={
+            <DatePickerTrigger
+              label={calendarLabel}
+              disabled={disabled}
+              readOnly={readOnly}
+              mobile={mobile}
+              onOpen={() => changeOpen(true)}
+            />
+          }
+          {...props}
+          className={cn(fieldWidthClassName, className)}
+        />
+      )}
       <DatePickerPanel
         mobile={mobile}
-        anchor={anchor}
+        anchor={trigger ? undefined : anchor}
         label={panelLabel(props.label)}
         calendar={
           <Calendar
@@ -505,6 +650,7 @@ function SingleDateField({
 
 // Figma Input Date Range: Data inicial and Data final side by side, 16px
 // apart. Both calendar buttons open one panel with the Range calendar.
+// `singleField` puts both dates in one field; `trigger` replaces the fields.
 function DateRangeField({
   type = "day",
   className,
@@ -518,8 +664,10 @@ function DateRangeField({
   applyLabel = "Aplicar",
   calendarLabel = "Abrir calendário",
   calendarProps,
+  trigger,
+  singleField = false,
   id,
-  label = "Data inicial",
+  label = singleField ? "Período" : "Data inicial",
   error,
   helpText,
   name,
@@ -568,41 +716,72 @@ function DateRangeField({
       triggerId={triggerId}
       onOpenChange={changeOpen}
     >
-      <div
-        data-slot="date-picker-range"
-        className={cn("flex max-w-full items-start gap-4", className)}
-      >
-        {(["from", "to"] as const).map((edge) => (
-          <DateField
-            key={edge}
-            ref={edge === "from" ? anchorRef : undefined}
-            className={cn(fieldWidthClassName, "min-w-0")}
-            type={type}
-            disabled={disabled}
-            readOnly={readOnly}
-            date={value?.[edge]}
-            onDateChange={(date) =>
-              changeRange({ from: value?.from, to: value?.to, [edge]: date })
-            }
-            trigger={
-              <DatePickerTrigger
-                id={`${triggerIdBase}-${edge}`}
-                label={calendarLabel}
-                disabled={disabled}
-                readOnly={readOnly}
-                mobile={mobile}
-                onOpen={() => changeOpen(true)}
-              />
-            }
-            {...props}
-            {...fields[edge]}
-          />
-        ))}
-      </div>
+      {trigger ? (
+        <DatePickerCustomTrigger
+          trigger={trigger}
+          disabled={disabled || readOnly}
+          mobile={mobile}
+          onOpen={() => changeOpen(true)}
+        />
+      ) : singleField ? (
+        <DateField
+          ref={anchorRef}
+          data-slot="date-picker"
+          textFormat={RANGE_FORMAT}
+          fieldValue={value}
+          onFieldValueChange={changeRange}
+          disabled={disabled}
+          readOnly={readOnly}
+          trigger={
+            <DatePickerTrigger
+              label={calendarLabel}
+              disabled={disabled}
+              readOnly={readOnly}
+              mobile={mobile}
+              onOpen={() => changeOpen(true)}
+            />
+          }
+          {...props}
+          {...fields.from}
+          className={cn(rangeFieldWidthClassName, className)}
+        />
+      ) : (
+        <div
+          data-slot="date-picker-range"
+          className={cn("flex max-w-full items-start gap-4", className)}
+        >
+          {(["from", "to"] as const).map((edge) => (
+            <DateField
+              key={edge}
+              ref={edge === "from" ? anchorRef : undefined}
+              className={cn(fieldWidthClassName, "min-w-0")}
+              textFormat={DATE_FORMATS[type]}
+              disabled={disabled}
+              readOnly={readOnly}
+              fieldValue={value?.[edge]}
+              onFieldValueChange={(date) =>
+                changeRange({ from: value?.from, to: value?.to, [edge]: date })
+              }
+              trigger={
+                <DatePickerTrigger
+                  id={`${triggerIdBase}-${edge}`}
+                  label={calendarLabel}
+                  disabled={disabled}
+                  readOnly={readOnly}
+                  mobile={mobile}
+                  onOpen={() => changeOpen(true)}
+                />
+              }
+              {...props}
+              {...fields[edge]}
+            />
+          ))}
+        </div>
+      )}
       <DatePickerPanel
         mobile={mobile}
-        anchor={anchor}
-        label={panelLabel(label, endLabel)}
+        anchor={trigger ? undefined : anchor}
+        label={singleField ? panelLabel(label) : panelLabel(label, endLabel)}
         calendar={
           <Calendar
             {...calendarProps}

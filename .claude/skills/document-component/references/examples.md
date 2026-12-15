@@ -203,6 +203,35 @@ no tamanho real:
   largura perdem o tamanho relativo (a tela grande aparece menor que a
   média).
 
+**Redução item a item numa lista numerada** (os Tipos do Date Picker, o
+padrão para itens de larguras diferentes): a grade com o número e o item,
+`w-full max-w-max`, e a coluna do item `minmax(0,1fr)` para encolher:
+
+```tsx
+<div className="grid w-full max-w-max grid-cols-[auto_minmax(0,1fr)] items-start gap-x-8 gap-y-10">
+  {items.map((item, index) => (
+    <Fragment key={index}>
+      <AnnotationNumber number={index + 1} />
+      <FitWidth className="-my-4 -ml-4 w-[calc(100%+1rem)] p-4">
+        <StaticPanel>{item}</StaticPanel>
+      </FitWidth>
+    </Fragment>
+  ))}
+</div>
+```
+
+- **Folga para a sombra.** O `overflow-hidden` do `FitWidth` corta a
+  sombra (a Shadow/Medium vai até 15px). Um padding no `FitWidth`
+  (`p-4`) dá a folga e não entra na redução (o `FitWidth` desconta o
+  padding). Em cima, embaixo e à esquerda, desfaça-o por fora (`-my-4
+  -ml-4`); à direita a folga fica dentro da coluna
+  (`w-[calc(100%+1rem)]`): uma margem negativa ali faz o item passar da
+  grade, e o `Example` reduz o box inteiro de novo.
+- Meça o alinhamento depois: o `left` de cada item, os 40px entre eles e
+  até a borda do box, e a escala de cada `FitWidth` em 1440, 1280, 1024,
+  768px e mobile. Diga na resposta em quais telas só o item mais largo
+  encolhe.
+
 ## Estados em grade
 
 Quando o estado combina com outro valor (Inactive / Active / Indeterminate
@@ -485,6 +514,21 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   múltipla aberto, com o Checkbox real em cada item, numa seção só, e o
   rodapé Limpar (Ghost, à esquerda) / Voltar / Aplicar. 320px de largura,
   para o rodapé caber inteiro.
+- `MenuDropdown` (`chip-menu-demo.tsx`): a mesma cópia feita com as
+  peças do próprio Dropdown: a superfície `dropdownPopupClassName`, a
+  seção `dropdownBodyClassName` e os `DropdownCheckboxItem` reais dentro
+  de um `<Dropdown mobile open={false}>` (o contexto dos itens, sem abrir
+  nada), e o rodapé com as classes do `DropdownContent`. Recebe
+  `forced` para o hover e o Pressed de cada parte numa animação.
+  Prefira esta às cópias com o Checkbox avulso. Aberto sob um Chip ou
+  Trigger, fica 4px abaixo dele, alinhado à esquerda, como o real.
+- `StaticPanel` / `DayPanel` (`date-picker-content.tsx`): o painel do
+  Date Picker com a superfície do `PopoverContent`, o Calendar real e o
+  footer com os Buttons reais. Fica 12px abaixo do campo ou do trigger
+  (`gap-3`), alinhado à esquerda, como o real (o `sideOffset` do Date
+  Picker). Um Calendar parado que muda de seleção precisa de
+  `onSelect` (mesmo vazio): sem ele, o DayPicker só lê o `selected`
+  inicial.
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
 
@@ -641,6 +685,61 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
   descanso) e à direita (Close, Aplicar) mudam; os itens alinhados à
   esquerda não.
 
+**Vários cliques com o componente real** (o Chip com Menu no Dropdown, em
+`chip-menu-demo.tsx`; a seleção misturada, em `chip-selection-demo.tsx`):
+- Cada parte que a mão toca tem `data-demo="<chave>"`; `press(chave)`
+  mede a parte, leva a mão até ela (se não estiver lá) com o hover
+  seguindo a ponta (`followTip`), espera e clica. Parada sobre o mesmo
+  alvo, só espera e clica.
+- O estado do exemplo é do demo (`useState`), não do componente: o Menu
+  aberto, o que está marcado no Menu (`draft`) e o que o Chip mostra
+  (`applied`, que só muda no Aplicar). Variáveis locais no loop guardam
+  o valor atual, para um clique ler o que o anterior marcou.
+- **O componente real responde aos próprios cliques.** Dentro do
+  conteúdo `inert`, o `.click()` de um botão real funciona: a animação
+  da troca de mês e ano do Date Picker clica no Header Button e nos
+  meses e anos do Calendar real, e a tela muda pelo próprio componente.
+  Prefira isso a reproduzir o estado à mão. Re-marque as partes com
+  `data-demo` a cada medida, porque o componente troca os botões sem
+  render da animação.
+- **Seletores das partes:** confira no DOM que o seletor pega o elemento
+  que tem o hover e o Pressed. No Calendar, a célula da tabela e o botão
+  do dia têm o mesmo `data-day`: use `button[data-day='2026-01-16']`,
+  senão o hover forçado cai na célula e não aparece.
+- **Desfazer com o gesto do próprio componente:** no Date Picker de uma
+  data, clicar de novo no dia escolhido o desmarca; a animação do Gatilho
+  usa isso para o Chip voltar a "Data" e o loop terminar onde começou.
+- Um overlay que abre e fecha fica **no fluxo**, invisível quando fechado
+  (`opacity-0 scale-95`, `origin-top-left`, 100ms, como o Dropdown
+  real), para a altura do box não mudar. As partes dentro de
+  `[data-demo-closed]` não ganham hover; ao fechar, desligue o hover do
+  botão que sumiu.
+- **Não fazer que o componente impede** (seleção única e múltipla no
+  mesmo grupo): o grupo sem `selection`, com o `active` de cada Chip
+  controlado pela sequência, como quem misturasse os dois faria. A
+  sequência mostra o erro e volta ao estado inicial pelos próprios
+  cliques.
+- Largura do box: a que o resultado cabe sem truncar (o Chip com as
+  opções no Chip Group de 384px, que limita o Chip a ¾); o Não fazer usa a
+  mesma.
+
+**Gesto de rolagem** (o Transbordo do Chip; veja `OverflowScrollDemo` em
+`chip-overflow-demo.tsx`). O gesto é de arrastar, então o cursor é o
+ponto de toque (`TouchPoint`), não a mão:
+- A área que rola é a do componente real (o `scrollLeft` da linha do
+  Chip Group); o loop muda o `scrollLeft` a cada quadro e põe o centro
+  do `TouchPoint` (`left`/`top`) no dedo.
+- Um swipe: o dedo toca do lado de onde o conteúdo vem (pausa de 250ms),
+  arrasta 70% do percurso em 700ms (`easeInOut`) com o conteúdo junto
+  (`left + scrollLeft` constante), solta, e a inércia faz o resto em
+  600ms, desacelerando (`easeOut`). Ao tocar, o círculo aparece; ao
+  soltar, cresce (`scale` 1,3) e some, em 200ms.
+- O percurso é medido (`scrollWidth - clientWidth`), então vale para
+  qualquer conteúdo. A volta é o swipe contrário, até 0: o loop não tem
+  salto.
+- No cleanup, devolva o `scrollLeft` a 0. Movimento reduzido: a área
+  parada no começo, sem o toque.
+
 **Com o componente real, por eventos de ponteiro** (o Tooltip do Chart
 Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 `chart-line-guidelines.tsx`:
@@ -667,6 +766,8 @@ Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 - [ ] Espaços do padrão (40px) e estilos internos do componente intactos.
 - [ ] Animação: altura do box constante no ciclo e versão para movimento reduzido.
 - [ ] Animação com ponteiro: começa por um Trigger (overlays); cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
+- [ ] Cursor pelo gesto: a mão (`Cursor`) nos cliques, o ponto de toque (`TouchPoint`) na rolagem e no arrastar, com o conteúdo acompanhando o dedo.
+- [ ] Loop sem salto: a sequência desfaz o que fez e termina no estado inicial.
 - [ ] Clique sobre componente com Pressed: o Pressed aparece durante o clique, junto com a mão encolhida.
 - [ ] A mão se move o mínimo: parada sobre o alvo entre cliques, sem subir e descer a cada clique; hover só no que é controle.
 - [ ] Cenários de larguras diferentes: `FitWidth` em cada um, títulos no tamanho real; títulos sem valores que variam; cenário único sem título.

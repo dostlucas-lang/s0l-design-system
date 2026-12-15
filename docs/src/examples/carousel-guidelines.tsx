@@ -5,6 +5,7 @@ import type { CarouselApi } from "@/components/ui/carousel"
 import { Cursor } from "../layout/cursor"
 import { AnnotationLabel, Example } from "../layout/doc"
 import { useForcedStates } from "../layout/forced-states"
+import { usePrefersReducedMotion, wait } from "../layout/motion"
 import { FitWidth } from "../layout/fit-width"
 import { ProjectCarousel } from "./carousel-content"
 
@@ -32,24 +33,6 @@ function Scenario({ title, children }: { title: string; children: ReactNode }) {
 // são medidas nas peças reais. A altura do box não muda: os Cards têm a
 // mesma altura. Com movimento reduzido, o Carousel fica
 // parado, sem a mão.
-
-const wait = (ms: number, timers: number[]) =>
-  new Promise<void>((resolve) => {
-    timers.push(window.setTimeout(resolve, ms))
-  })
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const onChange = () => setReduced(query.matches)
-    query.addEventListener("change", onChange)
-    return () => query.removeEventListener("change", onChange)
-  }, [])
-  return reduced
-}
 
 type Arrow = "previous" | "next"
 

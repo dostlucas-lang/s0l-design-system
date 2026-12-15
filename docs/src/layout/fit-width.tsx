@@ -12,6 +12,11 @@ import { cn } from "@/lib/utils"
  * O `overflow-hidden` guarda a largura natural do filho: sem ele, ela
  * contaria no `scrollWidth` do box, e o `Example` reduziria tudo de novo.
  * As medidas são aplicadas direto no DOM, sem render, para não piscar.
+ *
+ * Um padding no `FitWidth` (`p-4`) dá folga para sombras, que o
+ * `overflow-hidden` cortaria; ele não entra na redução. Para não mudar o
+ * layout, desfaça-o por fora com margens negativas (veja os Tipos do Date
+ * Picker).
  */
 export function FitWidth({
   children,
@@ -28,11 +33,17 @@ export function FitWidth({
     const i = inner.current
     if (!o || !i) return
     const fit = () => {
-      const available = o.clientWidth
+      const style = getComputedStyle(o)
+      const padX =
+        parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+      const padY =
+        parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+      const available = o.clientWidth - padX
       const natural = i.offsetWidth
       const k = natural > available + 0.5 ? available / natural : 1
       i.style.transform = k < 1 ? `scale(${k})` : ""
-      o.style.height = k < 1 ? `${i.offsetHeight * k}px` : ""
+      // A altura é a do border-box (o padding entra nela).
+      o.style.height = k < 1 ? `${i.offsetHeight * k + padY}px` : ""
     }
     fit()
     const observer = new ResizeObserver(fit)

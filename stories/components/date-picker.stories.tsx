@@ -1,6 +1,11 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { format } from "date-fns"
+import { Calendar04Icon } from "@hugeicons/core-free-icons"
 
+import { Chip } from "@/components/ui/chip"
 import { DatePicker } from "@/components/ui/date-picker"
+import { HugeiconsIcon } from "@/components/ui/icon"
 import { inputLabelArgTypes, labelArgs } from "./label.args"
 
 const meta = {
@@ -10,8 +15,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
-          "Serve para selecionar uma data ou intervalo de datas.",
+        component: "Serve para selecionar uma data ou intervalo de datas.",
       },
     },
   },
@@ -34,6 +38,7 @@ const meta = {
       if: { arg: "range", truthy: false },
     },
     range: { control: "boolean" },
+    singleField: { control: "boolean", if: { arg: "range" } },
     mobile: { control: "boolean" },
     resetLabel: { control: "text", if: { arg: "mobile" } },
     icon: { control: "boolean" },
@@ -41,6 +46,7 @@ const meta = {
     helpText: { control: "text" },
     error: { control: "text" },
     calendarProps: { control: false },
+    trigger: { control: false },
     className: { table: { disable: true } },
     value: { table: { disable: true } },
     defaultValue: { table: { disable: true } },
@@ -81,6 +87,40 @@ export const Range: Story = {
     range: true,
     label: "Data inicial",
   },
+}
+
+// The range in one field, when two don't fit.
+export const RangeSingleField: Story = {
+  args: {
+    range: true,
+    singleField: true,
+    label: "Período",
+  },
+}
+
+// A Chip as the trigger: it shows the picked date in its values. The JSX
+// stays in `render`, which build-guidelines copies as the usage example.
+export const ChipTrigger: Story = {
+  render: function Render(args) {
+    const [date, setDate] = React.useState<Date>()
+    return (
+      <DatePicker
+        mobile={args.mobile}
+        value={date}
+        onValueChange={setDate}
+        trigger={
+          <Chip
+            menu
+            icon={<HugeiconsIcon icon={Calendar04Icon} />}
+            values={date ? [format(date, "dd/MM/yyyy")] : undefined}
+          >
+            Data
+          </Chip>
+        }
+      />
+    )
+  },
+  parameters: { controls: { include: ["mobile"] } },
 }
 
 // Figma Date Picker on Bottom Sheet.

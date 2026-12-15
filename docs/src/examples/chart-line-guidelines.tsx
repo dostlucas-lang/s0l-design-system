@@ -5,6 +5,7 @@ import { chartColor, type ChartLegendItem } from "@/components/ui/chart-legend"
 import type { ChartLineSeries } from "@/components/ui/chart-line"
 
 import { Cursor } from "../layout/cursor"
+import { usePrefersReducedMotion, wait } from "../layout/motion"
 import { AnnotationLabel, Example } from "../layout/doc"
 import { channels, money, months } from "./chart-bar-content"
 import {
@@ -288,24 +289,6 @@ export function CountDontExample() {
 // fazer, as séries entram ao contrário no gráfico (o Tooltip lista Saídas
 // antes de Entradas), com as cores de sempre e a Legend à parte, na ordem
 // certa.
-
-const wait = (ms: number, timers: number[]) =>
-  new Promise<void>((resolve) => {
-    timers.push(window.setTimeout(resolve, ms))
-  })
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const onChange = () => setReduced(query.matches)
-    query.addEventListener("change", onChange)
-    return () => query.removeEventListener("change", onChange)
-  }, [])
-  return reduced
-}
 
 /** Os Nodes tocados em cada ciclo; o ciclo volta ao primeiro sem saltos. */
 const touches = [1, 3, 5, 3]
