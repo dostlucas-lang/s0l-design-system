@@ -1029,13 +1029,13 @@ function ItemCheck() {
 export {
   // Shared with Input Select, whose list is the Figma Dropdown.
   popupClassName as dropdownPopupClassName,
-  CheckboxBox as DropdownCheckboxBox,
-  checkIcon as dropdownCheckIcon,
   bodyClassName as dropdownBodyClassName,
   itemClassName as dropdownItemClassName,
   ItemCheck as DropdownItemCheck,
   ItemIcon as DropdownItemIcon,
   ItemText as DropdownItemText,
+  CheckboxBox as DropdownCheckboxBox,
+  checkIcon as dropdownCheckIcon,
   type ItemContentProps as DropdownItemContentProps,
   Dropdown,
   DropdownPortal,
