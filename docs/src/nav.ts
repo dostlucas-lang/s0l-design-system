@@ -15,7 +15,17 @@ import { CheckboxPage } from "./pages/checkbox"
 import { ChipPage } from "./pages/chip"
 import { DataItemPage } from "./pages/data-item"
 import { DatePickerPage } from "./pages/date-picker"
+import { DrawerPage } from "./pages/drawer"
 import { DropdownPage } from "./pages/dropdown"
+import { EmptyStatePage } from "./pages/empty-state"
+import { IconColorsPage } from "./pages/icon-colors"
+import { InputAreaPage } from "./pages/input-area"
+import { InputFilePage } from "./pages/input-file"
+import { InputNumberPage } from "./pages/input-number"
+import { InputOtpPage } from "./pages/input-otp"
+import { InputSelectPage } from "./pages/input-select"
+import { InputTextPage } from "./pages/input-text"
+import { LinkPage } from "./pages/link"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -69,22 +79,22 @@ export const nav: NavGroup[] = [
       { slug: "data-table", label: "Data Table" },
       { slug: "date-picker", label: "Date Picker", page: DatePickerPage },
       { slug: "divider", label: "Divider" },
-      { slug: "drawer", label: "Drawer" },
+      { slug: "drawer", label: "Drawer", page: DrawerPage },
       { slug: "dropdown", label: "Dropdown", page: DropdownPage },
-      { slug: "empty-state", label: "Empty State" },
-      { slug: "icon-colors", label: "Icon Colors" },
-      { slug: "input-area", label: "Input Area" },
-      { slug: "input-file", label: "Input File" },
-      { slug: "input-number", label: "Input Number" },
-      { slug: "input-otp", label: "Input OTP" },
+      { slug: "empty-state", label: "Empty State", page: EmptyStatePage },
+      { slug: "icon-colors", label: "Icon Colors", page: IconColorsPage },
+      { slug: "input-area", label: "Input Area", page: InputAreaPage },
+      { slug: "input-file", label: "Input File", page: InputFilePage },
+      { slug: "input-number", label: "Input Number", page: InputNumberPage },
+      { slug: "input-otp", label: "Input OTP", page: InputOtpPage },
       { slug: "input-password", label: "Input Password" },
       { slug: "input-search", label: "Input Search" },
-      { slug: "input-select", label: "Input Select" },
-      { slug: "input-text", label: "Input Text" },
+      { slug: "input-select", label: "Input Select", page: InputSelectPage },
+      { slug: "input-text", label: "Input Text", page: InputTextPage },
       { slug: "kbd", label: "Kbd" },
       { slug: "label", label: "Label" },
       { slug: "level-indicator", label: "Level Indicator" },
-      { slug: "link", label: "Link" },
+      { slug: "link", label: "Link", page: LinkPage },
       { slug: "list-item", label: "List Item" },
       { slug: "modal", label: "Modal" },
       { slug: "pagination", label: "Pagination" },

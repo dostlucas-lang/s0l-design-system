@@ -332,6 +332,25 @@ export function AnnotationLabel({ children }: { children: ReactNode }) {
   return <p className="text-body-small text-[#9747ff]">{children}</p>
 }
 
+/**
+ * Um cenário com título roxo (`AnnotationLabel`): 24px do título ao
+ * cenário. Vários cenários no mesmo box ficam numa coluna com `gap-10`.
+ */
+export function Scenario({
+  title,
+  children,
+}: {
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <AnnotationLabel>{title}</AnnotationLabel>
+      {children}
+    </div>
+  )
+}
+
 /** Caixa de um exemplo que ainda não foi feito: a moldura com "Exemplo". */
 export function ExamplePlaceholder({
   kind,
