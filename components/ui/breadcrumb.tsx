@@ -43,7 +43,10 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
 const itemClassName =
   "inline-flex h-6 items-center rounded-sm text-label-medium outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
 
-// Hover is a 1.4px bottom stroke (Icon/Secondary), not a text underline.
+// Hover is a 1.4px bottom stroke (Icon/Secondary), not a text underline. It is
+// drawn by `::after`, straight like the Link's underline: an inset shadow
+// would follow the item's rounded corners (kept for the focus outline) and curve
+// at the ends.
 function BreadcrumbLink({
   className,
   render,
@@ -59,7 +62,7 @@ function BreadcrumbLink({
       {
         className: cn(
           itemClassName,
-          "text-text-secondary transition-shadow hover:shadow-[inset_0_-1.4px_0_0_var(--s0l-icon-secondary)] data-disabled:pointer-events-none data-disabled:text-text-disabled",
+          "relative text-text-secondary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[1.4px] after:bg-(--s0l-icon-secondary) after:opacity-0 after:transition-opacity hover:after:opacity-100 data-disabled:pointer-events-none data-disabled:text-text-disabled",
           className
         ),
         ...(disabled && {
