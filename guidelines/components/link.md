@@ -21,6 +21,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ## Figma notes
 
 Mirrors the Figma Link component: Color (Neutral / Accent / Danger / Inverse) × Size (Small / Medium) × State (Default / Hover / Disabled), with Icon Left and Icon Right. Accent and Danger use the Standard text and icon tokens. The label is always underlined, so a link inside text doesn't rely on color alone (WCAG 1.4.1); Hover thickens the line. Focus is the 3px Border/Accent/Strong ring 2px away, with Border/Radius/Small. Renders an <a>; pass `render` for a router link (e.g. Next's <Link>).
+A long label wraps when the container is too narrow (the docs' Transbordo rule), and the icons stay on the first line: they sit at the top, pushed down by half the gap between the line height and the icon (2px for 20px on 24px; 2.5px for 16px on 21px). Truncating is up to the caller, in tight layouts, with the full text available (a Tooltip).
 
 ## Variants
 

@@ -26,11 +26,19 @@ import {
 // Resize Area, minus the 1px border Figma draws inside the frame. The native
 // grip is hidden in WebKit/Blink and the Figma Resize Handle is drawn on top,
 // tinted with the border token.
+//
+// The field grows with the content up to 152px and then scrolls (Transbordo
+// de Value in the docs). Dragging the Resize Handle lifts that limit, so the
+// user can open the field further by hand. The field is never narrower than
+// 140px.
 type InputAreaProps = React.ComponentProps<"textarea"> &
   InputBaseProps & {
     /** Leading 20px icon. */
     icon?: IconSvgElement
-    /** Lets the user resize the field vertically and shows the Resize Handle. */
+    /**
+     * Lets the user resize the field vertically and shows the Resize Handle.
+     * Resizing by hand lifts the 152px limit of the automatic height.
+     */
     resizable?: boolean
   }
 
@@ -53,6 +61,7 @@ function InputArea({
   disabled,
   readOnly,
   onChange,
+  onPointerDown,
   ref,
   rows = 1,
   "aria-invalid": ariaInvalid,
@@ -71,6 +80,9 @@ function InputArea({
     ariaInvalid,
   })
   const showClear = clearable && base.showClear
+  // Set once the user grabs the Resize Area: from then on, the height is
+  // theirs and the 152px limit no longer applies.
+  const [resized, setResized] = React.useState(false)
 
   const setRefs = (node: HTMLTextAreaElement | null) => {
     textareaRef.current = node
@@ -84,7 +96,7 @@ function InputArea({
       state={base.state}
       invalid={base.invalid}
       filled={base.filled}
-      className={className}
+      className={cn("min-w-35", className)}
     >
       <InputLabel
         state={base.state}
@@ -123,10 +135,29 @@ function InputArea({
             base.trackFilled(event.currentTarget.value)
             onChange?.(event)
           }}
+          onPointerDown={(event) => {
+            // The Resize Area is the 16px bottom-right corner of the field.
+            const el = event.currentTarget
+            const rect = el.getBoundingClientRect()
+            if (
+              resizable &&
+              !resized &&
+              event.clientX > rect.right - 16 &&
+              event.clientY > rect.bottom - 16
+            ) {
+              // Pins the current height first, so lifting the limit doesn't
+              // make a long text jump open before the drag.
+              el.style.height = `${rect.height}px`
+              setResized(true)
+            }
+            onPointerDown?.(event)
+          }}
           className={cn(
             inputControlClassName,
             // Figma: 10px top and bottom around the text, 12px on the sides.
             "block field-sizing-content w-full min-w-0 resize-none rounded-[inherit] py-[9px] pr-[11px] pl-[11px]",
+            // 152px with the field border; scrolls past it.
+            !resized && "max-h-[150px]",
             icon && "pl-[43px]",
             // Button Clear: 32px + 4px inset + 12px gap to the text.
             showClear && "pr-[47px]",

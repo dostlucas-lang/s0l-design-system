@@ -28,7 +28,7 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className?` | `string` | Classes for the root, around the label, field and messages. |
+| `className?` | `string` | Classes for the root, around the label, field and messages. The root keeps a 60px minimum width (`min-w-15`): 1.5x the 40px field. |
 | `icon?` | `IconSvgElement` | Leading 20px icon. |
 | `prefix?` | `React.ReactNode` | Text before the value, like "R$" or "https://". |
 | `action?` | `React.ReactNode` | Action Inset: trailing slot for an `InputAction`. |

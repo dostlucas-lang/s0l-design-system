@@ -247,6 +247,12 @@ export const FileItemStates: Story = {
         onDownload={fn()}
         onRemove={fn()}
       />
+      {/* The Text Error wraps; the other descriptions truncate. */}
+      <FileItem
+        state="error"
+        fileName="File_name"
+        description="O arquivo passa do tamanho máximo de 10MB. Reduza o tamanho e tente de novo."
+      />
     </div>
   ),
 }

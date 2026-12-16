@@ -25,7 +25,8 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the Figma Input File and File Item components.
 - Input File: State (Default / Hover / Error / Disabled). Hover comes from the browser, and dragging a file over the Upload Area looks the same; Error and Disabled come from props. Figma has no Read Only here.
 - File Item: State (Loading / Uploaded / Error / Disabled). Items inside a disabled Input File are disabled too.
-The Upload Area only hands over the files: the parent uploads them and renders one File Item per file as `children`. That's why the native input is emptied after each pick, and why it takes no form props like `name`. Without `multiple` it takes a single file: the Upload Area hides while there's a File Item, and comes back when it's removed. Figma's Upload, Download and Trash aren't drawn like the Hugeicons ones.
+The Upload Area only hands over the files: the parent uploads them and renders one File Item per file as `children`. That's why the native input is emptied after each pick, and why it takes no form props like `name`. Without `multiple` it takes a single file: the Upload Area hides while there's a File Item, and comes back when it's removed.
+Usage rules taken to the component (Largura e transbordo in the docs): the Input File is never narrower than 320px; a long file name truncates and shows the whole name in the browser tooltip; the Text Error of a File Item wraps, while the progress and the type and size truncate. Figma's Upload, Download and Trash aren't drawn like the Hugeicons ones.
 
 ## Props
 

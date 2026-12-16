@@ -32,7 +32,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Input OTP component: Filled × Error, with one .Input OTP Item per character (56px square, 16px apart). The Active item shows the Focus ring 2px away from its border and the .Type Indicator caret; Error paints the Focus Error ring on every item. Label, Text Help and Text Error come from the shared Input pieces, as do the Disabled and Read Only colors.
+Mirrors the Figma Input OTP component: Filled × Error, with one .Input OTP Item per character (56px square, 16px apart). Hovering the component (not focused) paints the Background/Hover of the other Inputs on every item: the whole component is one control, and a click always types in the next empty item. The Active item shows the Focus ring 2px away from its border and the .Type Indicator caret; Error paints the Focus Error ring on every item. Label, Text Help and Text Error come from the shared Input pieces, as do the Disabled and Read Only colors.
 
 ## Props
 

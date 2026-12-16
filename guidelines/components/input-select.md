@@ -37,7 +37,7 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className?` | `string` | Classes for the root, around the label, field and messages. |
+| `className?` | `string` | Classes for the root, around the label, field and messages. The root keeps a 96px minimum width (`min-w-24`). |
 | `placeholder?` | `React.ReactNode` | Text shown while nothing is selected. |
 | `icon?` | `IconSvgElement` | Leading 20px icon. |
 | `prefix?` | `React.ReactNode` | Text before the value, like "R$" or "+55". |

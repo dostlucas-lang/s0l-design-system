@@ -20,6 +20,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 Mirrors the Figma Input Area component: State (Default / Hover / Active / Disabled / Read Only) × Filled × Error, plus Resizable. It shares the label, field, Focus ring and messages with Input Text.
 The <textarea> fills the whole field so the browser's resize grip sits in the field corner. Its padding reserves room for the icon, Button Clear and the Resize Area, minus the 1px border Figma draws inside the frame. The native grip is hidden in WebKit/Blink and the Figma Resize Handle is drawn on top, tinted with the border token.
+The field grows with the content up to 152px and then scrolls (Transbordo de Value in the docs). Dragging the Resize Handle lifts that limit, so the user can open the field further by hand. The field is never narrower than 140px.
 
 ## Props
 
@@ -30,7 +31,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `icon?` | `IconSvgElement` | Leading 20px icon. |
-| `resizable?` | `boolean` | Lets the user resize the field vertically and shows the Resize Handle. |
+| `resizable?` | `boolean` | Lets the user resize the field vertically and shows the Resize Handle. Resizing by hand lifts the 152px limit of the automatic height. |
 
 ## Types
 

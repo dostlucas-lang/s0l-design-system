@@ -18,7 +18,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Input Number component: State (Default / Hover / Active / Disabled / Read Only) × Filled × Error. It shares the label, field, Focus ring and messages with Input Text; instead of Button Clear the field ends with Button Minus and Button Plus (ghost, 32px, 4px apart). Built on the Base UI NumberField, so Arrow Up / Down, min, max and step work too.
+Mirrors the Figma Input Number component: State (Default / Hover / Active / Disabled / Read Only) × Filled × Error. It shares the label, field, Focus ring and messages with Input Text; instead of Button Clear the field ends with Button Minus and Button Plus (ghost, 32px, 4px apart). Built on the Base UI NumberField, so Arrow Up / Down, min, max and step work too. Usage rule from the docs: the field is never narrower than 132px, room for a three-digit value beside the two buttons.
 
 ## Props
 
@@ -28,7 +28,7 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className?` | `string` | Classes for the root, around the label, field and messages. |
+| `className?` | `string` | Classes for the root, around the label, field and messages. The root keeps a 132px minimum width (`min-w-33`). |
 | `icon?` | `IconSvgElement` | Leading 20px icon. |
 | `placeholder?` | `string` | Text shown while empty. |
 | `decrementLabel?` | `string` | Accessible name of Button Minus. |
