@@ -15,7 +15,10 @@ import {
 } from "@/components/ui/input-base"
 
 // Mirrors the Figma Input OTP component: Filled × Error, with one .Input OTP
-// Item per character (56px square, 16px apart). The Active item shows the
+// Item per character (56px square, 16px apart). Hovering the component (not
+// focused) paints the Background/Hover of the other Inputs on every item: the
+// whole component is one control, and a click always types in the next empty
+// item. The Active item shows the
 // Focus ring 2px away from its border and the .Type Indicator caret; Error
 // paints the Focus Error ring on every item. Label, Text Help and Text Error
 // come from the shared Input pieces, as do the Disabled and Read Only colors.
@@ -76,6 +79,7 @@ function InputOTP({
         htmlFor={base.inputId}
         label={label}
         requirement={requirement}
+        required={props.required}
         info={info}
       />
       <OTPInput
@@ -123,7 +127,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-// Figma .Input OTP Item: State (Default / Active) × Filled × Error.
+// Figma .Input OTP Item: State (Default / Hover / Active) × Filled × Error.
 // 56px, shrinking with the screen down to 40px so six fit in 320px
 // (WCAG 1.4.10).
 function InputOTPSlot({
@@ -135,14 +139,18 @@ function InputOTPSlot({
 }) {
   const inputOTPContext = React.useContext(OTPInputContext)
   const { char, isActive } = inputOTPContext?.slots[index] ?? {}
+  // The hidden input covers every item, so :hover never reaches one: the
+  // hover comes from the component, as in the other Inputs (not while focused).
+  const hovering = inputOTPContext?.isHovering && !inputOTPContext.isFocused
 
   return (
     <div
       data-slot="input-otp-slot"
       data-active={isActive}
+      data-hover={hovering || undefined}
       data-filled={char != null || undefined}
       className={cn(
-        "relative flex aspect-square w-[clamp(2.5rem,calc((100vw-5rem)/6),3.5rem)] shrink-0 items-center justify-center rounded-md border border-border-primary bg-background-surface text-body-medium text-text-primary transition-colors",
+        "relative isolate flex aspect-square w-[clamp(2.5rem,calc((100vw-5rem)/6),3.5rem)] shrink-0 items-center justify-center rounded-md border border-border-primary bg-background-surface text-body-medium text-text-primary transition-colors after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors group-data-[state=default]/input:data-hover:after:bg-background-hover",
         "outline-offset-2 outline-border-accent-strong group-data-invalid/input:outline-3 group-data-invalid/input:outline-border-danger-strong group-data-invalid/input:outline-solid group-data-[state=default]/input:data-[active=true]:outline-3 group-data-[state=default]/input:data-[active=true]:outline-solid",
         "group-data-[state=disabled]/input:border-border-disabled-soft group-data-[state=disabled]/input:text-text-disabled group-data-[state=read-only]/input:border-border-disabled-soft group-data-[state=read-only]/input:text-text-read-only",
         className

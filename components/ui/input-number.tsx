@@ -23,12 +23,17 @@ import {
 // ring and messages with Input Text; instead of Button Clear the field ends
 // with Button Minus and Button Plus (ghost, 32px, 4px apart). Built on the
 // Base UI NumberField, so Arrow Up / Down, min, max and step work too.
+// Usage rule from the docs: the field is never narrower than 132px, room for
+// a three-digit value beside the two buttons.
 type InputNumberProps = Omit<
   NumberFieldPrimitive.Root.Props,
   "className" | "render"
 > &
   Omit<InputBaseProps, "clearable" | "clearLabel" | "onClear"> & {
-    /** Classes for the root, around the label, field and messages. */
+    /**
+     * Classes for the root, around the label, field and messages. The root
+     * keeps a 132px minimum width (`min-w-33`).
+     */
     className?: string
     /** Leading 20px icon. */
     icon?: IconSvgElement
@@ -86,7 +91,7 @@ function InputNumber({
       state={base.state}
       invalid={base.invalid}
       filled={base.filled}
-      className={className}
+      className={cn("min-w-33", className)}
     >
       <InputLabel
         state={base.state}

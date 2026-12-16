@@ -3,8 +3,8 @@ import {
   Archive01Icon,
   Clock01Icon,
   Copy01Icon,
-  Delete02Icon,
-  Download04Icon,
+  Delete01Icon,
+  Download01Icon,
   FolderTransferIcon,
   MoreHorizontalIcon,
   Share08Icon,
@@ -43,13 +43,13 @@ export type Action = { label: string; icon: IconSvgElement }
 
 export const actions = {
   details: { label: "Ver detalhes", icon: ViewIcon },
-  download: { label: "Baixar PDF", icon: Download04Icon },
+  download: { label: "Baixar PDF", icon: Download01Icon },
   share: { label: "Compartilhar", icon: Share08Icon },
   duplicate: { label: "Duplicar", icon: Copy01Icon },
   move: { label: "Mover", icon: FolderTransferIcon },
   history: { label: "Ver histórico", icon: Clock01Icon },
   archive: { label: "Arquivar", icon: Archive01Icon },
-  delete: { label: "Excluir", icon: Delete02Icon },
+  delete: { label: "Excluir", icon: Delete01Icon },
 } satisfies Record<string, Action>
 
 /** As ações de um arquivo, na ordem dos menus do board. */
@@ -134,6 +134,7 @@ export function SelectWithMenu({
   header,
   footer,
   className,
+  bodyClassName,
 }: {
   label?: string
   placeholder: string
@@ -144,6 +145,8 @@ export function SelectWithMenu({
   header?: ReactNode
   footer?: ReactNode
   className?: string
+  /** Classes das seções: a altura máxima de uma lista que rola. */
+  bodyClassName?: string
 }) {
   return (
     <div className={cn("flex flex-col", OFFSET, width, className)}>
@@ -159,6 +162,7 @@ export function SelectWithMenu({
         header={header}
         footer={footer}
         className="w-full min-w-0"
+        bodyClassName={bodyClassName}
       >
         {children}
       </StaticDropdown>

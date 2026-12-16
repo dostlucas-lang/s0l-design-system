@@ -2,6 +2,8 @@ import type { CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
 
+import cursorGrab from "../assets/cursor-grab.svg"
+import cursorGrabbing from "../assets/cursor-grabbing.svg"
 import cursorPointer from "../assets/cursor-pointer.svg"
 
 // O ponteiro dos exemplos: a mão do Figma (Cursors / Link & Status, asset
@@ -65,6 +67,33 @@ export function TouchPoint({
         className
       )}
       style={style}
+    />
+  )
+}
+
+// O cursor do arrastar e soltar no desktop (Cursors / Drag n Drop do DS,
+// assets baixados do Figma), 24 × 24px: a mão aberta (Grab) antes de pegar
+// e depois de soltar, e a mão fechada (Grabbing) enquanto segura o que é
+// arrastado. O centro da mão fica no ponto de `left`/`top` (ou do
+// `translate`), que é onde o objeto arrastado também fica preso.
+export function GrabCursor({
+  grabbing = false,
+  className,
+  style,
+}: {
+  grabbing?: boolean
+  className?: string
+  style?: CSSProperties
+}) {
+  return (
+    <img
+      src={grabbing ? cursorGrabbing : cursorGrab}
+      alt=""
+      width={24}
+      height={24}
+      aria-hidden
+      className={cn("pointer-events-none size-6 max-w-none", className)}
+      style={{ marginLeft: -12, marginTop: -12, ...style }}
     />
   )
 }

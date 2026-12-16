@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import {
   Copy01Icon,
-  Download04Icon,
+  Download01Icon,
   Share08Icon,
 } from "@hugeicons/core-free-icons"
 
@@ -153,7 +153,7 @@ export function ActionsBody() {
   return (
     <BottomSheetBody role="menu" aria-label="Ações" className="gap-2">
       <DropdownItem icon={icon(Share08Icon)}>Compartilhar</DropdownItem>
-      <DropdownItem icon={icon(Download04Icon)}>Baixar PDF</DropdownItem>
+      <DropdownItem icon={icon(Download01Icon)}>Baixar PDF</DropdownItem>
       <DropdownItem icon={icon(Copy01Icon)}>Copiar link</DropdownItem>
     </BottomSheetBody>
   )

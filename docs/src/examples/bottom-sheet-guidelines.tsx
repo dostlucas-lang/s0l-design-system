@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import {
   Copy01Icon,
-  Download04Icon,
+  Download01Icon,
   FilterIcon,
   MoreHorizontalIcon,
   Share08Icon,
@@ -83,7 +83,7 @@ export function WhenDoExample() {
 
 const menuActions = [
   { icon: Share08Icon, label: "Compartilhar" },
-  { icon: Download04Icon, label: "Baixar PDF" },
+  { icon: Download01Icon, label: "Baixar PDF" },
   { icon: Copy01Icon, label: "Copiar link" },
 ]
 

@@ -54,7 +54,10 @@ type InputSelectProps<
   "onValueChange" | "children"
 > &
   InputBaseProps & {
-    /** Classes for the root, around the label, field and messages. */
+    /**
+     * Classes for the root, around the label, field and messages. The root
+     * keeps a 96px minimum width (`min-w-24`).
+     */
     className?: string
     /** Text shown while nothing is selected. */
     placeholder?: React.ReactNode
@@ -130,12 +133,13 @@ function InputSelect<Value, Multiple extends boolean | undefined = false>({
       state={base.state}
       invalid={base.invalid}
       filled={base.filled}
-      className={className}
+      className={cn("min-w-24", className)}
     >
       <InputLabel
         state={base.state}
         htmlFor={base.inputId}
         label={label}
+        required={props.required}
         requirement={requirement}
         info={info}
       />

@@ -1,13 +1,13 @@
 import type { ComponentProps } from "react"
 import {
   ArrowRight02Icon,
+  Delete01Icon,
   Download01Icon,
   Edit03Icon,
 } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
-import { TrashIcon } from "@/components/ui/input-file"
 
 import { AnnotationNumber, Example } from "../layout/doc"
 import { useForcedStates } from "../layout/forced-states"
@@ -27,9 +27,9 @@ const actions = {
   download: { label: "Baixar", icon: Download01Icon },
   edit: { label: "Editar", icon: Edit03Icon },
   details: { label: "Mostrar detalhes", icon: ArrowRight02Icon, end: true },
-  delete: { label: "Excluir", icon: TrashIcon },
-  discard: { label: "Descartar", icon: TrashIcon },
-  remove: { label: "Remover", icon: TrashIcon },
+  delete: { label: "Excluir", icon: Delete01Icon },
+  discard: { label: "Descartar", icon: Delete01Icon },
+  remove: { label: "Remover", icon: Delete01Icon },
 } satisfies Record<
   string,
   { label: string; icon: IconSvgElement; end?: boolean }

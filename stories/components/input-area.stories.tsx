@@ -111,7 +111,7 @@ export const NotResizable: Story = {
 export const LongValue: Story = {
   args: {
     defaultValue:
-      "The field grows with its content, and the Resize Handle lets the user make it taller by hand.",
+      "The field grows with its content up to 152px. Past that, a scroll bar shows up, and the Resize Handle lets the user make the field taller by hand. Dragging the handle lifts the 152px limit, so the whole text can be shown at once.",
   },
 }
 

@@ -24,7 +24,10 @@ import {
 // Input Password are built on top of this component.
 type InputTextProps = Omit<InputPrimitive.Props, "prefix" | "className"> &
   InputBaseProps & {
-    /** Classes for the root, around the label, field and messages. */
+    /**
+     * Classes for the root, around the label, field and messages. The root
+     * keeps a 60px minimum width (`min-w-15`): 1.5x the 40px field.
+     */
     className?: string
     /** Leading 20px icon. */
     icon?: IconSvgElement
@@ -84,7 +87,7 @@ function InputText({
       state={base.state}
       invalid={base.invalid}
       filled={base.filled}
-      className={className}
+      className={cn("min-w-15", className)}
     >
       <InputLabel
         state={base.state}

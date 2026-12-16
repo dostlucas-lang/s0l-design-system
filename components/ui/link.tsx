@@ -15,8 +15,14 @@ import { cn } from "@/lib/utils"
 // Border/Accent/Strong
 // ring 2px away, with Border/Radius/Small. Renders an <a>; pass `render` for a
 // router link (e.g. Next's <Link>).
+//
+// A long label wraps when the container is too narrow (the docs' Transbordo
+// rule), and the icons stay on the first line: they sit at the top, pushed
+// down by half the gap between the line height and the icon (2px for 20px
+// on 24px; 2.5px for 16px on 21px). Truncating is up to the caller, in tight
+// layouts, with the full text available (a Tooltip).
 const linkVariants = cva(
-  "group/link inline-flex w-fit items-center justify-center rounded-sm whitespace-nowrap outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid [&_svg]:shrink-0",
+  "group/link inline-flex w-fit max-w-full items-start justify-center rounded-sm outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid [&_svg]:shrink-0",
   {
     variants: {
       color: {
@@ -26,8 +32,8 @@ const linkVariants = cva(
         inverse: "text-text-inverse [&_svg]:text-icon-inverse",
       },
       size: {
-        sm: "min-h-4 gap-1 text-label-small [&_svg:not([class*='size-'])]:size-4",
-        md: "min-h-5 gap-1.5 text-label-medium [&_svg:not([class*='size-'])]:size-5",
+        sm: "min-h-4 gap-1 text-label-small [&_svg]:my-[2.5px] [&_svg:not([class*='size-'])]:size-4",
+        md: "min-h-5 gap-1.5 text-label-medium [&_svg]:my-0.5 [&_svg:not([class*='size-'])]:size-5",
       },
       disabled: {
         false: "cursor-pointer",

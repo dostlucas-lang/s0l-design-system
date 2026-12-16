@@ -1,6 +1,8 @@
-import type { ReactNode } from "react"
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
+
+import { screenScale } from "./fit"
 
 // Peças dos exemplos: o Tooltip fixo, as anotações no roxo do Figma e os
 // esqueletos em miniatura (página e modal), desenhados só com formas e
@@ -40,6 +42,60 @@ export function StaticTooltip({
         <span className="absolute top-full left-1/2 h-1.5 w-3 -translate-x-1/2 bg-background-inverse-default [clip-path:polygon(0_0,100%_0,50%_100%)]" />
       </span>
     </span>
+  )
+}
+
+/**
+ * O Tooltip aberto sobre o Icon Help de um campo da família Input (o botão
+ * da label do `InputLabel`), como cópia parada: o Tooltip real não abre
+ * dentro do exemplo, e a label não recebe filhos. O `StaticTooltip` fica
+ * sobre o ícone, medido na tela (dividindo por `screenScale`). O espaço de
+ * cima (`pt-16`) é o do Tooltip de duas linhas; um de três linhas pede mais
+ * (`pt-21`). O `flex` em volta do Tooltip tira a linha de texto, que o
+ * empurraria para baixo: a caixa fica a 16px do ícone, sem contar a seta.
+ * Usado no Input Area e no Input Text.
+ */
+export function LabelTip({
+  tip,
+  className,
+  children,
+}: {
+  tip: ReactNode
+  className?: string
+  children: ReactNode
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [left, setLeft] = useState<number | null>(null)
+  const [top, setTop] = useState(0)
+
+  useLayoutEffect(() => {
+    const root = ref.current
+    const icon = root?.querySelector("[data-slot=label] button")
+    if (!root || !icon) return
+    const measure = () => {
+      const scale = screenScale(root)
+      const a = root.getBoundingClientRect()
+      const b = icon.getBoundingClientRect()
+      setLeft((b.left + b.width / 2 - a.left) / scale)
+      setTop((b.top - a.top) / scale)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className={cn("relative w-70 pt-16", className)}>
+      {children}
+      {left !== null && (
+        <span className="absolute flex" style={{ left, top }}>
+          <StaticTooltip label={tip}>
+            <span />
+          </StaticTooltip>
+        </span>
+      )}
+    </div>
   )
 }
 
@@ -398,5 +454,66 @@ export function MiniToast({ className }: { className?: string }) {
       <span className="size-1.5 shrink-0 rounded-full bg-toast-icon-success" />
       <span className="h-1.5 flex-1 rounded-[2px] bg-white-alpha-500" />
     </span>
+  )
+}
+
+/**
+ * O contêiner pai dos exemplos de largura: bordas tracejadas e, quando há
+ * `margins`, as áreas que sobram dos lados do componente em roxo a 20%
+ * (como o .Frame Width do Figma). O roxo #9747FF é a cor de anotação do
+ * Figma, não um token.
+ */
+export function ContainerFrame({
+  children,
+  margins = false,
+  marginsAbove = false,
+  className,
+}: {
+  children: ReactNode
+  margins?: boolean
+  /**
+   * Desenha as margens e as bordas tracejadas por cima do componente, como
+   * no board do Input Area, em que o componente fica atrás da marcação.
+   */
+  marginsAbove?: boolean
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        "relative flex w-100 border-x border-dashed border-[#9747ff] bg-background-primary py-6",
+        className
+      )}
+    >
+      {margins && !marginsAbove && <Margins />}
+      {children}
+      {marginsAbove && (
+        <>
+          {margins && <Margins className="z-10" />}
+          {/* As bordas de novo, por cima do componente (-1px: a borda do
+              contêiner fica fora da área do absolute). */}
+          <span className="pointer-events-none absolute -inset-x-px inset-y-0 z-10 border-x border-dashed border-[#9747ff]" />
+        </>
+      )}
+    </div>
+  )
+}
+
+function Margins({ className }: { className?: string }) {
+  return (
+    <>
+      <span
+        className={cn(
+          "absolute inset-y-0 left-0 w-5 bg-[#9747ff]/20",
+          className
+        )}
+      />
+      <span
+        className={cn(
+          "absolute inset-y-0 right-0 w-5 bg-[#9747ff]/20",
+          className
+        )}
+      />
+    </>
   )
 }

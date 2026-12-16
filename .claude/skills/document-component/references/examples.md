@@ -52,6 +52,28 @@ código de lá antes de repetir o padrão.
   projeto com a Progress Bar (`ProgressContent` em `card-content.tsx`).
   Componentes com largura fixa por padrão (a Progress Bar tem 240px)
   levam `w-full` para ocupar o espaço.
+- **Componente montado por partes** (o Empty State: Icon, Header com
+  Title e Description, Actions): uma peça que recebe o conteúdo e monta
+  as partes só quando há valor (`Empty` em `empty-state-content.tsx`), e
+  os conteúdos que se repetem como peças prontas (`ProjectsEmpty`,
+  `MembersEmpty`), com a direção e a segunda ação como props.
+- **Table com a largura de uma coluna** (o Cuidado do Input Number, com
+  a coluna "Quantidade" de 156px): o contêiner da Table
+  (`[data-slot=table-container]`) ocupa a largura do pai, então uma
+  largura na Table a deixa à esquerda do box. Ponha a largura num bloco
+  em volta (`<div className="w-39"><Table>…</Table></div>`), e o box o
+  centraliza. Campos dentro da Table usam a célula de campo
+  (`TableCell type="input-text"`, que tem o espaço do campo de 40px).
+- **Slider com nome visível** (a comparação do Input Number): o Slider
+  do DS não tem label. Ponha a `Label` do DS acima dele, com o espaço da
+  label de um campo (8px, `gap-2`), e ligue as duas por
+  `aria-labelledby` (`useId`). A escala só com o mínimo e o máximo
+  (`scale={[0, max]}`). O balão com o valor, que o board desenha sobre o
+  handle, não existe no Slider: fica de fora, e a resposta diz isso.
+- **Valores formatados no Input Number** (moeda, porcentagem): use a
+  prop `format` do componente (`{ style: "currency", currency: "BRL" }`,
+  `{ style: "percent" }`, com o valor em fração, 0.03 para 3%), nunca o
+  texto montado à mão.
 - **Cards lado a lado com a mesma altura** (Transbordo): o Card não
   iguala sozinho; o exemplo usa `flex items-stretch` na linha e
   `[&>[data-slot=card-body]]:flex-1` no Card, para o Footer ficar no pé.
@@ -68,6 +90,12 @@ o Não fazer é montado com as **peças reais**, nunca com formas desenhadas:
   real entra à parte, com o mesmo espaço do componente (16px no Chart
   Line). Veja `DonutByHand` em `chart-donut-guidelines.tsx` e
   `LineWithLegend` em `chart-line-content.tsx`.
+- **Variante que tira a prop do erro** (o Input Search não tem `label`
+  nem `error`): monte o erro com o componente base de que a variante é
+  feita, com as mesmas peças dela (no Input Text, `type="search"`, o
+  ícone `Search01Icon` e o `::-webkit-search-cancel-button` escondido,
+  mais a `label` ou o `error`). Leia a variante em `components/ui/`
+  para copiar o que ela passa ao base.
 - **Use as props do componente para o erro.** Uma linha com várias cores
   são trechos de uma linha só, cada um uma série com `null` fora do
   trecho; o Tooltip fora de ordem são as séries passadas ao contrário,
@@ -97,6 +125,12 @@ o Não fazer é montado com as **peças reais**, nunca com formas desenhadas:
   desliga por classe no exemplo (`[&_[data-slot=dropdown-item-description]]:line-clamp-none`).
   Um item marcado é mais estreito (a marca ocupa espaço): para contar
   linhas iguais nos dois itens, deixe o grupo sem valor (`value={null}`).
+- **Área de clique menor do que o componente** (o board do Input File
+  marca só o ícone da Upload Area; no componente, a área inteira é o
+  `<label>` do input): o Não fazer é o componente real com o `TapAreas`
+  marcando só a parte (`[data-slot=input-file-area] [data-slot=icon-colors]`)
+  e a mão sobre ela. O Fazer é a animação do clique no meio da área,
+  longe do ícone.
 
 ## Propriedades numeradas (Estados, Tamanhos, Estilo, Nível)
 
@@ -154,6 +188,38 @@ reais do componente.
   estado forçado não aparece.
 - O Focus do Card fica na própria raiz: `data-force-focus` nela mostra o
   contorno, mesmo que o foco real esteja no `<button>` interno.
+- **Campos de formulário** (o Input Area): as props vão para o
+  `<textarea>`, não para a borda que tem o hover e o foco. Ponha o
+  atributo no campo (`[data-slot=input-area-field]`) num
+  `useLayoutEffect`, como o `ForcedState` de `input-area-content.tsx`
+  (e o `ForceField` do Date Picker): `hover` para o Hover e
+  `focus-within` para o Active, o contorno de foco.
+- **Estado de uma parte de dentro** (a Upload Area do Input File): o
+  mesmo `useLayoutEffect`, no elemento da parte, num `div.contents` em
+  volta do componente (`ForcedArea` em `input-file-content.tsx`). Use o
+  atributo do próprio componente quando ele existir (`data-dragging`
+  para o Drag). Quando a parte mostra o foco de um filho
+  (`has-focus-visible:` na área, pelo input escondido), o
+  `data-force-focus` vai no filho (o `<input>`), e o `:has()` faz o
+  resto.
+- **Estado guardado pela biblioteca por trás do componente** (o Input
+  OTP, do `input-otp`: o foco, o item ativo e o hover só existem no
+  contexto, ligados pelo `<input>` escondido; num exemplo `inert` nunca
+  ligam). Leia o contexto (`useContext(OTPInputContext)`) dentro dos
+  filhos do componente e dê de novo, com o estado do exemplo, em volta das
+  peças reais (`ForcedSlots` em `input-otp-content.tsx`: `isFocused`,
+  `isHovering` e, em cada item, `isActive` e `char`). O componente lê o
+  mesmo contexto e se desenha sozinho, sem atributos nem cópias. Um
+  conteúdo que o componente não aceita (dois caracteres num item, para
+  um Não fazer) vai pelo mesmo caminho (`chars`).
+- **Active que é a lista aberta** (o Input Select: o contorno de foco e
+  o Chevron Up vêm de `has-data-popup-open` no campo): ponha
+  `data-popup-open` à mão no trigger (`[data-slot=input-select-trigger]`)
+  num `useLayoutEffect`, sem abrir a lista, que é um overlay
+  (`ForcedState state="active"` em `input-select-content.tsx`). Quando a
+  lista aparece no exemplo (a comparação com o Radio Button), o mesmo
+  `ForcedState` envolve o `SelectWithMenu`, com a cópia parada do
+  Dropdown embaixo.
 - Hover com alfa baixo (Background/Hover tem 6%) fica discreto no exemplo:
   é assim no Figma; meça a cor em vez de julgar pela imagem.
 
@@ -236,6 +302,30 @@ padrão para itens de larguras diferentes): a grade com o número e o item,
   até a borda do box, e a escala de cada `FitWidth` em 1440, 1280, 1024,
   768px e mobile. Diga na resposta em quais telas só o item mais largo
   encolhe.
+
+**Escala fixa do board (`Scaled`, `drawer-content.tsx`).** Quando o board
+desenha o componente menor que o real (o Drawer de 460px com 360px), o
+exemplo renderiza no tamanho real e reduz numa escala fixa, ocupando no
+layout só o tamanho reduzido:
+
+```tsx
+export const DRAWER_SCALE = 360 / DRAWER.width // 360px no board
+
+<Scaled width={DRAWER.width} height={DRAWER.height} scale={DRAWER_SCALE}>
+  <HistoryDrawer />
+</Scaled>
+```
+
+- Os marcadores da Anatomia, os títulos dos cenários e a mão ficam
+  **fora** do `Scaled`, no tamanho real; as posições medidas dentro dele
+  são multiplicadas pela escala.
+- O `Example` ainda reduz o box inteiro quando ele não cabe. Se isso
+  acontecer em 1440px, use uma escala menor só naquele exemplo e comente
+  a diferença do board (a Anatomia do Drawer tem 328px, não 360px, para
+  o box de 408px não encolher).
+- Componentes comparados no mesmo box usam **a mesma escala**, para manter
+  o tamanho relativo do DS (o Modal de 496px e o Drawer de 460px, os dois a
+  360/460; no board, os dois apareciam com 360px).
 
 ## Estados em grade
 
@@ -331,6 +421,12 @@ que meça com `getBoundingClientRect` precisa dividir por
   com o meio ponto do marcador "end", o ponto cai no centro da barra de
   10px. Confira num screenshot sem redução (o painel do navegador no
   tamanho próprio dá mais resolução que a emulação de 1440px).
+- **Todos os números numa coluna à esquerda** (o ".Pointer Right" do
+  Empty State, um componente centralizado com as partes em larguras
+  diferentes): todos os marcadores "start" com `startColumn`, sem
+  `length`. A parte mais à esquerda (as Actions, em toda a largura) fica
+  com os 24px padrão, e as linhas das outras se esticam até ela. O
+  padding é só o da coluna (`pl-10`). Veja `empty-state-anatomy.tsx`.
 - Áreas contornadas à esquerda com números numa coluna comum usam o tipo
   `"area-start"` de `AnatomyCallouts`.
 - Número **abaixo** do componente, com a linha subindo até a parte (o
@@ -377,9 +473,44 @@ que meça com `getBoundingClientRect` precisa dividir por
 - Num gráfico, o primeiro item costuma ser desenhado **por último** (fica
   por cima): confira a ordem no DOM antes de escolher o seletor
   (`[...querySelectorAll()].at(-1)`).
+- **Campo de uma linha** (o Input Number: o Icon e o Value na mesma
+  altura, e a label acima do começo do campo): o Icon por cima cairia
+  no mesmo ponto da Label, e Icon e Value pela esquerda se cruzariam.
+  - Label, Obrigatório, Icon Help e os botões do fim do campo por cima
+    ("top"); o Icon e o Text Help pela esquerda, numa coluna
+    (`startColumn`), como no Input Area; o Value por baixo ("bottom").
+  - O `<input>` ocupa o campo inteiro, e o marcador apontaria o meio
+    dele. Na Anatomia, ajuste o input ao valor por classe
+    (`[&_[data-slot=input-number-input]]:w-auto` e
+    `…:field-sizing-content`) e comente a exceção.
+  - Confira que a linha do Value não cruza o Text Help, logo abaixo:
+    meça a distância entre o meio do input e o fim do texto de ajuda. Se
+    cruzar, use um valor mais largo ("1.250" em vez de "3"); comente.
+- **Marcador no canto de cima de uma área** (a Upload Area do Input
+  File, com o Icon no meio da altura): apontar a área inteira poria a
+  linha na altura do Icon, e os números se encostariam. Mire um elemento
+  sem tamanho no começo do conteúdo dela (o `<input>` escondido,
+  `[data-slot=input-file-input]`) e comente por quê.
+- **Componente largo demais para o box com os números** (a Anatomia do
+  Input File, de 360px no board, com a coluna de números e Title e
+  Description apontados pela direita): use 320px (`w-80`) e paddings um
+  pouco menores, em vez de o box inteiro encolher; comente a diferença do
+  board.
 - **Marcador no fim do texto de um item** (a Label e a Description do
   Dropdown): `byText` precisa de um nó de texto; pegue o
   `firstChild` do slot e converta (`as Text | null`).
+- **Partes apontadas por baixo com o Text Help logo abaixo** (o Prefix e
+  o Value do Input Select, depois do Icon): aponte o texto (`byText`),
+  não o slot, e meça a distância entre o fim do Text Help e a linha do
+  primeiro marcador de baixo (o meio do Prefix). No Input Select, com
+  "Text Help" curto, a linha passa a 7px do texto, sem cruzar.
+- **Componente de itens repetidos** (o Input OTP, de 4 a 6 itens): na
+  Anatomia, use o mínimo que a regra permite (quatro, em dois grupos com
+  o Separator), para o diagrama caber no box sem ser reduzido; comente.
+  Os outros exemplos usam a quantidade do board (seis).
+- **Marcador do board na parte errada** (o Focus Indicator do Input OTP
+  caía num item sem foco): aponte a parte certa (`[data-active=true]`) e
+  comente a diferença do board.
 
 ## Cenários com título
 
@@ -388,6 +519,8 @@ Quando um exemplo precisa mostrar mais de um cenário (ex.: "Horizontal" e
 `flex flex-col gap-10`; cada cenário é `flex flex-col gap-6` com o título
 em `AnnotationLabel` em cima, alinhado à esquerda com o cenário. Isso dá
 24px do título ao cenário e 40px do fim de um cenário ao título do próximo.
+Use o `Scenario` de `layout/doc.tsx` (título e 24px até o cenário); várias
+páginas antigas ainda têm uma cópia local, que pode ser trocada por ele.
 Veja `DestructiveScenarios` e `FooterScenarios` no Button e
 `FooterDoExample` / `FooterDontExample` em `bottom-sheet-guidelines.tsx`.
 Vale também para alternativas dentro de um mesmo Fazer ou Não fazer: cada
@@ -466,6 +599,53 @@ do arquivo de documentação).
   componente. Confira nos dados do nó a cada vez.
 - Os blocos ficam numa coluna centralizada de 320px, com 40px entre eles.
 
+**Máximo dentro de um contêiner mais largo** (o Empty State, que fica
+centralizado e não ocupa o contêiner; veja `WidthDoExample` e
+`WidthDontExample` em `empty-state-guidelines.tsx`): o componente em
+tamanho real dentro do `ContainerFrame` (`layout/schematic.tsx`), um
+retângulo de 400px com o fundo da página, bordas laterais tracejadas em
+roxo e, com `margins`, as sobras dos lados em roxo a 20%. A cota
+("Máximo: 360px") fica 16px acima, na largura do componente.
+- **O box com `kind` tem 404px úteis em 1440px** (488px menos 40px de
+  padding de cada lado e a faixa de 4px). Um bloco de 408px ou mais já
+  reduz o box inteiro: confira o `transform` depois de recarregar.
+- O componente leva `relative`, para ficar por cima das sobras (`absolute`).
+- Não fazer montados por classes no componente real: a largura total é
+  `max-w-none` (o componente limita a 360px), com a cota "> 360px" na
+  largura do contêiner; o alinhamento à esquerda é `items-start
+  text-left` na raiz e nas partes que centralizam (o header e as ações,
+  `justify-start`). Comente que o componente não deixa errar.
+- **Botões lado a lado sem espaço** (o Não fazer abaixo do mínimo): os
+  Buttons encolhem e truncam, em vez de passarem da largura e reduzirem o
+  box: `[&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:shrink
+  [&_[data-slot=button]]:px-3` no componente e o texto num `span` com
+  `truncate` ("Criar…", "Im…").
+- O mínimo que o componente não aplica vai por classe (`w-45`), na
+  direção que ele usa em espaço estreito (Stacked).
+
+**Máximo de 100% do contêiner** (o Input Area; veja `WidthDoExample` e
+`WidthDontExample` em `input-area-guidelines.tsx`): o `ContainerFrame`
+com 360px e 20px de margem (`w-90 px-5`), o componente em `w-full` no
+Fazer, e a cota "Máx: 100%" na largura de dentro (`w-80`).
+- **As margens ficam por cima do componente** (`marginsAbove`): as
+  faixas roxas e as bordas tracejadas são desenhadas de novo depois do
+  componente, com `z-10`, e o campo que passa da borda aparece atrás
+  delas, como no board.
+- **Não fazer maior que 100%:** o componente mais largo que o espaço
+  (`w-89 shrink-0`, 16px além da borda, para o box não reduzir), e a
+  cota "> 100%" acompanha a largura errada: começa na margem esquerda
+  (`pl-5` num bloco da largura do contêiner) e tem a largura do
+  componente.
+- **Não fazer menor que o mínimo** que o componente aplica
+  (`min-w-35`): `min-w-0` e a largura errada por classe (`w-28`).
+
+**Texto que passa da largura do componente** (o cenário "Label maior que
+o campo" do Transbordo do Input Select: a label numa linha só,
+`[&_[data-slot=label]_label]:whitespace-nowrap`): o texto que sobra entra
+na largura que o `Example` mede, e o box inteiro encolhe. Escolha um
+texto que passe pouco do campo (cerca de 50px, dentro do padding do box)
+e use o mesmo nos cenários vizinhos (a label em duas linhas); comente.
+
 **Cotas de largura e altura juntas** (a área de seleção do Checkbox): uma
 grade de duas colunas, `inline-grid grid-cols-[auto_auto] gap-2`, com a
 `WidthMeasurement` em cima do componente e a `HeightMeasurement`
@@ -518,6 +698,21 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   encolher e truncar dentro de um item com largura máxima. Reserve em cima
   a altura do Tooltip mais os 16px até o filho (`pt-[66px]` para duas
   linhas), medida no navegador.
+- **Tooltip sobre uma parte de dentro do componente** (o Icon Help na
+  label do Input Area, que não recebe filhos): meça a parte na tela
+  (dividindo por `screenScale`) e ponha um `span` `absolute flex` no
+  topo dela, com o `StaticTooltip` e um filho vazio. O `flex` é
+  necessário: sem ele, a linha de texto do `span` empurra o Tooltip uns
+  18px para baixo, e a caixa cai sobre o ícone. Confira a distância de
+  16px da caixa até a parte, sem a seta. Num campo da família Input, use
+  o `LabelTip` (`layout/schematic.tsx`), que mede o Icon Help da label;
+  um Tooltip de três linhas pede mais espaço em cima (`className="pt-21"`
+  contra os `pt-16` de duas), senão a caixa encosta no título do
+  cenário: confira 24px do título à caixa. Veja `FieldWithTip` em
+  `input-area-content.tsx`.
+  O mesmo vale para o nome truncado que mostra o `title` (o File Item
+  com um nome longo): o Tooltip, com o nome inteiro, fica centrado sobre
+  o nome, a 16px dele (`NameWithTip` em `input-file-guidelines.tsx`).
 - `StaticModal` (`button-guidelines.tsx`): título, X, texto e ações; `stacked`
   empilha as ações em largura total.
 - `DemoMenu` (`button-guidelines.tsx`): a lista do Dropdown, a 12px do botão.
@@ -543,7 +738,9 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
 - `SelectWithMenu` e `MoreWithMenu` (`dropdown-content.tsx`): o trigger
   real parado (o Input Select fechado, com `clearable={false}`, ou o
   Button de reticências) com o `StaticDropdown` embaixo, a 12px. O valor
-  do Input Select é o texto que o campo mostra.
+  do Input Select é o texto que o campo mostra. Para uma lista longa que
+  rola (o Não fazer do Input Number, com valores em sequência), passe a
+  altura máxima às seções: `bodyClassName="max-h-60 overflow-y-auto"`.
 - `StaticPanel` / `DayPanel` (`date-picker-content.tsx`): o painel do
   Date Picker com a superfície do `PopoverContent`, o Calendar real e o
   footer com os Buttons reais. Fica 12px abaixo do campo ou do trigger
@@ -551,6 +748,15 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   Picker). Um Calendar parado que muda de seleção precisa de
   `onSelect` (mesmo vazio): sem ele, o DayPicker só lê o `selected`
   inicial.
+
+- `StaticDrawer` e `StaticModal` (`drawer-content.tsx`): a superfície
+  do `DrawerContent` (lado direito) e do `ModalContent`, com as classes
+  copiadas do componente (ele não as exporta), dentro de um
+  `<Drawer open={false}>` ou `<Modal open={false}>`. O contexto do Base UI
+  Dialog existe e nada abre: o `DrawerHeader` com o fechar, o
+  `DrawerBody` que rola e o `DrawerFooter` renderizam como os reais. O
+  `StaticDrawer` aceita `ref` (a superfície) e o `HistoryDrawer`,
+  `bodyRef` e `surfaceRef`, para as animações de rolagem.
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
 
@@ -574,6 +780,14 @@ fixa (`h-[400px]`). O componente fica preso à base
 360px: o componente avulso, as telas e o Fazer e o Não fazer de cada
 tópico. O que não couber no box (Anatomia, Altura com a cota ao lado) é
 reduzido na proporção pelo `Example`.
+
+**Telas de desktop** (Drawer, Modal; `DesktopScreen` e `Overlay` em
+`drawer-content.tsx`): um retângulo de 728 × 768px com o fundo da página,
+o overlay (`bg-background-overlay`) e o componente no lugar real (o
+Drawer à direita, `absolute inset-y-0 right-0`; o Modal centralizado),
+reduzido na escala das telas do board (`SCREEN_SCALE = 240 / 460`, o
+Drawer com 240px). Um overlay sobre outro (o Modal sobre o Drawer) leva
+um segundo `Overlay` entre os dois.
 
 ## Animações
 
@@ -745,6 +959,43 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
   opções no Chip Group de 384px, que limita o Chip a ¾); o Não fazer usa a
   mesma.
 
+**Overlay de desktop com a transição do componente** (o Movimento do
+Drawer; veja `DrawerMotionDemo` em `drawer-motion-demo.tsx`):
+- A cópia parada fica sempre montada, numa tela de desktop, e o demo
+  liga e desliga as classes da transição copiadas do componente (o
+  `DrawerContent`: `transition duration-200 ease-in-out` e, fechado,
+  `translate-x-10 opacity-0`). O overlay acompanha em opacidade (150ms,
+  como o Backdrop). A altura do box não muda: nada entra ou sai do fluxo.
+- O Não fazer do movimento usa o mesmo ciclo, sem transição: fechado é
+  `invisible`, e o Drawer surge e some no lugar.
+- O ciclo: a mão aparece sobre o Trigger, clica, o Drawer abre, a mão vai
+  ao fechar do Header, clica, o Drawer fecha, e a mão volta ao Trigger.
+  Partes cobertas ou escondidas (o Trigger com o Drawer aberto, o fechar
+  com ele fechado) levam `data-demo-closed`, para o `followTip` não
+  ligar o hover nelas.
+- **O alvo é medido no lugar final.** Se a medida cair durante a
+  transição (com o painel do navegador escondido, ela pode parar no
+  meio), o fechar ainda está deslocado. Desconte o deslocamento que falta,
+  lido na propriedade `translate` (o Tailwind v4 anima `translate`, não
+  `transform`): `parseFloat(getComputedStyle(wrap).translate) * escala`.
+- Movimento reduzido: o Drawer aberto, sem a mão.
+
+**Rolagem do componente real** (Altura e rolagem do Drawer; veja
+`DrawerScrollDemo` em `drawer-scroll-demo.tsx`). Quando a área que rola
+é do componente (o `DrawerBody`, com `overflow-y-auto`), o loop muda o
+`scrollTop` dela a cada quadro, e a barra de rolagem é a do próprio
+componente, não uma desenhada:
+- O mesmo ritmo da rolagem do Accordion: um impulso de ~1s que desacelera
+  (`1 - (1 - t) ** 4`) até o fim, pausa e outro de volta a 0. A distância
+  é medida (`scrollHeight - clientHeight`).
+- **Fixo e não fixo no mesmo demo** (`fixed`): no Fazer, rola o Body, e o
+  Header e o Footer ficam parados. No Não fazer, rola a superfície inteira
+  (`overflow-y-auto` nela, o Body com `flex-none overflow-visible`, e a
+  barra fina com as cores do Body), e o Header e o Footer saem da área
+  visível com a lista.
+- No cleanup, devolva o `scrollTop` a 0. Movimento reduzido: parado no
+  topo.
+
 **Gesto de rolagem** (o Transbordo do Chip; veja `OverflowScrollDemo` em
 `chip-overflow-demo.tsx`). O gesto é de arrastar, então o cursor é o
 ponto de toque (`TouchPoint`), não a mão:
@@ -761,6 +1012,72 @@ ponto de toque (`TouchPoint`), não a mão:
   salto.
 - No cleanup, devolva o `scrollLeft` a 0. Movimento reduzido: a área
   parada no começo, sem o toque.
+
+**Arrastar uma parte do componente** (o Resize Handle do Input Area; veja
+`ResizeDemo` em `input-area-resize-demo.tsx`). O fluxo do board (o campo
+no limite, o cursor "Drag" no canto, o campo aberto) vira um arraste com
+o `GrabCursor` (um gesto de desktop):
+- O exemplo é `inert`, então o arraste não passa pelo componente: a
+  animação faz o que o navegador faria (`style.height` no
+  `<textarea>`) e tira o limite que o componente tira no arraste
+  (`style={{ maxHeight: "none" }}`, só fora do movimento reduzido).
+- A mão fica centrada no Resize Handle (8px antes do canto do campo):
+  aparece aberta, fecha para pegar, desce junto com a altura, abre ao
+  soltar e some. O percurso é medido: do limite
+  (150px) até o texto inteiro (`scrollHeight`).
+- A altura do box é a do campo aberto, calculada uma vez
+  (`offsetHeight - limite + scrollHeight`), para não variar no ciclo.
+- O ciclo: pausa no limite, arrasta para baixo (900ms, `easeInOut`),
+  pausa, arrasta de volta ao limite. No cleanup, a altura volta ao
+  limite. Movimento reduzido: o campo parado no limite, com a rolagem.
+- Verifique amostrando (`setInterval` de 150ms) a altura do box (uma só),
+  a do `<textarea>` (do limite ao texto inteiro), o asset da mão
+  (aberta parada, fechada no arraste) e o centro dela em relação ao
+  canto do campo (-8px, -8px) enquanto ela está visível.
+
+**Arrastar e soltar no desktop** (um arquivo até a Upload Area do Input
+File; veja `UploadDemo` em `input-file-upload-demo.tsx`). O cursor é o
+`GrabCursor` de `layout/cursor.tsx` (Cursors / Drag n Drop do DS), com o
+centro da mão no ponto de `left`/`top` (ou do `translate`):
+- O objeto arrastado (o `IconFileFormat` do PDF) fica **preso logo
+  abaixo e à direita da mão** (`GRIP = { x: 8, y: 18 }`), como a imagem
+  de arraste do sistema: a mão segura a borda dele, sem cobrir o desenho.
+- O ciclo: o objeto aparece fora da área com a mão aberta (Grab) sobre
+  ele; a mão fecha (`grabbing`) e pega; os dois sobem juntos (1000ms,
+  `easeInOut`) até o **objeto** ficar no meio da área; a mão abre, o
+  objeto some (foi entregue) e a mão some em seguida.
+- O estado de arraste da área (`data-dragging`) liga quando o meio do
+  **objeto** entra nela, não a mão, e desliga ao soltar.
+- Quando a mesma animação tem um clique (o clique na área antes do
+  arraste), o clique usa o `Cursor`, e o arraste, o `GrabCursor`: um
+  estado `grab` escolhe qual dos dois aparece.
+- Um espaço fixo abaixo da área (`paddingBottom`) guarda o ponto de
+  partida, e a altura do box não varia.
+- Verifique amostrando (`setInterval` de 30 a 50ms) a altura do box, o
+  asset da mão (`cursor-grab` / `cursor-grabbing`) em cada passo e se
+  `data-dragging` bate com o meio do objeto dentro da área.
+
+**Fluxo em quadros, sem mão** (o Preenchimento do Input OTP: digitar e
+colar). Veja `input-otp-fill-demo.tsx`:
+- Cada passo é um quadro (`{ value, active, pasted?, hidden?, ms }`), e
+  um `useFrames` percorre a lista com `wait`; os quadros fixam o estado
+  pelo contexto (`Otp` com `value` e `active`), sem teclado de verdade.
+- A digitação não leva mão nem selo: o caractere entra e o foco anda. O
+  loop desfaz como quem apaga (de "123" volta a "12", e o foco volta).
+- A colagem, que não tem gesto visível, leva o selo roxo "Colou"
+  (`PasteBadge`), 24px **embaixo** do componente, aceso só nos quadros
+  da colagem (`opacity`, para a altura não mudar). Um Player sem quadro
+  `pasted` não reserva o espaço do selo.
+- Quando não há gesto que desfaça (o código colado), o componente some
+  (`hidden`, 300ms), volta vazio e reaparece.
+- O cursor de texto pisca (`blink`), como no uso real; nos exemplos
+  parados, aceso.
+- Os Não fazer são os mesmos quadros com o erro (o foco que não anda, a
+  colagem que não preenche), já que o componente real faz o certo.
+- Com movimento reduzido, o quadro que mostra a regra (`still`).
+- Na verificação, amostre o `value` e o item `[data-active=true]` em
+  cada passo, a animação do cursor (`caret-blink` nos demos, `none` nos
+  parados) e a altura do box.
 
 **Com o componente real, por eventos de ponteiro** (o Tooltip do Chart
 Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
@@ -788,8 +1105,9 @@ Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 - [ ] Espaços do padrão (40px) e estilos internos do componente intactos.
 - [ ] Animação: altura do box constante no ciclo e versão para movimento reduzido.
 - [ ] Animação com ponteiro: começa por um Trigger (overlays); cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
-- [ ] Cursor pelo gesto: a mão (`Cursor`) nos cliques, o ponto de toque (`TouchPoint`) na rolagem e no arrastar, com o conteúdo acompanhando o dedo.
+- [ ] Cursor pelo gesto: a mão (`Cursor`) nos cliques, o ponto de toque (`TouchPoint`) na rolagem e no arrastar no celular, com o conteúdo acompanhando o dedo, e o Grab / Grabbing (`GrabCursor`) no arrastar no desktop.
 - [ ] Loop sem salto: a sequência desfaz o que fez e termina no estado inicial.
+- [ ] Cursor de texto piscando nas animações e aceso nos exemplos parados; gesto invisível (colar) com o selo roxo embaixo do componente.
 - [ ] Clique sobre componente com Pressed: o Pressed aparece durante o clique, junto com a mão encolhida.
 - [ ] A mão se move o mínimo: parada sobre o alvo entre cliques, sem subir e descer a cada clique; hover só no que é controle.
 - [ ] Cenários de larguras diferentes: `FitWidth` em cada um, títulos no tamanho real; títulos sem valores que variam; cenário único sem título.

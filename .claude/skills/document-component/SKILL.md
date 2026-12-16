@@ -62,6 +62,67 @@ de fluxos do board animados, de regras levadas ao componente como props
 (`singleField`, `trigger`, `fitScreen`), de comportamento responsivo do
 componente desligado nos exemplos e de redução item a item numa lista
 numerada, com folga para a sombra (Tipos).
+A página do Drawer (`docs/src/pages/drawer.tsx`) é a referência de
+overlay de desktop (o Drawer e o Modal como cópias paradas, com as peças
+reais dentro de um `<Drawer open={false}>`), de redução fixa na escala do
+board (`Scaled`, em `drawer-content.tsx`), de telas de desktop com o
+overlay, de animação de abrir e fechar com o Trigger e a transição do
+próprio componente (`drawer-motion-demo.tsx`), de rolagem do componente
+real com e sem Header e Footer fixos (`drawer-scroll-demo.tsx`) e de
+comparação com uma página inteira em miniatura (Drawer ou nova página?).
+A página do Empty State (`docs/src/pages/empty-state.tsx`) é a
+referência de síntese de dois boards do Figma (APP e IB), de largura
+máxima dentro de um contêiner com as sobras marcadas (`ContainerFrame`,
+em `layout/schematic.tsx`), de Não fazer de alinhamento e de largura
+total montados por classes no componente real, de botões que encolhem e
+truncam num Não fazer estreito e de comparação com outros componentes do
+DS em cenários reais (Empty State ou Skeleton?, com o Input Search;
+Empty State ou Alert?).
+A página do Input Area (`docs/src/pages/input-area.tsx`) é a referência
+de campo de formulário (estados fixos no campo, `ForcedState`), de
+regras de medida levadas ao componente com uma exceção pela interação (a
+altura automática até 152px, que o arraste do Resize Handle libera), de
+fluxo de arrastar do board animado mudando o componente real
+(`input-area-resize-demo.tsx`), de Tooltip parado sobre uma parte do
+componente (`FieldWithTip`, em `input-area-content.tsx`) e de largura
+com as margens do contêiner por cima do componente (`marginsAbove`).
+A página do Input File (`docs/src/pages/input-file.tsx`) é a
+referência de componente com uma lista de itens (Estados em dois blocos,
+o campo e o File Item, cada um com `RowLabel` e a própria numeração), de
+estado de uma parte interna fixo por atributo (`ForcedArea` em
+`input-file-content.tsx`: hover, `data-dragging` e o Focus do input
+escondido), de arrastar e soltar no desktop com o cursor Grab / Grabbing
+(`input-file-upload-demo.tsx`) e de truncagem com o nome completo no
+`title`, desenhado com um `StaticTooltip` medido sobre o nome.
+A página do Input Number (`docs/src/pages/input-number.tsx`) é a
+referência de board com tamanhos que o componente não tem (o tópico sai,
+e a medida do tamanho equivalente vai ao componente), de anatomia de um
+campo de uma linha (Icon e Value na mesma altura), de campo sem label
+dentro de uma Table real (Cuidado) e de comparação com o Slider e com o
+Input Select aberto.
+A página do Input OTP (`docs/src/pages/input-otp.tsx`) é a referência
+de estado fixo pelo contexto da biblioteca por trás do componente
+(`ForcedSlots` em `input-otp-content.tsx`, que repõe o
+`OTPInputContext` do `input-otp`), de estado do board levado ao
+componente (o Hover), de fluxos animados em quadros com o componente real
+(`input-otp-fill-demo.tsx`), com o cursor de texto piscando e o selo de
+um gesto invisível ("Colou") embaixo do componente, e de comparação com
+o Input Text.
+A página do Input Select (`docs/src/pages/input-select.tsx`) é a
+referência de síntese de dois boards quase iguais (IB e APP), com o
+texto da fonte que não tem o erro, de Active de um campo com lista
+mostrado sem abrir a lista (`ForcedState` em `input-select-content.tsx`)
+e de comparação com o Radio Button e o Dropdown aberto embaixo do campo.
+A página do Input Text (`docs/src/pages/input-text.tsx`) é a referência
+de componente base de uma família (o Input Search e o Input Password são
+feitos sobre ele): as regras das variantes ("Label em buscas", "Erro em
+buscas") ficam na página do base, com as variantes reais nos exemplos, e
+o Não fazer que a variante impede (a label externa e o erro no Input
+Search) é montado com o componente base (`type="search"`, o ícone de
+busca e a prop que a variante tira). É também a referência de Action
+Inset (`InputAction`s no slot `action`) e de tópico de comparação que
+já existe na página irmã ("Input Text ou Input Area?", com os textos e
+os exemplos importados de `input-area-guidelines.tsx`).
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -76,7 +137,7 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/examples/<slug>-guidelines.tsx` | Exemplos de Fazer / Cuidado / Não fazer |
 | `docs/src/examples/<slug>-content.tsx` | Conteúdo comum dos exemplos da página (dados e o componente já preenchido, como `ProjectCard` em `card-content.tsx`), quando ele se repete entre os arquivos |
 | `docs/src/examples/<slug>-<regra>-demo.tsx` | Uma animação em JavaScript (estado, medidas e loop), quando ela passa de algumas linhas: `chip-menu-demo.tsx`, `chip-overflow-demo.tsx` |
-| `docs/src/layout/cursor.tsx` | `Cursor`: a mão apontando do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o cursor dos cliques, em animações e áreas de interação. `TouchPoint`: o ponto de toque, o cursor dos gestos de rolagem e de arrastar |
+| `docs/src/layout/cursor.tsx` | `Cursor`: a mão apontando do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o cursor dos cliques, em animações e áreas de interação. `TouchPoint`: o ponto de toque, o cursor dos gestos de rolagem e de arrastar no celular. `GrabCursor`: a mão aberta e fechada (Cursors / Drag n Drop, `assets/cursor-grab.svg` e `cursor-grabbing.svg`), o cursor de todo arraste no desktop |
 | `docs/src/layout/motion.ts` | `wait` (a espera cancelável entre os passos) e `usePrefersReducedMotion`, das animações em JavaScript |
 | `docs/src/assets/frame-width.svg` | A moldura do contêiner pai (.Frame Width do Figma), para exemplos de largura |
 | `docs/src/layout/doc.tsx` | Peças da página: `DocPage`, `DocTopic`, `DocRow`, `Example`, `RowLabel`, `GuidanceLabel`, `BulletList`, `TermList`, `AnnotationNumber`, `AnnotationLabel` |
@@ -94,7 +155,15 @@ Os textos e o código ficam em português, como o resto do repositório.
 
 Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
 `DemoMenu`) e o novo componente também precisa dela, mova-a para
-`docs/src/layout/` e importe dos dois lugares, em vez de copiar.
+`docs/src/layout/` e importe dos dois lugares, em vez de copiar. Vale
+também entre páginas da mesma família: não importe de um
+`<slug>-content.tsx` de outra página uma peça que não é daquele
+componente. No Input Text, o `LabelTip` (o Tooltip parado sobre o Icon
+Help, que era do Input Area) foi para `layout/schematic.tsx`, e o
+`Scenario` (o título roxo do cenário), para `layout/doc.tsx`; o Input
+Area e o Input Select passaram a importar de lá. Conteúdo do componente
+(o `Field` preenchido, os dados) continua no `<slug>-content.tsx`, e um
+exemplo inteiro de comparação pode ser importado da página irmã.
 
 ## Fluxo
 
@@ -116,7 +185,13 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      também com uma fonte só. **Em conflito, o componente sempre vence**,
      sem perguntar:
      - variantes que a fonte cita e o componente não tem saem (o Neutral do
-       Alert, o XX-Large do Avatar, o Disabled do Badge);
+       Alert, o XX-Large do Avatar, o Disabled do Badge). Quando o
+       componente não tem a prop inteira (o Input Number tem um tamanho
+       só; o board tem Small e Medium), o tópico dela sai, e as regras
+       de outros tópicos que dependem dela ficam só com o valor do
+       tamanho que o componente tem: o mínimo do Small (132px), cujo
+       campo de 40px com a label fora é o do DS; os 180px do Medium e a
+       fórmula "1,5x a altura do campo" saíram;
      - partes, variantes e props que o componente tem e a fonte não cita
        entram (o Info do Alert e do Badge, o Search do Bottom Sheet);
      - valores seguem o componente (a altura máxima do Bottom Sheet é 85%,
@@ -167,17 +242,44 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      registre no comentário de diferenças da página.
    - **Erros de cópia nas fontes** (um Não fazer que repete o de outro
      tópico) não são copiados: proponha um texto e diga de onde veio o
-     engano.
+     engano. Vale também para frases copiadas de outro componente (no
+     Input Area, o Clear Button "removendo a(s) opção(ões)
+     selecionada(s)" e "orientações essenciais à seleção correta", do
+     Select): proponha na síntese, com a frase pelo componente ("removendo
+     o texto inserido", "ao preenchimento correto"). Não troque sem
+     perguntar.
+   - **Os exemplos de um bloco mostram a mesma regra duas vezes** e a
+     outra fica sem exemplo (os dois Não fazer de "Icon Help ou Text
+     Help?" repetiam a mensagem no Tooltip e no Text Help): um dos
+     cenários passa a mostrar a regra que faltava (a contagem de
+     caracteres só no Tooltip). Comente e diga na resposta.
    - **Uma prop sem tópico na fonte** (a `direction` do Alert) entra como
      tópico próprio de propriedade, pela mesma regra; o texto dele é
      proposto para aprovação.
    - Texto que a pessoa revisar depois da síntese fica como ela escreveu,
-     com um comentário dizendo que difere da fonte.
+     com um comentário dizendo que difere da fonte. Isso vale também para
+     o que você tinha corrigido: no Drawer, a pessoa reescreveu o Não fazer
+     com "ao invés do Drawer", depois de a correção para "em vez do" ter
+     entrado; ficou o texto dela, e a correção saiu do comentário de
+     diferenças.
+   - **Regras no imperativo**, na 3ª pessoa ("Não use", "Permita",
+     "Mantenha"), como nas outras páginas, mesmo quando a fonte escreve no
+     infinitivo ("Não permitir", "Não esconder"). No Drawer, a pessoa
+     reescreveu os Não fazer de Altura e rolagem assim. Corrija sem
+     perguntar e registre no comentário de diferenças.
    - **Uma regra da fonte que o componente contradiz** (o board do Card
      proibia botões num Card clicável, e o componente foi feito para
      aceitá-los) é decisão da pessoa: mostre o conflito na síntese, com as
      saídas possíveis. No Card, a proibição virou um Cuidado e a diferença
      entre os modos ganhou um tópico próprio ("Modo de interação").
+     Vale também para o **padrão de uma prop** que quebra a regra (o
+     placeholder padrão do Input Search é "Buscar", e o board proíbe
+     placeholders genéricos "como Buscar"): pergunte se a regra fica, se
+     o padrão muda ou se a regra vira Cuidado. No Input Text, o componente
+     ficou como estava, a proibição virou Cuidado ("Evite placeholders
+     genéricos ou vagos, como "Buscar".") e o exemplo do Cuidado é o
+     próprio padrão (`<InputSearch />` sem `placeholder`). Diga na
+     resposta como algo a revisar no componente.
    - **Regra que o componente já garante** (a ordem e as cores do Chart
      Bar, uma cor por linha e um Node ativo por vez no Chart Line): o
      texto da regra fica, e o Não fazer é montado à mão com as peças reais
@@ -205,7 +307,9 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
    - **Texto de estado que contradiz o exemplo** (o board do Checkbox
      dizia "Default: item não selecionado", mas o Default aparece também
      marcado): proponha um texto que valha para todas as colunas ("Item
-     disponível para interação.").
+     disponível para interação."). No Input Select, o "Campo pronto
+     para interação, sem seleção." do Default, com o exemplo preenchido,
+     virou "Campo pronto para interação." (aprovado).
    - **Um valor que o componente tem e o board não mostra** (o
      Indeterminate do Checkbox, com o Inactive e o Active do board) entra
      como **coluna** da grade de Estados, e um estado novo (Error) entra
@@ -219,9 +323,53 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      Popover contra os 12px do board) e depois mandou mudar o componente
      para 12px: aí a medida muda no componente (só nele, não no Popover
      compartilhado) e em todos os exemplos, cotas e textos da página.
+     No Empty State, a máxima do IB (480px) perdeu para a do componente
+     (360px, `max-w-90`), e a mínima das duas fontes (180px), que o
+     componente não tem, foi aplicada por classe (`w-45`) no exemplo.
+     No Input Area, a pessoa mandou levar as duas ao componente: a
+     mínima de 140px (`min-w-35` na raiz) e a altura automática até
+     152px, com rolagem depois (veja "Regras de uso no componente").
+     No Input Select, as fontes divergiam (o IB dizia "2x a altura do
+     campo", 80px no Small; o APP e as cotas dos dois, 96px), e a pessoa
+     escolheu 96px no componente (`min-w-24`). Diga na pergunta o que não
+     cabe na largura mínima (o Button Clear com o valor "10"): o exemplo
+     do mínimo fica sem a parte (`clearable={false}`), como no board.
+     No Input Text, o board dava uma fórmula ("1,5x a altura do campo",
+     60px no Small e 84px no Large): com um tamanho só no DS, foi ao
+     componente o valor do tamanho que ele tem (`min-w-15`), a cota do
+     outro saiu, e o texto ficou "Mínima: 1,5x a altura do campo (60px)."
+     A conta vai no JSDoc do `className` ("1.5x the 40px field"). O
+     mínimo vale também para as variantes feitas sobre o componente (o
+     Input Search e o Input Password): diga isso na resposta.
+   - **Partes opcionais seguem os toggles do componente** (o Show Title do
+     Empty State): as fontes diziam Title obrigatório e Description
+     opcional, e o componente tem o contrário. Marque "(opcional)" pelo
+     componente, sem perguntar, e diga na síntese.
+   - **O texto e a cota do board divergem** (o texto diz "Largura mínima:
+     180px" e a cota do exemplo diz "Mín: 240px", no APP do Empty State):
+     siga o texto, comente e diga na resposta que o board precisa ser
+     corrigido.
+   - **Duas fontes com frases parecidas no mesmo bloco** ("Mantenha o
+     conteúdo centralizado", do APP, e "Centralize o conteúdo em áreas
+     amplas e vazias", do IB): fica a da fonte principal (a primeira que a
+     pessoa mandou); as regras que só a outra tem entram marcadas na
+     síntese ("do IB"). Não junte as duas numa frase nova sem aprovação.
+     - **Quando a fonte principal erra e a outra não** (no Input Select,
+       o Não fazer do IB repetia a regra do Text Help e não tinha a do
+       Value; "mensagens genéricas como sem contexto"; "Não omita label
+       quando o campo estiver preenchido"), fica o texto da outra fonte,
+       marcado na síntese ("do APP") e comentado na página.
+   - **Duas regras da fonte que se contradizem num caso** (o Fazer do
+     Input Select prefere o Radio Button "até três opções", e o Cuidado
+     evita o Input Select "para menos de três": com três, divergem):
+     proponha alinhar uma à outra na síntese, com a recomendação. No
+     Input Select, o Cuidado passou a dizer "até três opções".
    - **Nome do board que é outro componente do DS** ("Menu" no board é o
      Dropdown do DS; "Radio" é o Radio Button): use o nome do componente
-     no título e no texto, sem perguntar, e diga na resposta.
+     no título e no texto, sem perguntar, e diga na resposta. Um par que
+     é um componente e a lista dele ("Input Select/Dropdown") fica só com
+     o componente ("Input Number ou Input Select?"); no Input Number, a
+     pessoa aprovou.
    - **Variante dos exemplos pedida pela pessoa** ("use o Medium em vez do
      Large"): vale para todos os exemplos da página, inclusive os que
      vêm de outra página; o exemplo compartilhado ganha uma prop
@@ -255,6 +403,11 @@ Se uma peça só existe dentro de `button-guidelines.tsx` (como `StaticModal`,
      um pedido e outro. Releia os nós a cada pedido, compare com o que está
      no código e liste o que mudou. Siga o Figma mesmo quando ele desfizer um
      ajuste pedido antes na conversa, mas avise a pessoa disso.
+   - **Muitas páginas de documentação numa seção** (as 9 do Empty State
+     em dois arquivos): o `get_metadata` da seção já traz os textos do IB
+     nos nomes das camadas. Para o resto, o `get_design_context` de uma
+     página dá o código de referência, e o `get_screenshot` das outras
+     basta para ler os textos, gastando bem menos contexto.
    - Quando a imagem do Figma e os dados do nó divergirem (uma legenda que
      aparece menor na captura), siga os dados e avise.
    - O texto que está dentro dos exemplos do Figma (mensagens, legendas das
@@ -313,6 +466,16 @@ explique a causa num comentário no componente e meça no site que o
 tamanho, o alinhamento depois de navegar e os outros exemplos da página
 ficaram iguais. Se rodar `npm run guidelines` e os arquivos mudarem só
 por quebra de linha (CRLF), descarte essas mudanças.
+
+**Regra de medida que a interação libera** (o Input Area cresce até
+152px e rola; o Resize Handle deixa abrir mais): o limite fica no
+componente (`max-h-[150px]` no `<textarea>`, 152px com a borda) e sai
+quando a pessoa pega o canto (`onPointerDown` nos 16px do canto, com um
+estado `resized`). Antes de tirar o limite, fixe a altura atual
+(`style.height`), senão o texto longo abre de uma vez antes do arraste.
+Teste no Storybook com um arraste de verdade (`left_click_drag` no
+canto): a altura passa do limite e o `max-height` vira `none`. A story
+do texto longo passa a descrever o limite.
 
 **Regras de uso no componente** ("revise o componente com base nas
 regras que ainda não estão aplicadas", no Chip): a largura máxima, a
@@ -375,12 +538,31 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   componente irmão (o traço do Checkbox) e `aria-checked="mixed"`. No
   Base UI, as props de quem usa vêm depois das internas: o `aria-checked`
   passado sobrescreve o do item.
-- **Truncagem com o texto completo** (label e description em até 2
-  linhas): `line-clamp-2` e `wrap-break-word` no texto, e o `title` posto
+- **Estado que o board desenha e o componente não tem** (o Hover do
+  Input OTP): pergunte na síntese se ele vai ao componente ou sai da
+  página. No Input OTP, foi ao componente, com o token do DS
+  (Background/Hover) e o estado lido da biblioteca (`isHovering` do
+  `input-otp`, só sem foco). Quando o elemento que recebe o mouse cobre
+  as partes (o `<input>` escondido sobre todos os itens), o hover é do
+  componente inteiro, não de cada parte; diga isso no comentário do
+  topo.
+- **Truncagem com o texto completo** (o nome do arquivo do File Item,
+  numa linha; label e description em até 2 linhas): `line-clamp-2` e `wrap-break-word` no texto, e o `title` posto
   no `pointerenter` só quando trunca (`scrollHeight > clientHeight`), como
-  a label do Chip faz com a largura. O exemplo pode desenhar o
-  `StaticTooltip` no lugar do tooltip do navegador; diga isso no
-  comentário. O Cuidado que mostra o texto longo tira a truncagem por
+  a label do Chip faz com a largura (`scrollWidth > clientWidth` numa
+  linha só). O exemplo pode desenhar o `StaticTooltip` no lugar do
+  tooltip do navegador; diga isso no comentário.
+- **Quebra só num estado** (o texto de erro do File Item quebra linha; o
+  progresso e o tipo e tamanho truncam): a classe muda pelo estado no
+  componente (`state === "error" ? "wrap-break-word" : "truncate"`), e a
+  story ganha um item com o texto longo nesse estado.
+- **Largura mínima no componente** (os 320px do Input File, os 140px do
+  Input Area, os 132px do Input Number, os 60px do Input Text): `min-w-*` na raiz, junto do `className` de quem usa. O
+  Não fazer abaixo do mínimo tira o limite por classe (`min-w-0`), e a
+  regra que o componente impede no Não fazer (o nome do arquivo quebrando)
+  volta por classe (`[&_[data-slot=file-item-name]]:whitespace-normal`).
+  Diga na resposta que quem usava o componente mais estreito vai vê-lo
+  crescer. O Cuidado que mostra o texto longo tira a truncagem por
   classe (`[&_[data-slot=...]]:line-clamp-none`).
 - **Modo múltiplo num campo** (o Input Select com `multiple`): o genérico
   do Base UI (`Root.Props<Value, Multiple>`) passa para o componente, o
@@ -403,7 +585,7 @@ export function XPage() {
   return (
     <DocPage
       title="X"
-      description="Uma frase: para que serve."
+      description="Serve para … (para que serve o componente)."
       storyTitle="Components/X"           // title da story em stories/components
       accessibility={<XAccessibility />}
     >
@@ -436,6 +618,11 @@ export function XPage() {
 }
 ```
 
+- **A descrição do `DocPage` (o subtítulo) sempre começa com "Serve
+  para"**, em todas as páginas, mesmo quando a fonte escreve de outro
+  jeito ("Permite inserir…" no board do Input Area virou "Serve para
+  inserir…"). Troque só o começo, mantenha o resto do texto da fonte e
+  registre no comentário de diferenças da página.
 - Ordem dos tópicos: Anatomia → propriedades do componente (só as que ele tem)
   → regras de uso, na ordem do Figma.
 - `TermList` é numerada e casa com os `AnnotationNumber` do exemplo: o item 2
@@ -465,7 +652,11 @@ export function XPage() {
   Nos gráficos, "Comportamento" virou "Ordem, proporção e cor" (Chart Bar e
   Donut) e "Cor e destaque" (Chart Line), e "Valores" virou "Unidade dos
   valores". **Componentes da mesma família usam os mesmos títulos** para as
-  mesmas regras: confira a página irmã antes de propor.
+  mesmas regras: confira a página irmã antes de propor. Os overlays
+  (Bottom Sheet, Drawer, Modal) são uma família: a regra de não abrir um
+  sobre o outro é "Sobreposição" em todos (o "Empilhamento" do board do
+  Drawer foi renomeado a pedido da pessoa). Use o título da página irmã
+  sem perguntar e comente o título original.
 - **Um bloco por exemplo, título à esquerda.** Quando um tópico tem mais de um
   diagrama ou cenário com regra própria (ex.: Anatomia do Accordion e do
   Content Left), use uma `DocRow` para cada um, com o título em `RowLabel`
@@ -505,6 +696,14 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   texto original. Quando o mesmo conteúdo se repete em vários arquivos de
   exemplo, ponha os dados e o componente preenchido num
   `<slug>-content.tsx` (`ProjectCard` em `card-content.tsx`).
+- **Ícones fixos para as mesmas ações**, em todos os exemplos e stories,
+  mesmo que o board desenhe outro:
+  - download (baixar, exportar arquivo): `Download01Icon`;
+  - excluir e similares (apagar, remover, descartar, lixeira):
+    `Delete01Icon`.
+  Ambos vêm de `@hugeicons/core-free-icons`, não os desenhos próprios do
+  Input File (`DownloadIcon`, `TrashIcon`), que ficam só dentro dele.
+  Regra enviada pela pessoa.
 - **Comparação com outro componente** ("Card ou List Item?", "Card ou
   Tile?"): os dois lados com os componentes reais do DS, com o mesmo tipo
   de conteúdo, na largura do board (360px no Card). As medidas do outro
@@ -536,11 +735,23 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   mostra 100% sem `total`): contorne no exemplo com as props que o
   componente já tem (`total`), não mude o componente sem pedido, e diga na
   resposta como algo a revisar.
+  - **Exceção: prop que o componente recebe e não repassa** à parte
+    que a usa (o Input OTP recebia `required` e não passava à
+    `InputLabel`, e o "(obrigatório)" da Anatomia não aparecia; o
+    Input Select tinha o mesmo defeito): corrija
+    direto no componente, na linha que falta, sem perguntar, e diga na
+    resposta.
 - **Componente dentro de outros:** quando a regra é sobre onde o componente
   fica (Badge no Avatar, no Button, nas Tabs), use os componentes reais e
   as peças que eles já têm para isso (`BadgeObject`, a prop `badge` da
   `TabsTrigger`, `data-icon="inline-end"` no Button). Para o Não fazer,
   posicione à mão só o que o componente não deixa errar.
+- **Página inteira em miniatura** (a comparação "Drawer ou nova
+  página?"): a página tem só o conteúdo, com os componentes reais
+  (Breadcrumb, Button de voltar, título, formulário, ações), **sem a
+  barra lateral** ou outra navegação do produto, mesmo que o board
+  desenhe uma. A página é renderizada no tamanho real e reduzida na
+  escala do board (`Scaled`).
 - **Esqueleto** (só formas) quando a regra é de lugar na página
   (posicionamento, quantos por bloco, Alert ou Toast) e o conteúdo atrapalha;
   use `MiniPage`/`MiniButton`/`MiniModal`/`MiniAlert`/`MiniToast` e os tokens
@@ -562,7 +773,20 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   `Example`. Receita em `references/examples.md`.
 - **Estilos do componente valem como estão.** Não sobrescreva espaçamentos ou
   estilos internos do componente no exemplo (ex.: os 16px entre parágrafos do
-  Body do Accordion).
+  Body do Accordion). **Exceção: a Anatomia**, quando dois marcadores
+  caem um sobre o outro (o Icon e o Value do Input Area, com uma linha
+  só): ajuste a altura ou o tamanho por classe
+  (`[&_textarea]:min-h-26`, como no board, de três linhas) e comente o
+  motivo. Decisão da pessoa. Num campo de uma linha só (o Input Number),
+  veja "Campo de uma linha" em `references/examples.md`.
+- **Campo vazio sem placeholder que pareça valor:** nos estados e
+  exemplos vazios (o Error e o Disabled do Input Number), não passe um
+  placeholder numérico ("0"): ele parece um valor digitado. Deixe o
+  campo vazio, como no board.
+- **Texto curto onde o espaço é estreito:** o exemplo de largura mínima
+  (140px no Input Area) usa um texto curto ("Resumo de agosto"), para o
+  texto da página não quebrar palavra por palavra nem passar do limite de
+  altura. Comente.
 - **Espaços do padrão:** 40px entre blocos dentro do box (`gap-10`) e o
   padding do `Example` (40px; 72px no topo com `kind`). Não invente outros.
 - **Componentes em linha não quebram linha no exemplo** (Breadcrumb,
@@ -600,6 +824,31 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   de folga em volta, porque o `FitWidth` corta o que passa dele (receita
   em "Redução proporcional").
 - **Anotações em roxo `#9747FF`**, nunca em cores do DS.
+- **Animação não leva anotação que descreve o movimento.** As legendas e
+  setas roxas do board que contam o que a animação já mostra (Move-In e
+  Move-Out com setas, "Instant", os "Fixo" contornando o Header e o
+  Footer) saem do exemplo. A regra que essas marcações explicavam vira
+  animação: no Drawer, o "Fixo" virou a rolagem do Body com o Header e o
+  Footer parados, e o Não fazer, a mesma rolagem com tudo rolando junto.
+  Diga na resposta o que saiu do board.
+  - **Gesto que a animação não mostra** (colar um código no Input OTP: o
+    valor aparece todo de uma vez, sem tecla nem mão) mantém o selo roxo
+    do board ("Colou"), aceso só no momento do gesto. O selo fica
+    **embaixo do componente**, a 24px (pedido da pessoa; no board,
+    em cima). O selo de um gesto que a animação já mostra sai (o
+    "Digitou": o caractere entra e o foco anda).
+- **Cursor de texto pisca nas animações** (o Type Indicator do Input
+  OTP), como no uso real. Nos exemplos parados, fica aceso, como no
+  board, para não chamar atenção em todos os boxes: uma prop (`blink`)
+  liga o pisca-pisca, e sem ela o exemplo tira a animação por classe
+  (`[&_[data-slot=input-otp-caret]]:animate-none`).
+- **Board desenhado em outra escala** (o Drawer de 460px aparece com
+  360px no board, e com 240px nas telas): renderize no tamanho real e
+  reduza com uma escala fixa (`Scaled` em `drawer-content.tsx`), numa
+  constante com um comentário (`DRAWER_SCALE = 360 / 460`). Marcadores,
+  títulos e a mão ficam fora do `Scaled`, no tamanho real. Se o box
+  aparecer reduzido em 1440px, escolha uma escala menor só naquele
+  exemplo (a Anatomia do Drawer com 328px) e comente.
 - **Variantes que pedem outro fundo vão em faixas de ponta a ponta**, como
   no `ButtonStyleExample`, nunca num fundo só em volta da linha: uma faixa
   por fundo, as colunas alinhadas entre as faixas e a numeração contínua.
@@ -612,10 +861,16 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 - **Quando o próprio componente atrapalha o exemplo** (um ponto quase
   invisível, duas cores iguais), mostre como ele é e diga isso na resposta
   como algo a revisar no componente; não mude a cor no exemplo.
-- **Overlays** (Tooltip, Dropdown, Modal, Bottom Sheet) não renderizam
-  dentro da moldura: use cópias estáticas com as medidas do DS, de
-  preferência com as próprias peças do componente dentro de um contexto
-  fechado (o `StaticSheet` do Bottom Sheet).
+- **Overlays** (Tooltip, Dropdown, Modal, Bottom Sheet, Drawer) não
+  renderizam dentro da moldura: use cópias estáticas com as medidas do DS,
+  de preferência com as próprias peças do componente dentro de um contexto
+  fechado (o `StaticSheet` do Bottom Sheet, o `StaticDrawer` e o
+  `StaticModal` de `drawer-content.tsx`).
+- **Overlays de desktop** (Drawer, Modal) aparecem numa tela de desktop
+  sem moldura de navegador: um retângulo com o fundo da página, o overlay
+  do componente e o componente no lugar dele (à direita, na altura toda),
+  reduzido na escala das telas do board. Animações começam por um Trigger
+  no centro dessa tela.
 - **Animações** quando o comportamento é o assunto da regra (abrir itens,
   rolar), inclusive no Não fazer; com o componente real, loop curto, altura
   do box fixa durante o loop e versão parada para movimento reduzido.
@@ -660,12 +915,20 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     apontando, o `Cursor`. É o cursor padrão. Não use o `img` do asset
     direto: o `Cursor` já põe a ponta do dedo no ponto (1, 1) da
     posição e encolhe em volta dela no clique.
-  - **Rolagem e arrastar** (swipe numa linha de Chips, rolar uma lista,
-    arrastar um Bottom Sheet): o ponto de toque, o `TouchPoint`, um
-    círculo de 40px centrado em `left`/`top`. Ele aparece ao tocar,
-    o conteúdo acompanha o dedo enquanto ele arrasta, e ao soltar o
-    círculo cresce e some (o conteúdo pode seguir por inércia). Receita
-    em `references/examples.md` ("Gesto de rolagem").
+  - **Rolagem e arrastar no celular** (swipe numa linha de Chips, rolar
+    uma lista, arrastar um Bottom Sheet): o ponto de toque, o
+    `TouchPoint`, um círculo de 40px centrado em `left`/`top`. Ele
+    aparece ao tocar, o conteúdo acompanha o dedo enquanto ele arrasta, e
+    ao soltar o círculo cresce e some (o conteúdo pode seguir por
+    inércia). Receita em `references/examples.md` ("Gesto de rolagem").
+  - **Arrastar no desktop** (um arquivo até a Upload Area do Input
+    File, o Resize Handle do Input Area): a mão do DS para isso, o
+    `GrabCursor` (Cursors / Drag n Drop), nunca a mão apontando nem o
+    ponto de toque. Ela aparece aberta
+    (Grab) sobre o que vai arrastar, fecha (`grabbing`) para pegar,
+    leva o objeto preso logo abaixo dela e abre de novo ao soltar. Decisão
+    da pessoa; receita em `references/examples.md` ("Arrastar e soltar
+    no desktop").
 - **Áreas de interação estáticas** usam `TapAreas` (`layout/tap-areas.tsx`):
   ele mede cada parte clicável, pinta a área em roxo com os mesmos cantos
   e põe a mão onde a fração indicada cair, sem posições calculadas à mão.
@@ -679,6 +942,20 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 - **Mensagens curtas para caber.** Se um componente em linha (Inline) quebra
   linha nos 320px, encurte o texto do exemplo em vez de alargar o box, e
   diga na resposta o que mudou.
+- **Direção Stacked quando o texto longo é o cenário.** Se o texto longo é
+  o próprio conteúdo do cenário e não pode encurtar (o aviso de manutenção
+  do Alert em "Empty State ou Alert?", vindo do board), use a direção
+  Stacked do componente em vez de deixar o Inline quebrar. Encurtar fica
+  para o texto que é só do exemplo (pedido da pessoa).
+- **Uma ação só, em largura total no board** (os botões do Empty State):
+  é a direção Stacked do componente. Use Stacked nos exemplos com uma ação
+  e Inline nos que têm duas lado a lado, e comente.
+- **Comparação com outro componente do DS num cenário real** ("Empty
+  State ou Skeleton?", "Empty State ou Alert?"): os dois componentes
+  reais no mesmo contexto (a busca com o Input Search, por cima do Empty
+  State ou do Skeleton), um cenário com título roxo para cada um. No Não
+  fazer de funções trocadas, cada componente recebe o conteúdo do outro
+  ("Empty State usado como Alert", "Alert usado como Empty State").
 
 ## Verificação
 
@@ -737,8 +1014,18 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    têm essa classe). Confira também que o estado mostrado bate com o
    passo (no Date Picker, o dia 16 aparece marcado quando o painel
    reabre). Com o painel do navegador escondido, o
-   `requestAnimationFrame` para e o script não termina: amostre com
-   `setInterval` (a cada 100ms) para medir a altura do box nesse caso.
+   `requestAnimationFrame` para (ou cai para 1 ou 2 quadros por segundo)
+   e o script não termina: amostre com `setInterval` (a cada 20 a 100ms)
+   para medir a altura do box e os cliques nesse caso. Nesse estado, as
+   transições CSS também podem parar no meio: uma medida feita depois de
+   abrir um overlay pode pegar o componente ainda deslocado (veja
+   "Overlay de desktop com a transição do componente" em
+   `references/examples.md`). O hover que segue o dedo não dá para
+   medir assim: diga na resposta que ficou sem medir.
+   Nas rolagens do componente real, amostre o `scrollTop` da área e a
+   posição das partes que não rolam (o Header e o Footer do Drawer):
+   a rolagem vai de 0 ao máximo (`scrollHeight - clientHeight`) e volta,
+   e as partes fixas não mudam de lugar.
    Nos gestos de rolagem, amostre a cada quadro o `left` do
    `TouchPoint` e o `scrollLeft` da área: com o dedo encostado,
    `left + scrollLeft` fica constante (o conteúdo acompanha o dedo); no
