@@ -1,4 +1,9 @@
-import { CommandIcon, Edit02Icon } from "@hugeicons/core-free-icons"
+import {
+  CommandIcon,
+  Delete01Icon,
+  Download01Icon,
+  Edit02Icon,
+} from "@hugeicons/core-free-icons"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import {
@@ -6,7 +11,6 @@ import {
   type DataTableActionsDirection,
   type DataTableColumn,
 } from "@/components/ui/data-table"
-import { DownloadIcon, TrashIcon } from "@/components/ui/input-file"
 import {
   compareSortValues,
   type TableAction,
@@ -89,8 +93,8 @@ const namedActions = (...labels: string[]): TableAction[] =>
 
 const rowActions: TableAction[] = [
   { label: "Editar", icon: Edit02Icon },
-  { label: "Baixar", icon: DownloadIcon },
-  { label: "Excluir", icon: TrashIcon, danger: true },
+  { label: "Baixar", icon: Download01Icon },
+  { label: "Excluir", icon: Delete01Icon, danger: true },
 ]
 
 const listedActions = (count: number) =>

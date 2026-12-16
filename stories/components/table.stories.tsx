@@ -1,6 +1,8 @@
 import * as React from "react"
 import {
   CommandIcon,
+  Delete01Icon,
+  Download01Icon,
   Edit02Icon,
   Home01Icon,
   Settings01Icon,
@@ -21,7 +23,6 @@ import {
   EmptyStateTitle,
 } from "@/components/ui/empty-state"
 import { IconColors } from "@/components/ui/icon-colors"
-import { DownloadIcon, TrashIcon } from "@/components/ui/input-file"
 import { InputSelect, InputSelectItem } from "@/components/ui/input-select"
 import { InputText } from "@/components/ui/input-text"
 import {
@@ -124,8 +125,8 @@ const cellDefaultsAt = (row: number, column: number): CellFields => ({
 // The Figma .Table Actions, with Edit 2, Download and Trash.
 const rowActions: TableAction[] = [
   { label: "Editar", icon: Edit02Icon },
-  { label: "Baixar", icon: DownloadIcon },
-  { label: "Excluir", icon: TrashIcon, danger: true },
+  { label: "Baixar", icon: Download01Icon },
+  { label: "Excluir", icon: Delete01Icon, danger: true },
 ]
 
 const actionTypes: TableActionsType[] = [

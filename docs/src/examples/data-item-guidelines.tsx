@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import {
   Copy01Icon,
-  Delete02Icon,
-  Download04Icon,
+  Delete01Icon,
+  Download01Icon,
   Edit02Icon,
   Share08Icon,
 } from "@hugeicons/core-free-icons"
@@ -226,8 +226,8 @@ export function ActionsDontExample() {
             <Action icon={Edit02Icon} label="Editar" />
             <Action icon={Copy01Icon} label="Copiar" />
             <Action icon={Share08Icon} label="Compartilhar" />
-            <Action icon={Download04Icon} label="Baixar" />
-            <Action icon={Delete02Icon} label="Excluir" danger />
+            <Action icon={Download01Icon} label="Baixar" />
+            <Action icon={Delete01Icon} label="Excluir" danger />
           </>
         }
       />

@@ -20,7 +20,6 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
-import { TrashIcon } from "@/components/ui/input-file"
 import { cn } from "@/lib/utils"
 
 import { Cursor } from "../layout/cursor"
@@ -152,7 +151,7 @@ export function IconDontExample() {
 const recognizable = [
   { label: "Editar", icon: Edit03Icon },
   { label: "Baixar", icon: Download01Icon },
-  { label: "Excluir", icon: TrashIcon, danger: true },
+  { label: "Excluir", icon: Delete01Icon, danger: true },
 ]
 
 const obscure = [

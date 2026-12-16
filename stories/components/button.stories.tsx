@@ -16,7 +16,7 @@ const levels = ["primary", "secondary", "ghost"] as const
 //   (the `secondary-inverse` and `inverse` variants) and Primary doesn't, so
 //   the control hides on Primary.
 // - Label is the text; Icon Left / Icon Right take any Hugeicons name (like
-//   "search", "Arrow Right 01" or "Delete02Icon"), empty for none.
+//   "search", "Arrow Right 01" or "Delete01Icon"), empty for none.
 // - Icon Only shows just Icon Left (Command when none is picked) and uses the
 //   label as its accessible name.
 type ButtonStoryArgs = {
