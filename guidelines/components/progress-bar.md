@@ -23,7 +23,9 @@ Mirrors the Figma Progress Bar and Progress Bar Label components:
 - Color (.Progress Bar Fill): Brand Gradient (Progress Bar/Gradient/Start → End) or a Chart color, 1 to 9.
 - Label Position: Top / Bottom (labels 4px from the bar, Left and Right at each end) or Side (12px on each side of the bar).
 - Show Label Left / Show Label Right: which of the two labels show.
-- Labels: Body/Small in Text/Primary.
+- Labels: Body/Small in Text/Primary. Usage rules applied here (documentation board, not in the Figma component):
+- Width: 120px at least and 240px by default. In Side it's the bar that takes them, and it narrows before Label Left does.
+- A long Label Left truncates, 12px from Label Right, and shows the whole text in a browser tooltip. Label Right, the progress value, never shrinks.
 
 ## Props
 
@@ -34,8 +36,8 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `color?` | `ProgressBarColor` | Figma "Color": Brand Gradient or Chart/1 to Chart/9. |
-| `labelLeft?` | `React.ReactNode` | Figma "Label Left": the label at the start of the bar. |
-| `labelRight?` | `React.ReactNode` | Figma "Label Right": the label at the end of the bar. |
+| `labelLeft?` | `React.ReactNode` | Figma "Label Left": the label at the start of the bar. Truncated when it doesn't fit, with the whole text on hover. |
+| `labelRight?` | `React.ReactNode` | Figma "Label Right": the label at the end of the bar. Use it for the progress value: it never truncates. |
 | `labelPosition?` | `"top" \| "bottom" \| "side"` | Figma "Label Position": above, below or beside the bar. |
 | `showLabelLeft?` | `boolean` | Figma "Show Label Left". |
 | `showLabelRight?` | `boolean` | Figma "Show Label Right". |
