@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/modal"
 
 import { AnnotationLabel, Example } from "../layout/doc"
+import { Overlay, Scaled, StaticModal } from "../layout/overlays"
 import { Trail } from "./breadcrumb-trail"
 import {
   ContactActions,
@@ -23,11 +24,8 @@ import {
   ExportModal,
   HistoryDrawer,
   HistoryModal,
-  Overlay,
   SCREEN,
   SCREEN_SCALE,
-  Scaled,
-  StaticModal,
   contactSections,
   contactTitle,
 } from "./drawer-content"

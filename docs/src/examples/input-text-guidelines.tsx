@@ -213,7 +213,7 @@ export function LabelCautionExample() {
       label="Navegação de páginas: seta para a página anterior, Input Text sem label com o valor 1, o texto de 20 páginas e seta para a próxima página"
     >
       <div className="flex w-max items-center gap-3">
-        <PaginationPrevious />
+        <PaginationPrevious disabled />
         <InputText
           aria-label="Página"
           defaultValue="1"

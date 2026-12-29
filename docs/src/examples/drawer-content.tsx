@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/drawer"
 import { InputText } from "@/components/ui/input-text"
 import {
-  Modal,
   ModalBody,
   ModalDescription,
   ModalFooter,
@@ -20,6 +19,8 @@ import {
 } from "@/components/ui/modal"
 import { RadioButton, RadioGroup } from "@/components/ui/radio-button"
 import { Timeline, TimelineItem } from "@/components/ui/timeline"
+
+import { StaticModal } from "../layout/overlays"
 
 // Peças comuns dos exemplos do Drawer.
 //
@@ -30,7 +31,8 @@ import { Timeline, TimelineItem } from "@/components/ui/timeline"
 // componente, então ficam copiadas aqui) e as partes reais dele (Header,
 // Title, Body, Footer). O `Drawer` fechado dá às partes o contexto do
 // Dialog (o Title e o fechar do Header), sem abrir nada. O Modal da
-// comparação é montado do mesmo jeito (`StaticModal`).
+// comparação é montado do mesmo jeito (`StaticModal`, em
+// `layout/overlays.tsx`, com o `Scaled` e o `Overlay`).
 //
 // Escala: o board (de outra marca, "Documentações DS IB (Rascunho)") mostra o
 // Drawer de 460px reduzido a 360px (a borda de 0,783px é 1px na escala
@@ -51,42 +53,6 @@ export const DRAWER_SCALE = 360 / DRAWER.width
 export const SCREEN = { width: 728, height: 768 }
 /** As telas do board mostram o Drawer com 240px de largura. */
 export const SCREEN_SCALE = 240 / DRAWER.width
-
-/**
- * Reduz o conteúdo (de `width` × `height`, no tamanho real) na escala
- * `scale`, ocupando só o tamanho reduzido no layout. É a redução fixa do
- * board (como a moldura do contêiner no Alert); o `Example` ainda reduz o
- * box inteiro se ele não couber.
- */
-export function Scaled({
-  width,
-  height,
-  scale,
-  children,
-  className,
-  innerClassName,
-}: {
-  width: number
-  height: number
-  scale: number
-  children: ReactNode
-  className?: string
-  innerClassName?: string
-}) {
-  return (
-    <div
-      className={cn("relative shrink-0", className)}
-      style={{ width: width * scale, height: height * scale }}
-    >
-      <div
-        className={cn("absolute top-0 left-0 origin-top-left", innerClassName)}
-        style={{ width, height, transform: `scale(${scale})` }}
-      >
-        {children}
-      </div>
-    </div>
-  )
-}
 
 /** A superfície do `DrawerContent` no lado direito (classes copiadas). */
 export const drawerSurfaceClassName =
@@ -116,29 +82,6 @@ export function StaticDrawer({
         {children}
       </div>
     </Drawer>
-  )
-}
-
-/** A superfície do `ModalContent` (classes copiadas): 496px, cantos de 8px. */
-export function StaticModal({
-  children,
-  className,
-}: {
-  children: ReactNode
-  className?: string
-}) {
-  return (
-    <Modal open={false}>
-      <div
-        data-slot="modal-content"
-        className={cn(
-          "flex w-124 flex-col overflow-hidden rounded-md border border-border-secondary bg-background-primary text-text-primary shadow-xl",
-          className
-        )}
-      >
-        {children}
-      </div>
-    </Modal>
   )
 }
 
@@ -401,12 +344,5 @@ export function DesktopScreen({
     >
       {children}
     </div>
-  )
-}
-
-/** O overlay do componente (o Backdrop: Background/Overlay). */
-export function Overlay({ className }: { className?: string }) {
-  return (
-    <span className={cn("absolute inset-0 bg-background-overlay", className)} />
   )
 }

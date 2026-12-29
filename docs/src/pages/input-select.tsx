@@ -46,7 +46,8 @@ import { InputSelectStatesExample } from "../examples/input-select-variants"
 // - Mensagem de erro: o Não fazer é o do APP ("genéricas ou sem contexto").
 // - "Input Select ou Radio/Checkbox?" (IB) virou o título do APP, "Input
 //   Select ou Radio Button/Checkbox?". O Cuidado dizia "para menos de três
-//   opções", e o Fazer, "até três": ficou "até três" nos dois (aprovado).
+//   opções", e o Fazer, "até três": ficou "até 6" nos dois, o limite do Radio
+//   Button e do Checkbox (aprovado).
 // - Em todo o texto: maiúscula depois dos dois-pontos e ponto final.
 
 export function InputSelectPage() {
@@ -235,12 +236,12 @@ export function InputSelectPage() {
           <BulletList
             items={[
               <>
-                Use o <strong>Input Select</strong> quando houver mais de três
+                Use o <strong>Input Select</strong> quando houver mais de 6
                 opções de escolha.
               </>,
               <>
                 Prefira <strong>Radio Button</strong> ou{" "}
-                <strong>Checkbox</strong> quando houver até três opções.
+                <strong>Checkbox</strong> quando houver até 6 opções.
               </>,
             ]}
           />
@@ -251,7 +252,7 @@ export function InputSelectPage() {
             items={[
               <>
                 Apesar de não ser proibido, evite usar{" "}
-                <strong>Input Select</strong> para até três opções.
+                <strong>Input Select</strong> para até 6 opções.
               </>,
             ]}
           />

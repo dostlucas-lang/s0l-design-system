@@ -48,8 +48,8 @@ import {
 // - "(ex: …)" virou "(ex.: …)"; "desselecção" virou "desseleção"; os itens
 //   sem ponto final ganharam o ponto; "Checkbox" e "Radio Button" com
 //   maiúscula no meio do texto.
-// - Área de seleção: os 40px do board são aplicados por classe no exemplo;
-//   no componente, a área tem a altura da caixa, 24px (a revisar).
+// - Área de seleção: os 40px do board estão no componente, 8px a mais em
+//   cima e embaixo da label (pedido da pessoa).
 // - "Checkbox ou Radio?" virou "Checkbox ou Radio Button?", e "Checkbox ou
 //   Menu?" virou "Checkbox ou Dropdown?", os nomes dos componentes do DS.
 // - Sem documento de acessibilidade: a aba fica em construção.
