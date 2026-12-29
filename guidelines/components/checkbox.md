@@ -34,6 +34,7 @@ Accessibility:
 - The name is the label alone (aria-labelledby); the description and the error message are its description (aria-describedby).
 - Without a label, pass `aria-label` or `aria-labelledby`.
 - While focused, the Focus ring replaces the Error ring, so the focused box stays visible among other boxes in error; the message still describes it.
+- Tap area: with a label, the whole field selects, 8px past it above and below (40px with a one-line label), without changing the layout. That is half the 16px between options, so neighbours touch but never overlap; it sits behind the text, so a link in the label still works. A checkbox without a label keeps the box's 24px.
 - In Windows high contrast (forced colors), Disabled is drawn in GrayText.
 
 ## Props

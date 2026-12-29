@@ -39,8 +39,9 @@ Mirrors the Figma Radio Button component:
 Accessibility:
 - The name is the label alone (aria-labelledby); the description is its description (aria-describedby).
 - The group is named by its label and described by the help text, or by the error message while there is one; without a label, pass `aria-label` or `aria-labelledby` to the RadioGroup.
-- The group's `error` paints the Error ring on every radio: 3px Border/Danger/Strong 2px away, like Focus, which replaces it while focused.
-- In Windows high contrast (forced colors), the bullet and the ring are drawn in system colors, and Disabled in GrayText.
+- A radio has no Error state, as in Figma: the error belongs to the list. The group's `error` shows the message under the options and marks the group as invalid; the circles don't change.
+- Tap area: with a label, the whole field selects, 8px past it above and below (40px with a one-line label), without changing the layout. That is half the 16px between options, so neighbours touch but never overlap; it sits behind the text, so a link in the label still works. A radio without a label keeps the circle's 24px.
+- In Windows high contrast (forced colors), the bullet and the circle are drawn in system colors, and Disabled in GrayText.
 
 ## Props
 
@@ -60,7 +61,7 @@ Documented props only; every component also accepts the props of the element or 
 | --- | --- | --- |
 | `label?` | `React.ReactNode` | Group label (Figma .Label). |
 | `helpText?` | `React.ReactNode` | Figma "Show Text Help". Hidden while an error is shown. |
-| `error?` | `React.ReactNode` | The group's error: every radio shows the Error ring and this shows as Text Error under them. `true` paints the rings alone. |
+| `error?` | `React.ReactNode` | The group's error, shown as Text Error under the options. `true` only marks the group as invalid; give the message somewhere else then. |
 | `direction?` | `"vertical" \| "horizontal"` | Figma "Direction". |
 
 ## Rules

@@ -24,6 +24,11 @@ import { cn } from "@/lib/utils"
 // - Without a label, pass `aria-label` or `aria-labelledby`.
 // - While focused, the Focus ring replaces the Error ring, so the focused box
 //   stays visible among other boxes in error; the message still describes it.
+// - Tap area: with a label, the whole field selects, 8px past it above and
+//   below (40px with a one-line label), without changing the layout. That is
+//   half the 16px between options, so neighbours touch but never overlap; it
+//   sits behind the text, so a link in the label still works. A checkbox
+//   without a label keeps the box's 24px.
 // - In Windows high contrast (forced colors), Disabled is drawn in GrayText.
 
 type CheckboxGroupContextValue = {
@@ -239,7 +244,7 @@ function Checkbox({
     <label
       data-slot="checkbox-field"
       className={cn(
-        "inline-flex items-start gap-3",
+        "relative isolate inline-flex items-start gap-3 before:absolute before:inset-x-0 before:-inset-y-2 before:-z-10",
         props.disabled ? "cursor-not-allowed" : "cursor-pointer",
         className
       )}

@@ -21,23 +21,16 @@ import { cn } from "@/lib/utils"
 // - The group is named by its label and described by the help text, or by
 //   the error message while there is one; without a label, pass
 //   `aria-label` or `aria-labelledby` to the RadioGroup.
-// - The group's `error` paints the Error ring on every radio: 3px
-//   Border/Danger/Strong 2px away, like Focus, which replaces it while
-//   focused.
-// - In Windows high contrast (forced colors), the bullet and the ring are
+// - A radio has no Error state, as in Figma: the error belongs to the list.
+//   The group's `error` shows the message under the options and marks the
+//   group as invalid; the circles don't change.
+// - Tap area: with a label, the whole field selects, 8px past it above and
+//   below (40px with a one-line label), without changing the layout. That is
+//   half the 16px between options, so neighbours touch but never overlap; it
+//   sits behind the text, so a link in the label still works. A radio
+//   without a label keeps the circle's 24px.
+// - In Windows high contrast (forced colors), the bullet and the circle are
 //   drawn in system colors, and Disabled in GrayText.
-
-type RadioGroupContextValue = {
-  /** Disabled from the group: the radios leave the tab order. */
-  disabled: boolean
-  /** The group's error: every radio shows the Error ring. */
-  invalid: boolean
-}
-
-const RadioGroupContext = React.createContext<RadioGroupContextValue>({
-  disabled: false,
-  invalid: false,
-})
 
 function joinIds(...ids: (string | undefined)[]) {
   return ids.filter(Boolean).join(" ") || undefined
@@ -54,23 +47,23 @@ function warnOnce(key: string, message: string) {
   console.warn(`[S0L] ${message}`)
 }
 
+/** Disabled from the group: the radios leave the tab order. */
+const RadioGroupDisabledContext = React.createContext(false)
+
 function RadioButtonCircle({ className, ...props }: RadioPrimitive.Root.Props) {
-  const group = React.useContext(RadioGroupContext)
+  const groupDisabled = React.useContext(RadioGroupDisabledContext)
   return (
     <RadioPrimitive.Root
       data-slot="radio-button"
-      data-invalid={group.invalid || undefined}
       // Only when disabled: an explicit undefined would drop Base UI's
       // tabIndex (roving focus inside the group).
-      {...((props.disabled || group.disabled) && { tabIndex: -1 })}
+      {...((props.disabled || groupDisabled) && { tabIndex: -1 })}
       className={cn(
         "group/radio-button relative flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-icon-secondary outline-none not-data-disabled:focus-visible:outline-3 not-data-disabled:focus-visible:outline-offset-2 not-data-disabled:focus-visible:outline-border-accent-strong not-data-disabled:focus-visible:outline-solid",
-        // Error ring; Focus replaces it while focused.
-        "data-invalid:not-focus-visible:outline-3 data-invalid:not-focus-visible:outline-offset-2 data-invalid:not-focus-visible:outline-border-danger-strong data-invalid:not-focus-visible:outline-solid",
         "not-data-readonly:not-data-disabled:data-checked:border-transparent not-data-readonly:not-data-disabled:data-checked:bg-background-accent-strong not-data-readonly:not-data-disabled:data-checked:text-icon-on-color",
         "data-readonly:border-icon-read-only data-readonly:text-icon-read-only",
         "data-disabled:cursor-not-allowed data-disabled:border-icon-disabled data-disabled:text-icon-disabled",
-        // High contrast: the fill is dropped, so the ring and the bullet
+        // High contrast: the fill is dropped, so the circle and the bullet
         // carry the state.
         "forced-colors:border-[CanvasText] forced-colors:data-checked:border-[Highlight] forced-colors:data-disabled:border-[GrayText]",
         className
@@ -153,7 +146,7 @@ function RadioButton({
     <label
       data-slot="radio-button-field"
       className={cn(
-        "group/radio-button-field inline-flex cursor-pointer items-start gap-3 has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed",
+        "group/radio-button-field relative isolate inline-flex cursor-pointer items-start gap-3 before:absolute before:inset-x-0 before:-inset-y-2 before:-z-10 has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed",
         className
       )}
     >
@@ -190,8 +183,8 @@ function RadioGroup({
   /** Figma "Show Text Help". Hidden while an error is shown. */
   helpText?: React.ReactNode
   /**
-   * The group's error: every radio shows the Error ring and this shows as
-   * Text Error under them. `true` paints the rings alone.
+   * The group's error, shown as Text Error under the options. `true` only
+   * marks the group as invalid; give the message somewhere else then.
    */
   error?: React.ReactNode
   /** Figma "Direction". */
@@ -214,13 +207,8 @@ function RadioGroup({
       )
   }, [unnamed])
 
-  const context = React.useMemo(
-    () => ({ disabled: Boolean(props.disabled), invalid }),
-    [props.disabled, invalid]
-  )
-
   return (
-    <RadioGroupContext.Provider value={context}>
+    <RadioGroupDisabledContext.Provider value={Boolean(props.disabled)}>
       <RadioGroupPrimitive
         data-slot="radio-group"
         data-direction={direction}
@@ -259,7 +247,7 @@ function RadioGroup({
           </p>
         )}
       </RadioGroupPrimitive>
-    </RadioGroupContext.Provider>
+    </RadioGroupDisabledContext.Provider>
   )
 }
 
