@@ -9,8 +9,9 @@ import {
 import { AnatomyCallouts, type Callout } from "../layout/anatomy-callouts"
 import { bySelector, byText } from "../layout/anatomy-pointer"
 import { Example } from "../layout/doc"
+import { Scaled } from "../layout/overlays"
 import { SlotPlaceholder } from "./bottom-sheet-static"
-import { DRAWER, Scaled, StaticDrawer } from "./drawer-content"
+import { DRAWER, StaticDrawer } from "./drawer-content"
 
 // No board, o Drawer tem 360px e o diagrama, 442px; aqui, 328px, para o
 // diagrama (com os números dos dois lados) caber nos 408px do box sem

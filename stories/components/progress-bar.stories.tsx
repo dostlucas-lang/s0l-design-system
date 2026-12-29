@@ -64,7 +64,8 @@ const meta = {
       },
     },
     labelLeft: {
-      description: "Figma Label Left: the label at the start of the bar.",
+      description:
+        "Figma Label Left: the label at the start of the bar. Truncated when it doesn't fit, with the whole text on hover.",
       control: "text",
       if: { arg: "showLabelLeft" },
       table: { type: { summary: "ReactNode" } },
@@ -78,7 +79,8 @@ const meta = {
       },
     },
     labelRight: {
-      description: "Figma Label Right: the label at the end of the bar.",
+      description:
+        "Figma Label Right: the label at the end of the bar. It never truncates.",
       control: "text",
       if: { arg: "showLabelRight" },
       table: { type: { summary: "ReactNode" } },
@@ -92,6 +94,11 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {}
+
+// Label Left truncates (the whole text shows on hover), Label Right doesn't.
+export const LongLabel: Story = {
+  args: { labelLeft: "Sincronizando fotos e documentos da equipe" },
+}
 
 // The fill follows the value as it changes.
 export const Loading: Story = {

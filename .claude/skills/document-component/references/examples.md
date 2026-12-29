@@ -140,11 +140,32 @@ expandido ("1. Collapsed / Expanded"). Um estado que não muda o resto (como
 Disabled) aparece só na forma principal (recolhido). Veja `StateGroup` em
 `accordion-variants.tsx`.
 
-
-`button-variants.tsx`. Cada item tem um `AnnotationNumber` à esquerda,
-alinhado à `TermList` do texto. Padrões prontos lá: `NumberedRow` (linha) e
-`NumberedStack` (grupo empilhado). Grade típica:
+**Itens pequenos, com o número à esquerda** (`button-variants.tsx`). Cada
+item tem um `AnnotationNumber` à esquerda, alinhado à `TermList` do texto.
+Padrões prontos lá: `NumberedRow` (linha) e `NumberedStack` (grupo
+empilhado). Grade típica:
 `inline-grid grid-cols-[14px_auto] gap-6`.
+
+**Itens largos, com o número em cima** (Tamanhos e Tipos do Pagination,
+Posição da label e Cor da Progress Bar):
+
+```tsx
+<div className="flex w-max flex-col gap-10">
+  <div className="flex flex-col items-start gap-6">
+    <AnnotationNumber number={1} />
+    <Pages page={1} pageCount={7} />
+  </div>
+  …
+</div>
+```
+
+- Se só um item não cabe (o Medium do Pagination), troque `w-max` por
+  `w-full`, tire o `items-start` e ponha cada item num `FitWidth`: só ele
+  encolhe, e os números ficam no tamanho real.
+- **Muitos valores da mesma prop** (as nove cores Chart da Progress Bar)
+  ficam sob um número só, em itens compactos com 16px entre eles
+  (`gap-4`) e o nome do valor na label ("Chart 1"). Veja
+  `progress-bar-variants.tsx`.
 
 **Propriedades numa fileira** (Tamanhos e Cores do Avatar): os itens lado a
 lado, com o número roxo **em cima** de cada um, e os itens alinhados pelo
@@ -275,7 +296,8 @@ no tamanho real:
   média).
 
 **Redução item a item numa lista numerada** (os Tipos do Date Picker, o
-padrão para itens de larguras diferentes): a grade com o número e o item,
+padrão para itens de larguras diferentes; numa página nova com itens
+largos, o número vai em cima, veja "Propriedades numeradas"): a grade com o número e o item,
 `w-full max-w-max`, e a coluna do item `minmax(0,1fr)` para encolher:
 
 ```tsx
@@ -303,7 +325,7 @@ padrão para itens de larguras diferentes): a grade com o número e o item,
   768px e mobile. Diga na resposta em quais telas só o item mais largo
   encolhe.
 
-**Escala fixa do board (`Scaled`, `drawer-content.tsx`).** Quando o board
+**Escala fixa do board (`Scaled`, `layout/overlays.tsx`).** Quando o board
 desenha o componente menor que o real (o Drawer de 460px com 360px), o
 exemplo renderiza no tamanho real e reduz numa escala fixa, ocupando no
 layout só o tamanho reduzido:
@@ -387,6 +409,10 @@ própria (o Content Left do Accordion), ele vai num segundo bloco, com o
 título no texto à esquerda (`RowLabel`) e a lista continuando a numeração.
 A exceção são variantes com a mesma estrutura (o Default e o Custom do
 Card): um bloco e um box só, com os dois diagramas (ver abaixo).
+Uma parte que o componente não exporta (o Content Right do List Item) é
+mostrada com o próprio componente só com ela, na largura do conteúdo
+(`<ListItem className="w-max" arrow />`), uma parte por linha, com 40px
+entre elas. Veja `list-item-anatomy.tsx`.
 Slots livres do componente aparecem como a área tracejada roxa "Slot" do
 Figma (`SlotPlaceholder`, exportado de `bottom-sheet-static.tsx`). Para ponteiros com
 linhas de tamanhos diferentes, áreas contornadas e números alinhados numa
@@ -560,6 +586,16 @@ const areas: TapArea[] = [
   toca. Ponha a mão num canto vazio, nunca em cima do texto.
 - Uma área sem `cursor` marca uma parte clicável sem a mão (o Recusar ao
   lado do Aprovar).
+- `grab: true` põe a mão de arrastar (`GrabCursor`, aberta) no ponto do
+  `cursor`, para uma área que se arrasta (o item com Drag Handle).
+- **Item clicável com controles:** uma área para o item inteiro, com a mão,
+  e uma para cada controle, sem a mão (o Checkbox, o Mais ações). A
+  sobreposição escurece os controles e mostra que são alvos à parte. No Não
+  fazer que mistura as ações, só a área do item.
+- **Um cenário por resultado**, com o resultado no título ("Navega para o
+  item", "Seleciona o item"), e o componente já no estado final (o Checkbox
+  marcado). Veja `InteractionAreaDoExample` em
+  `list-item-guidelines.tsx`.
 - Veja `card-guidelines.tsx` (Ações e área de interação) e
   `CardInteractionModeExample` em `card-variants.tsx`.
 
@@ -687,6 +723,37 @@ Slots do `MiniPage` para pôr um componente em miniatura na página (veja
 `MiniAlert` (`color`: info, success, warning, danger) e `MiniToast` são as
 formas do Alert e do Toast nessa escala, com as cores soft do componente.
 
+**Esquema de tela (`MiniScreen`)**, para regras de posição em relação à
+tela. Veja `PositionDoExample` e `PositionDontExample` em
+`modal-guidelines.tsx`:
+
+```tsx
+<Scenario title="Web">
+  <MiniScreen device="web">{/* o componente e as linhas, absolute */}</MiniScreen>
+</Scenario>
+<Scenario title="Mobile">
+  <MiniScreen device="mobile">…</MiniScreen>
+</Scenario>
+```
+
+- `web`: 360 × 228px, com a barra do navegador. `mobile`: 180 × 320px, uma
+  tela de 360 × 640px na metade do tamanho, sem moldura de aparelho.
+- Os filhos ficam por cima da área da página (sem a barra do navegador),
+  sobre o overlay mais claro.
+- **Medidas do mobile na metade:** o Modal de 328px tem 164px (`w-41`), e
+  os 16px de margem têm 8px. A legenda diz o valor real ("16px"). No web,
+  o Modal é ilustrativo (198px) e não leva legenda de medida.
+- **Linhas:** 1px em `#9747FF`, do componente até cada borda. No eixo em
+  que a distância varia, a linha vai sem legenda. A legenda fica **centrada
+  na borda da tela**, metade para fora, para não encostar nos botões.
+- **Fazer e Não fazer com o mesmo Modal**, no tamanho igual, mudando só a
+  posição (centro contra canto ou base).
+- O `MiniModal` aceita `className` (largura e sombra). Preso a um canto,
+  passe `max-w-none`: a largura máxima padrão dele, dentro de um `absolute`
+  que se ajusta ao conteúdo, o estreita e o afasta da borda.
+- Na verificação, meça as quatro distâncias do Modal até o
+  `[data-part=screen]`: iguais duas a duas no Fazer.
+
 ## Overlays estáticos
 
 Tooltip, Dropdown, Modal, Popover do DS são posicionados fora da moldura
@@ -699,20 +766,21 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   a altura do Tooltip mais os 16px até o filho (`pt-[66px]` para duas
   linhas), medida no navegador.
 - **Tooltip sobre uma parte de dentro do componente** (o Icon Help na
-  label do Input Area, que não recebe filhos): meça a parte na tela
-  (dividindo por `screenScale`) e ponha um `span` `absolute flex` no
-  topo dela, com o `StaticTooltip` e um filho vazio. O `flex` é
-  necessário: sem ele, a linha de texto do `span` empurra o Tooltip uns
-  18px para baixo, e a caixa cai sobre o ícone. Confira a distância de
-  16px da caixa até a parte, sem a seta. Num campo da família Input, use
-  o `LabelTip` (`layout/schematic.tsx`), que mede o Icon Help da label;
+  label do Input Area, que não recebe filhos): use o `PartTip`
+  (`layout/schematic.tsx`), com o `selector` da parte, o texto em `tip` e o
+  espaço de cima em `className`. Ele mede a parte na tela e centra o
+  Tooltip sobre ela; não refaça a medida no exemplo. Confira a distância
+  de 16px da caixa até a parte, sem a seta. Num campo da família Input, use
+  o `LabelTip`, que é o `PartTip` sobre o Icon Help da label;
   um Tooltip de três linhas pede mais espaço em cima (`className="pt-21"`
   contra os `pt-16` de duas), senão a caixa encosta no título do
   cenário: confira 24px do título à caixa. Veja `FieldWithTip` em
   `input-area-content.tsx`.
-  O mesmo vale para o nome truncado que mostra o `title` (o File Item
-  com um nome longo): o Tooltip, com o nome inteiro, fica centrado sobre
-  o nome, a 16px dele (`NameWithTip` em `input-file-guidelines.tsx`).
+  O mesmo vale para o texto truncado que mostra o `title` (o nome no File
+  Item, a label da Progress Bar): o Tooltip, com o texto inteiro, fica
+  centrado sobre ele, a 16px (`NameWithTip` em
+  `input-file-guidelines.tsx`, `OverflowDoExample` em
+  `progress-bar-guidelines.tsx`).
 - `StaticModal` (`button-guidelines.tsx`): título, X, texto e ações; `stacked`
   empilha as ações em largura total.
 - `DemoMenu` (`button-guidelines.tsx`): a lista do Dropdown, a 12px do botão.
@@ -749,14 +817,17 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   `onSelect` (mesmo vazio): sem ele, o DayPicker só lê o `selected`
   inicial.
 
-- `StaticDrawer` e `StaticModal` (`drawer-content.tsx`): a superfície
-  do `DrawerContent` (lado direito) e do `ModalContent`, com as classes
+- `StaticDrawer` (`drawer-content.tsx`) e `StaticModal`
+  (`layout/overlays.tsx`): a superfície do `DrawerContent` (lado direito) e do `ModalContent`, com as classes
   copiadas do componente (ele não as exporta), dentro de um
   `<Drawer open={false}>` ou `<Modal open={false}>`. O contexto do Base UI
   Dialog existe e nada abre: o `DrawerHeader` com o fechar, o
   `DrawerBody` que rola e o `DrawerFooter` renderizam como os reais. O
   `StaticDrawer` aceita `ref` (a superfície) e o `HistoryDrawer`,
-  `bodyRef` e `surfaceRef`, para as animações de rolagem.
+  `bodyRef` e `surfaceRef`, para as animações de rolagem. O `StaticModal`
+  também aceita `ref`.
+- `StaticToast` (`modal-content.tsx`): o Toast parado, com as classes
+  copiadas do componente, para a comparação "Modal ou Toast?".
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
 
@@ -781,8 +852,8 @@ fixa (`h-[400px]`). O componente fica preso à base
 tópico. O que não couber no box (Anatomia, Altura com a cota ao lado) é
 reduzido na proporção pelo `Example`.
 
-**Telas de desktop** (Drawer, Modal; `DesktopScreen` e `Overlay` em
-`drawer-content.tsx`): um retângulo de 728 × 768px com o fundo da página,
+**Telas de desktop** (Drawer, Modal; `DesktopScreen` em
+`drawer-content.tsx`, `Overlay` em `layout/overlays.tsx`): um retângulo de 728 × 768px com o fundo da página,
 o overlay (`bg-background-overlay`) e o componente no lugar real (o
 Drawer à direita, `absolute inset-y-0 right-0`; o Modal centralizado),
 reduzido na escala das telas do board (`SCREEN_SCALE = 240 / 460`, o
@@ -959,6 +1030,36 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
   opções no Chip Group de 384px, que limita o Chip a ¾); o Não fazer usa a
   mesma.
 
+**Lista paginada com seleção** (o List Item; veja `SelectionDemo` em
+`list-item-selection-demo.tsx`):
+- O loop é o `usePagedSelection` (`paged-selection.tsx`), comum ao List
+  Item e ao Pagination (`PagedTableDemo`, com uma Table): passe os
+  `data-demo` das setas e o seletor dos Checkboxes, espalhe
+  `forced(chave, disabled)` nas setas e ponha `cursor` na raiz.
+- O Fazer e o Não fazer são o mesmo demo, com uma prop (`preserve`). No
+  Fazer, a mão avança e volta de página; no Não fazer, a seleção some ao
+  avançar, e a mão marca os itens de novo no fim do ciclo.
+- A Pagination é montada pelas partes exportadas (`PaginationRoot`,
+  `PaginationContent`, `PaginationPrevious`, `PaginationSummary`,
+  `PaginationNext`), porque a `Pagination` pronta não deixa pôr
+  `data-demo` e o hover forçado nas setas. Num exemplo parado, use a
+  pronta (`type="simple"`).
+- As páginas têm o mesmo número de itens, da mesma altura, e o resumo diz
+  a conta real ("1 a 3 de 6 itens"). A `key` dos itens é a posição, para o
+  Checkbox não ser remontado na troca de página.
+- Meça a seta a cada clique: a largura do resumo muda com a página.
+- A Bulk Action Bar fica dentro do painel, acima do primeiro item, num
+  bloco de altura fixa (`h-14`): sem seleção ela some, e o box não muda de
+  altura.
+- A seta sem destino fica `disabled`, como no Pagination.
+
+**Carregamento na rolagem** (o scroll infinito do Pagination; veja
+`InfiniteScrollDemo` em `pagination-infinite-scroll-demo.tsx`): uma área de
+altura fixa rola até o fim (`scrollElement`), o Spinner de 24px aparece, os
+próximos itens entram no lugar dele, e a rolagem segue. Depois volta ao
+topo, onde os itens carregados saem abaixo da área visível, sem salto. Sem
+ponteiro. Movimento reduzido: parado no fim, com o Spinner à vista.
+
 **Overlay de desktop com a transição do componente** (o Movimento do
 Drawer; veja `DrawerMotionDemo` em `drawer-motion-demo.tsx`):
 - A cópia parada fica sempre montada, numa tela de desktop, e o demo
@@ -983,7 +1084,8 @@ Drawer; veja `DrawerMotionDemo` em `drawer-motion-demo.tsx`):
 **Rolagem do componente real** (Altura e rolagem do Drawer; veja
 `DrawerScrollDemo` em `drawer-scroll-demo.tsx`). Quando a área que rola
 é do componente (o `DrawerBody`, com `overflow-y-auto`), o loop muda o
-`scrollTop` dela a cada quadro, e a barra de rolagem é a do próprio
+`scrollTop` dela a cada quadro (`useScrollLoop(ref)`, em
+`layout/scroll-loop.ts`: use este, não copie o loop), e a barra de rolagem é a do próprio
 componente, não uma desenhada:
 - O mesmo ritmo da rolagem do Accordion: um impulso de ~1s que desacelera
   (`1 - (1 - t) ** 4`) até o fim, pausa e outro de volta a 0. A distância
@@ -995,6 +1097,11 @@ componente, não uma desenhada:
   visível com a lista.
 - No cleanup, devolva o `scrollTop` a 0. Movimento reduzido: parado no
   topo.
+- **Modal** (`modal-scroll-demo.tsx`): o Cuidado rola o Body, com o título
+  e as ações parados (`ModalScrollDemo`), e o Não fazer rola a página com
+  o Modal mais alto que a tela (`PageScrollDemo`).
+- Na verificação, amostre a altura do box, o topo do Header e do Footer
+  (constantes no Fazer ou Cuidado) e o `scrollTop`, que vai de 0 ao fim.
 
 **Gesto de rolagem** (o Transbordo do Chip; veja `OverflowScrollDemo` em
 `chip-overflow-demo.tsx`). O gesto é de arrastar, então o cursor é o
@@ -1057,6 +1164,23 @@ centro da mão no ponto de `left`/`top` (ou do `translate`):
   asset da mão (`cursor-grab` / `cursor-grabbing`) em cada passo e se
   `data-dragging` bate com o meio do objeto dentro da área.
 
+**Reordenar uma lista** (o Drag Handle do List Item; veja `ReorderDemo`
+em `list-item-reorder-demo.tsx`). O componente só desenha o Drag Handle;
+a animação faz o que o produto faria:
+- Cada item real fica num `div`, e o demo muda o `translate` dele: o
+  arrastado acompanha a mão, e o vizinho troca de lugar (200ms) quando o
+  arrastado passa da metade da altura do item.
+- A mão fica centrada no Drag Handle o tempo todo. O item arrastado leva
+  `z-10`, o fundo da lista e, enquanto está preso, uma sombra, para não se
+  misturar com o de baixo.
+- O ciclo: a mão aparece aberta, fecha (300ms), arrasta um item para baixo
+  (900ms, `easeInOut`), abre e, depois de uma pausa, arrasta de volta.
+- Movimento reduzido: a lista parada, com a mão aberta sobre o Drag Handle.
+- Verifique que a distância da mão ao centro do Drag Handle é 0 em todo o
+  ciclo, que o item anda exatamente a altura de um item e que a altura do
+  box não muda.
+- Diga na resposta que o componente não arrasta sozinho.
+
 **Fluxo em quadros, sem mão** (o Preenchimento do Input OTP: digitar e
 colar). Veja `input-otp-fill-demo.tsx`:
 - Cada passo é um quadro (`{ value, active, pasted?, hidden?, ms }`), e
@@ -1113,6 +1237,9 @@ Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 - [ ] Cenários de larguras diferentes: `FitWidth` em cada um, títulos no tamanho real; títulos sem valores que variam; cenário único sem título.
 - [ ] Mais de um cenário no box: título roxo em cada um (24px até o cenário, 40px entre cenários), sem "ou".
 - [ ] Slot só na Anatomia; nos outros exemplos, conteúdo genérico com componentes do DS, sem rolar.
-- [ ] Área de interação: medida com `TapAreas`, mão num canto vazio da área, nunca sobre o texto.
+- [ ] Área de interação: medida com `TapAreas`, mão num canto vazio da área, nunca sobre o texto; parada, com o resultado no título do cenário.
+- [ ] Mudança fora da vista (seleção em outra página): um indicador na tela, com o texto que o DS já usa.
+- [ ] Posição em relação à tela: esquemas Web e Mobile (`MiniScreen`) no Fazer e no Não fazer, com as distâncias medidas.
+- [ ] Toda regra do texto que dá para mostrar aparece em algum exemplo.
 - [ ] Variantes com a mesma estrutura: um box só, 40px entre os diagramas, componentes alinhados.
 - [ ] Comentário curto no topo do exemplo dizendo o que ele mostra e de onde veio (nó do Figma).

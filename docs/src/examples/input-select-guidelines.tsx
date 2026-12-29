@@ -232,7 +232,8 @@ export function ErrorDontExample() {
 // cópia parada do Dropdown aberta embaixo (`SelectWithMenu`, do Dropdown).
 // O Dropdown só com as opções, numa seção, sem as divisões do board APP.
 // Conteúdo genérico (aprovado): "Tipo de aprovação" → "Formato do
-// arquivo"; "Banco destinatário" e os bancos → "País" e seis países.
+// arquivo"; "Banco destinatário" e os bancos → "País" e oito países (mais de 6, a
+// regra do tópico).
 
 const FORMAT_LABEL = "Formato do arquivo"
 const formats = ["PDF", "Planilha"]
@@ -242,10 +243,13 @@ const countries = [
   "Chile",
   "Colômbia",
   "México",
+  "Peru",
   "Portugal",
+  "Uruguai",
 ]
 
-function OpenSelect({
+/** O Input Select aberto, com uma opção marcada (também no Radio Button). */
+export function OpenSelect({
   label,
   value,
   options,
@@ -278,7 +282,7 @@ export function CompareDoExample() {
   return (
     <Example
       kind="do"
-      label={`Dois cenários. Radio Button/Checkbox: o grupo ${FORMAT_LABEL} com duas opções, PDF, marcada, e Planilha. Input Select: País, com Brasil, aberto com o Dropdown de seis opções, ${countries.join(", ")}`}
+      label={`Dois cenários. Radio Button/Checkbox: o grupo ${FORMAT_LABEL} com duas opções, PDF, marcada, e Planilha. Input Select: País, com Brasil, aberto com o Dropdown de oito opções, ${countries.join(", ")}`}
     >
       <div className="flex w-70 flex-col gap-10">
         <Scenario title="Radio Button/Checkbox">

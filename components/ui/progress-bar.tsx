@@ -14,6 +14,11 @@ import { cn } from "@/lib/utils"
 //   each end) or Side (12px on each side of the bar).
 // - Show Label Left / Show Label Right: which of the two labels show.
 // - Labels: Body/Small in Text/Primary.
+// Usage rules applied here (documentation board, not in the Figma component):
+// - Width: 120px at least and 240px by default. In Side it's the bar that takes
+//   them, and it narrows before Label Left does.
+// - A long Label Left truncates, 12px from Label Right, and shows the whole
+//   text in a browser tooltip. Label Right, the progress value, never shrinks.
 const fillColors = {
   "brand-gradient":
     "bg-linear-to-r from-progress-bar-gradient-start to-progress-bar-gradient-end",
@@ -36,9 +41,15 @@ type ProgressBarProps = Omit<
 > & {
   /** Figma "Color": Brand Gradient or Chart/1 to Chart/9. */
   color?: ProgressBarColor
-  /** Figma "Label Left": the label at the start of the bar. */
+  /**
+   * Figma "Label Left": the label at the start of the bar. Truncated when it
+   * doesn't fit, with the whole text on hover.
+   */
   labelLeft?: React.ReactNode
-  /** Figma "Label Right": the label at the end of the bar. */
+  /**
+   * Figma "Label Right": the label at the end of the bar. Use it for the
+   * progress value: it never truncates.
+   */
   labelRight?: React.ReactNode
   /** Figma "Label Position": above, below or beside the bar. */
   labelPosition?: "top" | "bottom" | "side"
@@ -49,6 +60,15 @@ type ProgressBarProps = Omit<
 }
 
 const labelClassName = "text-body-small whitespace-nowrap text-text-primary"
+const labelLeftClassName = cn(labelClassName, "min-w-0 truncate")
+const labelRightClassName = cn(labelClassName, "shrink-0")
+
+// The whole label, only when it doesn't fit.
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const label = event.currentTarget
+  label.title =
+    label.scrollWidth > label.clientWidth ? (label.textContent ?? "") : ""
+}
 
 function ProgressBar({
   className,
@@ -72,8 +92,9 @@ function ProgressBar({
         "relative h-2.5 overflow-hidden rounded-full bg-background-disabled-soft",
         // High contrast: an outlined track with a Highlight fill.
         "forced-colors:border forced-colors:border-[CanvasText]",
-        // Side: 240px like Figma, growing when the root is made wider.
-        side ? "min-w-60 flex-1" : "w-full"
+        // Side: 240px like Figma, growing when the root is made wider and
+        // narrowing before Label Left when it's made narrower.
+        side ? "w-60 min-w-30 shrink-[999] grow" : "w-full"
       )}
     >
       <ProgressPrimitive.Indicator
@@ -91,17 +112,24 @@ function ProgressBar({
     <div
       data-slot="progress-bar-labels"
       className={cn(
-        "flex w-full items-center",
+        "flex w-full items-center gap-3",
         hasLabelLeft ? "justify-between" : "justify-end"
       )}
     >
       {hasLabelLeft && (
-        <span data-slot="progress-bar-label-left" className={labelClassName}>
+        <span
+          data-slot="progress-bar-label-left"
+          onPointerEnter={showFullTextIfTruncated}
+          className={labelLeftClassName}
+        >
           {labelLeft}
         </span>
       )}
       {hasLabelRight && (
-        <span data-slot="progress-bar-label-right" className={labelClassName}>
+        <span
+          data-slot="progress-bar-label-right"
+          className={labelRightClassName}
+        >
           {labelRight}
         </span>
       )}
@@ -113,7 +141,9 @@ function ProgressBar({
       data-slot="progress-bar"
       data-label-position={hasLabels ? labelPosition : undefined}
       className={cn(
-        side ? "flex w-fit items-center gap-3" : "flex w-60 flex-col gap-1",
+        side
+          ? "flex w-fit items-center gap-3"
+          : "flex w-60 min-w-30 flex-col gap-1",
         className
       )}
       {...props}
@@ -123,7 +153,8 @@ function ProgressBar({
           {hasLabelLeft && (
             <span
               data-slot="progress-bar-label-left"
-              className={cn(labelClassName, "text-right")}
+              onPointerEnter={showFullTextIfTruncated}
+              className={cn(labelLeftClassName, "text-right")}
             >
               {labelLeft}
             </span>
@@ -132,7 +163,7 @@ function ProgressBar({
           {hasLabelRight && (
             <span
               data-slot="progress-bar-label-right"
-              className={labelClassName}
+              className={labelRightClassName}
             >
               {labelRight}
             </span>

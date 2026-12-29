@@ -19,11 +19,16 @@ import { HugeiconsIcon } from "@/components/ui/icon"
 // - Buttons: Button Ghost arrows, .Pagination Button pages (Button Primary
 //   colors on the current one) and Pagination Ellipsis, 8px apart.
 // - Simple (Medium only): arrows around "Página 1 | 1 a 5 de 50 itens".
-// - Narrow screens: Buttons needs up to ~430px. When its container has less
-//   than 400px, `Pagination` switches to Simple by itself (WCAG 1.4.10);
-//   without `itemCount` the summary reads "Página 4 de 10".
+// - Narrow screens: with 7 pages, Buttons takes 352px in Small and 424px in
+//   Medium. In a narrower container, `Pagination` switches to Simple by itself
+//   (WCAG 1.4.10); without `itemCount` the summary reads "Página 4 de 10".
+// - The previous arrow is Disabled on the first page and the next one on the
+//   last. They stay focusable, so the keyboard focus isn't lost on the way.
 
 type PaginationSize = "sm" | "md"
+
+// The width of Buttons with its 7 slots and the two arrows, 8px apart.
+const buttonsWidth = { sm: 9 * 32 + 8 * 8, md: 9 * 40 + 8 * 8 } as const
 
 const PaginationSizeContext = React.createContext<PaginationSize>("md")
 
@@ -113,7 +118,10 @@ function Pagination({
 }: PaginationProps) {
   const text = { ...defaultLabels, ...labels }
   const navRef = React.useRef<HTMLElement>(null)
-  const narrow = useNarrowContainer(navRef, type === "buttons")
+  const narrow = useNarrowContainer(
+    navRef,
+    type === "buttons" ? buttonsWidth[size] : 0
+  )
   const simple = type === "simple" || narrow
   const clamp = (next: number) => Math.min(Math.max(next, 1), pageCount)
   const target = (next: number) =>
@@ -135,6 +143,8 @@ function Pagination({
         <PaginationItem>
           <PaginationPrevious
             aria-label={text.previous}
+            disabled={page <= 1}
+            focusableWhenDisabled
             {...target(page - 1)}
           />
         </PaginationItem>
@@ -173,31 +183,36 @@ function Pagination({
           ))
         )}
         <PaginationItem>
-          <PaginationNext aria-label={text.next} {...target(page + 1)} />
+          <PaginationNext
+            aria-label={text.next}
+            disabled={page >= pageCount}
+            focusableWhenDisabled
+            {...target(page + 1)}
+          />
         </PaginationItem>
       </PaginationContent>
     </PaginationRoot>
   )
 }
 
-// True while the nav's container is narrower than 400px.
+// True while the nav's container is narrower than `minWidth` (0 turns it off).
 function useNarrowContainer(
   ref: React.RefObject<HTMLElement | null>,
-  enabled: boolean
+  minWidth: number
 ) {
   const [narrow, setNarrow] = React.useState(false)
   React.useEffect(() => {
     const container = ref.current?.parentElement
-    if (!enabled || !container) {
+    if (!minWidth || !container) {
       setNarrow(false)
       return
     }
-    const update = () => setNarrow(container.clientWidth < 400)
+    const update = () => setNarrow(container.clientWidth < minWidth)
     update()
     const observer = new ResizeObserver(update)
     observer.observe(container)
     return () => observer.disconnect()
-  }, [ref, enabled])
+  }, [ref, minWidth])
   return narrow
 }
 

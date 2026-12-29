@@ -27,7 +27,8 @@ From the Storybook story; names like `args` or `label` are the story controls.
 Mirrors the Figma Pagination component: Type (Buttons / Simple) × Size (Small / Medium) × Page Count (≤ 7 / > 7) × Current Page (First / Mid / Last). `Pagination` builds the whole thing from `page` and `pageCount`; the parts below compose custom layouts.
 - Buttons: Button Ghost arrows, .Pagination Button pages (Button Primary colors on the current one) and Pagination Ellipsis, 8px apart.
 - Simple (Medium only): arrows around "Página 1 | 1 a 5 de 50 itens".
-- Narrow screens: Buttons needs up to ~430px. When its container has less than 400px, `Pagination` switches to Simple by itself (WCAG 1.4.10); without `itemCount` the summary reads "Página 4 de 10".
+- Narrow screens: with 7 pages, Buttons takes 352px in Small and 424px in Medium. In a narrower container, `Pagination` switches to Simple by itself (WCAG 1.4.10); without `itemCount` the summary reads "Página 4 de 10".
+- The previous arrow is Disabled on the first page and the next one on the last. They stay focusable, so the keyboard focus isn't lost on the way.
 
 ## Props
 

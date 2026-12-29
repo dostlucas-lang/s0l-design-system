@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 
+import { Button } from "@/components/ui/button"
+import { ToggleSwitch } from "@/components/ui/toggle-switch"
 import { cn } from "@/lib/utils"
 
 import { AnnotationLabel } from "../layout/doc"
@@ -89,6 +91,44 @@ export function GroupByHand({
         <div className="text-label-small text-text-primary">{label}</div>
       )}
       <div className="flex flex-col items-start gap-4">{children}</div>
+    </div>
+  )
+}
+
+// Os Toggle Switches não têm grupo no DS: a label "Configurações" tem o
+// estilo e o espaço da label do CheckboxGroup.
+
+export const settings = [
+  "Ativar notificações automáticas",
+  "Ativar autenticação em duas etapas",
+]
+
+export function Switches({
+  label,
+  options,
+}: {
+  label: string
+  options: string[]
+}) {
+  return (
+    <GroupByHand label={label} className="w-60">
+      {options.map((option, index) => (
+        <ToggleSwitch
+          key={option}
+          label={option}
+          defaultChecked={index === 0}
+        />
+      ))}
+    </GroupByHand>
+  )
+}
+
+/** Um grupo com o Button Aplicar, 24px abaixo. */
+export function WithApply({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-col items-start gap-6">
+      {children}
+      <Button size="sm">Aplicar</Button>
     </div>
   )
 }

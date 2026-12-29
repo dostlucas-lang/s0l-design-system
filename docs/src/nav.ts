@@ -26,6 +26,11 @@ import { InputOtpPage } from "./pages/input-otp"
 import { InputSelectPage } from "./pages/input-select"
 import { InputTextPage } from "./pages/input-text"
 import { LinkPage } from "./pages/link"
+import { ListItemPage } from "./pages/list-item"
+import { ModalPage } from "./pages/modal"
+import { PaginationPage } from "./pages/pagination"
+import { ProgressBarPage } from "./pages/progress-bar"
+import { RadioButtonPage } from "./pages/radio-button"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -95,12 +100,12 @@ export const nav: NavGroup[] = [
       { slug: "label", label: "Label" },
       { slug: "level-indicator", label: "Level Indicator" },
       { slug: "link", label: "Link", page: LinkPage },
-      { slug: "list-item", label: "List Item" },
-      { slug: "modal", label: "Modal" },
-      { slug: "pagination", label: "Pagination" },
+      { slug: "list-item", label: "List Item", page: ListItemPage },
+      { slug: "modal", label: "Modal", page: ModalPage },
+      { slug: "pagination", label: "Pagination", page: PaginationPage },
       { slug: "popover", label: "Popover" },
-      { slug: "progress-bar", label: "Progress Bar" },
-      { slug: "radio-button", label: "Radio Button" },
+      { slug: "progress-bar", label: "Progress Bar", page: ProgressBarPage },
+      { slug: "radio-button", label: "Radio Button", page: RadioButtonPage },
       { slug: "skeleton", label: "Skeleton" },
       { slug: "slider", label: "Slider" },
       { slug: "spinner", label: "Spinner" },

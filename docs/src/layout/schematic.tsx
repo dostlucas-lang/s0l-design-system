@@ -46,14 +46,65 @@ export function StaticTooltip({
 }
 
 /**
+ * O `StaticTooltip` parado sobre uma parte do componente (`selector`),
+ * medida na tela (dividindo por `screenScale`): o Tooltip real, ou o do
+ * navegador (`title`), não abre dentro do exemplo. O `flex` em volta do
+ * Tooltip tira a linha de texto, que o empurraria para baixo: a caixa fica a
+ * 16px da parte, sem contar a seta. O espaço de cima vem em `className`.
+ */
+export function PartTip({
+  selector,
+  tip,
+  className,
+  children,
+}: {
+  selector: string
+  tip: ReactNode
+  /** A largura e o espaço de cima (`w-70 pt-16`). */
+  className?: string
+  children: ReactNode
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [spot, setSpot] = useState<{ left: number; top: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const root = ref.current
+    const part = root?.querySelector(selector)
+    if (!root || !part) return
+    const measure = () => {
+      const scale = screenScale(root)
+      const a = root.getBoundingClientRect()
+      const b = part.getBoundingClientRect()
+      setSpot({
+        left: (b.left + b.width / 2 - a.left) / scale,
+        top: (b.top - a.top) / scale,
+      })
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [selector])
+
+  return (
+    <div ref={ref} className={cn("relative", className)}>
+      {children}
+      {spot && (
+        <span className="absolute flex" style={spot}>
+          <StaticTooltip label={tip}>
+            <span />
+          </StaticTooltip>
+        </span>
+      )}
+    </div>
+  )
+}
+
+/**
  * O Tooltip aberto sobre o Icon Help de um campo da família Input (o botão
- * da label do `InputLabel`), como cópia parada: o Tooltip real não abre
- * dentro do exemplo, e a label não recebe filhos. O `StaticTooltip` fica
- * sobre o ícone, medido na tela (dividindo por `screenScale`). O espaço de
- * cima (`pt-16`) é o do Tooltip de duas linhas; um de três linhas pede mais
- * (`pt-21`). O `flex` em volta do Tooltip tira a linha de texto, que o
- * empurraria para baixo: a caixa fica a 16px do ícone, sem contar a seta.
- * Usado no Input Area e no Input Text.
+ * da label do `InputLabel`, que não recebe filhos). O espaço de cima
+ * (`pt-16`) é o do Tooltip de duas linhas; um de três linhas pede mais
+ * (`pt-21`). Usado no Input Area e no Input Text.
  */
 export function LabelTip({
   tip,
@@ -64,38 +115,14 @@ export function LabelTip({
   className?: string
   children: ReactNode
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [left, setLeft] = useState<number | null>(null)
-  const [top, setTop] = useState(0)
-
-  useLayoutEffect(() => {
-    const root = ref.current
-    const icon = root?.querySelector("[data-slot=label] button")
-    if (!root || !icon) return
-    const measure = () => {
-      const scale = screenScale(root)
-      const a = root.getBoundingClientRect()
-      const b = icon.getBoundingClientRect()
-      setLeft((b.left + b.width / 2 - a.left) / scale)
-      setTop((b.top - a.top) / scale)
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(root)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <div ref={ref} className={cn("relative w-70 pt-16", className)}>
+    <PartTip
+      selector="[data-slot=label] button"
+      tip={tip}
+      className={cn("w-70 pt-16", className)}
+    >
       {children}
-      {left !== null && (
-        <span className="absolute flex" style={{ left, top }}>
-          <StaticTooltip label={tip}>
-            <span />
-          </StaticTooltip>
-        </span>
-      )}
-    </div>
+    </PartTip>
   )
 }
 
@@ -289,15 +316,27 @@ function MiniField({ area = false }: { area?: boolean }) {
   )
 }
 
-/** A barra do navegador, com três pontos, e a barra do topo. */
+/** A barra do navegador, com três pontos. */
+function MiniBrowserBar({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "flex h-3 shrink-0 items-center gap-0.5 bg-gray-500 px-2.5",
+        className
+      )}
+    >
+      <span className="size-1 rounded-full bg-background-primary" />
+      <span className="size-1 rounded-full bg-background-primary" />
+      <span className="size-1 rounded-full bg-background-primary" />
+    </span>
+  )
+}
+
+/** A barra do navegador e a barra do topo. */
 function MiniChrome() {
   return (
     <>
-      <span className="flex h-3 shrink-0 items-center gap-0.5 bg-gray-500 px-2.5">
-        <span className="size-1 rounded-full bg-background-primary" />
-        <span className="size-1 rounded-full bg-background-primary" />
-        <span className="size-1 rounded-full bg-background-primary" />
-      </span>
+      <MiniBrowserBar />
       <span className="h-5 shrink-0 bg-gray-100" />
     </>
   )
@@ -381,9 +420,20 @@ export function MiniPage({
  * Um modal em miniatura (198 × 114px), como no Figma: o título, o X de
  * fechar, duas linhas de texto e as ações (`actions`, botões `sm`) no rodapé.
  */
-export function MiniModal({ actions }: { actions: ReactNode }) {
+export function MiniModal({
+  actions,
+  className,
+}: {
+  actions: ReactNode
+  className?: string
+}) {
   return (
-    <div className="flex w-[198px] max-w-[calc(100%-2rem)] flex-col rounded-[6px] bg-background-primary px-3 pt-3.5 pb-3">
+    <div
+      className={cn(
+        "flex w-[198px] max-w-[calc(100%-2rem)] flex-col rounded-[6px] bg-background-primary px-3 pt-3.5 pb-3",
+        className
+      )}
+    >
       <div className="flex items-center justify-between">
         <span className="h-3 w-16 rounded-[2px] bg-gray-300" />
         <svg
@@ -397,6 +447,55 @@ export function MiniModal({ actions }: { actions: ReactNode }) {
       <span className="mt-2.5 h-2 rounded-[2px] bg-gray-300" />
       <span className="mt-2 h-2 rounded-[2px] bg-gray-300" />
       <div className="mt-[22px] flex items-center gap-2.5">{actions}</div>
+    </div>
+  )
+}
+
+/**
+ * Uma tela em miniatura, para regras de posição em relação a ela: `web`
+ * (360 × 228px, com a barra do navegador) ou `mobile` (180 × 320px, uma
+ * tela de 360 × 640px na metade do tamanho, sem moldura de aparelho). Os
+ * filhos ficam por cima da área da página, sobre um overlay mais claro que
+ * o real, para as anotações em roxo aparecerem.
+ */
+export function MiniScreen({
+  device,
+  children,
+}: {
+  device: "web" | "mobile"
+  children: ReactNode
+}) {
+  const web = device === "web"
+  return (
+    <div
+      className={cn(
+        "flex flex-col rounded-[6px] border border-gray-200 bg-background-primary",
+        web ? "h-57 w-90" : "h-80 w-45"
+      )}
+    >
+      {web && <MiniBrowserBar className="rounded-t-[5px]" />}
+      <div data-part="screen" className="relative flex-1">
+        <div className="flex h-full flex-col">
+          <span className="h-5 shrink-0 bg-gray-100" />
+          <div
+            className={cn(
+              "flex flex-1 flex-col gap-2.5 pt-3",
+              web ? "mx-auto w-62" : "px-4"
+            )}
+          >
+            <span className="h-3 w-24 rounded-[2px] bg-gray-300" />
+            <div className={cn("grid gap-2", web && "grid-cols-2")}>
+              <MiniField />
+              <MiniField />
+              <MiniField />
+              <MiniField />
+            </div>
+            <MiniField area />
+          </div>
+        </div>
+        <span className="absolute inset-0 rounded-b-[5px] bg-background-overlay opacity-25" />
+        {children}
+      </div>
     </div>
   )
 }

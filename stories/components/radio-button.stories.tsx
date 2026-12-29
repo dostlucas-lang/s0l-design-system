@@ -143,8 +143,8 @@ export const Disabled: Story = {
   args: { disabled: true },
 }
 
-// Erro no grupo: anel de 3px em cada opção e a mensagem no lugar da ajuda,
-// anunciada como descrição do grupo.
+// Erro da lista: a mensagem no lugar da ajuda, anunciada como descrição do
+// grupo. O Radio Button não tem estado Error; os círculos não mudam.
 export const WithError: Story = {
   args: {
     label: "Plano",

@@ -1,10 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 
 import { FileItem } from "@/components/ui/input-file"
 
 import { AnnotationLabel, Example } from "../layout/doc"
-import { screenScale } from "../layout/fit"
-import { StaticTooltip, WidthMeasurement } from "../layout/schematic"
+import { PartTip, WidthMeasurement } from "../layout/schematic"
 import { TapAreas, type TapArea } from "../layout/tap-areas"
 import {
   FIELD_ERROR,
@@ -141,48 +140,22 @@ export function ListDontExample() {
 /**
  * O File Item com o nome longo truncado e o Tooltip do navegador desenhado
  * parado sobre o nome (o `title` que o componente põe quando o nome não
- * cabe). O Tooltip é medido no nome, como o `FieldWithTip` do Input Area,
- * num `span` `flex` (sem a linha de texto que o empurraria para baixo).
+ * cabe).
  */
 function NameWithTip() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [spot, setSpot] = useState<{ left: number; top: number } | null>(null)
-
-  useLayoutEffect(() => {
-    const root = ref.current
-    const name = root?.querySelector("[data-slot=file-item-name]")
-    if (!root || !name) return
-    const measure = () => {
-      const k = screenScale(root)
-      const a = root.getBoundingClientRect()
-      const b = name.getBoundingClientRect()
-      setSpot({
-        left: (b.left + b.width / 2 - a.left) / k,
-        top: (b.top - a.top) / k,
-      })
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(root)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <div ref={ref} className="relative w-80 pt-[66px]">
+    <PartTip
+      selector="[data-slot=file-item-name]"
+      tip={LONG_FILE}
+      className="w-80 pt-[66px]"
+    >
       <FileItem
         fileName={LONG_FILE}
         description={SIZE}
         onDownload={noop}
         onRemove={noop}
       />
-      {spot && (
-        <span className="absolute flex" style={spot}>
-          <StaticTooltip label={LONG_FILE}>
-            <span />
-          </StaticTooltip>
-        </span>
-      )}
-    </div>
+    </PartTip>
   )
 }
 

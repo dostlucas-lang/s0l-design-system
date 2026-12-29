@@ -65,7 +65,7 @@ numerada, com folga para a sombra (Tipos).
 A página do Drawer (`docs/src/pages/drawer.tsx`) é a referência de
 overlay de desktop (o Drawer e o Modal como cópias paradas, com as peças
 reais dentro de um `<Drawer open={false}>`), de redução fixa na escala do
-board (`Scaled`, em `drawer-content.tsx`), de telas de desktop com o
+board (`Scaled`, em `layout/overlays.tsx`), de telas de desktop com o
 overlay, de animação de abrir e fechar com o Trigger e a transição do
 próprio componente (`drawer-motion-demo.tsx`), de rolagem do componente
 real com e sem Header e Footer fixos (`drawer-scroll-demo.tsx`) e de
@@ -123,6 +123,34 @@ busca e a prop que a variante tira). É também a referência de Action
 Inset (`InputAction`s no slot `action`) e de tópico de comparação que
 já existe na página irmã ("Input Text ou Input Area?", com os textos e
 os exemplos importados de `input-area-guidelines.tsx`).
+A página do List Item (`docs/src/pages/list-item.tsx`) é a referência de
+componente de lista: Anatomia em três diagramas com numeração contínua (o
+item, o Content Left e o Content Right), reordenação animada pelo Drag
+Handle (`list-item-reorder-demo.tsx`), seleção numa lista paginada com o
+Bulk Action Bar (`list-item-selection-demo.tsx`), áreas de
+interação com o resultado no título do cenário, inclusive a de arrastar, e
+regra sem exemplo no board mostrada no Fazer (o botão desabilitado numa
+linha).
+A página do Modal (`docs/src/pages/modal.tsx`) é a referência de
+posicionamento em relação à tela com esquemas web e mobile (`MiniScreen`),
+de Cuidado e Não fazer de rolagem animados lado a lado
+(`modal-scroll-demo.tsx`), de página de uma família de overlays que
+reaproveita os exemplos da irmã ("Modal ou Drawer?", do Drawer) e de
+comparação com o Toast.
+A página do Pagination (`docs/src/pages/pagination.tsx`) é a referência de
+número em cima de cada item largo (Tamanhos e Tipos), de seleção numa
+Table paginada com o Bulk Action Bar e o checkbox do cabeçalho
+Indeterminate (`pagination-selection-demo.tsx`), de loop comum a duas
+páginas num hook (`usePagedSelection`, em `paged-selection.tsx`), de
+carregamento animado na rolagem (`pagination-infinite-scroll-demo.tsx`) e
+de regra de espaço corrigida no componente (o limite de cada tamanho para
+virar Simple).
+A página da Progress Bar (`docs/src/pages/progress-bar.tsx`) é a
+referência de propriedades que o board não tem com tópico próprio (Posição
+da label e Cor), de cores dos gráficos em barras compactas, de texto longo
+que trunca ao lado de um valor que nunca encolhe, de Tooltip parado sobre
+uma parte do componente (`PartTip`) e de comparação com o Spinner e o
+Skeleton com um cenário para cada regra.
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -141,11 +169,14 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/layout/motion.ts` | `wait` (a espera cancelável entre os passos) e `usePrefersReducedMotion`, das animações em JavaScript |
 | `docs/src/assets/frame-width.svg` | A moldura do contêiner pai (.Frame Width do Figma), para exemplos de largura |
 | `docs/src/layout/doc.tsx` | Peças da página: `DocPage`, `DocTopic`, `DocRow`, `Example`, `RowLabel`, `GuidanceLabel`, `BulletList`, `TermList`, `AnnotationNumber`, `AnnotationLabel` |
-| `docs/src/layout/schematic.tsx` | `StaticTooltip`, anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
+| `docs/src/layout/schematic.tsx` | `StaticTooltip`, `PartTip` e `LabelTip` (o Tooltip parado sobre uma parte medida do componente), anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniScreen`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
 | `docs/src/layout/anatomy-pointer.tsx` | `AnatomyDiagram` com marcadores que medem as partes reais |
 | `docs/src/layout/anatomy-callouts.tsx` | `AnatomyCallouts`: marcadores com linhas variáveis, áreas e números alinhados |
-| `docs/src/layout/tap-areas.tsx` | `TapAreas`: áreas de interação em roxo medidas sobre as partes reais, com a mão do `Cursor` tocando cada uma |
+| `docs/src/layout/tap-areas.tsx` | `TapAreas`: áreas de interação em roxo medidas sobre as partes reais, com a mão do `Cursor` tocando cada uma (ou a de arrastar, com `grab`) |
 | `docs/src/layout/fit-width.tsx` | `FitWidth`: reduz na proporção só uma parte do box (cada Carousel da Responsividade), deixando títulos e anotações no tamanho real |
+| `docs/src/layout/overlays.tsx` | `Scaled` (redução fixa na escala do board), `StaticModal` (cópia parada do Modal) e `Overlay`, dos exemplos com overlays |
+| `docs/src/layout/scroll-loop.ts` | `useScrollLoop`: rola um elemento real até o fim e de volta ao topo, em loop (Drawer e Modal). `scrollElement`: uma rolagem só, para um loop com outros passos (o carregamento do Pagination) |
+| `docs/src/examples/paged-selection.tsx` | `usePagedSelection`: o loop da seleção entre páginas (List Item e Pagination) |
 | `docs/src/layout/fit.ts` | `screenScale`: desfaz a redução proporcional do `Example` em medidas da tela |
 | `docs/src/layout/forced-states.ts` | `useForcedStates` para mostrar Hover/Pressed fixos |
 | `docs/src/layout/accessibility.tsx` | `AccessibilityDoc`, `Code` e os tipos `Principle`/`Criterion` |
@@ -253,9 +284,27 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      Help?" repetiam a mensagem no Tooltip e no Text Help): um dos
      cenários passa a mostrar a regra que faltava (a contagem de
      caracteres só no Tooltip). Comente e diga na resposta.
+   - **Uma regra do texto não aparece em nenhum exemplo do board** (no
+     List Item, o botão desabilitado quando a ação não vale para uma
+     linha, a seleção preservada entre páginas e a navegação simples com
+     a seta): mostre-a no Fazer, no mesmo cenário quando couber (o
+     Compartilhar desabilitado na terceira linha) ou num cenário próprio.
+     Comente e diga na resposta.
+     Vale também para o Não fazer: na Progress Bar, a lista vertical com
+     larguras diferentes e a barra sem valor ganharam cenários próprios,
+     com título roxo.
+   - **O board chama de padrão o que não é o padrão da prop** (a label
+     da Progress Bar "lateral (mais comum)", com `labelPosition="top"` no
+     componente): proponha o texto reescrito pelo componente ("acima
+     (padrão), abaixo ou na lateral (quando há mais espaço
+     horizontal)").
    - **Uma prop sem tópico na fonte** (a `direction` do Alert) entra como
      tópico próprio de propriedade, pela mesma regra; o texto dele é
      proposto para aprovação.
+     - **Exceção: a prop só serve a um caso que já tem tópico** (o
+       `alert` do Modal, que impede fechar com um clique fora, no "Modal
+       destrutivo"): entra como mais uma regra no Fazer desse tópico, com
+       o texto também aprovado. Decisão da pessoa.
    - Texto que a pessoa revisar depois da síntese fica como ela escreveu,
      com um comentário dizendo que difere da fonte. Isso vale também para
      o que você tinha corrigido: no Drawer, a pessoa reescreveu o Não fazer
@@ -354,6 +403,10 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      amplas e vazias", do IB): fica a da fonte principal (a primeira que a
      pessoa mandou); as regras que só a outra tem entram marcadas na
      síntese ("do IB"). Não junte as duas numa frase nova sem aprovação.
+     - **Uma permite e a outra proíbe** (a rolagem interna do Modal é
+       Cuidado no IB e Não fazer no APP): é decisão da pessoa. Mostre as
+       duas e recomende a que combina com o componente. No Modal, ficou o
+       Cuidado, porque o Body já rola sozinho, e a proibição saiu.
      - **Quando a fonte principal erra e a outra não** (no Input Select,
        o Não fazer do IB repetia a regra do Text Help e não tinha a do
        Value; "mensagens genéricas como sem contexto"; "Não omita label
@@ -369,7 +422,8 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      no título e no texto, sem perguntar, e diga na resposta. Um par que
      é um componente e a lista dele ("Input Select/Dropdown") fica só com
      o componente ("Input Number ou Input Select?"); no Input Number, a
-     pessoa aprovou.
+     pessoa aprovou. Uma variante do Button que o board trata como
+     componente ("Icon Buttons") fica "Buttons Icon Only".
    - **Variante dos exemplos pedida pela pessoa** ("use o Medium em vez do
      Large"): vale para todos os exemplos da página, inclusive os que
      vêm de outra página; o exemplo compartilhado ganha uma prop
@@ -378,7 +432,12 @@ exemplo inteiro de comparação pode ser importado da página irmã.
    - **Prop que muda o comportamento** (o `clickable` do Card, da List
      Item) merece um tópico próprio que explique os modos, antes dos
      Estados, quando os estados dependem dele ("Hover, Pressed e Focus só
-     aparecem no modo Clicável").
+     aparecem no modo Clicável"). O texto parte do já aprovado na página
+     irmã (o do Card, adaptado para o List Item), e a pessoa aprova.
+   - **Textos que faltam são perguntados juntos, antes de montar a
+     página:** uma pergunta por assunto (o estado Hover, o tópico Modo de
+     interação, as Cores do Ribbon), cada uma com a prévia do texto e do
+     lugar dele na lista.
    - **Regras que a pessoa manda no meio do trabalho** ("adicione a regra:
      …") entram literalmente, na lista do bloco indicado, com um comentário
      "Regra enviada pela pessoa". Se o exemplo do bloco deixar de mostrar a
@@ -564,6 +623,23 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   Diga na resposta que quem usava o componente mais estreito vai vê-lo
   crescer. O Cuidado que mostra o texto longo tira a truncagem por
   classe (`[&_[data-slot=...]]:line-clamp-none`).
+- **Texto que trunca ao lado de um valor que não pode truncar** (as labels
+  da Progress Bar): `min-w-0 truncate` no texto, `shrink-0` no valor e
+  `gap-3` entre eles. Com uma terceira parte na linha (a barra, em Side), a
+  que cede primeiro leva um `shrink` bem maior e o próprio mínimo (`w-60
+  min-w-30 shrink-[999] grow`): a barra vai de 240px a 120px, e só depois a
+  label trunca. Meça a linha em três larguras, com sobra, justa e apertada.
+- **Limite de espaço que depende do tamanho** (o Pagination vira Simple
+  quando os botões não cabem): calcule o limite pelas medidas de cada
+  tamanho (`buttonsWidth`, 352px no Small e 424px no Medium), não um número
+  só para todos. Teste 1px abaixo e na medida exata.
+- **Controle que não tem para onde ir** (a seta na primeira e na última
+  página): `disabled` com `focusableWhenDisabled`, para o foco do teclado
+  não se perder. Nas animações, a parte desabilitada não ganha Hover nem
+  Pressed (`forced(chave, disabled)`).
+- **Seleção que passa de uma página** (o Data Table): o checkbox do
+  cabeçalho fica Indeterminate enquanto houver item marcado em qualquer
+  página, não só nas linhas visíveis.
 - **Modo múltiplo num campo** (o Input Select com `multiple`): o genérico
   do Base UI (`Root.Props<Value, Multiple>`) passa para o componente, o
   valor vira lista (vazio é `[]`, inclusive no Limpar) e os itens leem um
@@ -661,7 +737,9 @@ export function XPage() {
   diagrama ou cenário com regra própria (ex.: Anatomia do Accordion e do
   Content Left), use uma `DocRow` para cada um, com o título em `RowLabel`
   no texto à esquerda (o mesmo estilo de "Fazer"), em vez de títulos roxos
-  dentro do box. Para a numeração continuar, `<TermList start={6} …>`.
+  dentro do box. A numeração continua de um bloco para o outro
+  (`<TermList start={6} …>`), mesmo quando o board recomeça em cada
+  diagrama (o List Item vai de 1 a 17).
 - **Variantes com a mesma estrutura ficam num bloco só.** Quando as
   anatomias se repetem (o Default e o Custom do Card têm o mesmo
   Container), uma `DocRow` com uma lista só, numeração contínua (o Slot do
@@ -715,9 +793,11 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   `chart-bar-content.tsx`), os mesmos títulos de tópico e o tópico de
   comparação ("Chart Line ou Chart Bar?") com os dois componentes reais.
   Um exemplo de comparação que já existe na página irmã é reaproveitado,
-  não copiado. Nos gráficos, os meios de pagamento do board viraram
-  canais de venda (Loja física, Site, Aplicativo…), "Conta Corrente"
-  virou "Vendas", e os valores são em reais com centavos.
+  não copiado, também fora de uma família ("List Item ou Card?" importa os
+  exemplos e repete os textos de "Card ou List Item?").
+  Nos gráficos, os meios de pagamento do board viraram canais de venda
+  (Loja física, Site, Aplicativo…), "Conta Corrente" virou "Vendas", e os
+  valores são em reais com centavos.
 - **Estado que só aparece com o ponteiro** (o Node ativo e o Tooltip do
   Chart Line): nos exemplos parados, ligue o estado **pelo próprio
   componente**, com um evento de ponteiro no conteúdo `inert`
@@ -757,6 +837,13 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   use `MiniPage`/`MiniButton`/`MiniModal`/`MiniAlert`/`MiniToast` e os tokens
   de cinza. Dentro da página em miniatura, o componente segue as **mesmas
   margens do conteúdo** (a coluna de 248px), não a largura da página.
+- **Posição em relação à tela** (centralizado, margens, preso a uma borda)
+  usa **esquemas de tela**, um web e um mobile (`MiniScreen`), no Fazer e
+  no Não fazer, cada um com o título roxo ("Web", "Mobile"), e não o
+  componente real numa tela vazia. Pedido da pessoa no Posicionamento do
+  Modal. O Fazer leva as linhas e as medidas em roxo; o Não fazer mostra
+  só a posição errada, sem anotação. Receita em "Esqueletos" de
+  `references/examples.md`.
 - **Regras de largura não usam esqueleto**: mostre o componente com cotas e
   a moldura do contêiner (veja "Largura" em `references/examples.md`).
 - **Componentes se ajustam ao conteúdo** (hug contents), salvo quando a regra
@@ -823,6 +910,19 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   encolhe quando os itens têm a mesma largura. Itens com sombra precisam
   de folga em volta, porque o `FitWidth` corta o que passa dele (receita
   em "Redução proporcional").
+- **Onde fica o número de um item numerado empilhado** depende da largura
+  do item (decisão da pessoa):
+  - **em cima**, a 24px (`gap-6`), quando o item é largo e ocupa boa parte
+    do box (Tamanhos e Tipos do Pagination, Posição da label e Cor da
+    Progress Bar), com 40px entre os itens;
+  - **à esquerda**, quando o item é pequeno (Button, Badge, os Estados do
+    botão de página) ou está numa grade de estados.
+  As páginas antigas ficam como estão (os Tipos do Date Picker, à
+  esquerda). Receita em "Propriedades numeradas" de
+  `references/examples.md`.
+- **Estados de um item pequeno ficam na vertical**, um por linha, com o
+  número à esquerda, mesmo que o board os ponha numa fileira (os Estados do
+  Pagination). Pedido da pessoa.
 - **Anotações em roxo `#9747FF`**, nunca em cores do DS.
 - **Animação não leva anotação que descreve o movimento.** As legendas e
   setas roxas do board que contam o que a animação já mostra (Move-In e
@@ -844,7 +944,7 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   (`[&_[data-slot=input-otp-caret]]:animate-none`).
 - **Board desenhado em outra escala** (o Drawer de 460px aparece com
   360px no board, e com 240px nas telas): renderize no tamanho real e
-  reduza com uma escala fixa (`Scaled` em `drawer-content.tsx`), numa
+  reduza com uma escala fixa (`Scaled` em `layout/overlays.tsx`), numa
   constante com um comentário (`DRAWER_SCALE = 360 / 460`). Marcadores,
   títulos e a mão ficam fora do `Scaled`, no tamanho real. Se o box
   aparecer reduzido em 1440px, escolha uma escala menor só naquele
@@ -865,12 +965,16 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   renderizam dentro da moldura: use cópias estáticas com as medidas do DS,
   de preferência com as próprias peças do componente dentro de um contexto
   fechado (o `StaticSheet` do Bottom Sheet, o `StaticDrawer` e o
-  `StaticModal` de `drawer-content.tsx`).
+  `StaticModal` de `layout/overlays.tsx`).
 - **Overlays de desktop** (Drawer, Modal) aparecem numa tela de desktop
   sem moldura de navegador: um retângulo com o fundo da página, o overlay
   do componente e o componente no lugar dele (à direita, na altura toda),
   reduzido na escala das telas do board. Animações começam por um Trigger
   no centro dessa tela.
+  - **O overlay é o do componente**, salvo nos esquemas com linhas ou
+    medidas por cima: ali ele fica mais claro (`opacity-25`, já no
+    `MiniScreen`), porque o roxo de anotação some sobre o tom real.
+    Decisão da pessoa. Comente e diga na resposta.
 - **Animações** quando o comportamento é o assunto da regra (abrir itens,
   rolar), inclusive no Não fazer; com o componente real, loop curto, altura
   do box fixa durante o loop e versão parada para movimento reduzido.
@@ -882,6 +986,26 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   precisar pedir, com o componente real fazendo o que o fluxo descreve
   (no Date Picker: a abertura e a seleção, a troca de mês e ano e o Chip
   como trigger). A versão parada fica só para o movimento reduzido.
+  **Exceção: a regra é sobre onde clicar** (a Área de interação do List
+  Item, com clique → "navega para o item"): o exemplo é parado, com as
+  áreas em `TapAreas`, e o resultado do fluxo vira o título roxo do
+  cenário ("Navega para o item", "Seleciona o item", "Arrasta o item"), no
+  lugar da seta e da etiqueta do board. Decisão da pessoa. Trocar de
+  página e reordenar continuam animados.
+- **O que muda fora da vista ganha um indicador na tela.** Na seleção
+  entre páginas, os itens marcados somem ao avançar: acima da lista, a
+  Bulk Action Bar do Data Table (`DataTableBulkActionBar`) mostra se a
+  seleção foi preservada ("2 selecionados" continua na página 2) ou apagada
+  (a barra some, e o lugar dela fica reservado). Pedido da pessoa, na Table
+  e no List Item. Só nos cenários em que o indicador explica a regra (a
+  "Seleção única" não tem). Numa Table, o checkbox do cabeçalho fica
+  Indeterminate também na página sem itens marcados.
+- **Espera sem duração conhecida é um Spinner de 24px** dentro da lista (o
+  carregamento do scroll infinito), não o de 40px, que é do Spinner
+  sozinho no box. Pedido da pessoa.
+- **Textos de interface que o DS já escreve seguem o componente:** procure
+  em `components/ui` antes de inventar, e prefira a peça real ao texto
+  copiado (a `DataTableBulkActionBar`, não um contador à mão).
 - **Uma animação de clique em JavaScript fica num arquivo próprio**
   (`<slug>-<regra>-demo.tsx`) e usa `wait` e `usePrefersReducedMotion`
   de `layout/motion.ts` e o `followTip` de `chip-menu-demo.tsx` (o
@@ -928,12 +1052,14 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     (Grab) sobre o que vai arrastar, fecha (`grabbing`) para pegar,
     leva o objeto preso logo abaixo dela e abre de novo ao soltar. Decisão
     da pessoa; receita em `references/examples.md` ("Arrastar e soltar
-    no desktop").
+    no desktop"). Num item de lista, a mão pega o próprio Drag Handle e
+    fica centrada nele ("Reordenar uma lista").
 - **Áreas de interação estáticas** usam `TapAreas` (`layout/tap-areas.tsx`):
   ele mede cada parte clicável, pinta a área em roxo com os mesmos cantos
   e põe a mão onde a fração indicada cair, sem posições calculadas à mão.
   A mão fica num canto vazio da área (`{ x: 0.85, y: 0.8 }` num Card
-  inteiro), nunca em cima do texto. Receita em `references/examples.md`.
+  inteiro), nunca em cima do texto. Uma área de arrastar leva `grab`, com
+  a mão aberta no lugar da de clique. Receita em `references/examples.md`.
 - **Animações de overlay começam por um Trigger** no centro da tela: o
   ponteiro clica nele para abrir, mesmo que o pedido só descreva o que
   acontece depois. **Todo elemento que o ponteiro passa por cima ou clica
@@ -1021,7 +1147,15 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    abrir um overlay pode pegar o componente ainda deslocado (veja
    "Overlay de desktop com a transição do componente" em
    `references/examples.md`). O hover que segue o dedo não dá para
-   medir assim: diga na resposta que ficou sem medir.
+   medir assim: diga na resposta que ficou sem medir. Exibir o painel
+   (`show_pane`, pane "preview") pode não bastar: conte os quadros por
+   segundo antes de confiar na medida.
+   Com as transições paradas, a posição animada da mão
+   (`getComputedStyle`) fica para trás e o clique parece cair fora do
+   alvo. Confira o destino que o código define, em `style.transform`,
+   contra a caixa do alvo (multiplicando pela redução do `Example`).
+   Amostre também a sequência de estados (página, marcados, contador) e
+   compare com a esperada, passo a passo.
    Nas rolagens do componente real, amostre o `scrollTop` da área e a
    posição das partes que não rolam (o Header e o Footer do Drawer):
    a rolagem vai de 0 ao máximo (`scrollHeight - clientHeight`) e volta,

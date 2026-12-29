@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Cursor } from "../layout/cursor"
 import { useForcedStates } from "../layout/forced-states"
 import { usePrefersReducedMotion, wait } from "../layout/motion"
+import { Scaled } from "../layout/overlays"
 
 import { followTip } from "./chip-menu-demo"
 import {
@@ -13,7 +14,6 @@ import {
   HistoryDrawer,
   SCREEN,
   SCREEN_SCALE,
-  Scaled,
 } from "./drawer-content"
 
 // Movimento, animado (o fluxo do board: as setas Move-In e Move-Out no

@@ -248,7 +248,9 @@ function useTableSelection({
     select,
     registerRow,
     allSelected,
-    someSelected: selectedCount > 0 && !allSelected,
+    // Counts the rows selected on other pages too, which aren't rendered: the
+    // title checkbox stays Indeterminate while the user goes through the pages.
+    someSelected: selected.length > 0 && !allSelected,
     toggleRow: (value: string, checked: boolean) =>
       select(
         checked

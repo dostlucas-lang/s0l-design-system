@@ -1,5 +1,3 @@
-import type { ReactNode } from "react"
-
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
@@ -24,7 +22,10 @@ import {
   reports,
   Scenario,
   Scenarios,
+  settings,
+  Switches,
   terms,
+  WithApply,
 } from "./checkbox-content"
 
 // Exemplos de "Fazer" / "Cuidado" / "Não fazer" do Checkbox. Figma:
@@ -386,14 +387,17 @@ export function NestingDontExample() {
 }
 
 // Área de seleção -----------------------------------------------------------
-// No componente, a label inteira seleciona (o Checkbox é um <label>), mas a
-// área tem a altura da caixa, 24px. O exemplo aplica os 40px do board por
-// classe (`py-2`), como quem usa o componente faria (decisão da pessoa); a
-// caixa do DS tem 24px, não os 20px do board. No Não fazer, só a caixa
+// A label inteira seleciona (o Checkbox é um <label>), e a área passa 8px em
+// cima e embaixo dela, os 40px do board. O `py-2` do TapAreas só abre o
+// espaço para a marca. A caixa do DS tem 24px, não os 20px do board. No Não fazer, só a caixa
 // seleciona: o texto fica fora do Checkbox.
 
 const wholeField: TapArea[] = [
-  { selector: "[data-slot=checkbox-field]", cursor: { x: 0.55, y: 0.75 } },
+  {
+    selector: "[data-slot=checkbox-field]",
+    before: true,
+    cursor: { x: 0.55, y: 0.75 },
+  },
 ]
 const boxOnly: TapArea[] = [
   { selector: "[data-slot=checkbox]", cursor: { x: 0.6, y: 0.75 } },
@@ -409,8 +413,8 @@ export function AreaDoExample() {
         <span />
         <WidthMeasurement label="100%" />
         <HeightMeasurement label="40px" />
-        <TapAreas areas={wholeField}>
-          <Checkbox defaultChecked label={terms} className="py-2" />
+        <TapAreas areas={wholeField} className="py-2">
+          <Checkbox defaultChecked label={terms} />
         </TapAreas>
       </div>
     </Example>
@@ -541,37 +545,6 @@ export function RadioDontExample() {
 }
 
 // Checkbox ou Toggle Switch? ------------------------------------------------
-// Os Toggle Switches não têm grupo no DS: a label "Configurações" tem o
-// estilo e o espaço da label do CheckboxGroup.
-
-const settings = [
-  "Ativar notificações automáticas",
-  "Ativar autenticação em duas etapas",
-]
-
-function Switches({ label, options }: { label: string; options: string[] }) {
-  return (
-    <GroupByHand label={label} className="w-60">
-      {options.map((option, index) => (
-        <ToggleSwitch
-          key={option}
-          label={option}
-          defaultChecked={index === 0}
-        />
-      ))}
-    </GroupByHand>
-  )
-}
-
-function WithApply({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex flex-col items-start gap-6">
-      {children}
-      <Button size="sm">Aplicar</Button>
-    </div>
-  )
-}
-
 export function SwitchDoExample() {
   return (
     <Example
