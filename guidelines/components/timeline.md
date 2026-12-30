@@ -21,7 +21,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Timeline: a list of Timeline Items, up to 560px wide.
+Mirrors the Figma Timeline: a list of Timeline Items, 320px to 560px wide. Titles and descriptions wrap, they're never truncated.
 
 ## Props
 

@@ -13,6 +13,7 @@ import {
 import { Example, Scenario } from "../layout/doc"
 import { Overlay, StaticModal } from "../layout/overlays"
 import { MiniButton, MiniModal, MiniScreen } from "../layout/schematic"
+import { StaticToast } from "../layout/static-toast"
 import {
   ContactActions,
   ContactField,
@@ -27,7 +28,6 @@ import {
   MODAL_SCALE,
   OverlayScreen,
   ScaledModal,
-  StaticToast,
   TextModal,
   deleteDocument,
 } from "./modal-content"

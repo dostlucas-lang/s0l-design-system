@@ -11,6 +11,10 @@ import { useEffect } from "react"
 // Assim, <Button data-force-hover> pinta exatamente o hover do componente real:
 // se o estilo de hover mudar no Design System, o exemplo acompanha. A cópia fica
 // logo depois da original, na mesma @layer / @media, para manter a cascata.
+//
+// A exceção é o @media (hover: hover), em que o Tailwind põe todo hover: ele é
+// falso em telas de toque, e o Hover fixo sumiria no celular. Na cópia, essa
+// condição vira uma sempre verdadeira; o hover de verdade continua igual.
 
 // `(?<!\\)`: só a pseudo-classe, não um "\:hover" escapado no nome de uma
 // classe com variantes encadeadas, como
@@ -28,6 +32,8 @@ const PSEUDO_TO_ATTRIBUTE: [RegExp, string][] = [
 const HAS_PSEUDO =
   /(?<!\\)(?<!:not\():(hover|active|focus-visible|focus-within)\b/
 const MARK = "data-force-"
+const HOVER_MEDIA = /\(hover:\s*hover\)/g
+const ALWAYS = "(min-width: 0px)"
 
 type RuleContainer = CSSStyleSheet | CSSGroupingRule | CSSStyleRule
 
@@ -36,6 +42,29 @@ function forceSelector(selector: string) {
     (sel, [pseudo, attribute]) => sel.replace(pseudo, attribute),
     selector
   )
+}
+
+/** O texto de uma regra copiada, que também vale em telas de toque. */
+function forceRule(rule: CSSStyleRule) {
+  return rule.cssText
+    .replace(rule.selectorText, forceSelector(rule.selectorText))
+    .replace(HOVER_MEDIA, ALWAYS)
+}
+
+/**
+ * As cópias das regras de um bloco @media (hover: hover), sem as que não usam
+ * nenhuma pseudo-classe. Vazio quando não há o que copiar.
+ */
+function forceGroup(group: CSSGroupingRule): string {
+  const copies = Array.from(group.cssRules, (rule) => {
+    if (rule instanceof CSSStyleRule) {
+      return HAS_PSEUDO.test(rule.selectorText) ? forceRule(rule) : ""
+    }
+    return rule instanceof CSSGroupingRule ? forceGroup(rule) : ""
+  }).join("")
+  if (!copies) return ""
+  const prelude = group.cssText.slice(0, group.cssText.indexOf("{"))
+  return `${prelude.replace(HOVER_MEDIA, ALWAYS)}{${copies}}`
 }
 
 function patchRules(container: RuleContainer) {
@@ -54,9 +83,8 @@ function patchRules(container: RuleContainer) {
       ) {
         // cssText inteiro, para levar junto as regras aninhadas (o Tailwind v4
         // aninha o @media (hover: hover) dentro do seletor).
-        const text = rule.cssText.replace(selector, forceSelector(selector))
         try {
-          container.insertRule(text, i + 1)
+          container.insertRule(forceRule(rule), i + 1)
           i++ // pula a cópia
           continue
         } catch {
@@ -64,6 +92,25 @@ function patchRules(container: RuleContainer) {
         }
       }
       if (rule.cssRules.length) patchRules(rule)
+    } else if (
+      rule instanceof CSSMediaRule &&
+      rule.conditionText.search(HOVER_MEDIA) >= 0
+    ) {
+      // No build, o @media (hover: hover) fica por fora do seletor: a cópia
+      // sai dele, num bloco próprio logo depois.
+      const text = forceGroup(rule)
+      const next = rules[i + 1]
+      const copied =
+        next instanceof CSSMediaRule &&
+        next.conditionText.includes(ALWAYS) &&
+        next.cssText.includes(MARK)
+      if (!text || copied) continue
+      try {
+        container.insertRule(text, i + 1)
+        i++ // pula a cópia
+      } catch {
+        // Bloco que o navegador não aceita de volta: segue sem ele.
+      }
     } else if (rule instanceof CSSGroupingRule) {
       patchRules(rule)
     }

@@ -44,7 +44,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 Mirrors the Figma Tabs component: Level (Primary / Secondary) × Count, with the .Tab Primary and .Tab Secondary partials as triggers: State (Default / Hover / Disabled) × Active, plus Show Icon and Show Badge.
 - Primary: 48px tabs on a Border/Primary bottom line; the active one turns Text/Accent/Standard with a 4px Background/Accent/Strong ribbon.
-- Secondary: 40px pills 8px apart; the active one gets Background/Accent/Soft and Text/Accent/Standard. Hover paints Background/Hover on inactive tabs. Count is simply the number of TabsTrigger children.
+- Secondary: 40px pills 8px apart; the active one gets Background/Accent/Soft and Text/Accent/Standard. Hover paints Background/Hover on inactive tabs. Count is simply the number of TabsTrigger children. Width: a tab follows its label up to 200px; past that the label is truncated and shows the whole text as a tooltip on hover.
 
 ## Props
 

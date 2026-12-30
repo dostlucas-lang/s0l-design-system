@@ -139,3 +139,16 @@ export const WithIcon: Story = {
 export const Dismissible: Story = {
   args: { icon: "", dismissible: true },
 }
+
+// In a 240px container: the long label is truncated and shows the whole text
+// on hover; the icon and the X keep their size.
+export const LongLabel: Story = {
+  args: { label: "Relatório de desempenho da equipe de vendas" },
+  render: (args) => (
+    <div className="flex w-60 flex-col items-start gap-4">
+      <StoryTag {...args} label="Relatório" />
+      <StoryTag {...args} />
+      <StoryTag {...args} size="md" />
+    </div>
+  ),
+}

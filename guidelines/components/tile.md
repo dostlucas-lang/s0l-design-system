@@ -17,6 +17,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
   size={args.size}
   label={args.label}
   icon={findHugeicon(args.icon) ?? CommandIcon}
+  badge={args.badge || undefined}
   disabled={args.disabled}
   onClick={args.onClick}
 />
@@ -30,6 +31,8 @@ Mirrors the Figma Tile: Size (Small / Medium / Large) × State (Default / Hover 
 - Disabled stacks Background/Disabled/Soft instead, with the Border/Disabled/Soft stroke, no shadow, and the icon and label in Icon/Disabled and Text/Disabled.
 - Focus is the 3px Border/Accent/Strong ring, 2px away from the surface.
 - The icon is 20px in Icon/Primary.
+- The label takes up to 2 lines; past that it's truncated and shows the whole text as a tooltip on hover. Words never break in the middle.
+- The badge (Show Badge) sits on the surface's top-right corner: 4px in on Medium and Large, 8px out on Small. Disabled has no badge.
 
 Parts:
 - `Tile`: A shortcut to an action or a page. Renders a `<button>`; pass `render` (an `<a>` or a Next.js `<Link>`) to navigate instead.
@@ -40,13 +43,13 @@ Parts:
 
 | Prop | Options | Default |
 | --- | --- | --- |
-| `size` | `sm`, `md`, `lg` | `sm` |
+| `size` | `sm`, `md`, `lg` | `md` |
 
 `tileLabelVariants` (cva):
 
 | Prop | Options | Default |
 | --- | --- | --- |
-| `size` | `sm`, `md`, `lg` | `sm` |
+| `size` | `sm`, `md`, `lg` | `md` |
 
 ## Props
 
@@ -57,7 +60,8 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `icon` | `IconSvgElement` | Figma Icon: any Hugeicons icon, 20px. |
-| `label` | `React.ReactNode` | Figma Label. |
+| `label` | `React.ReactNode` | Figma Label: up to 2 lines, then truncated. |
+| `badge?` | `React.ReactNode` | Figma Show Badge: a count on the top-right corner (e.g. pending items). Not shown when disabled. |
 | `disabled?` | `boolean` | Figma State=Disabled. |
 
 ## Types

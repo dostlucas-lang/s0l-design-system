@@ -16,12 +16,18 @@ import { cn } from "@/lib/utils"
 // - simple (Stepper Simple, Steps 2–5, Current Step): one 4px bar per step
 //   and "Etapa X de Y".
 // Each step's Status comes from `currentStep` (1-based): the steps before it
-// are Success, it is Active and the ones after are Default.
+// are Success, it is Active and the ones after are Default. A step's
+// `disabled` replaces it with Disabled (Text/Disabled and
+// Border/Disabled/Soft), and with `accordion` it doesn't open or close.
+// Long labels: horizontal wraps at 200px, up to 2 lines; vertical keeps one
+// line. A truncated label shows the whole text as a tooltip on hover.
 // Narrow screens: horizontal doesn't wrap (five steps need about 850px), so
 // below that width use `simple`, or `vertical`, to avoid horizontal
 // scrolling (WCAG 1.4.10 Reflow).
 
-type StepStatus = "default" | "active" | "success"
+type StepStatus = "default" | "active" | "success" | "disabled"
+
+type StatusLabels = Record<"success" | "default" | "disabled", string>
 
 type StepperStep = {
   label: React.ReactNode
@@ -29,6 +35,11 @@ type StepperStep = {
   description?: React.ReactNode
   /** Vertical with `accordion`: what the step shows when open. */
   content?: React.ReactNode
+  /**
+   * Figma Status=Disabled: the step is unavailable or locked. With `accordion`
+   * it doesn't open. No effect in Simple.
+   */
+  disabled?: boolean
 }
 
 type StepperProps = Omit<React.ComponentProps<"div">, "children"> & {
@@ -51,16 +62,19 @@ type StepperProps = Omit<React.ComponentProps<"div">, "children"> & {
    * Screen-reader text after each label: the status that the icon and the
    * color show. The current step is announced by aria-current="step".
    */
-  statusLabels?: Partial<Record<"success" | "default", string>>
+  statusLabels?: Partial<StatusLabels>
 }
 
-const defaultStatusLabels = { success: "concluída", default: "pendente" }
+const defaultStatusLabels: StatusLabels = {
+  success: "concluída",
+  default: "pendente",
+  disabled: "indisponível",
+}
 
-// The step's status in text (WCAG 1.1.1): ", concluída" / ", pendente".
+// The step's status in text (WCAG 1.1.1): ", concluída" / ", pendente" /
+// ", indisponível". Outside the label, so its tooltip has only the label.
 const StatusLabelsContext =
-  React.createContext<Record<"success" | "default", string>>(
-    defaultStatusLabels
-  )
+  React.createContext<StatusLabels>(defaultStatusLabels)
 
 function StatusText({ status }: { status: StepStatus }) {
   const labels = React.useContext(StatusLabelsContext)
@@ -68,17 +82,30 @@ function StatusText({ status }: { status: StepStatus }) {
   return <span className="sr-only">, {labels[status]}</span>
 }
 
-const statusOf = (index: number, currentStep: number): StepStatus =>
-  index + 1 < currentStep
-    ? "success"
-    : index + 1 === currentStep
-      ? "active"
-      : "default"
+const statusOf = (
+  step: StepperStep,
+  index: number,
+  currentStep: number
+): StepStatus => {
+  if (step.disabled) return "disabled"
+  if (index + 1 < currentStep) return "success"
+  return index + 1 === currentStep ? "active" : "default"
+}
+
+// The whole label, only when it doesn't fit.
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const label = event.currentTarget
+  const truncated =
+    label.scrollWidth > label.clientWidth ||
+    label.scrollHeight > label.clientHeight
+  label.title = truncated ? (label.textContent ?? "") : ""
+}
 
 // Figma .Step Icon: 24px circle. Default is outlined in Icon/Secondary with
 // the number in Text/Secondary; Active fills Background/Accent/Strong with
 // the number in Text/On Color; Success fills Background/Success/Strong with
-// the 16px Check in Icon/On Color.
+// the 16px Check in Icon/On Color; Disabled is outlined in
+// Border/Disabled/Soft with the number in Text/Disabled.
 function StepIcon({ status, number }: { status: StepStatus; number: number }) {
   return (
     <span
@@ -89,7 +116,9 @@ function StepIcon({ status, number }: { status: StepStatus; number: number }) {
           "border border-icon-secondary text-text-secondary",
         status === "active" && "bg-background-accent-strong text-text-on-color",
         status === "success" &&
-          "bg-background-success-strong text-icon-on-color"
+          "bg-background-success-strong text-icon-on-color",
+        status === "disabled" &&
+          "border border-border-disabled-soft text-text-disabled"
       )}
     >
       {status === "success" ? (
@@ -106,12 +135,13 @@ function StepIcon({ status, number }: { status: StepStatus; number: number }) {
   )
 }
 
-// Label/Medium: Text/Secondary (Default), Text/Accent/Standard (Active) or
-// Text/Primary (Success).
+// Label/Medium: Text/Secondary (Default), Text/Accent/Standard (Active),
+// Text/Primary (Success) or Text/Disabled.
 const labelColor: Record<StepStatus, string> = {
   default: "text-text-secondary",
   active: "text-text-accent-standard",
   success: "text-text-primary",
+  disabled: "text-text-disabled",
 }
 
 // Body/Small: like the label, but Text/Secondary when Success.
@@ -119,6 +149,7 @@ const descriptionColor: Record<StepStatus, string> = {
   default: "text-text-secondary",
   active: "text-text-accent-standard",
   success: "text-text-secondary",
+  disabled: "text-text-disabled",
 }
 
 // Figma Stroke: a 1px Border/Primary line through the middle of the icon.
@@ -129,11 +160,12 @@ function StepText({ status, step }: { status: StepStatus; step: StepperStep }) {
     <span className="flex min-h-8 min-w-0 flex-1 flex-col justify-center gap-0.5 text-left">
       <span
         data-slot="stepper-label"
+        onPointerEnter={showFullTextIfTruncated}
         className={cn("min-h-6 truncate text-label-medium", labelColor[status])}
       >
         {step.label}
-        <StatusText status={status} />
       </span>
+      <StatusText status={status} />
       {step.description != null && (
         <span
           data-slot="stepper-description"
@@ -249,7 +281,8 @@ function StepperLayout({
   }
 
   // Figma Stepper Horizontal: steps 16px from a line that fills the space
-  // (at least 24px); each step is the icon and Label/Medium 12px apart.
+  // (at least 24px); each step is the icon and Label/Medium 12px apart. The
+  // label is at most 200px wide and 2 lines tall.
   if (type === "horizontal") {
     return (
       <ol
@@ -259,7 +292,7 @@ function StepperLayout({
         {...(props as React.ComponentProps<"ol">)}
       >
         {items.map((step, index) => {
-          const status = statusOf(index, currentStep)
+          const status = statusOf(step, index, currentStep)
           return (
             <React.Fragment key={index}>
               {index > 0 && (
@@ -277,14 +310,15 @@ function StepperLayout({
                 <StepIcon status={status} number={index + 1} />
                 <span
                   data-slot="stepper-label"
+                  onPointerEnter={showFullTextIfTruncated}
                   className={cn(
-                    "text-label-medium whitespace-nowrap",
+                    "line-clamp-2 max-w-50 text-label-medium wrap-break-word",
                     labelColor[status]
                   )}
                 >
                   {step.label}
-                  <StatusText status={status} />
                 </span>
+                <StatusText status={status} />
               </li>
             </React.Fragment>
           )
@@ -306,7 +340,7 @@ function StepperLayout({
         {...(props as React.ComponentProps<"ol">)}
       >
         {items.map((step, index) => {
-          const status = statusOf(index, currentStep)
+          const status = statusOf(step, index, currentStep)
           return (
             <li
               key={index}
@@ -348,12 +382,13 @@ function StepperLayout({
       {...(props as Omit<AccordionPrimitive.Root.Props, "value">)}
     >
       {items.map((step, index) => {
-        const status = statusOf(index, currentStep)
+        const status = statusOf(step, index, currentStep)
         const last = index === total - 1
         return (
           <AccordionPrimitive.Item
             key={index}
             value={index}
+            disabled={step.disabled}
             data-slot="stepper-step"
             data-status={status}
             className="group/stepper-step flex flex-col"
@@ -361,7 +396,7 @@ function StepperLayout({
             <AccordionPrimitive.Header className="flex">
               <AccordionPrimitive.Trigger
                 aria-current={status === "active" ? "step" : undefined}
-                className="group/stepper-trigger flex w-full cursor-pointer gap-3 rounded-sm text-left outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                className="group/stepper-trigger flex w-full cursor-pointer gap-3 rounded-sm text-left outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid data-disabled:cursor-default"
               >
                 <Indicator status={status} number={index + 1} />
                 <StepText status={status} step={step} />
@@ -369,7 +404,7 @@ function StepperLayout({
                   <HugeiconsIcon
                     icon={ArrowDown01Icon}
                     data-slot="stepper-chevron"
-                    className="size-5 text-icon-secondary transition-transform group-aria-expanded/stepper-trigger:rotate-180"
+                    className="size-5 text-icon-secondary transition-transform group-aria-expanded/stepper-trigger:rotate-180 group-data-[status=disabled]/stepper-step:text-icon-disabled"
                   />
                 </span>
               </AccordionPrimitive.Trigger>

@@ -3,12 +3,13 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Tag } from "@/components/ui/tag"
 
-// Mirrors the Figma Timeline: a list of Timeline Items, up to 560px wide.
+// Mirrors the Figma Timeline: a list of Timeline Items, 320px to 560px wide.
+// Titles and descriptions wrap, they're never truncated.
 function Timeline({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
       data-slot="timeline"
-      className={cn("flex w-full max-w-140 flex-col", className)}
+      className={cn("flex w-full max-w-140 min-w-80 flex-col", className)}
       {...props}
     />
   )

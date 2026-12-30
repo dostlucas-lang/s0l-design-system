@@ -16,10 +16,21 @@ import { cn } from "@/lib/utils"
 // Disabled isn't in Figma; it swaps the accent for the disabled tokens, with a
 // Surface fill under the translucent handle so the track doesn't show through.
 // Horizontal only: the Figma Slider has no vertical variant.
+// Usage rule from the docs: never narrower than 160px with one value, or 200px
+// with a range, so the handles stay easy to place.
 // Accessible name: each handle is an <input type="range"> and needs one. Pass
 // `aria-label` (or `aria-labelledby`, the id of a visible label); a range
 // names each handle with `getThumbLabel`, such as "Minimum" and "Maximum".
-type SliderProps = Omit<SliderPrimitive.Root.Props, "orientation"> & {
+type SliderProps = Omit<
+  SliderPrimitive.Root.Props,
+  "orientation" | "className"
+> & {
+  /**
+   * Classes for the root, around the track and the scale. The root keeps a
+   * minimum width: 160px (`min-w-40`) with one value, 200px (`min-w-50`)
+   * with a range.
+   */
+  className?: string
   /**
    * Figma "Scale": `true` shows 5 evenly spaced labels from min to max; an
    * array shows those values.
@@ -63,6 +74,7 @@ function Slider({
       data-slot="slider"
       className={cn(
         "group/slider flex w-full flex-col gap-3 px-2.5",
+        values.length > 1 ? "min-w-50" : "min-w-40",
         className
       )}
       defaultValue={defaultValue}

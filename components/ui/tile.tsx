@@ -6,6 +6,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
 import {
   Carousel,
   CarouselContent,
@@ -27,13 +28,17 @@ import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
 //   Icon/Disabled and Text/Disabled.
 // - Focus is the 3px Border/Accent/Strong ring, 2px away from the surface.
 // - The icon is 20px in Icon/Primary.
+// - The label takes up to 2 lines; past that it's truncated and shows the whole
+//   text as a tooltip on hover. Words never break in the middle.
+// - The badge (Show Badge) sits on the surface's top-right corner: 4px in on
+//   Medium and Large, 8px out on Small. Disabled has no badge.
 const tileSurfaceVariants = cva(
   "relative isolate flex rounded-md bg-background-surface shadow-sm inset-ring inset-ring-border-secondary group-focus-visible/tile:outline-3 group-focus-visible/tile:outline-offset-2 group-focus-visible/tile:outline-border-accent-strong group-focus-visible/tile:outline-solid group-data-disabled/tile:shadow-none group-data-disabled/tile:inset-ring-border-disabled-soft after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] group-hover/tile:after:bg-background-hover group-data-pressed/tile:after:bg-background-hover group-data-disabled/tile:after:bg-background-disabled-soft",
   {
     variants: {
       size: {
         // Small: a 56px square with the icon in the middle; the label sits
-        // under it, outside the surface.
+        // under it, outside the surface, up to 80px wide.
         sm: "size-14 items-center justify-center p-3",
         // Medium: a 96px square, icon at the top and Label/Small at the
         // bottom, both on the left.
@@ -44,13 +49,13 @@ const tileSurfaceVariants = cva(
       },
     },
     defaultVariants: {
-      size: "sm",
+      size: "md",
     },
   }
 )
 
 const tileLabelVariants = cva(
-  "text-text-primary group-data-disabled/tile:text-text-disabled",
+  "line-clamp-2 text-ellipsis text-text-primary group-data-disabled/tile:text-text-disabled",
   {
     variants: {
       size: {
@@ -60,17 +65,31 @@ const tileLabelVariants = cva(
       },
     },
     defaultVariants: {
-      size: "sm",
+      size: "md",
     },
   }
 )
+
+// The whole label, only when it doesn't fit (in lines or in a long word).
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const label = event.currentTarget
+  const truncated =
+    label.scrollHeight > label.clientHeight ||
+    label.scrollWidth > label.clientWidth
+  label.title = truncated ? (label.textContent ?? "") : ""
+}
 
 type TileProps = Omit<useRender.ComponentProps<"button">, "children"> &
   VariantProps<typeof tileSurfaceVariants> & {
     /** Figma Icon: any Hugeicons icon, 20px. */
     icon: IconSvgElement
-    /** Figma Label. */
+    /** Figma Label: up to 2 lines, then truncated. */
     label: React.ReactNode
+    /**
+     * Figma Show Badge: a count on the top-right corner (e.g. pending items).
+     * Not shown when disabled.
+     */
+    badge?: React.ReactNode
     /** Figma State=Disabled. */
     disabled?: boolean
   }
@@ -81,9 +100,10 @@ type TileProps = Omit<useRender.ComponentProps<"button">, "children"> &
  */
 function Tile({
   className,
-  size = "sm",
+  size = "md",
   icon,
   label,
+  badge,
   disabled = false,
   render,
   ...props
@@ -99,8 +119,25 @@ function Tile({
     />
   )
   const labelElement = (
-    <span data-slot="tile-label" className={tileLabelVariants({ size })}>
+    <span
+      data-slot="tile-label"
+      onPointerEnter={showFullTextIfTruncated}
+      className={tileLabelVariants({ size })}
+    >
       {label}
+    </span>
+  )
+  // After the label, so screen readers read "Mensagens 2".
+  const badgeElement = !disabled && badge != null && badge !== false && (
+    <span
+      data-slot="tile-badge"
+      className={cn(
+        "absolute flex",
+        // Small: 8px past the 56px surface, which is centered in the Tile.
+        size === "sm" ? "-top-2 right-[calc(50%-36px)]" : "top-1 right-1"
+      )}
+    >
+      <Badge>{badge}</Badge>
     </span>
   )
 
@@ -109,9 +146,10 @@ function Tile({
     props: mergeProps<"button">(
       {
         className: cn(
-          "group/tile flex shrink-0 text-left outline-none select-none data-disabled:pointer-events-none",
+          "group/tile relative flex shrink-0 text-left outline-none select-none data-disabled:pointer-events-none",
           // Small: the surface and the label under it, 12px apart.
-          size === "sm" && "w-14 flex-col items-center gap-3",
+          size === "sm" &&
+            "w-fit max-w-20 min-w-14 flex-col items-center gap-3",
           size === "lg" && "max-w-36",
           className
         ),
@@ -129,15 +167,19 @@ function Tile({
                 {iconElement}
               </span>
               {labelElement}
+              {badgeElement}
             </>
           ) : (
-            <span
-              data-slot="tile-surface"
-              className={tileSurfaceVariants({ size })}
-            >
-              {iconElement}
-              {labelElement}
-            </span>
+            <>
+              <span
+                data-slot="tile-surface"
+                className={tileSurfaceVariants({ size })}
+              >
+                {iconElement}
+                {labelElement}
+              </span>
+              {badgeElement}
+            </>
           ),
       },
       props

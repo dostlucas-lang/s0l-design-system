@@ -17,6 +17,7 @@ type StepperStoryArgs = {
   currentStep: number
   accordion: boolean
   showDescription: boolean
+  lastDisabled: boolean
 }
 
 // The Stepper at the Figma widths: 821px horizontal, 320px vertical and
@@ -27,16 +28,21 @@ function StoryStepper({
   currentStep,
   accordion,
   showDescription,
+  lastDisabled,
 }: StepperStoryArgs) {
-  const items: StepperStep[] = stepNames.slice(0, steps).map((label) => ({
-    label,
-    description: showDescription ? "Description" : undefined,
-    content: (
-      <p>
-        Conteúdo da etapa “{label}”. Preencha os campos e avance para a próxima.
-      </p>
-    ),
-  }))
+  const items: StepperStep[] = stepNames
+    .slice(0, steps)
+    .map((label, index) => ({
+      label,
+      disabled: lastDisabled && index === steps - 1,
+      description: showDescription ? "Description" : undefined,
+      content: (
+        <p>
+          Conteúdo da etapa “{label}”. Preencha os campos e avance para a
+          próxima.
+        </p>
+      ),
+    }))
 
   return (
     <Stepper
@@ -69,6 +75,7 @@ const meta = {
     currentStep: 2,
     accordion: false,
     showDescription: true,
+    lastDisabled: false,
   },
   argTypes: {
     type: {
@@ -106,6 +113,14 @@ const meta = {
       if: { arg: "type", eq: "vertical" },
       table: { type: { summary: "boolean" } },
     },
+    lastDisabled: {
+      name: "last step disabled",
+      description:
+        "Figma Status=Disabled: a step's `disabled`. With Accordion, the step doesn't open.",
+      control: "boolean",
+      if: { arg: "type", neq: "simple" },
+      table: { type: { summary: "boolean" } },
+    },
   },
   render: (args) => <StoryStepper {...args} />,
 } satisfies Meta<StepperStoryArgs>
@@ -138,4 +153,38 @@ export const VerticalAccordion: Story = {
 export const Simple: Story = {
   args: { type: "simple", currentStep: 3 },
   argTypes: { type: { table: { disable: true } } },
+}
+
+// Long labels: horizontal wraps at 200px, up to 2 lines, then truncates;
+// vertical truncates in one line. Hover a cut label to see the whole text.
+export const LongLabel: Story = {
+  argTypes: {
+    type: { table: { disable: true } },
+    steps: { table: { disable: true } },
+    currentStep: { table: { disable: true } },
+    accordion: { table: { disable: true } },
+    showDescription: { table: { disable: true } },
+    lastDisabled: { table: { disable: true } },
+  },
+  render: () => {
+    const steps = [
+      { label: "Perfil" },
+      {
+        label:
+          "Envio de todos os documentos obrigatórios para validação do cadastro",
+      },
+      { label: "Revisão", disabled: true },
+    ]
+    return (
+      <div className="flex flex-col gap-10">
+        <Stepper steps={steps} currentStep={2} className="w-[640px]" />
+        <Stepper
+          type="vertical"
+          steps={steps}
+          currentStep={2}
+          className="w-80"
+        />
+      </div>
+    )
+  },
 }
