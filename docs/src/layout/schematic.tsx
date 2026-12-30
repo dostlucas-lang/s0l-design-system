@@ -333,7 +333,7 @@ function MiniBrowserBar({ className }: { className?: string }) {
 }
 
 /** A barra do navegador e a barra do topo. */
-function MiniChrome() {
+export function MiniChrome() {
   return (
     <>
       <MiniBrowserBar />

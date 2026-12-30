@@ -31,6 +31,14 @@ import { ModalPage } from "./pages/modal"
 import { PaginationPage } from "./pages/pagination"
 import { ProgressBarPage } from "./pages/progress-bar"
 import { RadioButtonPage } from "./pages/radio-button"
+import { SkeletonPage } from "./pages/skeleton"
+import { SliderPage } from "./pages/slider"
+import { SpinnerPage } from "./pages/spinner"
+import { StepperPage } from "./pages/stepper"
+import { TabsPage } from "./pages/tabs"
+import { TagPage } from "./pages/tag"
+import { TilePage } from "./pages/tile"
+import { TimelinePage } from "./pages/timeline"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -106,16 +114,16 @@ export const nav: NavGroup[] = [
       { slug: "popover", label: "Popover" },
       { slug: "progress-bar", label: "Progress Bar", page: ProgressBarPage },
       { slug: "radio-button", label: "Radio Button", page: RadioButtonPage },
-      { slug: "skeleton", label: "Skeleton" },
-      { slug: "slider", label: "Slider" },
-      { slug: "spinner", label: "Spinner" },
+      { slug: "skeleton", label: "Skeleton", page: SkeletonPage },
+      { slug: "slider", label: "Slider", page: SliderPage },
+      { slug: "spinner", label: "Spinner", page: SpinnerPage },
       { slug: "stats", label: "Stats" },
-      { slug: "stepper", label: "Stepper" },
+      { slug: "stepper", label: "Stepper", page: StepperPage },
       { slug: "table", label: "Table" },
-      { slug: "tabs", label: "Tabs" },
-      { slug: "tag", label: "Tag" },
-      { slug: "tile", label: "Tile" },
-      { slug: "timeline", label: "Timeline" },
+      { slug: "tabs", label: "Tabs", page: TabsPage },
+      { slug: "tag", label: "Tag", page: TagPage },
+      { slug: "tile", label: "Tile", page: TilePage },
+      { slug: "timeline", label: "Timeline", page: TimelinePage },
       { slug: "toast", label: "Toast" },
       { slug: "toggle-switch", label: "Toggle Switch" },
       { slug: "tooltip", label: "Tooltip" },
