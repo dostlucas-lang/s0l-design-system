@@ -741,6 +741,9 @@ export const Overflow: Story = {
           <TableHead>Título longo que também precisa caber na coluna</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Descrição</TableHead>
+          <TableHead align="right" width={96}>
+            Valor
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -750,6 +753,10 @@ export const Overflow: Story = {
             <TableCell type="status">{longText}</TableCell>
             <TableCell type="with-description" description={longText}>
               {longText}
+            </TableCell>
+            {/* A number keeps one line in every method. */}
+            <TableCell type="number" width={96}>
+              R$ 1.250.000,00
             </TableCell>
           </TableRow>
         ))}
@@ -858,6 +865,87 @@ export const CellTypes: Story = {
                 {...cellProps(type, cellDefaults)}
               />
             ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+}
+
+// With Line Break, a row with one line looks the same as in the other methods, and
+// in a taller one every cell stays at the top, on the first line.
+export const LineBreak: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Table
+      caption="Lista de exemplo"
+      selectable
+      selectionLabel="Selecionar"
+      actions="action-hidden-actions"
+      overflowMethod="line-break"
+    >
+      <TableHeader>
+        <TableRow>
+          {columnTypes.map((type) => (
+            <TableHead
+              key={type}
+              align={type === "number" ? "right" : "left"}
+              width={type === "arrow" || type === "empty" ? 56 : 160}
+            >
+              {type === "arrow" || type === "empty" ? (
+                <span className="sr-only">{type}</span>
+              ) : (
+                type
+              )}
+            </TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {["1", "2"].map((row) => (
+          <TableRow
+            key={row}
+            value={row}
+            selectLabel={`Selecionar linha ${row}`}
+            actions={rowActions}
+          >
+            {columnTypes.map((type) => (
+              <TableCell
+                key={type}
+                type={type}
+                {...cellProps(type, cellDefaults)}
+                {...(row === "2" && type === "text" && { children: longText })}
+              />
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+}
+
+// An action that isn't possible in one row stays there, disabled.
+export const DisabledAction: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Table caption="Lista de exemplo" actions="action-hidden-actions">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Título</TableHead>
+          <TableHead align="right">Valor</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {["1.111,11", "988.888,00", "7,50"].map((value, index) => (
+          <TableRow
+            key={value}
+            actions={rowActions.map((action, position) => ({
+              ...action,
+              disabled: index === 1 && position < 2,
+            }))}
+          >
+            <TableCell>{`Linha ${index + 1}`}</TableCell>
+            <TableCell type="number">{value}</TableCell>
           </TableRow>
         ))}
       </TableBody>

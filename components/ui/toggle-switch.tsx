@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils"
 // off, Background/Accent/Strong on, and an 18px Icon/On Color button with the
 // Shadows/X-Small shadow. Read Only and Disabled are outlined instead (2px
 // Icon/Read Only or Icon/Disabled) with a 14px button in the same color.
+// With a label, the clickable area goes 8px past it above and below (40px
+// tall on one line), without taking space, like the Checkbox and Radio Button.
 // Read Only stays in the tab order with Focus, so keyboard users find its
 // value (like the Checkbox); Disabled leaves it.
 //
@@ -117,7 +119,7 @@ function ToggleSwitch({
     <label
       data-slot="toggle-switch-field"
       className={cn(
-        "inline-flex items-start gap-3",
+        "relative isolate inline-flex items-start gap-3 before:absolute before:inset-x-0 before:-inset-y-2 before:-z-10",
         props.disabled
           ? "cursor-not-allowed"
           : props.readOnly

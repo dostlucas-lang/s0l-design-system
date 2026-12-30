@@ -45,10 +45,14 @@ import { cn } from "@/lib/utils"
 //   `value`. Single is a Radio Button per row, Multiple a Checkbox, with the title
 //   one selecting all the rows that aren't disabled.
 // - Accordion=True is TableRowAccordion, Empty=True is TableEmpty.
-// - Table Row State: Hover fills the row with Background/Hover, over the body
-//   rows only, and Disabled is the whole row at 50%, with its cells unchanged.
+// - Every body row has a Background/Surface over a Background/Primary, which
+//   keeps it opaque in the dark theme, and its cells have no background.
+// - Table Row State: Hover puts Background/Hover over the background of the row,
+//   on the body rows only, and Disabled is the whole row at 50%, with its cells
+//   unchanged.
 // - `actions` on Table adds the .Table Actions column by itself: each row gives
-//   its `actions` and the Table type picks how they show.
+//   its `actions` and the Table type picks how they show. An action that isn't
+//   possible in one row stays there, `disabled`, so every row keeps the same.
 // - Sorting lives in the Table: with sortable columns, exactly one always sorts
 //   it, the first one until another is pressed. Pressing it again flips between
 //   Ascending and Descending. TableBody reorders its rows by their `sortValues`,
@@ -58,8 +62,10 @@ import { cn } from "@/lib/utils"
 //   last one on the left and the right one take the Figma Content Left and Content
 //   Right line and Shadow/Large.
 // - `overflowMethod` on Table sets what long text does in the text cells and
-//   titles: Line Break wraps it and the row grows, Truncate keeps one line with
-//   an ellipsis, and None keeps one line and widens the column.
+//   titles: Line Break wraps it and the row grows, with every cell aligned to the
+//   top, on the first line of the text, Truncate keeps one line with an ellipsis, and None keeps one line and widens the column. The Number cells
+//   never wrap, whatever the method, and take tabular figures, so their digits
+//   line up from row to row.
 // - The horizontal scroll takes the Figma Scroll Bar colors.
 const tableCellVariants = cva(
   "h-14 border-b border-border-secondary align-middle [word-break:break-word]",
@@ -125,6 +131,26 @@ const textCells = [
   "with-image",
 ]
 
+// With Line Break, the cells of a row that grew align to the top. The paddings
+// put each content where it sits, centered, in a 56px row: rows with a single
+// line keep their look, and the first line, the buttons and the Checkbox of a
+// taller row stay side by side. The input and actions cells already do.
+const topAlignedPadding: Partial<
+  Record<NonNullable<VariantProps<typeof tableCellVariants>["type"]>, string>
+> = {
+  text: "pt-4 pb-[15px]",
+  number: "pt-4 pb-[15px]",
+  status: "pt-4 pb-[15px]",
+  "with-description": "py-[5px]",
+  "with-avatar": "py-[5px]",
+  "with-icon": "py-[5px]",
+  "with-image": "py-[5px]",
+  arrow: "pt-[18px]",
+  selection: "pt-1.5 pb-[5px]",
+  accordion: "pt-1.5 pb-[5px]",
+  skeleton: "pt-5",
+}
+
 // A disabled row keeps the look of its controls, so they turn inert instead.
 const interactiveCells = [
   "input-text",
@@ -149,6 +175,8 @@ type TableAction = {
   icon?: IconSvgElement
   /** Figma destructive action, in red. */
   danger?: boolean
+  /** Not possible in this row, while it is in others. */
+  disabled?: boolean
   onClick?: () => void
 }
 
@@ -544,10 +572,15 @@ function TableRow({
         data-disabled={disabled || undefined}
         aria-disabled={disabled || undefined}
         className={cn(
-          // The Empty State Area is a row too, but it has no Hover.
-          !disabled &&
+          // The Figma fills, from the bottom: Background/Primary, Surface and, on
+          // Hover, Background/Hover. The Empty State Area is a row too, but it has
+          // no Hover.
+          !inHeader &&
+            "bg-background-primary [background-image:linear-gradient(var(--table-row-hover,transparent),var(--table-row-hover,transparent)),linear-gradient(var(--color-background-surface),var(--color-background-surface))]",
+          !inHeader &&
+            !disabled &&
             !table.loading &&
-            "[tbody_&:not(:has([data-slot=table-empty])):hover]:bg-background-hover",
+            "[&:not(:has([data-slot=table-empty])):hover]:[--table-row-hover:var(--color-background-hover)]",
           disabled && "cursor-not-allowed opacity-50",
           className
         )}
@@ -641,16 +674,16 @@ function TableCellBase({
       className={cn(
         tableCellVariants({ type: cellType, fixed }),
         title && "bg-background-secondary text-label-medium",
-        !title && fixed && "bg-background-primary",
-        // A fixed cell stays opaque, so the row Hover goes over its background.
-        !title &&
-          fixed &&
-          !disabled &&
-          !loading &&
-          "[tr:not(:has([data-slot=table-empty])):hover_&]:[background-image:linear-gradient(var(--color-background-hover),var(--color-background-hover))]",
+        // The scrolled cells pass under a fixed one, so it repeats the background
+        // of its row, with the Hover.
+        !title && fixed && "bg-inherit [background-image:inherit]",
         hasText &&
           overflowMethod === "none" &&
           "[word-break:normal] whitespace-nowrap",
+        // A number cut in two lines reads as two numbers. The title may wrap.
+        !title &&
+          cellType === "number" &&
+          "[word-break:normal] whitespace-nowrap tabular-nums",
         // Without a max width, the text would set the width of the column instead
         // of being cut by it. Hug always follows its text. The inputs have no
         // width of their own, so they share the space with the text columns.
@@ -659,6 +692,10 @@ function TableCellBase({
           width !== "hug" &&
           "max-w-0 min-w-20",
         width === "hug" && "w-px whitespace-nowrap",
+        !title &&
+          !loading &&
+          overflowMethod === "line-break" &&
+          cn("align-top", topAlignedPadding[cellType]),
         // Keeps the width of the column, on the skeleton padding.
         loading && "px-3 py-1",
         className
@@ -759,7 +796,7 @@ function TableHead({
           disabled={disabled}
           className={cn(
             tooltipHitAreaClassName,
-            "pointer-events-auto inline-flex shrink-0 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
+            "pointer-events-auto inline-flex shrink-0 rounded-xs outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
             disabled ? "text-icon-disabled" : "text-icon-primary"
           )}
         >
@@ -866,6 +903,7 @@ function TableCell({
   const withMedia =
     type === "with-avatar" || type === "with-icon" || type === "with-image"
   const truncates = overflowMethod === "truncate" && textCells.includes(type)
+  const topAligned = overflowMethod === "line-break"
   // The ellipsis hides the end of the text, so the browser tooltip shows it all.
   const fullText = (text: React.ReactNode) =>
     truncates && typeof text === "string" ? text : undefined
@@ -902,7 +940,8 @@ function TableCell({
   return (
     <TableCellBase
       slot="table-cell"
-      cellType={type}
+      // Without the Description, it's a Text cell, one line tall.
+      cellType={type === "with-description" && !description ? "text" : type}
       className={className}
       {...props}
     >
@@ -915,18 +954,32 @@ function TableCell({
         <div
           className={cn(
             "flex",
-            withMedia ? "items-center gap-3" : "items-start gap-1"
+            withMedia ? "gap-3" : "gap-1",
+            withMedia && !topAligned ? "items-center" : "items-start"
           )}
         >
           <div
             className={cn(
               "flex shrink-0",
-              !withMedia && "min-h-6 items-center"
+              !withMedia && "min-h-6 items-center",
+              withMedia && topAligned && "min-h-[45px] items-center"
             )}
           >
             {type === "status" ? <Badge color={status} /> : media}
           </div>
-          <div className="min-w-0 flex-1">{label}</div>
+          <div
+            className={cn(
+              "min-w-0 flex-1",
+              // Centers a single line on the media.
+              withMedia && topAligned && !description && "pt-2.5 pb-[11px]"
+            )}
+          >
+            {label}
+          </div>
+        </div>
+      ) : type === "custom" && topAligned ? (
+        <div className="grid min-h-[47px] content-center">
+          <div>{label}</div>
         </div>
       ) : (
         label
@@ -1132,7 +1185,7 @@ function TableRowAccordion({
   children,
   ...props
 }: TableRowAccordionProps) {
-  const { loading } = React.useContext(TableContext)
+  const { loading, actions } = React.useContext(TableContext)
   const selection = React.useContext(TableSelectionContext)
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
   const contentId = React.useId()
@@ -1155,8 +1208,13 @@ function TableRowAccordion({
       {isOpen && !loading && (
         <tr data-slot="table-row-accordion-content" id={contentId}>
           <td
+            // The cells of the row, plus the columns the Table adds by itself:
+            // Accordion, selection and actions.
             colSpan={
-              React.Children.toArray(children).length + (selection ? 2 : 1)
+              React.Children.toArray(children).length +
+              1 +
+              (selection ? 1 : 0) +
+              (actions ? 1 : 0)
             }
             className="border-b border-border-primary bg-background-secondary pl-14"
           >
@@ -1210,7 +1268,12 @@ function TableActions({
       {...props}
     >
       {withAction && main && (
-        <Button variant="secondary" danger={main.danger} onClick={main.onClick}>
+        <Button
+          variant="secondary"
+          danger={main.danger}
+          disabled={main.disabled}
+          onClick={main.onClick}
+        >
           {main.label}
         </Button>
       )}
@@ -1223,33 +1286,39 @@ function TableActions({
           </DropdownTrigger>
           <DropdownContent align="end">
             <DropdownGroup>
-              {hiddenActions.map(({ label, icon, danger, onClick }) => (
-                <DropdownItem
-                  key={label}
-                  icon={icon && <HugeiconsIcon icon={icon} />}
-                  destructive={danger}
-                  onClick={onClick}
-                >
-                  {label}
-                </DropdownItem>
-              ))}
+              {hiddenActions.map(
+                ({ label, icon, danger, disabled, onClick }) => (
+                  <DropdownItem
+                    key={label}
+                    icon={icon && <HugeiconsIcon icon={icon} />}
+                    destructive={danger}
+                    disabled={disabled}
+                    onClick={onClick}
+                  >
+                    {label}
+                  </DropdownItem>
+                )
+              )}
             </DropdownGroup>
           </DropdownContent>
         </Dropdown>
       )}
       {icons &&
-        actions.slice(-icons).map(({ label, icon, danger, onClick }) => (
-          <Button
-            key={label}
-            variant="ghost"
-            iconOnly
-            danger={danger}
-            aria-label={label}
-            onClick={onClick}
-          >
-            {icon && <HugeiconsIcon icon={icon} />}
-          </Button>
-        ))}
+        actions
+          .slice(-icons)
+          .map(({ label, icon, danger, disabled, onClick }) => (
+            <Button
+              key={label}
+              variant="ghost"
+              iconOnly
+              danger={danger}
+              disabled={disabled}
+              aria-label={label}
+              onClick={onClick}
+            >
+              {icon && <HugeiconsIcon icon={icon} />}
+            </Button>
+          ))}
     </div>
   )
 }

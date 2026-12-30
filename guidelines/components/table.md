@@ -24,11 +24,12 @@ Mirrors the Figma Table, on a native <table>:
 - Loading=True is `loading` on Table: every cell turns into its skeleton.
 - `selectable` on Table adds the .Table Cell Selection column by itself, after the Accordion one, and the Table keeps the selection: each row only needs a `value`. Single is a Radio Button per row, Multiple a Checkbox, with the title one selecting all the rows that aren't disabled.
 - Accordion=True is TableRowAccordion, Empty=True is TableEmpty.
-- Table Row State: Hover fills the row with Background/Hover, over the body rows only, and Disabled is the whole row at 50%, with its cells unchanged.
-- `actions` on Table adds the .Table Actions column by itself: each row gives its `actions` and the Table type picks how they show.
+- Every body row has a Background/Surface over a Background/Primary, which keeps it opaque in the dark theme, and its cells have no background.
+- Table Row State: Hover puts Background/Hover over the background of the row, on the body rows only, and Disabled is the whole row at 50%, with its cells unchanged.
+- `actions` on Table adds the .Table Actions column by itself: each row gives its `actions` and the Table type picks how they show. An action that isn't possible in one row stays there, `disabled`, so every row keeps the same.
 - Sorting lives in the Table: with sortable columns, exactly one always sorts it, the first one until another is pressed. Pressing it again flips between Ascending and Descending. TableBody reorders its rows by their `sortValues`, and rows without them stay put, for data sorted elsewhere.
 - Fixed Columns=True is `fixedColumns` on Table, for the selection and actions columns, and `fixed` on the other cells: they stick to their side, and the last one on the left and the right one take the Figma Content Left and Content Right line and Shadow/Large.
-- `overflowMethod` on Table sets what long text does in the text cells and titles: Line Break wraps it and the row grows, Truncate keeps one line with an ellipsis, and None keeps one line and widens the column.
+- `overflowMethod` on Table sets what long text does in the text cells and titles: Line Break wraps it and the row grows, with every cell aligned to the top, on the first line of the text, Truncate keeps one line with an ellipsis, and None keeps one line and widens the column. The Number cells never wrap, whatever the method, and take tabular figures, so their digits line up from row to row.
 - The horizontal scroll takes the Figma Scroll Bar colors.
 
 ## Variants

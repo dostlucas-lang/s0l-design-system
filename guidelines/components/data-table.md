@@ -33,7 +33,8 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ## Figma notes
 
 Mirrors the Figma Data Table: the Data Table Header, the .Bulk Action Bar, a Table and the Pagination Data Table row, 24px apart. It works from `rows` and `columns`: the search, the sorting, the selection across pages and the pagination all live here, because they have to see every row, not one page. DataTableHeader, DataTableBulkActionBar and DataTablePagination are exported for a table that keeps its data elsewhere.
-The header and the bar follow their own width, not the window's, so they also adapt inside a narrow panel. Under 896px they take the Figma Mobile versions and keep the rest in the More menu, on the Bottom Sheet. Just above that, three bar actions drop to a second line. The bar only shows with a selection.
+The header, the bar and the pagination follow their own width, not the window's, so they also adapt inside a narrow panel. Under 896px they take the Figma Device=Smartphone versions: the header and the bar keep the rest in the More menu, on the Bottom Sheet, and the Pagination Simple replaces the item count, the rows per page field and the page buttons. Just above that, three bar actions drop to a second line. The bar only shows with a selection. With a single page there is nowhere to go: the arrows and the page buttons leave, and the item count stays (with the rows per page field, from 896px).
+The actions always go from right to left: Action 1 is the rightmost one.
 
 ## Props
 
@@ -43,9 +44,8 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `actions?` | `TableAction[]` | Figma .Action List Actions, from Action 1. |
+| `actions?` | `TableAction[]` | Figma .Action List Actions, from Action 1, the rightmost one. |
 | `moreActions?` | `TableAction[]` | Figma More Actions: the options of the menu at the end. |
-| `direction?` | `DataTableActionsDirection` | Figma Direction: Right To Left puts Action 1 on the right. |
 | `primary?` | `boolean` | Figma Primary: Action 1 is a Button Primary. |
 | `inverse?` | `boolean` | Figma .Action List Inverse, on Background/Inverse/Default. |
 
@@ -84,7 +84,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `rowCount` | `number` | The rows in the whole list. |
-| `pageSizeOptions?` | `number[]` | The options of the rows per page field. |
+| `pageSizeOptions?` | `number[]` | The options of the rows per page field, which only shows from 896px. |
 
 `DataTableProps`:
 
@@ -94,10 +94,8 @@ Documented props only; every component also accepts the props of the element or 
 | `isRowDisabled?` | `(row: Row) => boolean` | Figma State Disabled of a row. |
 | `showActionBar?` | `boolean` | Figma Show Action Bar. |
 | `showPagination?` | `boolean` | Figma Show Pagination. |
-| `actionsDirection?` | `DataTableActionsDirection` | Figma Direction of the header .Action List. |
 | `actionsPrimary?` | `boolean` | Figma Primary of the header .Action List. |
 | `bulkActions?` | `TableAction[]` | The .Action List Inverse of the .Bulk Action Bar. |
-| `bulkActionsDirection?` | `DataTableActionsDirection` | Figma Direction of the bar .Action List Inverse. |
 | `selectable?` | `boolean` | Adds the selection column. The bar needs it. |
 | `rowActionsType?` | `TableActionsType` | Figma .Table Actions Type of the rows. |
 | `rowActions?` | `(row: Row) => TableAction[]` | What each row offers in its actions column. |
@@ -109,7 +107,7 @@ Documented props only; every component also accepts the props of the element or 
 
 ## Types
 
-`DataTableActionsDirection`, `DataTableBulkActionBarProps`, `DataTableColumn`, `DataTableHeaderProps`, `DataTableLabels`, `DataTablePaginationProps`, `DataTableProps`
+`DataTableBulkActionBarProps`, `DataTableColumn`, `DataTableHeaderProps`, `DataTableLabels`, `DataTablePaginationProps`, `DataTableProps`
 
 ## Rules
 

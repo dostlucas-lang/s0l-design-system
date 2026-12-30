@@ -62,8 +62,9 @@ type LabelProps = Omit<React.ComponentProps<"label">, "children"> & {
   required?: boolean
   /**
    * Shows the Info icon next to the label with this content in a tooltip,
-   * also read by screen readers as the icon's description. A tooltip doesn't
-   * open on touch: keep essential information in the label or the help text.
+   * also read by screen readers as the icon's description. The tooltip is
+   * hidden until hover, focus or a tap: keep essential information in the
+   * label or the help text.
    */
   info?: React.ReactNode
   /** Accessible name of the info icon. */
@@ -111,7 +112,7 @@ function Label({
               description={info}
               className={cn(
                 tooltipHitAreaClassName,
-                "inline-flex rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
+                "inline-flex rounded-xs outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
                 infoColor[state]
               )}
             >

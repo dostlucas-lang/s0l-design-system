@@ -79,7 +79,7 @@ function DataItem({
                 description={labelInfo}
                 className={cn(
                   tooltipHitAreaClassName,
-                  "inline-flex rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                  "inline-flex rounded-xs text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
                 )}
               >
                 <HugeiconsIcon
