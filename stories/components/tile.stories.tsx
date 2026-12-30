@@ -23,6 +23,7 @@ type TileStoryArgs = {
   size: (typeof sizes)[number]
   label: string
   icon: string
+  badge: string
   disabled: boolean
   onClick: () => void
 }
@@ -52,9 +53,10 @@ const meta = {
     },
   },
   args: {
-    size: "sm",
+    size: "md",
     label: "Label",
     icon: "Command",
+    badge: "",
     disabled: false,
     onClick: fn(),
   },
@@ -65,11 +67,11 @@ const meta = {
       options: sizes,
       table: {
         type: { summary: '"sm" | "md" | "lg"' },
-        defaultValue: { summary: '"sm"' },
+        defaultValue: { summary: '"md"' },
       },
     },
     label: {
-      description: "Figma Label: `label`.",
+      description: "Figma Label: `label`. Up to 2 lines, then truncated.",
       control: "text",
       table: { type: { summary: "ReactNode" } },
     },
@@ -77,6 +79,13 @@ const meta = {
       description: "Figma Icon: any Hugeicons name (e.g. Command, Wallet 01).",
       control: "text",
       table: { type: { summary: "IconSvgElement" } },
+    },
+    badge: {
+      description:
+        "Figma Show Badge: a count on the top-right corner. Disabled has no badge.",
+      control: "text",
+      if: { arg: "disabled", truthy: false },
+      table: { type: { summary: "ReactNode" } },
     },
     disabled: {
       description: "Figma State=Disabled.",
@@ -90,6 +99,7 @@ const meta = {
       size={args.size}
       label={args.label}
       icon={findHugeicon(args.icon) ?? CommandIcon}
+      badge={args.badge || undefined}
       disabled={args.disabled}
       onClick={args.onClick}
     />
@@ -107,6 +117,46 @@ export const Small: Story = { args: { size: "sm" } }
 export const Medium: Story = { args: { size: "md" } }
 
 export const Large: Story = { args: { size: "lg" } }
+
+export const WithBadge: Story = {
+  args: { badge: "2" },
+  render: (args) => (
+    <div className="flex items-start gap-6">
+      {sizes.map((size) => (
+        <Tile
+          key={size}
+          size={size}
+          label={args.label}
+          icon={findHugeicon(args.icon) ?? CommandIcon}
+          badge={args.badge || undefined}
+          disabled={args.disabled}
+        />
+      ))}
+    </div>
+  ),
+}
+
+// Up to 2 lines; past that, the label is truncated and shows the whole text on
+// hover. The last one is a single word that doesn't fit.
+export const LongLabel: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-6">
+      {sizes.map((size) => (
+        <div key={size} className="flex items-start gap-6">
+          {[
+            "Agenda",
+            "Nova reunião",
+            "Relatórios de desempenho das equipes de vendas",
+            "Eletroencefalograficamente",
+          ].map((label) => (
+            <Tile key={label} size={size} label={label} icon={CommandIcon} />
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+}
 
 export const Disabled: Story = { args: { disabled: true } }
 

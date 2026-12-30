@@ -16,6 +16,8 @@ import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
 //   Background/Accent/Soft and Text/Accent/Standard.
 // Hover paints Background/Hover on inactive tabs. Count is simply the number
 // of TabsTrigger children.
+// Width: a tab follows its label up to 200px; past that the label is
+// truncated and shows the whole text as a tooltip on hover.
 type TabsLevel = "primary" | "secondary"
 
 const TabsLevelContext = React.createContext<TabsLevel>("primary")
@@ -78,6 +80,13 @@ const triggerLevels = {
   },
 }
 
+// The whole label, only when it doesn't fit.
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const label = event.currentTarget
+  const truncated = label.scrollWidth > label.clientWidth
+  label.title = truncated ? (label.textContent ?? "") : ""
+}
+
 function TabsTrigger({
   className,
   icon,
@@ -97,7 +106,7 @@ function TabsTrigger({
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "group/tabs-trigger relative inline-flex shrink-0 items-center whitespace-nowrap text-text-secondary transition-colors outline-none select-none",
+        "group/tabs-trigger relative inline-flex max-w-50 shrink-0 items-center whitespace-nowrap text-text-secondary transition-colors outline-none select-none",
         "not-data-active:not-data-disabled:hover:bg-background-hover data-disabled:cursor-not-allowed data-disabled:text-text-disabled data-active:text-text-accent-standard",
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
         // High contrast: the active tab keeps its ribbon (Primary) or a
@@ -122,13 +131,17 @@ function TabsTrigger({
           <HugeiconsIcon icon={icon} />
         </span>
       )}
-      <span data-slot="tabs-trigger-label" className={cn("flex", styles.label)}>
+      <span
+        data-slot="tabs-trigger-label"
+        onPointerEnter={showFullTextIfTruncated}
+        className={cn("min-w-0 truncate", styles.label)}
+      >
         {children}
       </span>
       {badge != null && (
         <span
           data-slot="tabs-trigger-badge"
-          className={cn("flex", styles.badge)}
+          className={cn("flex shrink-0", styles.badge)}
         >
           <TabsBadge>{badge}</TabsBadge>
         </span>

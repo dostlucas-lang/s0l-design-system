@@ -18,7 +18,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Tag component: Size (Small / Medium) × Color (Neutral / Accent / Info / Success / Warning / Danger) × Emphasis (Soft / Strong) × State (Default / Disabled) × Icon Only, with Show Icon and Dismissible. The label is Label/Small; the icons are 16px and take --tag-icon, the Icon token of each color.
+Mirrors the Figma Tag component: Size (Small / Medium) × Color (Neutral / Accent / Info / Success / Warning / Danger) × Emphasis (Soft / Strong) × State (Default / Disabled) × Icon Only, with Show Icon and Dismissible. The label is Label/Small; the icons are 16px and take --tag-icon, the Icon token of each color. Width: a tag follows its label up to the width of its container; past that the label is truncated and shows the whole text as a tooltip on hover. The icon and the X keep their size.
 
 ## Variants
 

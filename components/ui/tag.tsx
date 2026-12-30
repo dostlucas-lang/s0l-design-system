@@ -14,8 +14,11 @@ import { cn } from "@/lib/utils"
 // State (Default / Disabled) × Icon Only, with Show Icon and Dismissible.
 // The label is Label/Small; the icons are 16px and take --tag-icon, the Icon
 // token of each color.
+// Width: a tag follows its label up to the width of its container; past that
+// the label is truncated and shows the whole text as a tooltip on hover. The
+// icon and the X keep their size.
 const tagVariants = cva(
-  "group/tag inline-flex w-fit shrink-0 items-center rounded-full border text-label-small whitespace-nowrap [&_svg:not([class*='size-'])]:size-4",
+  "group/tag inline-flex w-fit max-w-full shrink-0 items-center rounded-full border text-label-small whitespace-nowrap [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
@@ -153,6 +156,13 @@ type TagProps = Omit<useRender.ComponentProps<"span">, "color"> &
     dismissLabel?: string
   }
 
+// The whole label, only when it doesn't fit.
+function showFullTextIfTruncated(event: React.PointerEvent<HTMLElement>) {
+  const label = event.currentTarget
+  const truncated = label.scrollWidth > label.clientWidth
+  label.title = truncated ? (label.textContent ?? "") : ""
+}
+
 function Tag({
   className,
   size = "sm",
@@ -177,16 +187,24 @@ function Tag({
   ) : (
     <>
       {icon && (
-        <span data-slot="tag-icon" className="flex pl-0.5 text-(--tag-icon)">
+        <span
+          data-slot="tag-icon"
+          className="flex shrink-0 pl-0.5 text-(--tag-icon)"
+        >
           {icon}
         </span>
       )}
-      <span id={`${id}-label`} data-slot="tag-label" className="px-1.5">
+      <span
+        id={`${id}-label`}
+        data-slot="tag-label"
+        onPointerEnter={showFullTextIfTruncated}
+        className="min-w-0 truncate px-1.5"
+      >
         {children}
       </span>
       {onDismiss && (
         // Figma Dismiss: the 16px X with 2px on its right.
-        <span className="flex pr-0.5">
+        <span className="flex shrink-0 pr-0.5">
           <button
             type="button"
             data-slot="tag-dismiss"

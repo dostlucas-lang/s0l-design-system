@@ -118,6 +118,29 @@ export const Secondary: Story = {
   args: { level: "secondary" },
 }
 
+// A tab is at most 200px wide: the long label is truncated and shows the whole
+// text on hover; the icon and the badge never shrink.
+export const LongLabel: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-10">
+      {(["primary", "secondary"] as const).map((level) => (
+        <Tabs key={level} defaultValue="1">
+          <TabsList level={level}>
+            <TabsTrigger value="1">Resumo</TabsTrigger>
+            <TabsTrigger value="2">
+              Histórico de envios e assinaturas
+            </TabsTrigger>
+            <TabsTrigger value="3" icon={CommandIcon} badge={1}>
+              Histórico de envios e assinaturas
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </div>
+  ),
+}
+
 export const WithBadge: Story = {
   args: { showBadge: true },
 }
