@@ -132,6 +132,23 @@ o Não fazer é montado com as **peças reais**, nunca com formas desenhadas:
   e a mão sobre ela. O Fazer é a animação do clique no meio da área,
   longe do ícone.
 
+**Erro de sequência que o componente calcula sozinho** (o Stepper marca
+como Success tudo antes da etapa atual, então não há etapa 2 ativa sem a 1
+concluída): emende dois componentes reais em estados diferentes, cada um só
+com as partes que interessam (`[&>li:first-child]:hidden`). Veja
+`SkippedStepper` em `stepper-content.tsx`.
+
+**Ajuste que um componente faz e outro não** (a cor do Spinner no Button e
+na Tag): no Fazer, o que não ajusta recebe a classe (`text-current`); no
+Não fazer, o que ajusta volta ao errado por classe
+(`[&_svg]:text-icon-primary`).
+
+**Estado ou parte que o componente não tem** (o Tile "ativo", o Tile sem
+ícone): por classe no componente real, pelos `data-slot`
+(`[&_[data-slot=tile-surface]]:inset-ring-2`,
+`[&_[data-slot=tile-icon]]:hidden`), com um comentário. Não crie uma prop
+para mostrar um erro.
+
 ## Propriedades numeradas (Estados, Tamanhos, Estilo, Nível)
 
 Estados que andam juntos ficam **agrupados sob o mesmo número**: no
@@ -201,6 +218,16 @@ teclado, como no Estado Focus do Breadcrumb),
 então o exemplo acompanha mudanças no DS. Disabled e Loading usam as props
 reais do componente.
 
+- **Telas de toque:** o Tailwind põe todo hover dentro de
+  `@media (hover: hover)`, falso no celular. O hook troca essa condição na
+  cópia, no site de desenvolvimento e no build (onde o `@media` fica por
+  fora do seletor). Ao mexer nele, teste os dois, em mobile.
+- **Foco num `<input>` de dentro** (o Handle do Slider): o
+  `data-force-focus` vai no `<input>`, num `useLayoutEffect`
+  (`ForcedFocus` em `slider-variants.tsx`).
+- **Hover que não é cor de fundo:** ao medir, compare todas as propriedades
+  do elemento e do `::after` (o Breadcrumb muda `opacity`; o Link, a
+  espessura do sublinhado).
 - Quando o componente tem um atributo próprio para forçar um estado (o
   `data-pressed` do Card, da List Item e do Tile), use-o em vez de
   `data-force-active`.
@@ -360,6 +387,10 @@ componente, com `data-force-focus` e `useForcedStates`. Se a grade não
 couber sem redução, encurte o conteúdo (a mensagem de erro virou
 "Obrigatório.") e o espaço entre colunas (`gap-x-5`) antes de aceitar a
 redução. Veja `checkbox-variants.tsx`.
+
+Vale também para uma prop de nível (as colunas Primary e Secondary das Tabs,
+em `tabs-variants.tsx`): `grid-cols-[14px_auto_auto] items-center gap-6`, com
+um `<span />` vazio na primeira célula. O `label` cita as colunas.
 
 ## Componentes em linha (sem quebra)
 
@@ -537,6 +568,23 @@ que meça com `getBoundingClientRect` precisa dividir por
 - **Marcador do board na parte errada** (o Focus Indicator do Input OTP
   caía num item sem foco): aponte a parte certa (`[data-active=true]`) e
   comente a diferença do board.
+- **Um número não afasta partes do componente.** Se o lugar do board pede um
+  espaço que o componente não tem (o 5 embaixo do Indicador ativo das Tabs
+  separava as abas do Slot em 64px), aponte por outro lado (a esquerda) e
+  mantenha o espaço real (16px). Pedido da pessoa. Veja `tabs-anatomy.tsx`.
+- **Parte que é um pseudo-elemento na borda** (o Indicador ativo): um
+  `span` invisível com `data-indicator`, filho da aba, no lugar da linha
+  (`absolute inset-x-0 bottom-0 h-1`), como alvo do marcador.
+- **Tipos com estruturas diferentes** (o Stepper): um box e um
+  `AnatomyCallouts` por tipo, com numeração contínua. Números de dois
+  dígitos pedem mais espaço à direita: encurte as linhas (`length: 18`)
+  para o diagrama caber sem redução. Veja `stepper-anatomy.tsx`.
+- **Partes de um item em lista vertical** (Label, Description e Área de
+  conteúdo do Stepper): aponte pela direita, para as linhas não passarem
+  por cima do Indicator.
+- **Componente que ocupa a largura com pouco conteúdo** (a Timeline): na
+  Anatomia, `w-max min-w-0`, para o diagrama ficar centralizado e os
+  números perto das partes.
 
 ## Cenários com título
 
@@ -606,8 +654,37 @@ Veja `ActionListRow` em "Lista de ações".
 
 ## Largura (cotas e moldura do contêiner)
 
-Regras de largura (máximo, mínimo, largura excessiva, muito estreito) usam
-anotações gráficas, **não esqueleto de página**. Veja `WidthDoExample` e
+**Mínima e máxima em pixels** (a Timeline; veja `WidthDoExample` e
+`WidthDontExample` em `timeline-guidelines.tsx`): é o padrão. A cota e,
+24px abaixo, o componente, direto no fundo do box, sem moldura:
+
+```tsx
+<div className="flex w-100 flex-col gap-10">
+  <div className="mx-auto flex w-80 flex-col gap-6">
+    <WidthMeasurement label="Mín: 320px" />
+    <EventsTimeline events={longEvent} />
+  </div>
+  <div className="flex flex-col gap-6">
+    <WidthMeasurement label="Máx: 560px" />
+    <FitWidth>
+      <EventsTimeline events={longEvent} className="w-140" />
+    </FitWidth>
+  </div>
+</div>
+```
+
+- O que passa dos 400px vai no `FitWidth`, com a cota **fora** dele, na
+  largura toda: a legenda fica no tamanho real e a linha continua certa em
+  qualquer tela.
+- O mesmo conteúdo nas duas larguras, com um texto que mostre a diferença
+  (o título quebra em 320px e cabe em uma linha em 560px).
+- **Não fazer:** "< 320px" com `w-70 min-w-0` e "> 560px" com `w-160
+  max-w-none`. Passe pouco do máximo: quanto mais largo, mais o texto
+  encolhe (com 720px, ficou difícil de ler).
+
+As receitas abaixo, com a moldura, são para regras sobre o contêiner.
+
+Regras de largura usam anotações gráficas, **não esqueleto de página**. Veja `WidthDoExample` e
 `WidthDontExample` em `alert-guidelines.tsx` (Figma: nós 74:3482 e 74:3497
 do arquivo de documentação).
 
@@ -634,6 +711,13 @@ do arquivo de documentação).
 - A largura da cota segue o Figma: pode medir o espaço do contêiner ou o
   componente. Confira nos dados do nó a cada vez.
 - Os blocos ficam numa coluna centralizada de 320px, com 40px entre eles.
+
+**Máximo de um item com truncagem** (a aba das Tabs, a label do Stepper;
+veja `tabs-guidelines.tsx`): o item real cortado, com a mão parada sobre a
+label, o `StaticTooltip` com o texto inteiro e a cota ("Máx: 200px") embaixo,
+na largura do item. No Não fazer, um cenário para cada regra: "Quebra de
+linha", "Largura acima da máxima" (a cota "> 200px" na largura medida do
+item) e "Sem alternativa" (a mão sobre a label, sem Tooltip).
 
 **Máximo dentro de um contêiner mais largo** (o Empty State, que fica
 centralizado e não ocupa o contêiner; veja `WidthDoExample` e
@@ -708,6 +792,12 @@ Medidas (do Figma): página 360 × 228px, formulário de 248px, botões
 Se o componente novo precisar de outra forma em miniatura (uma lista, um
 card), crie-a em `schematic.tsx` no mesmo padrão e escala, e confira depois
 que as páginas que já usam `MiniPage` (Button) continuam iguais.
+
+**Página inicial com outro conteúdo** (os Tiles no topo e no meio; veja
+`TilePage` em `tile-guidelines.tsx`): só o `MiniChrome` (a barra do
+navegador e a do topo) e o conteúdo próprio embaixo, sem barra lateral. No
+Fazer, cada grupo ganha um contorno roxo e uma legenda com linha ("Tiles no
+topo da página"); no Não fazer, só o erro, sem anotação.
 
 Slots do `MiniPage` para pôr um componente em miniatura na página (veja
 `alert-guidelines.tsx`):
@@ -826,8 +916,10 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   `StaticDrawer` aceita `ref` (a superfície) e o `HistoryDrawer`,
   `bodyRef` e `surfaceRef`, para as animações de rolagem. O `StaticModal`
   também aceita `ref`.
-- `StaticToast` (`modal-content.tsx`): o Toast parado, com as classes
-  copiadas do componente, para a comparação "Modal ou Toast?".
+- `StaticToast` (`layout/static-toast.tsx`): o Toast parado, com as classes
+  copiadas do componente, para a comparação "Modal ou Toast?" e para o
+  resultado de uma ação (`tile-action-demo.tsx`). Tem 380px: numa animação,
+  a tela precisa de 400px (`w-100`).
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
 
@@ -1103,9 +1195,20 @@ componente, não uma desenhada:
 - Na verificação, amostre a altura do box, o topo do Header e do Footer
   (constantes no Fazer ou Cuidado) e o `scrollTop`, que vai de 0 ao fim.
 
-**Gesto de rolagem** (o Transbordo do Chip; veja `OverflowScrollDemo` em
-`chip-overflow-demo.tsx`). O gesto é de arrastar, então o cursor é o
-ponto de toque (`TouchPoint`), não a mão:
+**Gesto de rolagem** (o Transbordo do Chip e das Tabs). Use o
+`SwipeLoop` de `layout/swipe-loop.tsx`, não copie o loop:
+
+```tsx
+<SwipeLoop row="[data-slot=tabs-scroll]">
+  <DemoTabs tabs={manySections} />
+</SwipeLoop>
+```
+
+O `row` é o seletor da área que rola no componente. Se ela mostra a barra de
+rolagem do navegador, esconda por classe
+(`[&_[data-slot=tabs-scroll]]:[scrollbar-width:none]`): no celular ela só
+aparece por cima do conteúdo. O gesto é de arrastar, então o cursor é o
+ponto de toque (`TouchPoint`), não a mão. Como ele funciona:
 - A área que rola é a do componente real (o `scrollLeft` da linha do
   Chip Group); o loop muda o `scrollLeft` a cada quadro e põe o centro
   do `TouchPoint` (`left`/`top`) no dedo.
@@ -1141,6 +1244,12 @@ o `GrabCursor` (um gesto de desktop):
   a do `<textarea>` (do limite ao texto inteiro), o asset da mão
   (aberta parada, fechada no arraste) e o centro dela em relação ao
   canto do campo (-8px, -8px) enquanto ela está visível.
+
+**Arrastar um valor** (o Slider; veja `slider-drag-demo.tsx`): o
+`GrabCursor` centrado no handle aparece aberto, fecha, arrasta e abre; o
+gesto contrário volta ao começo. No Fazer, o campo acompanha o arraste. No
+Não fazer, a mão para fechada no fim, com o campo ainda no valor antigo,
+que só muda ao soltar. Movimento reduzido: parado no fim do arraste.
 
 **Arrastar e soltar no desktop** (um arquivo até a Upload Area do Input
 File; veja `UploadDemo` em `input-file-upload-demo.tsx`). O cursor é o
@@ -1241,5 +1350,10 @@ Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 - [ ] Mudança fora da vista (seleção em outra página): um indicador na tela, com o texto que o DS já usa.
 - [ ] Posição em relação à tela: esquemas Web e Mobile (`MiniScreen`) no Fazer e no Não fazer, com as distâncias medidas.
 - [ ] Toda regra do texto que dá para mostrar aparece em algum exemplo.
+- [ ] Estados em colunas por valor de uma prop: um título roxo em cada coluna.
+- [ ] Anatomia: os números não mudam os espaços reais do componente.
+- [ ] Hover fixo aparece também em mobile.
+- [ ] Largura em pixels: só cota e componente, sem moldura; mínima e máxima com o seu Não fazer.
+- [ ] Labels dos exemplos cabem inteiras no componente; só trunca o exemplo que fala de truncagem.
 - [ ] Variantes com a mesma estrutura: um box só, 40px entre os diagramas, componentes alinhados.
 - [ ] Comentário curto no topo do exemplo dizendo o que ele mostra e de onde veio (nó do Figma).

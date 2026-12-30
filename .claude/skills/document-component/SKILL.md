@@ -151,6 +151,39 @@ da label e Cor), de cores dos gráficos em barras compactas, de texto longo
 que trunca ao lado de um valor que nunca encolhe, de Tooltip parado sobre
 uma parte do componente (`PartTip`) e de comparação com o Spinner e o
 Skeleton com um cenário para cada regra.
+A página do Skeleton (`docs/src/pages/skeleton.tsx`) é a referência de
+comparação com o conteúdo final (o Skeleton e a lista carregada, para ver
+as dimensões) e de página quase toda feita de comparações.
+A página do Slider (`docs/src/pages/slider.tsx`) é a referência de
+arraste de um valor com um campo que acompanha ou não
+(`slider-drag-demo.tsx`), de mínimo que muda com o tipo e de label e
+valor que o componente não tem, montados em volta dele
+(`SliderWithValue`).
+A página do Spinner (`docs/src/pages/spinner.tsx`) é a referência de
+componente que já é animado (sem demo próprio no Fazer) e de componente
+dentro de outros que ajustam ou não a cor dele.
+A página do Stepper (`docs/src/pages/stepper.tsx`) é a referência de
+Anatomia com uma subseção para cada tipo, de dois boards que documentam
+tipos diferentes, de regra do board trocada pela orientação do componente
+(Transbordo de steps) e de erro montado com dois componentes reais
+emendados (`SkippedStepper`).
+A página das Tabs (`docs/src/pages/tabs.tsx`) é a referência de estados em
+grade por nível, de gesto de rolagem pronto (`SwipeLoop`), de largura
+máxima com truncagem e de componente cujo nome é também o dos itens
+("Tabs" e "abas").
+A página da Tag (`docs/src/pages/tag.tsx`) é a referência de cor × ênfase
+numa grade com um status para cada cor, de Anatomia da versão completa e
+da Icon Only com os mesmos números e de label que trunca na largura do
+contêiner.
+A página do Tile (`docs/src/pages/tile.tsx`) é a referência de parte
+opcional que o board tem e o componente não tinha (o Badge), de label em
+até 2 linhas com Tooltip, de animação com os dois resultados de um clique,
+navegar e executar uma ação (`tile-action-demo.tsx`), de estado proibido
+montado por classe (o Tile "ativo" do Não fazer) e de posição na página em
+miniatura ao lado de listas reais (Organização em tela).
+A página da Timeline (`docs/src/pages/timeline.tsx`) é a referência de
+página pequena, de um board só, de largura mínima e máxima só com cotas e
+de comparação que reaproveita o conteúdo da página irmã (o Stepper).
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -167,9 +200,11 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/examples/<slug>-<regra>-demo.tsx` | Uma animação em JavaScript (estado, medidas e loop), quando ela passa de algumas linhas: `chip-menu-demo.tsx`, `chip-overflow-demo.tsx` |
 | `docs/src/layout/cursor.tsx` | `Cursor`: a mão apontando do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o cursor dos cliques, em animações e áreas de interação. `TouchPoint`: o ponto de toque, o cursor dos gestos de rolagem e de arrastar no celular. `GrabCursor`: a mão aberta e fechada (Cursors / Drag n Drop, `assets/cursor-grab.svg` e `cursor-grabbing.svg`), o cursor de todo arraste no desktop |
 | `docs/src/layout/motion.ts` | `wait` (a espera cancelável entre os passos) e `usePrefersReducedMotion`, das animações em JavaScript |
+| `docs/src/layout/swipe-loop.tsx` | `SwipeLoop`: a tela de 360px com o gesto de rolagem horizontal em loop sobre a linha real do componente (Chip, Tabs e Tile) |
+| `docs/src/layout/static-toast.tsx` | `StaticToast`: o Toast parado (Modal ou Toast?) ou o resultado de uma ação numa animação (Tile) |
 | `docs/src/assets/frame-width.svg` | A moldura do contêiner pai (.Frame Width do Figma), para exemplos de largura |
 | `docs/src/layout/doc.tsx` | Peças da página: `DocPage`, `DocTopic`, `DocRow`, `Example`, `RowLabel`, `GuidanceLabel`, `BulletList`, `TermList`, `AnnotationNumber`, `AnnotationLabel` |
-| `docs/src/layout/schematic.tsx` | `StaticTooltip`, `PartTip` e `LabelTip` (o Tooltip parado sobre uma parte medida do componente), anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniScreen`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
+| `docs/src/layout/schematic.tsx` | `StaticTooltip`, `PartTip` e `LabelTip` (o Tooltip parado sobre uma parte medida do componente), anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniChrome`, `MiniScreen`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
 | `docs/src/layout/anatomy-pointer.tsx` | `AnatomyDiagram` com marcadores que medem as partes reais |
 | `docs/src/layout/anatomy-callouts.tsx` | `AnatomyCallouts`: marcadores com linhas variáveis, áreas e números alinhados |
 | `docs/src/layout/tap-areas.tsx` | `TapAreas`: áreas de interação em roxo medidas sobre as partes reais, com a mão do `Cursor` tocando cada uma (ou a de arrastar, com `grab`) |
@@ -178,7 +213,7 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/layout/scroll-loop.ts` | `useScrollLoop`: rola um elemento real até o fim e de volta ao topo, em loop (Drawer e Modal). `scrollElement`: uma rolagem só, para um loop com outros passos (o carregamento do Pagination) |
 | `docs/src/examples/paged-selection.tsx` | `usePagedSelection`: o loop da seleção entre páginas (List Item e Pagination) |
 | `docs/src/layout/fit.ts` | `screenScale`: desfaz a redução proporcional do `Example` em medidas da tela |
-| `docs/src/layout/forced-states.ts` | `useForcedStates` para mostrar Hover/Pressed fixos |
+| `docs/src/layout/forced-states.ts` | `useForcedStates` para mostrar Hover/Pressed/Focus fixos, também em telas de toque |
 | `docs/src/layout/accessibility.tsx` | `AccessibilityDoc`, `Code` e os tipos `Principle`/`Criterion` |
 | `docs/src/index.css` | Animações dos exemplos (keyframes) |
 | `components/ui/*.tsx` | Os componentes reais do DS, importados como `@/components/ui/<nome>` |
@@ -265,6 +300,10 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      - texto que é conteúdo do exemplo ("Copiar link") e valores de props
        (`variant="divider"`);
      - um link de um Breadcrumb, que é um item dele e não o Link do DS.
+   - **Componente com o nome no plural** (as Tabs): "Tabs" é só o
+     componente. Os itens são "aba" e "abas", mesmo quando a fonte escreve
+     "tab" ou "tabs". Um nível dele leva o nome da prop ("Tabs Secondary",
+     não "tabs secundárias").
    - **Nas listas de termos (`TermList`), o texto depois dos dois-pontos
      sempre começa com maiúscula**: na Anatomia ("Item: Conteúdo
      exibido", não "Item: conteúdo exibido") e nas propriedades
@@ -292,12 +331,23 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      Comente e diga na resposta.
      Vale também para o Não fazer: na Progress Bar, a lista vertical com
      larguras diferentes e a barra sem valor ganharam cenários próprios,
-     com título roxo.
+     com título roxo. Faça isso sem perguntar (confirmado pela pessoa) e
+     diga na resposta qual exemplo foi criado, para ela poder tirá-lo.
+     - **A pessoa tira a regra** (o "Não esconda abas sem alternativa de
+       acesso" das Tabs, o "Não alterne a ordem entre telas similares" da
+       Timeline): saem o texto, o cenário, as peças que só ele usava e a
+       parte dele no `label`, e um comentário registra a retirada. Se
+       sobrar um cenário só no box, o título roxo dele sai também. Diga
+       na resposta se a regra continua no board.
    - **O board chama de padrão o que não é o padrão da prop** (a label
      da Progress Bar "lateral (mais comum)", com `labelPosition="top"` no
      componente): proponha o texto reescrito pelo componente ("acima
      (padrão), abaixo ou na lateral (quando há mais espaço
      horizontal)").
+     No Tile, a pessoa preferiu mudar o padrão do componente (de Small
+     para Medium) e manter o texto: ofereça as duas saídas. Se o padrão
+     mudar, procure no projeto quem usa o componente sem a prop e diga na
+     resposta que esses usos mudam.
    - **Uma prop sem tópico na fonte** (a `direction` do Alert) entra como
      tópico próprio de propriedade, pela mesma regra; o texto dele é
      proposto para aprovação.
@@ -329,6 +379,9 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      genéricos ou vagos, como "Buscar".") e o exemplo do Cuidado é o
      próprio padrão (`<InputSearch />` sem `placeholder`). Diga na
      resposta como algo a revisar no componente.
+     No Stepper, o board mandava rolar na horizontal, e o componente
+     orienta trocar de tipo: a pessoa escolheu a orientação do componente,
+     e o texto do Fazer foi reescrito.
    - **Regra que o componente já garante** (a ordem e as cores do Chart
      Bar, uma cor por linha e um Node ativo por vez no Chart Line): o
      texto da regra fica, e o Não fazer é montado à mão com as peças reais
@@ -412,6 +465,16 @@ exemplo inteiro de comparação pode ser importado da página irmã.
        Value; "mensagens genéricas como sem contexto"; "Não omita label
        quando o campo estiver preenchido"), fica o texto da outra fonte,
        marcado na síntese ("do APP") e comentado na página.
+     - **Uma manda fazer o que a outra proíbe** (no Stepper, o IB dá 2
+       linhas à label e o APP proíbe labels que quebrem): a permissão, com
+       o limite, vai para o Fazer, e a proibição vira Cuidado. Pergunte.
+     - **Cada fonte documenta um tipo diferente** (o Stepper: o
+       Horizontal no IB, o Vertical e o Simple no APP): a página junta os
+       dois, pelos nomes das props. Um nome igual para tipos diferentes (o
+       "Horizontal" do APP é o Simple) leva o texto para o tipo certo, e o
+       que ficou sem texto é proposto.
+     - **Um tópico ou uma regra só numa das fontes** (Nível e Aninhamento
+       das Tabs, só no IB) entra, e a resposta diz de qual fonte veio.
    - **Duas regras da fonte que se contradizem num caso** (o Fazer do
      Input Select prefere o Radio Button "até três opções", e o Cuidado
      evita o Input Select "para menos de três": com três, divergem):
@@ -605,24 +668,60 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   as partes (o `<input>` escondido sobre todos os itens), o hover é do
   componente inteiro, não de cada parte; diga isso no comentário do
   topo.
+  - **Sem desenho próprio** (o Hover do Slider no IB, igual ao Default e
+    ausente no APP): recomende tirar da página. Foi a escolha da pessoa.
+  - **O estado muda o comportamento** (o Disabled do Stepper): no
+    componente, além das cores, o item não responde (a etapa não abre), e
+    o texto para leitor de tela ganha o estado ("indisponível"). Se a
+    pessoa mandar o nó do Figma, siga os tokens dele. Teste com um clique
+    de verdade no Storybook.
+- **Parte opcional que o board desenha e o componente não tem** (o Badge do
+  Tile, só no APP): pergunte na síntese se vai ao componente ou sai da
+  Anatomia. Indo, vira uma prop opcional (`badge`), feita com o componente
+  do DS (`Badge`), com `data-slot` próprio, controle e história no
+  Storybook. **Peça o nó do componente no arquivo do DS antes de
+  posicionar:** o board da documentação não mostra todos os tamanhos e
+  estados. No Tile, o Figma do DS mudou a distância do canto (4px para
+  dentro no Medium e no Large, 8px para fora no Small) e tirou o Badge do
+  Disabled. Meça a posição em cada tamanho, também com um valor longo
+  ("99+").
 - **Truncagem com o texto completo** (o nome do arquivo do File Item,
   numa linha; label e description em até 2 linhas): `line-clamp-2` e `wrap-break-word` no texto, e o `title` posto
   no `pointerenter` só quando trunca (`scrollHeight > clientHeight`), como
   a label do Chip faz com a largura (`scrollWidth > clientWidth` numa
   linha só). O exemplo pode desenhar o `StaticTooltip` no lugar do
   tooltip do navegador; diga isso no comentário.
+  - **A regra proíbe quebrar palavras** (a label do Tile): `line-clamp-2
+    text-ellipsis` sem `wrap-break-word`, e o `title` testa a altura
+    **e** a largura, porque uma palavra só pode não caber na linha. Teste
+    no Storybook com label curta, de 2 linhas, de mais de 2 e com uma
+    palavra maior que o espaço.
+  - **Confira se palavras comuns cabem** no limite: com 56px, o Tile Small
+    cortava "Documentos", e a largura da label foi a 80px. Uma medida
+    assim, diferente do Figma, é dita na resposta como decisão sua.
+  - **Sem largura fixa** (a Tag): `max-w-full` na raiz e `min-w-0 truncate`
+    na label, que só corta na largura do contêiner.
 - **Quebra só num estado** (o texto de erro do File Item quebra linha; o
   progresso e o tipo e tamanho truncam): a classe muda pelo estado no
   componente (`state === "error" ? "wrap-break-word" : "truncate"`), e a
   story ganha um item com o texto longo nesse estado.
+- **Largura máxima no componente** (os 200px da aba das Tabs e da label do
+  Stepper Horizontal): `max-w-50` no item, `min-w-0 truncate` (ou
+  `line-clamp-2`) no texto e `shrink-0` no ícone e no Badge, para só o texto
+  ceder. O `title` segue a regra da truncagem, acima. A story ganha um caso
+  com a label longa, com ícone e Badge. No Não fazer, cada regra sai por
+  classe (a quebra de linha, a largura acima do máximo). Meça no Storybook a
+  largura e o `title`, que só aparece quando trunca, e diga na resposta que
+  quem usava itens mais largos vai vê-los cortar.
 - **Largura mínima no componente** (os 320px do Input File, os 140px do
   Input Area, os 132px do Input Number, os 60px do Input Text): `min-w-*` na raiz, junto do `className` de quem usa. O
   Não fazer abaixo do mínimo tira o limite por classe (`min-w-0`), e a
   regra que o componente impede no Não fazer (o nome do arquivo quebrando)
   volta por classe (`[&_[data-slot=file-item-name]]:whitespace-normal`).
   Diga na resposta que quem usava o componente mais estreito vai vê-lo
-  crescer. O Cuidado que mostra o texto longo tira a truncagem por
-  classe (`[&_[data-slot=...]]:line-clamp-none`).
+  crescer, e confira as páginas que já o usam (a Timeline dentro do Drawer). O mínimo pode depender do tipo (no Slider, 160px com um valor e
+  200px com um intervalo). O Cuidado que mostra o texto longo tira a
+  truncagem por classe (`[&_[data-slot=...]]:line-clamp-none`).
 - **Texto que trunca ao lado de um valor que não pode truncar** (as labels
   da Progress Bar): `min-w-0 truncate` no texto, `shrink-0` no valor e
   `gap-3` entre eles. Com uma terceira parte na linha (a barra, em Side), a
@@ -740,6 +839,9 @@ export function XPage() {
   dentro do box. A numeração continua de um bloco para o outro
   (`<TermList start={6} …>`), mesmo quando o board recomeça em cada
   diagrama (o List Item vai de 1 a 17).
+  **Tipos com estruturas diferentes** (Horizontal, Vertical e Simple do
+  Stepper) também ganham uma subseção cada um, com `RowLabel` e box
+  próprios. Pedido da pessoa.
 - **Variantes com a mesma estrutura ficam num bloco só.** Quando as
   anatomias se repetem (o Default e o Custom do Card têm o mesmo
   Container), uma `DocRow` com uma lista só, numeração contínua (o Slot do
@@ -844,8 +946,17 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   Modal. O Fazer leva as linhas e as medidas em roxo; o Não fazer mostra
   só a posição errada, sem anotação. Receita em "Esqueletos" de
   `references/examples.md`.
-- **Regras de largura não usam esqueleto**: mostre o componente com cotas e
-  a moldura do contêiner (veja "Largura" em `references/examples.md`).
+- **Regras de largura não usam esqueleto**: mostre o componente **só com a
+  cota**, direto no fundo do box, sem fundo branco nem laterais roxas
+  (pedido da pessoa na Timeline). A moldura do contêiner fica para quando a
+  regra fala dele: 100% do contêiner (Alert, Input Area) ou centralizado
+  nele (Empty State). As páginas antigas ficam como estão. Veja "Largura"
+  em `references/examples.md`.
+- **Mínima e máxima têm os dois lados:** se o Fazer diz "Largura mínima" e
+  "Largura máxima", o Não fazer tem um texto e um exemplo para cada uma
+  ("Não use larguras menores que 320px.", "Não use larguras maiores que
+  560px."), mesmo que o board só tenha um. Pedido da pessoa na Timeline. Um
+  limite que só o componente tem entra na página com aprovação.
 - **Componentes se ajustam ao conteúdo** (hug contents), salvo quando a regra
   é sobre largura total ou o componente ocupa a largura do contêiner.
 - **Largura padrão de 320px** (`w-80`) para componentes que ocupam a largura
@@ -899,6 +1010,12 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     pode citá-la.
   - **Um cenário só não leva título** (o Não fazer da Responsividade do
     Carousel): o componente direto no box.
+  - **A cota já é o título** nos exemplos de largura ("Mín: 320px", "Máx:
+    560px", "< 320px"): não acrescente um título roxo em cima dela.
+  - **Um cenário para cada regra do Não fazer**, quando o board tem um só
+    para várias (o Tile ativo servia a Toggle, Tabs e filtro): "Tile como
+    Toggle", "Tile como Tabs", "Tile como filtro", cada um com o contexto
+    que mostra o erro (o conteúdo da aba, a lista filtrada).
   - **Cenários de larguras diferentes no mesmo box** (Tela grande / média
     / pequena) são reduzidos um a um com `FitWidth`, e os títulos ficam no
     tamanho real; o box inteiro não encolhe. Receita em "Redução
@@ -923,6 +1040,10 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 - **Estados de um item pequeno ficam na vertical**, um por linha, com o
   número à esquerda, mesmo que o board os ponha numa fileira (os Estados do
   Pagination). Pedido da pessoa.
+- **Estados em colunas, uma para cada valor de uma prop, levam um título
+  roxo em cada coluna** (`AnnotationLabel`: "Primary" e "Secondary" nas
+  Tabs), mesmo que o board não tenha. Pedido da pessoa. As faixas de fundo
+  (Button, Badge) continuam sem títulos.
 - **Anotações em roxo `#9747FF`**, nunca em cores do DS.
 - **Animação não leva anotação que descreve o movimento.** As legendas e
   setas roxas do board que contam o que a animação já mostra (Move-In e
@@ -986,6 +1107,9 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   precisar pedir, com o componente real fazendo o que o fluxo descreve
   (no Date Picker: a abertura e a seleção, a troca de mês e ano e o Chip
   como trigger). A versão parada fica só para o movimento reduzido.
+  **Um fluxo com dois resultados** ("Navega ou executa ação", no Tile)
+  mostra os dois no mesmo loop: a mão abre uma página, volta pelo botão
+  Voltar e depois executa a ação, confirmada por um `StaticToast`.
   **Exceção: a regra é sobre onde clicar** (a Área de interação do List
   Item, com clique → "navega para o item"): o exemplo é parado, com as
   áreas em `TapAreas`, e o resultado do fluxo vira o título roxo do
@@ -1006,6 +1130,15 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 - **Textos de interface que o DS já escreve seguem o componente:** procure
   em `components/ui` antes de inventar, e prefira a peça real ao texto
   copiado (a `DataTableBulkActionBar`, não um contador à mão).
+- **Componente que já se anima sozinho** (o Spinner): os quadros que o board
+  desenha lado a lado viram um componente só. Uma animação própria fica
+  para o que ele não faz (a porcentagem do Não fazer do Spinner).
+- **O board mostra só o componente, e a regra compara com outra coisa** (as
+  dimensões do Skeleton com as do conteúdo final): acrescente o outro lado
+  no exemplo, medido, com o mesmo tamanho no Fazer.
+- **Valores do exemplo batem entre si:** quando o board mostra números que
+  se contradizem (o campo em "50" com o Slider em 5.000), corrija, comente
+  e diga na resposta.
 - **Uma animação de clique em JavaScript fica num arquivo próprio**
   (`<slug>-<regra>-demo.tsx`) e usa `wait` e `usePrefersReducedMotion`
   de `layout/motion.ts` e o `followTip` de `chip-menu-demo.tsx` (o
@@ -1103,6 +1236,10 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    deixar um box com a redução antiga (`transform: scale(…)`) e enganar a
    medida. O painel do navegador pode estar estreito: use `resize_window`
    com 1440 × 900 para medir no layout de duas colunas.
+   **Uma classe nova sem efeito** (`w-[356px]` ignorado) costuma ser o CSS
+   do servidor parado, em geral depois de um erro de import (o `nav.ts`
+   salvo antes da página existir): crie a página antes de ligá-la no menu,
+   e se acontecer, reinicie o servidor `docs` antes de mexer nas classes.
 3. Confira cada exemplo com o Figma **medindo**, não a olho: use
    `javascript_tool` para ler larguras, gaps e posições
    (`getBoundingClientRect`) e compare com o `get_metadata`. Ache a seção por
@@ -1114,7 +1251,8 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
 4. Teste 1440px, 1024px (coluna de exemplo estreita) e mobile
    (`resize_window`): nenhum box rola nem corta, e componentes em linha
    continuam numa linha só (compare o `top` dos itens); o que não cabe aparece
-   reduzido na proporção, com marcadores e cursores no lugar. Volte o
+   reduzido na proporção, com marcadores e cursores no lugar. No mobile,
+   confira também o Hover fixo, que depende do `forced-states.ts`. Volte o
    viewport para `desktop` no fim.
 5. Para animações, pause em pontos do ciclo com `document.getAnimations()` e
    `currentTime` e tire screenshots. Meça a altura do box a cada quadro
@@ -1164,4 +1302,10 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
    `TouchPoint` e o `scrollLeft` da área: com o dedo encostado,
    `left + scrollLeft` fica constante (o conteúdo acompanha o dedo); no
    fim do ciclo, a rolagem volta a 0.
+   **Peça movida para `layout/`** (o `SwipeLoop`, tirado do Chip) ou
+   componente do DS alterado: confira também as páginas que já os usavam.
 6. Confira o console sem erros e a aba Acessibilidade renderizando.
+7. Se mudou um componente ou a story, rode `npm run guidelines` e confira a
+   mudança no `guidelines/components/<nome>.md` com
+   `git diff --ignore-cr-at-eol`. Rode as checagens lentas (tsc, eslint,
+   prettier e o build do site) em paralelo, no mesmo comando.
