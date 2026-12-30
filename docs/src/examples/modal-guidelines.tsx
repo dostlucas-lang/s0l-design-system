@@ -1,5 +1,3 @@
-import type { ReactNode } from "react"
-
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { InputText } from "@/components/ui/input-text"
@@ -25,7 +23,7 @@ import {
   ConfirmActions,
   ContactModal,
   DeleteButton,
-  MODAL_SCALE,
+  MODAL_WIDTH,
   OverlayScreen,
   ScaledModal,
   TextModal,
@@ -413,16 +411,10 @@ export function OverlapDontExample() {
 
 // Modal ou Toast? --------------------------------------------------------
 
-// Os dois na mesma escala, para manter o tamanho relativo do DS (o Toast tem
-// 380px; nos boards, os dois aparecem com 360px).
+// O Toast aparece no tamanho real (380px), e o Modal é reduzido até a mesma
+// largura (nos boards, os dois têm 360px). Pedido da pessoa.
 
-function ScaledToast({ children }: { children: ReactNode }) {
-  return (
-    <ScaledModal width={380} scale={MODAL_SCALE}>
-      {children}
-    </ScaledModal>
-  )
-}
+const TOAST_WIDTH = 380
 
 export function ModalOrToastDoExample() {
   return (
@@ -432,12 +424,10 @@ export function ModalOrToastDoExample() {
     >
       <div className="flex flex-col gap-10">
         <Scenario title="Toast">
-          <ScaledToast>
-            <StaticToast color="success">O documento foi excluído</StaticToast>
-          </ScaledToast>
+          <StaticToast color="success">O documento foi excluído</StaticToast>
         </Scenario>
         <Scenario title="Modal">
-          <ScaledModal>
+          <ScaledModal scale={TOAST_WIDTH / MODAL_WIDTH}>
             <TextModal
               title={deleteDocument.title}
               actions={
@@ -464,18 +454,16 @@ export function ModalOrToastDontExample() {
     >
       <div className="flex flex-col gap-10">
         <Scenario title="Toast">
-          <ScaledToast>
-            <StaticToast
-              color="danger"
-              title={deleteDocument.title}
-              actions={["Excluir", "Cancelar"]}
-            >
-              {deleteDocument.text}
-            </StaticToast>
-          </ScaledToast>
+          <StaticToast
+            color="danger"
+            title={deleteDocument.title}
+            actions={["Excluir", "Cancelar"]}
+          >
+            {deleteDocument.text}
+          </StaticToast>
         </Scenario>
         <Scenario title="Modal">
-          <ScaledModal>
+          <ScaledModal scale={TOAST_WIDTH / MODAL_WIDTH}>
             <TextModal
               title="Documento excluído"
               actions={<Button>Fechar</Button>}

@@ -403,7 +403,7 @@ export function AlertOrToastDontExample() {
   return (
     <Example
       kind="dont"
-      label="Os papéis trocados: o Alert flutuando sobre a página no canto inferior direito; ou o Toast fixo acima dos campos do formulário"
+      label="Os papéis trocados: o Alert flutuando sobre a página no canto inferior direito; e o Toast fixo acima dos campos do formulário"
     >
       <div className="flex w-90 flex-col gap-10">
         <Scenario label="Alert flutuando sobre o conteúdo">
@@ -412,7 +412,6 @@ export function AlertOrToastDontExample() {
             floating={<MiniAlert className="w-30 shadow-md" />}
           />
         </Scenario>
-        <AnnotationLabel>ou</AnnotationLabel>
         <Scenario label="Toast fixo no formulário">
           <MiniPage
             actions={formActions}

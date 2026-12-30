@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { Spinner } from "@/components/ui/spinner"
+import { cn } from "@/lib/utils"
 
 import { usePrefersReducedMotion, wait } from "../layout/motion"
 import { scrollElement } from "../layout/scroll-loop"
@@ -16,8 +17,11 @@ import { Panel } from "./pagination-content"
 const PAGE = 4
 
 export function InfiniteScrollDemo({
+  plain = false,
   children,
 }: {
+  /** Sem o fundo branco: as linhas da Table já têm o delas. */
+  plain?: boolean
   /** A lista, com os `count` primeiros itens: 4 e, depois de carregar, 8. */
   children: (count: number) => ReactNode
 }) {
@@ -62,9 +66,12 @@ export function InfiniteScrollDemo({
   return (
     <div
       ref={ref}
-      className="h-70 w-100 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] overflow-y-auto bg-background-surface"
+      className={cn(
+        "h-70 w-100 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] overflow-y-auto",
+        !plain && "bg-background-surface"
+      )}
     >
-      <Panel className="w-full">
+      <Panel plain={plain} className={plain ? "w-full pb-5" : "w-full"}>
         {children(reduced ? PAGE : count)}
         <Spinner size={24} />
       </Panel>

@@ -1,27 +1,65 @@
 import type { ReactNode } from "react"
 import {
   Alert02Icon,
+  AlertCircleIcon,
   Cancel01Icon,
   CheckmarkCircle02Icon,
+  InformationCircleIcon,
 } from "@hugeicons/core-free-icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { HugeiconsIcon } from "@/components/ui/icon"
+import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
+import { Spinner } from "@/components/ui/spinner"
 
-// Usado no Modal ("Modal ou Toast?") e no Tile (a ação executada).
+// Usado na página do Toast, no Modal ("Modal ou Toast?") e no Tile (a ação
+// executada).
 
 const toastStyles = {
+  neutral: { icon: InformationCircleIcon, text: "text-icon-inverse" },
+  accent: {
+    icon: InformationCircleIcon,
+    text: "text-toast-icon-accent",
+    ribbon: "bg-toast-icon-accent",
+  },
+  info: {
+    icon: InformationCircleIcon,
+    text: "text-toast-icon-info",
+    ribbon: "bg-toast-icon-info",
+  },
   success: {
     icon: CheckmarkCircle02Icon,
     text: "text-toast-icon-success",
     ribbon: "bg-toast-icon-success",
+  },
+  warning: {
+    icon: AlertCircleIcon,
+    text: "text-toast-icon-warning",
+    ribbon: "bg-toast-icon-warning",
   },
   danger: {
     icon: Alert02Icon,
     text: "text-toast-icon-danger",
     ribbon: "bg-toast-icon-danger",
   },
+} satisfies Record<
+  string,
+  { icon: IconSvgElement; text: string; ribbon?: string }
+>
+
+export type StaticToastProps = {
+  color?: keyof typeof toastStyles | "loading"
+  title?: string
+  children: ReactNode
+  actions?: readonly string[]
+  /** Outro ícone. No componente, só o Neutral troca (`data.icon`). */
+  icon?: IconSvgElement
+  /** Decoration=Avatar: um Avatar de 32px. */
+  avatar?: ReactNode
+  /** Decoration=Image: o endereço da imagem. */
+  image?: string
+  dismissable?: boolean
+  className?: string
 }
 
 /**
@@ -29,41 +67,80 @@ const toastStyles = {
  * notificações da tela. As classes são as de `components/ui/toast.tsx`.
  */
 export function StaticToast({
-  color,
+  color = "neutral",
   title,
   children,
   actions = [],
-}: {
-  color: keyof typeof toastStyles
-  title?: string
-  children: ReactNode
-  actions?: string[]
-}) {
-  const { icon, text, ribbon } = toastStyles[color]
+  icon,
+  avatar,
+  image,
+  dismissable = true,
+  className,
+}: StaticToastProps) {
+  const style: { icon: IconSvgElement; text: string; ribbon?: string } | null =
+    color === "loading" ? null : toastStyles[color]
   return (
     <div
       data-slot="toast"
-      className="flex w-95 items-stretch overflow-hidden rounded-md bg-background-inverse-default text-text-inverse"
+      className={cn(
+        "flex w-95 items-stretch overflow-hidden rounded-md bg-background-inverse-default text-text-inverse",
+        className
+      )}
     >
-      <span className={cn("w-1.5 shrink-0 self-stretch", ribbon)} />
+      {image ? (
+        <img
+          src={image}
+          alt=""
+          className="w-20 shrink-0 self-stretch object-cover"
+        />
+      ) : (
+        style?.ribbon && (
+          <span className={cn("w-1.5 shrink-0 self-stretch", style.ribbon)} />
+        )
+      )}
       <div className="flex min-w-0 flex-1 items-start gap-3 p-4">
-        <span className="flex min-h-6 shrink-0 items-center">
-          <HugeiconsIcon icon={icon} className={cn("size-5", text)} />
-        </span>
+        {image ? null : avatar ? (
+          <span className="flex shrink-0">{avatar}</span>
+        ) : (
+          <span
+            data-slot="toast-icon"
+            className="flex min-h-6 shrink-0 items-center"
+          >
+            {style ? (
+              <HugeiconsIcon
+                icon={icon ?? style.icon}
+                className={cn("size-5", style.text)}
+              />
+            ) : (
+              <Spinner size={20} className="text-icon-inverse" />
+            )}
+          </span>
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <div className="flex min-h-6 flex-col justify-center">
+          <div
+            className={cn(
+              "flex flex-col justify-center",
+              avatar && !image ? "min-h-8" : "min-h-6"
+            )}
+          >
             {title && (
-              <p className="text-body-medium font-(--s0l-text-font-weight-bold)">
+              <p
+                data-slot="toast-title"
+                className="text-body-medium font-(--s0l-text-font-weight-bold)"
+              >
                 {title}
               </p>
             )}
-            <p className="text-body-medium">{children}</p>
+            <p data-slot="toast-description" className="text-body-medium">
+              {children}
+            </p>
           </div>
           {actions.length > 0 && (
             <div className="flex gap-4">
               {actions.map((action) => (
                 <span
                   key={action}
+                  data-slot="toast-action"
                   className="inline-flex min-h-5 items-center text-label-medium"
                 >
                   {action}
@@ -73,16 +150,18 @@ export function StaticToast({
           )}
         </div>
       </div>
-      <div className="flex shrink-0 items-start py-2 pr-2">
-        <Button
-          variant="inverse"
-          size="sm"
-          iconOnly
-          aria-label="Fechar notificação"
-        >
-          <HugeiconsIcon icon={Cancel01Icon} />
-        </Button>
-      </div>
+      {dismissable && (
+        <div className="flex shrink-0 items-start py-2 pr-2">
+          <Button
+            variant="inverse"
+            size="sm"
+            iconOnly
+            aria-label="Fechar notificação"
+          >
+            <HugeiconsIcon icon={Cancel01Icon} />
+          </Button>
+        </div>
+      )}
     </div>
   )
 }
