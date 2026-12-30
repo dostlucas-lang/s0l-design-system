@@ -57,6 +57,11 @@ código de lá antes de repetir o padrão.
   as partes só quando há valor (`Empty` em `empty-state-content.tsx`), e
   os conteúdos que se repetem como peças prontas (`ProjectsEmpty`,
   `MembersEmpty`), com a direção e a segunda ação como props.
+- **Sem fundo branco em volta** de um componente que já tem a própria
+  superfície (as linhas da Table): ele vai direto no fundo do box. Pedido da
+  pessoa.
+- **Listas longas nos exemplos:** só as três primeiras linhas da página, com
+  a contagem da lista inteira ("1 a 10 de 24 itens"), como no board.
 - **Table com a largura de uma coluna** (o Cuidado do Input Number, com
   a coluna "Quantidade" de 156px): o contêiner da Table
   (`[data-slot=table-container]`) ocupa a largura do pai, então uma
@@ -225,6 +230,14 @@ reais do componente.
 - **Foco num `<input>` de dentro** (o Handle do Slider): o
   `data-force-focus` vai no `<input>`, num `useLayoutEffect`
   (`ForcedFocus` em `slider-variants.tsx`).
+- **O Focus do DS** é um traço de 3px a 2px do elemento, em
+  Border/Accent/Strong (`outline-3 outline-offset-2
+  outline-border-accent-strong outline-solid`). Prefira o do componente,
+  por `data-force-focus`; numa parte desenhada à mão (o ícone do Tooltip),
+  use essas classes. Se o componente tiver outro traço (os ícones de
+  informação tinham 2px, sem espaço), não copie: diga na resposta como algo
+  a corrigir nele. Com a tela em 125%, o navegador mede 2,4px e 1,6px: é o
+  arredondamento, não um erro.
 - **Hover que não é cor de fundo:** ao medir, compare todas as propriedades
   do elemento e do `::after` (o Breadcrumb muda `opacity`; o Link, a
   espessura do sublinhado).
@@ -340,6 +353,14 @@ largos, o número vai em cima, veja "Propriedades numeradas"): a grade com o nú
 </div>
 ```
 
+- **Versão desktop de um componente** (o Data Table a 900px): `w-225` no
+  componente e `FitWidth` em volta. Com títulos ou números no mesmo box, a
+  coluna é `flex w-full max-w-max flex-col gap-10`. Sem o `w-full`, a largura
+  natural conta para o `Example`, e os títulos encolhem junto.
+  - Confira a medida em que cada parte troca de versão: a borda conta (a Bulk
+    Action Bar vira desktop com 898px, não 896px).
+  - Meça a escala do cabeçalho e da tabela (`getBoundingClientRect().width /
+    offsetWidth`): é a mesma em todas as partes e no Fazer e no Não fazer.
 - **Folga para a sombra.** O `overflow-hidden` do `FitWidth` corta a
   sombra (a Shadow/Medium vai até 15px). Um padding no `FitWidth`
   (`p-4`) dá a folga e não entra na redução (o `FitWidth` desconta o
@@ -548,6 +569,11 @@ que meça com `getBoundingClientRect` precisa dividir por
   linha na altura do Icon, e os números se encostariam. Mire um elemento
   sem tamanho no começo do conteúdo dela (o `<input>` escondido,
   `[data-slot=input-file-input]`) e comente por quê.
+- **Anatomia da versão desktop** (o Data Table): o componente a 900px num
+  `FitWidth` dentro de um bloco de largura fixa (`w-78`), e os
+  `AnatomyCallouts` por fora, com os números no tamanho real. Use dados que
+  façam todas as partes aparecerem (duas páginas, para a Pagination ter
+  setas). Confira a distância entre números de partes próximas.
 - **Componente largo demais para o box com os números** (a Anatomia do
   Input File, de 360px no board, com a coluna de números e Title e
   Description apontados pela direita): use 320px (`w-80`) e paddings um
@@ -649,6 +675,8 @@ const areas: TapArea[] = [
 
 Em `schematic.tsx`:
 - `MarginFrame`: uma área com as margens de 24px marcadas em roxo translúcido.
+  Com `className`, muda a altura e empilha vários casos (as seis posições
+  do Tooltip, com as das bordas lado a lado e a cota de 16px em cada um).
 - `AnnotationArrow`: seta horizontal indicando direção (ordem dos itens).
 Veja `ActionListRow` em "Lista de ações".
 
@@ -843,6 +871,16 @@ tela. Veja `PositionDoExample` e `PositionDontExample` em
   que se ajusta ao conteúdo, o estreita e o afasta da borda.
 - Na verificação, meça as quatro distâncias do Modal até o
   `[data-part=screen]`: iguais duas a duas no Fazer.
+- **Componente que não bloqueia a tela** (o Toast; veja `PositionDoExample`
+  em `toast-guidelines.tsx`): `overlay={false}`. O `beforeForm` põe um
+  componente no fluxo da página, entre o título e os campos (o Não fazer
+  "Toast em meio ao conteúdo").
+- **Distâncias proporcionais ao esquema**, com o valor real só na legenda
+  (pedido da pessoa no Toast): no web, 12px para as margens de 24px e 32px;
+  no mobile, metade (8px para 16px). A medida real no esquema deixa o
+  componente longe demais da borda.
+- **Legenda de margem:** branca sobre `#9747FF`, fora do componente, na
+  ponta da linha (`MarginBadge`).
 
 ## Overlays estáticos
 
@@ -855,6 +893,12 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   encolher e truncar dentro de um item com largura máxima. Reserve em cima
   a altura do Tooltip mais os 16px até o filho (`pt-[66px]` para duas
   linhas), medida no navegador.
+  `side` (`top`, `bottom`) e `align` (`start`, `center`, `end`) mudam o
+  lugar da caixa. Sem trigger (largura e texto do próprio Tooltip), use a
+  `TooltipBox`.
+- **Overlay que cobre conteúdo num Não fazer:** o que fica embaixo é mais
+  largo que ele e aparece em parte (o endereço de entrega sob o Tooltip).
+  Coberto por inteiro, não dá para ver o que foi coberto.
 - **Tooltip sobre uma parte de dentro do componente** (o Icon Help na
   label do Input Area, que não recebe filhos): use o `PartTip`
   (`layout/schematic.tsx`), com o `selector` da parte, o texto em `tip` e o
@@ -917,9 +961,10 @@ estáticas que reproduzem as medidas e tokens do componente real (leia o
   `bodyRef` e `surfaceRef`, para as animações de rolagem. O `StaticModal`
   também aceita `ref`.
 - `StaticToast` (`layout/static-toast.tsx`): o Toast parado, com as classes
-  copiadas do componente, para a comparação "Modal ou Toast?" e para o
-  resultado de uma ação (`tile-action-demo.tsx`). Tem 380px: numa animação,
-  a tela precisa de 400px (`w-100`).
+  copiadas do componente, para a página do Toast, a comparação "Modal ou
+  Toast?" e o resultado de uma ação (`tile-action-demo.tsx`,
+  `toggle-switch-demos.tsx`). Tem 380px: numa animação, a tela precisa de
+  400px (`w-100`). O texto diz o que mudou, não uma mensagem qualquer.
 
 Dentro dessas cópias, os botões e ícones continuam sendo os reais.
 
@@ -972,6 +1017,44 @@ componente muda de tamanho, como o Accordion). Veja `AccordionDemo` em
   grid, reservam o espaço; a camada animada fica fora do fluxo
   (`absolute`).
 - Com `prefers-reduced-motion`: o estado final parado, sem cursor.
+
+**Troca de estados com tempos fixos** (`useSequence`, em
+`layout/motion.ts`): quando cada passo só muda estados e as posições são
+fixas, declare o loop como uma lista de passos, cada um com a espera e o que
+muda:
+
+```tsx
+useSequence(
+  [
+    [1000, () => setMouse(over)],
+    [400, () => setOpen(true)],
+    [2500, () => setMouse(away)],
+    [150, () => setOpen(false)],
+    [800, () => {}], // pausa antes de recomeçar
+  ],
+  !reduced
+)
+```
+
+- **Várias formas de interação da mesma regra** (hover, foco e toque no
+  Tooltip; veja `InteractionDoDemo`): um cenário com título roxo para cada
+  uma, no mesmo loop. O selo do gesto no board ("Hover", "Click", "Tocar")
+  vira o título do cenário.
+- **Tempo que o componente define** (os 5s do Toast e a pausa no hover): a
+  animação usa os tempos e a transição reais do componente. Veja
+  `toast-time-demo.tsx`.
+- **Efeito imediato** (o Toggle Switch): o estado muda no clique, e um
+  `StaticToast` confirma. O texto do Toast fica num estado à parte, para não
+  mudar enquanto ele some.
+- **O box não muda de altura:** com o overlay fechado, o espaço dele continua
+  reservado (só a opacidade muda).
+
+**Toque simples, sem cursor** (o Tooltip em telas sem mouse; veja `Finger`
+em `tooltip-demos.tsx`): o `TouchPoint` aparece ao encostar (opacidade e
+`scale` de 1,25 a 1, em 200ms) e some ao soltar. Não anda pela tela: muda de
+lugar enquanto está invisível. O componente responde quando o dedo solta; em
+"Tocar e segurar", o círculo fica aceso enquanto o dedo segura. Movimento
+reduzido: o círculo parado sobre o alvo.
 
 **Com o componente real, pela API dele** (Carousel; veja `NavigationDemo`
 em `carousel-guidelines.tsx`). Quando o componente expõe uma API (o
@@ -1140,10 +1223,36 @@ receitas em `MenuDoExample` / `MoreActionsDoExample` e nos keyframes
   a conta real ("1 a 3 de 6 itens"). A `key` dos itens é a posição, para o
   Checkbox não ser remontado na troca de página.
 - Meça a seta a cada clique: a largura do resumo muda com a página.
-- A Bulk Action Bar fica dentro do painel, acima do primeiro item, num
-  bloco de altura fixa (`h-14`): sem seleção ela some, e o box não muda de
-  altura.
+- A Bulk Action Bar fica dentro do painel, acima do primeiro item. Sem
+  seleção ela some, a lista sobe, e uma cópia invisível com a barra mantém a
+  altura do box (`grid *:[grid-area:1/1]` na raiz; a cópia vem depois da
+  lista e sem `data-demo`, para o loop medir só a lista animada).
+- Quando a barra some ou volta, a lista anda: o hover sai da parte clicada,
+  e o próximo alvo só é medido depois de o React atualizar a tela.
 - A seta sem destino fica `disabled`, como no Pagination.
+
+**Cliques dentro de um componente inteiro** (`useClickLoop`, em
+`data-table-click-loop.tsx`; veja `BulkSelectionDemo` e `SearchDemo`): para
+alvos que não recebem props, como a caixa de uma linha ou um link da barra.
+- Cada passo tem `target` (acha o elemento a partir da raiz), `run` (o que o
+  clique muda) e `hold` (a espera). O hook mede o alvo na hora, move a mão e
+  põe o Hover e o Pressed direto no elemento.
+- O estado fica fora do componente (`selectedRows`), e os passos são estáveis
+  (`useMemo` ou uma constante) e terminam no estado inicial.
+- O `ref` vai numa raiz `relative`, com a mão **fora** do `FitWidth`, no
+  tamanho real.
+- Quando o clique empurra o próprio alvo (a barra entra e a Table desce), o
+  hover sai dele: a mão já não está em cima.
+- **Altura do box:** o componente e a cópia invisível do estado mais alto na
+  mesma célula (`grid *:[grid-area:1/1]`), o real primeiro no DOM, para o
+  `querySelector` achar os alvos nele.
+- **Digitação:** `run` é assíncrono e recebe `step`, a espera entre as
+  letras. O valor entra pelo setter nativo do `<input>` e um evento `input`,
+  e o foco é o `data-force-focus-within`. O campo é limpo pelo próprio X.
+- **Dois estados do mesmo controle** (a busca vazia e com resultados) são uma
+  animação, não dois exemplos. Pedido da pessoa.
+- Ao conferir os cliques com o painel em segundo plano, compare o destino em
+  `style.transform` com a caixa do alvo: a transição da mão atrasa.
 
 **Carregamento na rolagem** (o scroll infinito do Pagination; veja
 `InfiniteScrollDemo` em `pagination-infinite-scroll-demo.tsx`): uma área de
@@ -1333,12 +1442,15 @@ Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 - [ ] Do e Don't mostram o mesmo cenário, mudando só a regra.
 - [ ] Componente em linha: `flex-nowrap` e `w-max`; no celular continua numa linha só, reduzido.
 - [ ] Um bloco raiz com largura fixa (320px por padrão), sem `max-w-full`; em 1024px e mobile aparece reduzido, sem rolar nem cortar.
-- [ ] Em 1440px o box não está reduzido (nada transborda do bloco raiz); medido depois de recarregar a página.
+- [ ] Em 1440px o box não está reduzido (nada transborda do bloco raiz); medido depois de recarregar a página. Exceção: a versão desktop de um componente que muda de layout pela largura.
+- [ ] Versão desktop: 900px reais, reduzidos de uma vez (a mesma escala em todas as partes), sem classes que forcem o layout; títulos, números e a mão no tamanho real.
+- [ ] Parte que some não deixa um vão: o conteúdo sobe, e só o box mantém a altura.
+- [ ] O Fazer não mostra nada que o Não fazer proíbe pelo nome.
 - [ ] Componentes em linha não quebram linha sem querer; se quebram, encurte o texto.
 - [ ] Espaços do padrão (40px) e estilos internos do componente intactos.
 - [ ] Animação: altura do box constante no ciclo e versão para movimento reduzido.
 - [ ] Animação com ponteiro: começa por um Trigger (overlays); cada clique cai no alvo; hover e pressed em tudo que o ponteiro toca, com tempos medidos.
-- [ ] Cursor pelo gesto: a mão (`Cursor`) nos cliques, o ponto de toque (`TouchPoint`) na rolagem e no arrastar no celular, com o conteúdo acompanhando o dedo, e o Grab / Grabbing (`GrabCursor`) no arrastar no desktop.
+- [ ] Cursor pelo gesto: a mão (`Cursor`) nos cliques, o ponto de toque (`TouchPoint`) na rolagem e no arrastar no celular, com o conteúdo acompanhando o dedo, e no toque simples quando a regra é o toque, e o Grab / Grabbing (`GrabCursor`) no arrastar no desktop.
 - [ ] Loop sem salto: a sequência desfaz o que fez e termina no estado inicial.
 - [ ] Cursor de texto piscando nas animações e aceso nos exemplos parados; gesto invisível (colar) com o selo roxo embaixo do componente.
 - [ ] Clique sobre componente com Pressed: o Pressed aparece durante o clique, junto com a mão encolhida.
@@ -1352,6 +1464,9 @@ Line, que não tem API para ligar um Node). Veja `TooltipDemo` em
 - [ ] Toda regra do texto que dá para mostrar aparece em algum exemplo.
 - [ ] Estados em colunas por valor de uma prop: um título roxo em cada coluna.
 - [ ] Anatomia: os números não mudam os espaços reais do componente.
+- [ ] Focus desenhado à mão: 3px de traço, a 2px do elemento.
+- [ ] Comparação: os componentes ocupam o box, e só o que não cabe é reduzido.
+- [ ] Exemplos relacionados usam a mesma cor (a cor só muda quando é o assunto).
 - [ ] Hover fixo aparece também em mobile.
 - [ ] Largura em pixels: só cota e componente, sem moldura; mínima e máxima com o seu Não fazer.
 - [ ] Labels dos exemplos cabem inteiras no componente; só trunca o exemplo que fala de truncagem.
