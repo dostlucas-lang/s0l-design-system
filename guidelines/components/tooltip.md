@@ -32,6 +32,13 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `description?` | `React.ReactNode` | The tooltip's content, for screen readers (aria-describedby). |
+| `openOnTouch?` | `boolean` | On screens without a mouse, opens on a tap. On by default with `description` (an Info icon, there only for its tooltip); off for a button with an action, where a tap should only run the action. |
+
+`TooltipContent`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `collisionPadding?` | `number` | Distance kept from the edges of the screen, in px. |
 
 ## Rules
 

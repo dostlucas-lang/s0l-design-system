@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
+import { cn } from "@/lib/utils"
+
 import { TouchPoint } from "./cursor"
 import { usePrefersReducedMotion } from "./motion"
 
@@ -19,10 +21,13 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3
 
 export function SwipeLoop({
   row: selector,
+  plain = false,
   children,
 }: {
   /** O seletor da área do componente que rola. */
   row: string
+  /** Sem o fundo e as margens da tela: a linha direto no fundo do box. */
+  plain?: boolean
   children: ReactNode
 }) {
   const reduced = usePrefersReducedMotion()
@@ -110,7 +115,10 @@ export function SwipeLoop({
   return (
     <div
       ref={ref}
-      className="relative w-90 overflow-hidden bg-background-primary p-5"
+      className={cn(
+        "relative w-90 overflow-hidden",
+        !plain && "bg-background-primary p-5"
+      )}
     >
       {children}
       {!reduced && (

@@ -1,9 +1,12 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Download01Icon, Notification01Icon } from "@hugeicons/core-free-icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { createToastManager, Toaster } from "@/components/ui/toast"
+
+import { argGates } from "../arg-gates"
 
 const colors = [
   "neutral",
@@ -16,6 +19,12 @@ const colors = [
 
 const decorations = ["icon", "avatar", "image"] as const
 
+const icons = {
+  default: undefined,
+  download: Download01Icon,
+  notification: Notification01Icon,
+}
+
 const sampleImage =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -27,6 +36,8 @@ const sampleImage =
 type ToastStoryArgs = {
   color: (typeof colors)[number]
   decoration: (typeof decorations)[number]
+  /** Só no Neutral: as outras cores têm o ícone fixo. */
+  icon: keyof typeof icons
   title: string
   description: string
   action1: string
@@ -34,6 +45,23 @@ type ToastStoryArgs = {
   dismissable: boolean
   /** Vazio: o padrão do componente (5 s, ou 10 s com ação). */
   timeout?: number
+  iconGate?: boolean
+}
+
+// The icon only changes in Neutral with Decoration=Icon.
+const gates = argGates<ToastStoryArgs>({
+  iconGate: (a) => a.color === "neutral" && a.decoration === "icon",
+})
+
+const defaultArgs: ToastStoryArgs = {
+  color: "neutral",
+  decoration: "icon",
+  icon: "default",
+  title: "Title",
+  description: "Lorem ipsum dolor sit amet, consectetur",
+  action1: "Action 1",
+  action2: "Action 2",
+  dismissable: true,
 }
 
 // Each story gets its own manager and Toaster, so the docs page (which
@@ -41,6 +69,7 @@ type ToastStoryArgs = {
 function ToastStory({
   color,
   decoration,
+  icon,
   title,
   description,
   action1,
@@ -61,6 +90,7 @@ function ToastStory({
         : undefined,
       data: {
         dismissable,
+        icon: icons[icon],
         secondaryAction: action2
           ? { children: action2, onClick: () => manager.close(id) }
           : undefined,
@@ -98,18 +128,18 @@ const meta = {
       },
     },
   },
-  args: {
-    color: "neutral",
-    decoration: "icon",
-    title: "Title",
-    description: "Lorem ipsum dolor sit amet, consectetur",
-    action1: "Action 1",
-    action2: "Action 2",
-    dismissable: true,
-  },
+  args: gates.withGates(defaultArgs),
+  decorators: [gates.decorator],
   argTypes: {
+    ...gates.argTypes,
     color: { control: "select", options: colors },
     decoration: { control: "inline-radio", options: decorations },
+    icon: {
+      control: "select",
+      options: Object.keys(icons),
+      description: "`data.icon`: only Neutral can change its icon.",
+      if: { arg: "iconGate" },
+    },
     timeout: { control: { type: "number", min: 0, step: 1000 } },
   },
 } satisfies Meta<typeof ToastStory>
@@ -120,32 +150,51 @@ type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {}
 
+export const NeutralIcon: Story = {
+  args: gates.withGates(
+    {
+      icon: "download",
+      title: "Export started",
+      description: "We'll let you know when the file is ready.",
+      action1: "",
+      action2: "",
+    },
+    defaultArgs
+  ),
+}
+
 export const Success: Story = {
-  args: {
-    color: "success",
-    title: "Saved",
-    description: "Your changes were saved.",
-    action1: "",
-    action2: "",
-  },
+  args: gates.withGates(
+    {
+      color: "success",
+      title: "Saved",
+      description: "Your changes were saved.",
+      action1: "",
+      action2: "",
+    },
+    defaultArgs
+  ),
 }
 
 export const Danger: Story = {
-  args: {
-    color: "danger",
-    title: "Could not save",
-    description: "Check your connection and try again.",
-    action1: "Retry",
-    action2: "",
-  },
+  args: gates.withGates(
+    {
+      color: "danger",
+      title: "Could not save",
+      description: "Check your connection and try again.",
+      action1: "Retry",
+      action2: "",
+    },
+    defaultArgs
+  ),
 }
 
 export const WithAvatar: Story = {
-  args: { decoration: "avatar" },
+  args: gates.withGates({ decoration: "avatar" }, defaultArgs),
 }
 
 export const WithImage: Story = {
-  args: { decoration: "image" },
+  args: gates.withGates({ decoration: "image" }, defaultArgs),
 }
 
 export const PromiseToast: Story = {

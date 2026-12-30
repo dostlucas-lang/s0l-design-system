@@ -8,21 +8,85 @@ import { screenScale } from "./fit"
 // esqueletos em miniatura (página e modal), desenhados só com formas e
 // tokens do DS, para o exemplo falar da regra e não do conteúdo.
 
+export type TooltipSide = "top" | "bottom"
+export type TooltipAlign = "start" | "center" | "end"
+
+/** Onde o pointer fica na caixa: do lado oposto ao `side`. */
+const tooltipPointer: Record<TooltipSide, string> = {
+  top: "top-full",
+  bottom: "bottom-full rotate-180",
+}
+const tooltipPointerAlign: Record<TooltipAlign, string> = {
+  start: "left-3",
+  center: "left-1/2 -translate-x-1/2",
+  end: "right-3",
+}
+
 /**
- * Um Tooltip sempre aberto, preso acima do elemento e centralizado nele, para
- * os exemplos. O Tooltip do DS é posicionado sobre a página (fora da moldura)
- * e muda de lado perto das bordas; este fica dentro da moldura e não se move.
+ * A caixa do Tooltip com o pointer, sem trigger (Largura, Label concisa).
  * Copia o visual do Tooltip do DS (components/ui/tooltip.tsx): fundo
  * Background/Inverse/Default, raio Medium, Shadow/Small, 32px de altura
- * mínima, Label/Small, 16px até o elemento e a seta de 12 × 6px.
+ * mínima, até 240px de largura, Label/Small e o pointer de 12 × 6px.
+ */
+export function TooltipBox({
+  side = "top",
+  align = "center",
+  className,
+  children,
+}: {
+  side?: TooltipSide
+  align?: TooltipAlign
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <span
+      data-part="tooltip"
+      className={cn(
+        "relative flex min-h-8 w-max max-w-60 items-center justify-center rounded-md bg-background-inverse-default px-3 py-1 text-center text-label-small text-text-inverse shadow-sm",
+        className
+      )}
+    >
+      {children}
+      <span
+        data-part="tooltip-pointer"
+        className={cn(
+          "absolute h-1.5 w-3 bg-background-inverse-default [clip-path:polygon(0_0,100%_0,50%_100%)]",
+          tooltipPointer[side],
+          tooltipPointerAlign[align]
+        )}
+      />
+    </span>
+  )
+}
+
+const tooltipPlace: Record<TooltipSide, string> = {
+  top: "bottom-full mb-4",
+  bottom: "top-full mt-4",
+}
+const tooltipPlaceAlign: Record<TooltipAlign, string> = {
+  start: "left-0",
+  center: "left-1/2 -translate-x-1/2",
+  end: "right-0",
+}
+
+/**
+ * Um Tooltip sempre aberto, preso ao elemento (por padrão, acima e
+ * centralizado nele), para os exemplos. O Tooltip do DS é posicionado sobre a página (fora da moldura)
+ * e muda de lado perto das bordas; este fica dentro da moldura e não se move.
+ * A caixa é a `TooltipBox`, a 16px do elemento.
  */
 export function StaticTooltip({
   label,
+  side = "top",
+  align = "center",
   tooltipClassName,
   className,
   children,
 }: {
   label: ReactNode
+  side?: TooltipSide
+  align?: TooltipAlign
   /** Classes de quem recebe o Tooltip (o elemento e a caixa juntos). */
   className?: string
   /** Classes da caixa do Tooltip, por exemplo para animá-la. */
@@ -32,15 +96,18 @@ export function StaticTooltip({
   return (
     <span className={cn("relative inline-flex", className)}>
       {children}
-      <span
+      <TooltipBox
+        side={side}
+        align={align}
         className={cn(
-          "absolute bottom-full left-1/2 mb-4 flex min-h-8 w-max max-w-60 -translate-x-1/2 items-center justify-center rounded-md bg-background-inverse-default px-3 py-1 text-center text-label-small text-text-inverse shadow-sm",
+          "absolute",
+          tooltipPlace[side],
+          tooltipPlaceAlign[align],
           tooltipClassName
         )}
       >
         {label}
-        <span className="absolute top-full left-1/2 h-1.5 w-3 -translate-x-1/2 bg-background-inverse-default [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-      </span>
+      </TooltipBox>
     </span>
   )
 }
@@ -197,9 +264,12 @@ export function HeightMeasurement({
  */
 export function MarginFrame({
   align = "start",
+  className,
   children,
 }: {
   align?: "start" | "end"
+  /** A altura e o alinhamento, quando o conteúdo tem mais de uma linha. */
+  className?: string
   children: ReactNode
 }) {
   const margin =
@@ -208,7 +278,8 @@ export function MarginFrame({
     <div
       className={cn(
         "relative flex h-22 w-95 items-center px-6",
-        align === "end" ? "justify-end" : "justify-start"
+        align === "end" ? "justify-end" : "justify-start",
+        className
       )}
     >
       <span aria-hidden className={cn(margin, "left-0 border-l")} />
@@ -456,14 +527,20 @@ export function MiniModal({
  * (360 × 228px, com a barra do navegador) ou `mobile` (180 × 320px, uma
  * tela de 360 × 640px na metade do tamanho, sem moldura de aparelho). Os
  * filhos ficam por cima da área da página, sobre um overlay mais claro que
- * o real, para as anotações em roxo aparecerem.
+ * o real, para as anotações em roxo aparecerem. Com `overlay={false}`, a
+ * página fica sem overlay (o Toast, que não bloqueia a tela).
  */
 export function MiniScreen({
   device,
+  overlay = true,
+  beforeForm,
   children,
 }: {
   device: "web" | "mobile"
-  children: ReactNode
+  overlay?: boolean
+  /** No fluxo da página, entre o título e os campos. */
+  beforeForm?: ReactNode
+  children?: ReactNode
 }) {
   const web = device === "web"
   return (
@@ -484,6 +561,7 @@ export function MiniScreen({
             )}
           >
             <span className="h-3 w-24 rounded-[2px] bg-gray-300" />
+            {beforeForm}
             <div className={cn("grid gap-2", web && "grid-cols-2")}>
               <MiniField />
               <MiniField />
@@ -493,7 +571,9 @@ export function MiniScreen({
             <MiniField area />
           </div>
         </div>
-        <span className="absolute inset-0 rounded-b-[5px] bg-background-overlay opacity-25" />
+        {overlay && (
+          <span className="absolute inset-0 rounded-b-[5px] bg-background-overlay opacity-25" />
+        )}
         {children}
       </div>
     </div>

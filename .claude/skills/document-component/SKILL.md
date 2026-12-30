@@ -184,6 +184,31 @@ miniatura ao lado de listas reais (Organização em tela).
 A página da Timeline (`docs/src/pages/timeline.tsx`) é a referência de
 página pequena, de um board só, de largura mínima e máxima só com cotas e
 de comparação que reaproveita o conteúdo da página irmã (o Stepper).
+A página do Toast (`docs/src/pages/toast.tsx`) é a referência de overlay
+que não bloqueia a tela (`MiniScreen` com `overlay={false}` e as margens
+em legendas), de tempo real numa animação, com a pausa no hover
+(`toast-time-demo.tsx`), de um tópico do board dividido em duas
+propriedades (Estilo → Cor e Decoração) e de comparação com um componente
+mais largo que o box (o Modal).
+A página do Toggle Switch (`docs/src/pages/toggle-switch.tsx`) é a
+referência de controle cujas comparações vêm todas das páginas irmãs
+(Checkbox, Radio Button e Chip), de efeito imediato confirmado por um
+`StaticToast` (`toggle-switch-demos.tsx`) e de área de seleção de 40px
+levada ao componente sem ocupar espaço.
+A página do Tooltip (`docs/src/pages/tooltip.tsx`) é a referência de
+interação por hover, foco e toque no mesmo loop, um cenário para cada
+(`tooltip-demos.tsx`), de toque sem cursor, de síntese de IB (mouse) e APP
+(toque) e de posicionamento nas margens da tela (`MarginFrame`).
+A página da Table (`docs/src/pages/table.tsx`) é a referência de board que
+documenta dois componentes, dividido em duas páginas, de componente cuja
+superfície já vem nele (sem fundo branco em volta) e de ordenação animada
+(`table-sort-demo.tsx`).
+A página do Data Table (`docs/src/pages/data-table.tsx`) é a referência de
+componente que muda de layout pela própria largura (desktop a 900px,
+reduzido, e smartphone a 360px), de animação do componente inteiro com alvos
+que ele não expõe (`data-table-click-loop.tsx`), de digitação animada
+(`data-table-search-demo.tsx`) e de regras que foram do board para o
+componente (a navegação some com uma página só).
 Os textos e o código ficam em português, como o resto do repositório.
 
 ## Onde fica cada coisa
@@ -198,13 +223,13 @@ Os textos e o código ficam em português, como o resto do repositório.
 | `docs/src/examples/<slug>-guidelines.tsx` | Exemplos de Fazer / Cuidado / Não fazer |
 | `docs/src/examples/<slug>-content.tsx` | Conteúdo comum dos exemplos da página (dados e o componente já preenchido, como `ProjectCard` em `card-content.tsx`), quando ele se repete entre os arquivos |
 | `docs/src/examples/<slug>-<regra>-demo.tsx` | Uma animação em JavaScript (estado, medidas e loop), quando ela passa de algumas linhas: `chip-menu-demo.tsx`, `chip-overflow-demo.tsx` |
-| `docs/src/layout/cursor.tsx` | `Cursor`: a mão apontando do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o cursor dos cliques, em animações e áreas de interação. `TouchPoint`: o ponto de toque, o cursor dos gestos de rolagem e de arrastar no celular. `GrabCursor`: a mão aberta e fechada (Cursors / Drag n Drop, `assets/cursor-grab.svg` e `cursor-grabbing.svg`), o cursor de todo arraste no desktop |
-| `docs/src/layout/motion.ts` | `wait` (a espera cancelável entre os passos) e `usePrefersReducedMotion`, das animações em JavaScript |
+| `docs/src/layout/cursor.tsx` | `Cursor`: a mão apontando do Figma (Cursors / Link & Status, `assets/cursor-pointer.svg`), o cursor dos cliques, em animações e áreas de interação. `TouchPoint`: o ponto de toque, o cursor dos gestos de rolagem e de arrastar no celular e do toque simples quando a regra é o toque (Tooltip). `GrabCursor`: a mão aberta e fechada (Cursors / Drag n Drop, `assets/cursor-grab.svg` e `cursor-grabbing.svg`), o cursor de todo arraste no desktop |
+| `docs/src/layout/motion.ts` | `wait` (a espera cancelável entre os passos), `useSequence` (um loop de passos `[ms, função]`, para animações que só trocam estados) e `usePrefersReducedMotion`, das animações em JavaScript |
 | `docs/src/layout/swipe-loop.tsx` | `SwipeLoop`: a tela de 360px com o gesto de rolagem horizontal em loop sobre a linha real do componente (Chip, Tabs e Tile) |
-| `docs/src/layout/static-toast.tsx` | `StaticToast`: o Toast parado (Modal ou Toast?) ou o resultado de uma ação numa animação (Tile) |
+| `docs/src/layout/static-toast.tsx` | `StaticToast`: o Toast parado (a página do Toast, Modal ou Toast?) ou o resultado de uma ação numa animação (Tile, Toggle Switch) |
 | `docs/src/assets/frame-width.svg` | A moldura do contêiner pai (.Frame Width do Figma), para exemplos de largura |
 | `docs/src/layout/doc.tsx` | Peças da página: `DocPage`, `DocTopic`, `DocRow`, `Example`, `RowLabel`, `GuidanceLabel`, `BulletList`, `TermList`, `AnnotationNumber`, `AnnotationLabel` |
-| `docs/src/layout/schematic.tsx` | `StaticTooltip`, `PartTip` e `LabelTip` (o Tooltip parado sobre uma parte medida do componente), anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniChrome`, `MiniScreen`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
+| `docs/src/layout/schematic.tsx` | `StaticTooltip` (com `side` e `align`), `TooltipBox` (só a caixa com o pointer, sem trigger), `PartTip` e `LabelTip` (o Tooltip parado sobre uma parte medida do componente), anotações (`WidthMeasurement`, `MarginFrame`, `AnnotationArrow`) e esqueletos (`MiniPage`, `MiniChrome`, `MiniScreen`, `MiniButton`, `MiniModal`, `MiniAlert`, `MiniToast`) |
 | `docs/src/layout/anatomy-pointer.tsx` | `AnatomyDiagram` com marcadores que medem as partes reais |
 | `docs/src/layout/anatomy-callouts.tsx` | `AnatomyCallouts`: marcadores com linhas variáveis, áreas e números alinhados |
 | `docs/src/layout/tap-areas.tsx` | `TapAreas`: áreas de interação em roxo medidas sobre as partes reais, com a mão do `Cursor` tocando cada uma (ou a de arrastar, com `grab`) |
@@ -355,6 +380,14 @@ exemplo inteiro de comparação pode ser importado da página irmã.
        `alert` do Modal, que impede fechar com um clique fora, no "Modal
        destrutivo"): entra como mais uma regra no Fazer desse tópico, com
        o texto também aprovado. Decisão da pessoa.
+     - **Vale mesmo quando um tópico de regras já mostra os valores.** O
+       Tooltip é a exceção: a pessoa tirou Posição e Alinhamento
+       (`side` e `align`), já vistos no Posicionamento, mas manteve a
+       regra para os próximos componentes. Não tire o tópico por conta
+       própria.
+     - **Um tópico da fonte que junta duas props** (o "Estilo" do Toast)
+       vira um tópico por prop, com os nomes do componente (Cor e
+       Decoração).
    - Texto que a pessoa revisar depois da síntese fica como ela escreveu,
      com um comentário dizendo que difere da fonte. Isso vale também para
      o que você tinha corrigido: no Drawer, a pessoa reescreveu o Não fazer
@@ -417,10 +450,13 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      como **coluna** da grade de Estados, e um estado novo (Error) entra
      como **linha**, com o texto proposto.
    - **Medida do board que o componente não tem** (os 40px da área de
-     seleção do Checkbox, que no componente tem 24px): pergunte na síntese
+     seleção do Checkbox, que no componente tinha 24px): pergunte na síntese
      se o exemplo mostra a medida real ou aplica a do board por classe.
      No Checkbox, a pessoa escolheu aplicar por classe (`py-2`), com as
      cotas do board; diga na resposta como algo a revisar no componente.
+     Depois, os 40px foram para o componente, também no Radio Button e no
+     Toggle Switch (veja "Área de interação maior que o desenho"): se um
+     componente irmão já tem a medida, recomende levá-la ao componente.
      No Date Picker, a pessoa escolheu a medida real (o offset de 4px do
      Popover contra os 12px do board) e depois mandou mudar o componente
      para 12px: aí a medida muda no componente (só nele, não no Popover
@@ -475,6 +511,12 @@ exemplo inteiro de comparação pode ser importado da página irmã.
        que ficou sem texto é proposto.
      - **Um tópico ou uma regra só numa das fontes** (Nível e Aninhamento
        das Tabs, só no IB) entra, e a resposta diz de qual fonte veio.
+     - **Cada fonte fala de um tipo de tela** (no Tooltip, o IB trata de
+       hover e foco, e o APP, de toque): o tópico junta os dois, e cada
+       regra diz onde vale quando não vale em todas as telas ("Em telas
+       sem mouse, exiba…", "Em telas com mouse, não exija clique…"). O
+       que o componente faz em cada tela é decisão da pessoa; pergunte
+       antes, porque muda o componente e o texto.
    - **Duas regras da fonte que se contradizem num caso** (o Fazer do
      Input Select prefere o Radio Button "até três opções", e o Cuidado
      evita o Input Select "para menos de três": com três, divergem):
@@ -501,6 +543,18 @@ exemplo inteiro de comparação pode ser importado da página irmã.
      página:** uma pergunta por assunto (o estado Hover, o tópico Modo de
      interação, as Cores do Ribbon), cada uma com a prévia do texto e do
      lugar dele na lista.
+   - **A regra nomeia a parte, não o componente inteiro.** "Não use a
+     Pagination quando só há uma página" contradizia o exemplo, que mantém a
+     contagem; virou "Não exiba a navegação entre páginas…". Confira se o
+     Fazer ainda mostra algo que o Não fazer proíbe pelo nome.
+   - **Board que documenta dois componentes** (a Table e o Data Table): uma
+     página para cada um, e cada tópico fica na do componente dele. A
+     comparação entre os dois aparece nas duas, com o texto num arquivo só
+     (`pages/table-or-data-table.tsx`) e o mesmo exemplo.
+   - **Regra enviada numa imagem de outra marca**: use os textos (no
+     imperativo) e os cenários dela, com os dados da página. Um número da
+     imagem que contradiz o título ("1 a 10 de 100 itens" em "≤ 10 linhas")
+     segue o exemplo real; comente e diga na resposta.
    - **Regras que a pessoa manda no meio do trabalho** ("adicione a regra:
      …") entram literalmente, na lista do bloco indicado, com um comentário
      "Regra enviada pela pessoa". Se o exemplo do bloco deixar de mostrar a
@@ -713,6 +767,25 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   classe (a quebra de linha, a largura acima do máximo). Meça no Storybook a
   largura e o `title`, que só aparece quando trunca, e diga na resposta que
   quem usava itens mais largos vai vê-los cortar.
+- **Área de interação maior que o desenho** (os 40px do Toggle Switch): um
+  `::before` absoluto que passa 8px da label em cima e embaixo
+  (`relative isolate before:absolute before:inset-x-0 before:-inset-y-2
+  before:-z-10`), sem mudar o layout. No exemplo, o `TapAreas` marca essa
+  área. Teste no Storybook com um clique de verdade fora do desenho e
+  confira que o limite está certo (7px responde, 9px não).
+- **Interação que depende da tela** (o Tooltip abre no toque só em telas sem
+  mouse): o componente decide por `(hover: none)` e pelo tipo do ponteiro
+  (`pointerType`), com uma prop para mudar o padrão (`openOnTouch`). Um
+  controle com ação própria não muda: o toque só executa a ação. Corrija os
+  comentários de outros componentes que diziam o contrário (a `info` da
+  Label). Teste toque, toque fora, mouse e teclado, e diga na resposta que o
+  toque foi simulado.
+- **Margem até a borda da tela** (os 24px do Tooltip): meça a caixa e o
+  pointer com o trigger encostado nas duas bordas, no meio e em cada
+  `align`, com triggers de 16px, 32px e largos. O `collisionPadding` do
+  Base UI sozinho não garante a margem, e um pointer em posição fixa deixa
+  de apontar para o trigger quando a caixa desliza. Espere cada overlay
+  fechar antes da próxima medida.
 - **Largura mínima no componente** (os 320px do Input File, os 140px do
   Input Area, os 132px do Input Number, os 60px do Input Text): `min-w-*` na raiz, junto do `className` de quem usa. O
   Não fazer abaixo do mínimo tira o limite por classe (`min-w-0`), e a
@@ -728,6 +801,18 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   que cede primeiro leva um `shrink` bem maior e o próprio mínimo (`w-60
   min-w-30 shrink-[999] grow`): a barra vai de 240px a 120px, e só depois a
   label trunca. Meça a linha em três larguras, com sobra, justa e apertada.
+- **Regra que esconde uma parte** (sem navegação entre páginas com uma página
+  só, no `DataTablePagination`): some só o que não serve (setas e botões), e
+  ficam a informação (a contagem) e o controle que desfaz a situação (o campo
+  de linhas por página). A altura não muda (`min-h-10`). Teste no Storybook a
+  ida e a volta pelo próprio controle, e depois procure os exemplos que
+  perderam a parte por terem poucos dados (a Anatomia e "Table ou Data
+  Table?", com três linhas): dê a eles mais itens.
+- **Prop que virou regra fixa** (a direção das ações, sempre da direita para
+  a esquerda): a prop e o tipo saem do componente, das stories e da página, e a
+  regra vira uma linha no tópico que já trata do assunto ("Ações do Header"),
+  não uma seção. Diga na resposta que é uma quebra para quem usa a prop e que
+  o Figma precisa acompanhar.
 - **Limite de espaço que depende do tamanho** (o Pagination vira Simple
   quando os botões não cabem): calcule o limite pelas medidas de cada
   tamanho (`buttonsWidth`, 352px no Small e 424px no Medium), não um número
@@ -889,6 +974,14 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   de conteúdo, na largura do board (360px no Card). As medidas do outro
   componente valem como estão (o Tile Large tem no máximo 144px, não os
   168px do board); diga na resposta o que ficou diferente.
+  **Quem não cabe no box é reduzido até a largura do outro**, e quem cabe
+  fica no tamanho real: em "Toast ou Modal?", o Toast tem 380px e o Modal
+  é reduzido até 380px (`scale={TOAST_WIDTH / MODAL_WIDTH}`). Não reduza
+  os dois na mesma escala: o menor deixa de aproveitar o box. Decisão da
+  pessoa.
+- **Exemplos relacionados usam a mesma cor:** quando a regra não é sobre
+  cor (a ordem de Toasts empilhados), todos têm a mesma variante (Success).
+  Cores diferentes parecem parte da regra. Pedido da pessoa.
 - **Família de componentes** (Chart Bar, Chart Donut, Chart Line): os
   mesmos dados em todas as páginas, num `<slug>-content.tsx` importado
   pelas outras (`expenses`, `budget`, `channels` e `money` de
@@ -1020,6 +1113,24 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     / pequena) são reduzidos um a um com `FitWidth`, e os títulos ficam no
     tamanho real; o box inteiro não encolhe. Receita em "Redução
     proporcional" de `references/examples.md`.
+- **Componente com versão desktop aparece na largura desktop real.** Quando
+  ele muda de layout pela própria largura (o Data Table, a partir de 896px) e
+  o exemplo mostra essa versão, use a largura inteira (900px, `w-225`) e
+  reduza o conjunto **de uma vez** com o `FitWidth`, inclusive na Anatomia e
+  nas propriedades. Pedido da pessoa.
+  - Não force os botões de desktop num componente estreito por classes: o
+    cabeçalho fica grande demais para o resto, e parece reduzido em outra
+    proporção. A exceção é o Não fazer da Responsividade, em que tudo visível
+    numa tela pequena é o erro (`desktopHeader` em `data-table-content.tsx`).
+  - O Fazer e o Não fazer partem da mesma largura.
+  - Números, títulos roxos, marcadores e a mão ficam fora da redução.
+  - A versão de smartphone tem 360px (`w-90`), num cenário próprio ("Tela
+    pequena") ou num item a mais da lista ("More Actions em telas pequenas").
+    Regras que valem nas duas mostram as duas, a grande primeiro.
+  - Os textos de dentro ficam pequenos (cerca de 45% em 1440px): diga na
+    resposta.
+  - Quem não muda de layout pela largura segue a regra de não reduzir em
+    1440px.
 - **Itens de larguras diferentes numa lista numerada** (os Tipos do Date
   Picker: Day, Month e Year com um mês, Range com dois) também são
   reduzidos um a um, por padrão: só o item que não cabe encolhe (em geral
@@ -1116,13 +1227,18 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   cenário ("Navega para o item", "Seleciona o item", "Arrasta o item"), no
   lugar da seta e da etiqueta do board. Decisão da pessoa. Trocar de
   página e reordenar continuam animados.
+- **O que some dá lugar ao que vem depois.** Uma parte que o componente só
+  mostra às vezes (a Bulk Action Bar, sem seleção) não deixa um vão: o
+  conteúdo de baixo sobe, como no componente, e só o **box** mantém a altura,
+  com uma cópia invisível do estado mais alto. Pedido da pessoa, em todas as
+  páginas.
 - **O que muda fora da vista ganha um indicador na tela.** Na seleção
   entre páginas, os itens marcados somem ao avançar: acima da lista, a
   Bulk Action Bar do Data Table (`DataTableBulkActionBar`) mostra se a
   seleção foi preservada ("2 selecionados" continua na página 2) ou apagada
-  (a barra some, e o lugar dela fica reservado). Pedido da pessoa, na Table
-  e no List Item. Só nos cenários em que o indicador explica a regra (a
-  "Seleção única" não tem). Numa Table, o checkbox do cabeçalho fica
+  (a barra some, e a lista sobe). Pedido da pessoa, na Table e no List
+  Item. Só nos cenários em que o indicador explica a regra (a "Seleção
+  única" não tem). Numa Table, o checkbox do cabeçalho fica
   Indeterminate também na página sem itens marcados.
 - **Espera sem duração conhecida é um Spinner de 24px** dentro da lista (o
   carregamento do scroll infinito), não o de 40px, que é do Spinner
@@ -1178,6 +1294,12 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     aparece ao tocar, o conteúdo acompanha o dedo enquanto ele arrasta, e
     ao soltar o círculo cresce e some (o conteúdo pode seguir por
     inércia). Receita em `references/examples.md` ("Gesto de rolagem").
+  - **Toque simples, quando a regra é o toque** ou telas sem mouse (o
+    Tooltip): só o `TouchPoint`, sem cursor. Ele aparece ao encostar e some
+    ao soltar, sem andar pela tela. Os outros cliques seguem com a mão,
+    também em telas de celular (o Trigger do Bottom Sheet). Decisão da
+    pessoa; receita em `references/examples.md` ("Toque simples, sem
+    cursor").
   - **Arrastar no desktop** (um arquivo até a Upload Area do Input
     File, o Resize Handle do Input Area): a mão do DS para isso, o
     `GrabCursor` (Cursors / Drag n Drop), nunca a mão apontando nem o

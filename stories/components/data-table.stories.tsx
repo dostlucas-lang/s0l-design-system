@@ -6,11 +6,7 @@ import {
 } from "@hugeicons/core-free-icons"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import {
-  DataTable,
-  type DataTableActionsDirection,
-  type DataTableColumn,
-} from "@/components/ui/data-table"
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table"
 import {
   compareSortValues,
   type TableAction,
@@ -32,13 +28,11 @@ type DataTableStoryArgs = {
   showSearch: boolean
   actionCount: number
   actionsPrimary: boolean
-  actionsDirection: DataTableActionsDirection
   showMoreActions: boolean
   showSelectPage: boolean
   showSelectList: boolean
   selectedCount: number
   bulkActionCount: number
-  bulkActionsDirection: DataTableActionsDirection
   showBulkMoreActions: boolean
   items: number
   selectable: boolean
@@ -106,11 +100,6 @@ const listedBulkActions = (count: number) =>
 
 const moreActions = namedActions("Duplicar", "Arquivar")
 
-const directions: DataTableActionsDirection[] = [
-  "right-to-left",
-  "left-to-right",
-]
-
 const meta = {
   title: "Components/Data Table",
   tags: ["autodocs"],
@@ -132,13 +121,11 @@ const meta = {
     showSearch: true,
     actionCount: 2,
     actionsPrimary: false,
-    actionsDirection: "right-to-left",
     showMoreActions: true,
     showSelectPage: true,
     showSelectList: true,
     selectedCount: 0,
     bulkActionCount: 2,
-    bulkActionsDirection: "right-to-left",
     showBulkMoreActions: true,
     items: 100,
     selectable: true,
@@ -156,7 +143,8 @@ const meta = {
       ...inDataTable("boolean"),
     },
     showPagination: {
-      description: "Figma Show Pagination.",
+      description:
+        "Figma Show Pagination. Under 896px, it is the Pagination Simple. With a single page, only the item count shows, without arrows.",
       control: "boolean",
       ...inDataTable("boolean"),
     },
@@ -182,7 +170,7 @@ const meta = {
     },
     actionCount: {
       name: "actions",
-      description: "Figma Actions. In code, a list of actions.",
+      description: "Figma Actions, from the right. In code, a list of actions.",
       control: { type: "range", min: 0, max: 3, step: 1 },
       ...inHeader("TableAction[]"),
     },
@@ -191,13 +179,6 @@ const meta = {
       control: "boolean",
       if: { arg: "actionCount", neq: 0 },
       ...inHeader("boolean"),
-    },
-    actionsDirection: {
-      description: "Figma Direction: Right To Left puts Action 1 on the right.",
-      control: "select",
-      options: directions,
-      if: { arg: "actionCount", neq: 0 },
-      ...inHeader("string"),
     },
     showMoreActions: {
       name: "moreActions",
@@ -224,17 +205,9 @@ const meta = {
     },
     bulkActionCount: {
       name: "actions",
-      description: "Figma Actions. In code, `bulkActions`.",
+      description: "Figma Actions, from the right. In code, `bulkActions`.",
       control: { type: "range", min: 0, max: 3, step: 1 },
       ...inBar("TableAction[]"),
-    },
-    bulkActionsDirection: {
-      name: "actionsDirection",
-      description: "Figma Direction: Right To Left puts Action 1 on the right.",
-      control: "select",
-      options: directions,
-      if: { arg: "bulkActionCount", neq: 0 },
-      ...inBar("string"),
     },
     showBulkMoreActions: {
       name: "moreActions",

@@ -95,7 +95,11 @@ export function usePagedSelection({
       while (!cancelled) {
         if (!(await press(forward))) return
         setPage(2)
-        if (!preserve) setSelected([])
+        if (!preserve) {
+          setSelected([])
+          // A barra some e a lista sobe: a parte clicada sai de baixo da mão.
+          setHover(null)
+        }
         if (!(await step(1000))) return
         if (!(await press(back))) return
         setPage(1)
@@ -103,6 +107,8 @@ export function usePagedSelection({
         if (!preserve) {
           if (!(await press(0))) return
           setSelected([initial[0]])
+          // A barra volta e empurra a lista: espera para medir o próximo.
+          if (!(await step(50))) return
           if (!(await press(1))) return
           setSelected(initial)
           if (!(await step(500))) return

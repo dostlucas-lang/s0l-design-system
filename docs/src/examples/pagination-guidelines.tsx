@@ -154,7 +154,7 @@ export function InfiniteScrollDoExample() {
     >
       <Scenarios>
         <Scenario title="Pagination">
-          <Panel>
+          <Panel plain>
             <TeamTable />
             <Pages page={1} />
           </Panel>
@@ -175,7 +175,7 @@ export function InfiniteScrollDontExample() {
       kind="dont"
       label="Animação: a mesma Table de pessoas, sem o Pagination, rola até o fim, um Spinner aparece, e mais linhas entram na Table"
     >
-      <InfiniteScrollDemo>
+      <InfiniteScrollDemo plain>
         {(count) => <TeamTable rows={count} />}
       </InfiniteScrollDemo>
     </Example>
@@ -198,7 +198,7 @@ export function LoadMoreDoExample() {
     >
       <Scenarios>
         <Scenario title="Pagination">
-          <Panel>
+          <Panel plain>
             <TeamTable />
             <Pages page={1} />
           </Panel>
@@ -222,7 +222,7 @@ export function LoadMoreDontExample() {
     >
       <Scenarios>
         <Scenario title="Load more">
-          <Panel>
+          <Panel plain>
             <TeamTable />
             {loadMore}
           </Panel>

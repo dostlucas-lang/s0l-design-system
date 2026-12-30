@@ -14,8 +14,8 @@ import { Pages, Panel, TeamTable, team } from "./pagination-content"
 // as linhas das outras páginas.
 //
 // A barra é a do Data Table. Sem seleção, ela não aparece (o board mostra
-// "Selecione itens para ações múltiplas", que o componente não tem); o lugar
-// dela fica reservado, para o box não mudar de altura.
+// "Selecione itens para ações múltiplas", que o componente não tem); a Table
+// sobe, e uma cópia invisível com a barra mantém a altura do box.
 
 const INITIAL = [team[0].name, team[1].name]
 
@@ -28,14 +28,27 @@ export function PagedTableDemo({ preserve }: { preserve: boolean }) {
     checks: "tbody [data-slot=checkbox]",
   })
   return (
-    <div ref={ref} className="relative">
-      <Panel>
-        <div className="h-14 w-full">
-          <DataTableBulkActionBar selectedCount={selected.length} />
-        </div>
-        <TeamTable page={page} selected={selected} />
-        <Pages page={page} linkProps={(value) => forced(`page-${value}`)} />
-      </Panel>
+    <div ref={ref} className="relative grid *:[grid-area:1/1]">
+      <div>
+        <Panel plain>
+          {selected.length > 0 && (
+            <div className="w-full">
+              <DataTableBulkActionBar selectedCount={selected.length} />
+            </div>
+          )}
+          <TeamTable page={page} selected={selected} />
+          <Pages page={page} linkProps={(value) => forced(`page-${value}`)} />
+        </Panel>
+      </div>
+      <div className="invisible">
+        <Panel plain>
+          <div className="w-full">
+            <DataTableBulkActionBar selectedCount={INITIAL.length} />
+          </div>
+          <TeamTable page={1} selected={INITIAL} />
+          <Pages page={1} />
+        </Panel>
+      </div>
       {cursor}
     </div>
   )

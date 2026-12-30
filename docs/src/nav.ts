@@ -14,6 +14,7 @@ import { ChartLinePage } from "./pages/chart-line"
 import { CheckboxPage } from "./pages/checkbox"
 import { ChipPage } from "./pages/chip"
 import { DataItemPage } from "./pages/data-item"
+import { DataTablePage } from "./pages/data-table"
 import { DatePickerPage } from "./pages/date-picker"
 import { DrawerPage } from "./pages/drawer"
 import { DropdownPage } from "./pages/dropdown"
@@ -35,10 +36,14 @@ import { SkeletonPage } from "./pages/skeleton"
 import { SliderPage } from "./pages/slider"
 import { SpinnerPage } from "./pages/spinner"
 import { StepperPage } from "./pages/stepper"
+import { TablePage } from "./pages/table"
 import { TabsPage } from "./pages/tabs"
 import { TagPage } from "./pages/tag"
 import { TilePage } from "./pages/tile"
 import { TimelinePage } from "./pages/timeline"
+import { ToastPage } from "./pages/toast"
+import { ToggleSwitchPage } from "./pages/toggle-switch"
+import { TooltipPage } from "./pages/tooltip"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -89,7 +94,7 @@ export const nav: NavGroup[] = [
       { slug: "checkbox", label: "Checkbox", page: CheckboxPage },
       { slug: "chip", label: "Chip", page: ChipPage },
       { slug: "data-item", label: "Data Item", page: DataItemPage },
-      { slug: "data-table", label: "Data Table" },
+      { slug: "data-table", label: "Data Table", page: DataTablePage },
       { slug: "date-picker", label: "Date Picker", page: DatePickerPage },
       { slug: "divider", label: "Divider" },
       { slug: "drawer", label: "Drawer", page: DrawerPage },
@@ -119,14 +124,14 @@ export const nav: NavGroup[] = [
       { slug: "spinner", label: "Spinner", page: SpinnerPage },
       { slug: "stats", label: "Stats" },
       { slug: "stepper", label: "Stepper", page: StepperPage },
-      { slug: "table", label: "Table" },
+      { slug: "table", label: "Table", page: TablePage },
       { slug: "tabs", label: "Tabs", page: TabsPage },
       { slug: "tag", label: "Tag", page: TagPage },
       { slug: "tile", label: "Tile", page: TilePage },
       { slug: "timeline", label: "Timeline", page: TimelinePage },
-      { slug: "toast", label: "Toast" },
-      { slug: "toggle-switch", label: "Toggle Switch" },
-      { slug: "tooltip", label: "Tooltip" },
+      { slug: "toast", label: "Toast", page: ToastPage },
+      { slug: "toggle-switch", label: "Toggle Switch", page: ToggleSwitchPage },
+      { slug: "tooltip", label: "Tooltip", page: TooltipPage },
     ],
   },
 ]

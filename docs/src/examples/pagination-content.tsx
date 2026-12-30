@@ -169,18 +169,22 @@ export function TeamTable({
   )
 }
 
-/** O fundo branco da lista ou da Table, e o que vem embaixo dela, a 24px. */
+/** O fundo branco da lista e o que vem embaixo dela, a 24px. */
 export function Panel({
+  plain = false,
   children,
   className,
 }: {
+  /** Sem o fundo e as margens dele: as linhas da Table já têm o delas. */
+  plain?: boolean
   children: ReactNode
   className?: string
 }) {
   return (
     <div
       className={cn(
-        "flex w-100 flex-col items-center gap-6 bg-background-surface p-5",
+        "flex w-100 flex-col items-center gap-6",
+        !plain && "bg-background-surface p-5",
         className
       )}
     >

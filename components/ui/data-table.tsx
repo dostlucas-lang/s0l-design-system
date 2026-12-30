@@ -28,7 +28,7 @@ import { HugeiconsIcon } from "@/components/ui/icon"
 import { InputSearch } from "@/components/ui/input-search"
 import { InputSelect, InputSelectItem } from "@/components/ui/input-select"
 import { Link } from "@/components/ui/link"
-import { Pagination } from "@/components/ui/pagination"
+import { Pagination, PaginationSummary } from "@/components/ui/pagination"
 import {
   compareSortValues,
   Table,
@@ -61,10 +61,16 @@ import { cn } from "@/lib/utils"
 // DataTableHeader, DataTableBulkActionBar and DataTablePagination are exported
 // for a table that keeps its data elsewhere.
 //
-// The header and the bar follow their own width, not the window's, so they also
-// adapt inside a narrow panel. Under 896px they take the Figma Mobile versions
-// and keep the rest in the More menu, on the Bottom Sheet. Just above that, three
+// The header, the bar and the pagination follow their own width, not the
+// window's, so they also adapt inside a narrow panel. Under 896px they take the
+// Figma Device=Smartphone versions: the header and the bar keep the rest in the
+// More menu, on the Bottom Sheet, and the Pagination Simple replaces the item
+// count, the rows per page field and the page buttons. Just above that, three
 // bar actions drop to a second line. The bar only shows with a selection.
+// With a single page there is nowhere to go: the arrows and the page buttons
+// leave, and the item count stays (with the rows per page field, from 896px).
+//
+// The actions always go from right to left: Action 1 is the rightmost one.
 
 const defaultLabels = {
   search: "Buscar",
@@ -90,16 +96,12 @@ const defaultLabels = {
 
 type DataTableLabels = Partial<typeof defaultLabels>
 
-type DataTableActionsDirection = "right-to-left" | "left-to-right"
-
 type DataTableActionsProps = {
-  /** Figma .Action List Actions, from Action 1. */
+  /** Figma .Action List Actions, from Action 1, the rightmost one. */
   actions?: TableAction[]
   /** Figma More Actions: the options of the menu at the end. */
   moreActions?: TableAction[]
   moreLabel?: string
-  /** Figma Direction: Right To Left puts Action 1 on the right. */
-  direction?: DataTableActionsDirection
   /** Figma Primary: Action 1 is a Button Primary. */
   primary?: boolean
   /** Figma .Action List Inverse, on Background/Inverse/Default. */
@@ -131,11 +133,12 @@ function DataTableMenu({
             <React.Fragment key={section[0].label}>
               {index > 0 && <DropdownSeparator />}
               <DropdownGroup>
-                {section.map(({ label, icon, danger, onClick }) => (
+                {section.map(({ label, icon, danger, disabled, onClick }) => (
                   <DropdownItem
                     key={label}
                     icon={icon && <HugeiconsIcon icon={icon} />}
                     destructive={danger}
+                    disabled={disabled}
                     onClick={onClick}
                   >
                     {label}
@@ -153,15 +156,11 @@ function DataTableActions({
   actions = [],
   moreActions = [],
   moreLabel = defaultLabels.moreActions,
-  direction = "right-to-left",
   primary = false,
   inverse = false,
   className,
 }: DataTableActionsProps & { className?: string }) {
   if (!actions.length && !moreActions.length) return null
-
-  const orderedActions =
-    direction === "right-to-left" ? [...actions].reverse() : actions
 
   const actionVariant = (action: TableAction) => {
     if (inverse) return "secondary-inverse"
@@ -173,11 +172,12 @@ function DataTableActions({
       data-slot="data-table-actions"
       className={cn("flex shrink-0 items-center gap-4", className)}
     >
-      {orderedActions.map((action) => (
+      {[...actions].reverse().map((action) => (
         <Button
           key={action.label}
           variant={actionVariant(action)}
           danger={action.danger}
+          disabled={action.disabled}
           onClick={action.onClick}
         >
           {action.icon && (
@@ -207,7 +207,7 @@ function DataTableActions({
 type DataTableHeaderProps = Omit<React.ComponentProps<"div">, "title"> &
   Pick<
     DataTableActionsProps,
-    "actions" | "moreActions" | "moreLabel" | "direction" | "primary"
+    "actions" | "moreActions" | "moreLabel" | "primary"
   > & {
     /** Figma Título. */
     title?: React.ReactNode
@@ -235,7 +235,6 @@ function DataTableHeader({
   actions = [],
   moreActions = [],
   moreLabel = defaultLabels.moreActions,
-  direction,
   primary,
   showSearch = true,
   searchPlaceholder = defaultLabels.search,
@@ -267,7 +266,7 @@ function DataTableHeader({
                     description={info}
                     className={cn(
                       tooltipHitAreaClassName,
-                      "inline-flex shrink-0 rounded-xs text-icon-primary outline-none focus-visible:outline-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+                      "inline-flex shrink-0 rounded-xs text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
                     )}
                   >
                     <HugeiconsIcon
@@ -286,7 +285,6 @@ function DataTableHeader({
           actions={actions}
           moreActions={moreActions}
           moreLabel={moreLabel}
-          direction={direction}
           primary={primary}
           className="hidden @4xl:flex"
         />
@@ -318,10 +316,7 @@ function DataTableHeader({
 }
 
 type DataTableBulkActionBarProps = React.ComponentProps<"div"> &
-  Pick<
-    DataTableActionsProps,
-    "actions" | "moreActions" | "moreLabel" | "direction"
-  > & {
+  Pick<DataTableActionsProps, "actions" | "moreActions" | "moreLabel"> & {
     /** Figma Selected: with none, the bar does not show. */
     selectedCount?: number
     /** The rows on the page, for Select Page. */
@@ -351,7 +346,6 @@ function DataTableBulkActionBar({
   actions = [],
   moreActions = [],
   moreLabel = defaultLabels.moreActions,
-  direction,
   labels,
   className,
   ...props
@@ -427,17 +421,17 @@ function DataTableBulkActionBar({
           actions={labelledActions}
           moreActions={moreActions}
           moreLabel={moreLabel}
-          direction={direction}
           inverse
           className="ml-auto hidden @4xl:flex"
         />
         <div className="flex shrink-0 items-center gap-4 @4xl:hidden">
-          {iconActions.map(({ label, icon, onClick }) => (
+          {iconActions.map(({ label, icon, disabled, onClick }) => (
             <Button
               key={label}
               variant="inverse"
               iconOnly
               aria-label={label}
+              disabled={disabled}
               onClick={onClick}
             >
               {icon && <HugeiconsIcon icon={icon} />}
@@ -465,7 +459,7 @@ type DataTablePaginationProps = React.ComponentProps<"div"> & {
   pageSize: number
   /** The rows in the whole list. */
   rowCount: number
-  /** The options of the rows per page field. */
+  /** The options of the rows per page field, which only shows from 896px. */
   pageSizeOptions?: number[]
   onPageChange?: (page: number) => void
   onPageSizeChange?: (pageSize: number) => void
@@ -485,6 +479,8 @@ function DataTablePagination({
 }: DataTablePaginationProps) {
   const text = { ...defaultLabels, ...labels }
   const pageCount = Math.max(Math.ceil(rowCount / pageSize), 1)
+  const from = Math.min((page - 1) * pageSize + 1, rowCount)
+  const to = Math.min(page * pageSize, rowCount)
   const options = pageSizeOptions.map((option) => ({
     value: String(option),
     label: text.rowsPerPage(option),
@@ -493,41 +489,58 @@ function DataTablePagination({
   return (
     <div
       data-slot="data-table-pagination"
-      className={cn(
-        "flex flex-wrap items-center justify-between gap-4",
-        className
-      )}
+      className={cn("@container", className)}
       {...props}
     >
-      <div className="flex flex-wrap items-center gap-6">
-        <p className="text-body-medium whitespace-nowrap text-text-primary">
-          {text.range(
-            Math.min((page - 1) * pageSize + 1, rowCount),
-            Math.min(page * pageSize, rowCount),
-            rowCount
-          )}
-        </p>
-        <InputSelect
-          aria-label={text.rowsPerPageField}
-          className="w-[209px]"
-          clearable={false}
-          items={options}
-          value={String(pageSize)}
-          onValueChange={(value) => onPageSizeChange?.(Number(value))}
-        >
-          {options.map(({ value, label }) => (
-            <InputSelectItem key={value} value={value}>
-              {label}
-            </InputSelectItem>
-          ))}
-        </InputSelect>
+      {/* Figma Device=Smartphone, centered. A long count wraps instead of overflowing. */}
+      {pageCount > 1 ? (
+        <Pagination
+          type="simple"
+          page={page}
+          pageCount={pageCount}
+          itemCount={rowCount}
+          pageSize={pageSize}
+          onPageChange={onPageChange}
+          className="justify-center @4xl:hidden [&_[data-slot=pagination-summary]]:flex-wrap [&_[data-slot=pagination-summary]]:justify-center [&_[data-slot=pagination-summary]]:whitespace-normal"
+        />
+      ) : (
+        <PaginationSummary
+          page={page}
+          from={from}
+          to={to}
+          itemCount={rowCount}
+          // As tall as the arrows: the footer keeps its height.
+          className="min-h-10 flex-wrap justify-center whitespace-normal @4xl:hidden"
+        />
+      )}
+      <div className="hidden flex-wrap items-center justify-between gap-4 @4xl:flex">
+        <div className="flex flex-wrap items-center gap-6">
+          <p className="text-body-medium whitespace-nowrap text-text-primary">
+            {text.range(from, to, rowCount)}
+          </p>
+          <InputSelect
+            aria-label={text.rowsPerPageField}
+            className="w-[209px]"
+            clearable={false}
+            items={options}
+            value={String(pageSize)}
+            onValueChange={(value) => onPageSizeChange?.(Number(value))}
+          >
+            {options.map(({ value, label }) => (
+              <InputSelectItem key={value} value={value}>
+                {label}
+              </InputSelectItem>
+            ))}
+          </InputSelect>
+        </div>
+        {pageCount > 1 && (
+          <Pagination
+            page={page}
+            pageCount={pageCount}
+            onPageChange={onPageChange}
+          />
+        )}
       </div>
-      <Pagination
-        page={page}
-        pageCount={pageCount}
-        onPageChange={onPageChange}
-        className="max-w-full max-sm:overflow-x-auto"
-      />
     </div>
   )
 }
@@ -566,15 +579,11 @@ type DataTableProps<Row> = Omit<React.ComponentProps<"div">, "title"> &
     showActionBar?: boolean
     /** Figma Show Pagination. */
     showPagination?: boolean
-    /** Figma Direction of the header .Action List. */
-    actionsDirection?: DataTableActionsDirection
     /** Figma Primary of the header .Action List. */
     actionsPrimary?: boolean
     /** The .Action List Inverse of the .Bulk Action Bar. */
     bulkActions?: TableAction[]
     bulkMoreActions?: TableAction[]
-    /** Figma Direction of the bar .Action List Inverse. */
-    bulkActionsDirection?: DataTableActionsDirection
     /** Adds the selection column. The bar needs it. */
     selectable?: boolean
     selectedRows?: string[]
@@ -610,14 +619,12 @@ function DataTable<Row>({
   showSearch = true,
   actions,
   moreActions,
-  actionsDirection,
   actionsPrimary,
   showActionBar = true,
   showSelectPage,
   showSelectList,
   bulkActions,
   bulkMoreActions,
-  bulkActionsDirection,
   showPagination = true,
   selectable = true,
   selectedRows,
@@ -726,7 +733,6 @@ function DataTable<Row>({
           actions={actions}
           moreActions={moreActions}
           moreLabel={text.moreActions}
-          direction={actionsDirection}
           primary={actionsPrimary}
           showSearch={showSearch}
           searchPlaceholder={text.search}
@@ -746,7 +752,6 @@ function DataTable<Row>({
             actions={bulkActions}
             moreActions={bulkMoreActions}
             moreLabel={text.moreActions}
-            direction={bulkActionsDirection}
             labels={labels}
           />
         )}
@@ -877,7 +882,6 @@ export {
   DataTableBulkActionBar,
   DataTableHeader,
   DataTablePagination,
-  type DataTableActionsDirection,
   type DataTableBulkActionBarProps,
   type DataTableColumn,
   type DataTableHeaderProps,

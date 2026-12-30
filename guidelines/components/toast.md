@@ -36,8 +36,9 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ## Figma notes
 
 Mirrors the Figma Toast component: Color (Neutral / Accent / Info / Success / Warning / Danger) × Decoration (Icon / Avatar / Image), with Show Title, Show Actions (1 or 2) and Dismissable.
-- 380px wide on Background/Inverse/Default, Medium radius, text in Text/Inverse: Title in bold, Description in Body/Medium.
-- Color: the `type` passed to toast.add(). Neutral (no type) has a white icon; the others add a 6px ribbon and tint the icon with Toast/Icon/*. "loading" shows the Spinner as the icon. "error" is kept as an alias of "danger".
+- Up to 380px wide (at least 280px) on Background/Inverse/Default, Medium radius, text in Text/Inverse: Title in bold, Description in Body/Medium.
+- Position: at the bottom right on large screens, 32px from the bottom and 24px from the side; at the bottom center on small ones, with 16px margins.
+- Color: the `type` passed to toast.add(). Neutral (no type) has a white icon, the only one that can be changed (`data.icon`); the others add a 6px ribbon and tint the icon with Toast/Icon/*. "loading" shows the Spinner as the icon. "error" is kept as an alias of "danger".
 - Decoration: the icon by default, `data.avatar` (a 32px Avatar) or `data.image` (an 80px image along the left edge).
 - Actions: `actionProps` (Action 1) and `data.secondaryAction` (Action 2), as Label/Medium text buttons 16px apart.
 - Button Close: a Button Inverse (32px, 16px X), 8px from the corner. Toasts shown at the same time are listed, not stacked on top of each other: the oldest on top, the newest at the bottom. Accessibility defaults of toast.add(): with an action, the toast stays 10s instead of 5s (hovering or focusing it pauses it); danger is announced right away (priority "high"). Pass `timeout` or `priority` to override.

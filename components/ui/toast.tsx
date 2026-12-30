@@ -18,10 +18,12 @@ import { Spinner } from "@/components/ui/spinner"
 // Mirrors the Figma Toast component: Color (Neutral / Accent / Info / Success
 // / Warning / Danger) × Decoration (Icon / Avatar / Image), with Show Title,
 // Show Actions (1 or 2) and Dismissable.
-// - 380px wide on Background/Inverse/Default, Medium radius, text in
-//   Text/Inverse: Title in bold, Description in Body/Medium.
+// - Up to 380px wide (at least 280px) on Background/Inverse/Default, Medium
+//   radius, text in Text/Inverse: Title in bold, Description in Body/Medium.
+// - Position: at the bottom right on large screens, 32px from the bottom and
+//   24px from the side; at the bottom center on small ones, with 16px margins.
 // - Color: the `type` passed to toast.add(). Neutral (no type) has a white
-//   icon; the others add a 6px ribbon and tint the icon with Toast/Icon/*.
+//   icon, the only one that can be changed (`data.icon`); the others add a 6px ribbon and tint the icon with Toast/Icon/*.
 //   "loading" shows the Spinner as the icon. "error" is kept as an alias of
 //   "danger".
 // - Decoration: the icon by default, `data.avatar` (a 32px Avatar) or
@@ -38,6 +40,8 @@ type ToastColor =
   "neutral" | "accent" | "info" | "success" | "warning" | "danger" | "loading"
 
 type ToastData = {
+  /** Neutral only: another icon. The other colors keep their own. */
+  icon?: IconSvgElement
   /** Decoration=Avatar: usually an <Avatar size="sm">. */
   avatar?: React.ReactNode
   /** Decoration=Image: the image URL. */
@@ -142,7 +146,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
       className={cn(
         // Newest toast first in the list, so the column is reversed: the oldest
         // sits on top and the newest at the bottom, 12px apart.
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto flex w-auto max-w-[380px] flex-col-reverse gap-3 outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-[380px]",
+        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto flex w-auto max-w-[380px] min-w-70 flex-col-reverse gap-3 outline-none sm:right-6 sm:bottom-8 sm:left-auto sm:mx-0 sm:w-[380px]",
         className
       )}
       {...props}
@@ -240,7 +244,13 @@ function ToastClose({
   )
 }
 
-function ToastIcon({ color }: { color: ToastColor }) {
+function ToastIcon({
+  color,
+  icon,
+}: {
+  color: ToastColor
+  icon?: IconSvgElement
+}) {
   return (
     <span
       data-slot="toast-icon"
@@ -250,7 +260,7 @@ function ToastIcon({ color }: { color: ToastColor }) {
         <Spinner size={20} className="text-icon-inverse" aria-hidden="true" />
       ) : (
         <HugeiconsIcon
-          icon={toastIcons[color].icon}
+          icon={(color === "neutral" && icon) || toastIcons[color].icon}
           aria-hidden="true"
           className={cn("size-5", toastIcons[color].className)}
         />
@@ -296,7 +306,7 @@ function ToastList() {
                 {data.avatar}
               </span>
             ) : (
-              <ToastIcon color={color} />
+              <ToastIcon color={color} icon={data.icon} />
             )}
             <div className="flex min-w-0 flex-1 flex-col gap-3">
               <div
