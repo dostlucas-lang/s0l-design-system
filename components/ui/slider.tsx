@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils"
 // - Fill and .Slider Handle (20px): Background/Accent/Strong, Shadow/X-Small.
 //   The handle is centered on the value, overflowing the 8px track, and the
 //   root keeps 10px at each end so it stays inside, like the Figma frame.
+//   Its touch area is 24px (::before), 2px past the drawing (WCAG 2.5.8).
 // - Scale: Body/Small labels in Text/Secondary, 12px below the track.
 // Disabled isn't in Figma; it swaps the accent for the disabled tokens, with a
 // Surface fill under the translucent handle so the track doesn't show through.
@@ -103,7 +104,7 @@ function Slider({
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
             getAriaLabel={getThumbLabel}
-            className="block size-5 shrink-0 cursor-grab rounded-full bg-background-accent-strong shadow-xs select-none active:cursor-grabbing has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-border-accent-strong has-focus-visible:outline-solid forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none data-disabled:cursor-not-allowed data-disabled:bg-background-surface data-disabled:bg-linear-to-r data-disabled:from-background-disabled-strong data-disabled:to-background-disabled-strong data-disabled:shadow-none forced-colors:data-disabled:bg-[GrayText]"
+            className="block size-5 shrink-0 cursor-grab rounded-full bg-background-accent-strong shadow-xs select-none before:absolute before:-inset-0.5 before:rounded-full active:cursor-grabbing has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-border-accent-strong has-focus-visible:outline-solid forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none data-disabled:cursor-not-allowed data-disabled:bg-background-surface data-disabled:bg-linear-to-r data-disabled:from-background-disabled-strong data-disabled:to-background-disabled-strong data-disabled:shadow-none forced-colors:data-disabled:bg-[GrayText]"
           />
         ))}
       </SliderPrimitive.Control>

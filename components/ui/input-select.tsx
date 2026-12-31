@@ -170,8 +170,6 @@ function InputSelect<Value, Multiple extends boolean | undefined = false>({
             <SelectPrimitive.Trigger
               id={base.inputId}
               data-slot="input-select-trigger"
-              // Only when read-only: an explicit undefined would drop Base UI's tabIndex.
-              {...(readOnly && { tabIndex: -1 })}
               aria-label={ariaLabel}
               aria-invalid={base.invalid || undefined}
               aria-describedby={base.messageId}

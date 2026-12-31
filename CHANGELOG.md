@@ -7,6 +7,7 @@
 - **Dropdown:** `kbd` no `DropdownItem`, com o atalho da ação à direita. Não aparece no mobile.
 - **Input Search:** `kbd`, com o atalho que leva à busca. Com ele, a largura mínima passa de 140px para 212px.
 - **Tipografia:** estilo `text-label-x-small` (12px), só para componentes compactos. O Badge e a Bottom Bar já o usam.
+- **Drawer:** `DrawerDescription`, um texto no corpo que o leitor de tela anuncia junto com o título.
 
 ### Mudanças de comportamento
 
@@ -18,10 +19,15 @@
 | **Card, Table e Data Table:** o ícone de "Mais ações" passa de vertical para horizontal.                                                      | Sem equivalente.                                                   |
 | **Input File e Timeline:** a largura mínima cai de 320px para 280px.                                                                          | `className="min-w-80"`                                             |
 | **Stepper Vertical:** a label ocupa até 2 linhas antes de ser cortada. Antes, uma.                                                            | Sem equivalente.                                                   |
+| **Input OTP e Input Select em Read Only:** continuam na ordem de Tab, com o contorno de foco, como os outros campos.                          | Sem equivalente.                                                   |
 
 ### Correções
 
 - **Dropdown e Input Select:** ícone, checkbox, seta e marca de seleção ficam na primeira linha do item quando o texto ocupa mais de uma, e não no meio.
+- **Progress Bar:** a label visível dá nome à barra para o leitor de tela. `aria-label`, quando passado, continua valendo.
+- **Drawer:** o corpo entra na ordem de Tab quando transborda e não tem controles, para rolar pelo teclado em qualquer navegador. Sem nome acessível, um aviso aparece no console em desenvolvimento.
+- **Slider:** a área de toque da alça passa de 20px para 24px. O desenho não muda.
+- **Input OTP:** em Read Only, colar não muda mais o valor no iOS nem com `pasteTransformer`.
 
 ## 2.0.0 (31 de dezembro de 2026)
 
