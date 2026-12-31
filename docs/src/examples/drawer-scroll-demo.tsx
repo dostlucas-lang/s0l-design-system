@@ -32,7 +32,7 @@ export function DrawerScrollDemo({ fixed = true }: { fixed?: boolean }) {
       ) : (
         <HistoryDrawer
           surfaceRef={surface}
-          className="[scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] overflow-y-auto"
+          className="[scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] overflow-y-auto"
           bodyClassName="flex-none overflow-visible"
         />
       )}

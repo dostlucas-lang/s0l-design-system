@@ -261,7 +261,7 @@ export function InputAreaPage() {
             items={[
               <>
                 <strong>Input Text:</strong> Campo de entrada de texto curto,
-                geralmente usado para informações como nome, e-mail ou senha.
+                geralmente usado para informações como nome, e-mail ou telefone.
               </>,
               <>
                 <strong>Input Area:</strong> Campo de entrada para textos

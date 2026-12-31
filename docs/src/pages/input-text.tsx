@@ -12,7 +12,6 @@ import {
 } from "../examples/input-area-guidelines"
 import { InputTextAnatomyExample } from "../examples/input-text-anatomy"
 import {
-  ActionDoExample,
   ActionDontExample,
   ErrorDoExample,
   ErrorDontExample,
@@ -24,14 +23,10 @@ import {
   LabelDoExample,
   OverflowDoExample,
   OverflowDontExample,
-  SearchErrorDoExample,
-  SearchErrorDontExample,
-  SearchLabelCautionExample,
-  SearchLabelDoExample,
-  SearchLabelDontExample,
   WidthDoExample,
   WidthDontExample,
 } from "../examples/input-text-guidelines"
+import { ActionDoExample } from "../examples/input-text-copy-demo"
 import { InputTextStatesExample } from "../examples/input-text-variants"
 
 // Textos do board da BMP "Documentações DS IB (Rascunho)", seção Doc Input
@@ -43,9 +38,8 @@ import { InputTextStatesExample } from "../examples/input-text-variants"
 //   ("removendo a(s) opção(ões) selecionada(s)"), é o do Input Area. O
 //   Prefix entrou, com um texto novo, porque o componente o tem.
 // - Estados: o Default perdeu o "sem seleção" (o exemplo vem preenchido); o
-//   Error usa o texto do Input Number (sem "ao usuário"); o Read Only perdeu
-//   o "Não ocorre em caso de Input Search" (o Input Search do DS aceita
-//   `readOnly`); "Read-only" virou Read Only.
+//   Error usa o texto do Input Number (sem "ao usuário"), e as menções ao
+//   Input Search saíram; "Read-only" virou Read Only.
 // - Tamanhos: o tópico saiu. O Input Text do DS tem um tamanho só, o Small
 //   do board (a label fora do campo de 40px).
 // - Largura: só o mínimo do Small (60px), levado ao componente; "container"
@@ -53,13 +47,15 @@ import { InputTextStatesExample } from "../examples/input-text-variants"
 // - Transbordo: "texto de feedback" virou Text Help, e "value", Value.
 // - Label: "No Input Field" virou "No Input Text," (o Input Field do board
 //   é o Input Text do DS).
-// - Label em buscas: o placeholder genérico passou de Não fazer a Cuidado
-//   (decisão da pessoa), no imperativo de uma ressalva ("Evite").
 // - Mensagem de erro: o Não fazer citava "Opção inválida", copiado do
 //   Select; ficou "Não use mensagens genéricas sem contexto."
-// - Erro em buscas: "estado vazio (Empty State)" virou Empty State.
+// - Busca e senha têm página própria (Input Search e Input Password): os
+//   tópicos "Label em buscas" e "Erro em buscas" foram para a do Input
+//   Search, e as senhas saíram da descrição, dos textos ("mostrar/ocultar
+//   senha", "nome, e-mail ou senha") e dos exemplos (decisão da pessoa).
 // - "Uso de ícone" e "Ação interna" (camadas Ícones e Action Inset):
-//   "ex:" virou "ex.:".
+//   "ex:" virou "ex.:". O feedback da ação é um Toast, e não o Tooltip nem a
+//   mudança de ícone do board (pedido da pessoa).
 // - "Icon Info ou Text Help?" virou "Icon Help ou Text Help?", com os textos
 //   do Input Area ("ao preenchimento correto", e não "à seleção correta").
 // - "Input Text ou Input Area?": os textos e os exemplos da página do Input
@@ -70,7 +66,7 @@ export function InputTextPage() {
   return (
     <DocPage
       title="Input Text"
-      description="Serve para inserir dados textuais. Pode ser adaptado para diferentes casos de uso, como texto comum, senhas, telefones, entre outros."
+      description="Serve para inserir dados textuais. Pode ser adaptado para diferentes casos de uso, como texto comum, telefones, entre outros."
       storyTitle="Components/Input Text"
     >
       <DocTopic title="Anatomia">
@@ -138,7 +134,7 @@ export function InputTextPage() {
               {
                 term: "Error",
                 description:
-                  "Sinaliza que houve um erro e indica como solucioná-lo. Não ocorre em caso de Input Search.",
+                  "Sinaliza que houve um erro e indica como solucioná-lo.",
               },
               {
                 term: "Read Only",
@@ -217,30 +213,6 @@ export function InputTextPage() {
         </DocRow>
       </DocTopic>
 
-      <DocTopic title="Label em buscas">
-        <DocRow example={<SearchLabelDoExample />}>
-          <GuidanceLabel kind="do" />
-          <BulletList
-            items={[
-              "Ao contrário de outros tipos de Input, o Input Search não exige label externa, pois o contexto da busca geralmente está claro.",
-              "No entanto, o uso de placeholder é obrigatório, e deve indicar o tipo de informação que pode ser buscada.",
-            ]}
-          />
-        </DocRow>
-        <DocRow example={<SearchLabelCautionExample />}>
-          <GuidanceLabel kind="caution" />
-          <BulletList
-            items={['Evite placeholders genéricos ou vagos, como "Buscar".']}
-          />
-        </DocRow>
-        <DocRow example={<SearchLabelDontExample />}>
-          <GuidanceLabel kind="dont" />
-          <BulletList
-            items={["Não omita o placeholder.", "Não utilize labels externas."]}
-          />
-        </DocRow>
-      </DocTopic>
-
       <DocTopic title="Mensagem de erro">
         <DocRow example={<ErrorDoExample />}>
           <GuidanceLabel kind="do" />
@@ -254,29 +226,6 @@ export function InputTextPage() {
         <DocRow example={<ErrorDontExample />}>
           <GuidanceLabel kind="dont" />
           <BulletList items={["Não use mensagens genéricas sem contexto."]} />
-        </DocRow>
-      </DocTopic>
-
-      <DocTopic title="Erro em buscas">
-        <DocRow example={<SearchErrorDoExample />}>
-          <GuidanceLabel kind="do" />
-          <BulletList
-            items={[
-              "Em caso de Input Search, exiba um Empty State quando nenhum resultado for encontrado.",
-              "Oriente o usuário a revisar os termos da busca.",
-              "Acomode variações ortográficas e erros de digitação nos resultados, sem aplicar marcação de erro visual.",
-            ]}
-          />
-        </DocRow>
-        <DocRow example={<SearchErrorDontExample />}>
-          <GuidanceLabel kind="dont" />
-          <BulletList
-            items={[
-              "Não aplique estado de erro visual ao Input Search.",
-              "Não mostre mensagens de erro como se o input estivesse incorreto.",
-              "Não bloqueie o usuário por erros leves de digitação ou uso de sinônimos.",
-            ]}
-          />
         </DocRow>
       </DocTopic>
 
@@ -305,8 +254,8 @@ export function InputTextPage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Use ações internas para acelerar tarefas frequentes (ex.: copiar, mostrar/ocultar senha).",
-              "Garanta feedback imediato após a ação (ex.: Tooltip “Copiado”, mudança de ícone).",
+              "Use ações internas para acelerar tarefas frequentes (ex.: copiar).",
+              "Garanta feedback imediato após a ação (ex.: Toast “Copiado”).",
             ]}
           />
         </DocRow>
@@ -350,7 +299,7 @@ export function InputTextPage() {
             items={[
               <>
                 <strong>Input Text:</strong> Campo de entrada de texto curto,
-                geralmente usado para informações como nome, e-mail ou senha.
+                geralmente usado para informações como nome, e-mail ou telefone.
               </>,
               <>
                 <strong>Input Area:</strong> Campo de entrada para textos

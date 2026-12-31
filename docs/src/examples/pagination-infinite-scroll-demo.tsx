@@ -67,7 +67,7 @@ export function InfiniteScrollDemo({
     <div
       ref={ref}
       className={cn(
-        "h-70 w-100 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] overflow-y-auto",
+        "h-70 w-100 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] overflow-y-auto",
         !plain && "bg-background-surface"
       )}
     >

@@ -658,7 +658,7 @@ function DocumentsTable({
             {text}
           </span>
           <span className="absolute inset-x-0 bottom-0 h-2 bg-background-secondary p-0.5">
-            <span className="block h-1 w-1/3 rounded-full bg-background-inverse-default" />
+            <span className="block h-1 w-1/3 rounded-full bg-background-inverse-primary" />
           </span>
         </>
       ) : (

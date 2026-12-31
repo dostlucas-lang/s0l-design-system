@@ -1,4 +1,4 @@
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft02Icon } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@/components/ui/icon"
@@ -244,7 +244,7 @@ function ContactPage() {
         <Trail links={["Contatos"]} page={contactTitle} />
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="md" iconOnly aria-label="Voltar">
-            <HugeiconsIcon icon={ArrowLeft01Icon} />
+            <HugeiconsIcon icon={ArrowLeft02Icon} />
           </Button>
           <h2 className="text-heading-medium text-text-primary">
             {contactTitle}
