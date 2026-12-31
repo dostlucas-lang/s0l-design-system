@@ -1,9 +1,9 @@
 import type { ReactNode } from "react"
 import {
   ArrowRight02Icon,
-  ArrowUpRight01Icon,
   BookOpen01Icon,
   DashboardSquare01Icon,
+  ExternalLinkIcon,
   PaintBoardIcon,
 } from "@hugeicons/core-free-icons"
 
@@ -48,7 +48,7 @@ function Preview() {
           </Avatar>
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="text-label-medium text-text-primary">
-              Projeto Órbita
+              Projeto Compass
             </span>
             <span className="text-body-small text-text-secondary">
               Atualizado agora
@@ -57,7 +57,13 @@ function Preview() {
           <Tag color="success">Ativo</Tag>
         </div>
 
-        <ProgressBar value={72} labelLeft="Progresso" labelRight="72%" />
+        {/* w-full: sem ela, a barra fica com os 240px do Figma. */}
+        <ProgressBar
+          value={72}
+          labelLeft="Progresso"
+          labelRight="72%"
+          className="w-full"
+        />
 
         <div className="flex flex-col gap-4 border-t border-border-secondary pt-5">
           <ToggleSwitch label="Notificações" defaultChecked />
@@ -93,7 +99,7 @@ function Shortcut({
     <a
       href={href}
       {...(external && { target: "_blank", rel: "noreferrer" })}
-      className="group flex flex-col gap-5 rounded-xl border border-border-secondary bg-background-primary p-6 transition-colors outline-none hover:border-border-accent-soft hover:bg-background-accent-soft/40 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+      className="flex flex-col gap-5 rounded-xl border border-border-secondary bg-background-primary p-6 transition-colors outline-none hover:border-border-accent-soft hover:bg-background-accent-soft/40 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
     >
       <span className="flex size-11 items-center justify-center rounded-lg bg-background-accent-soft text-icon-accent-standard">
         <HugeiconsIcon icon={icon} size={24} aria-hidden />
@@ -101,12 +107,14 @@ function Shortcut({
       <span className="flex flex-col gap-1">
         <span className="flex items-center gap-2 text-heading-small text-text-primary">
           {title}
-          <HugeiconsIcon
-            icon={external ? ArrowUpRight01Icon : ArrowRight02Icon}
-            size={20}
-            aria-hidden
-            className="text-icon-secondary transition-transform group-hover:translate-x-1"
-          />
+          {external && (
+            <HugeiconsIcon
+              icon={ExternalLinkIcon}
+              size={20}
+              aria-hidden
+              className="text-icon-secondary"
+            />
+          )}
         </span>
         <span className="text-body-medium text-text-secondary">
           {description}
@@ -119,17 +127,21 @@ function Shortcut({
 
 export function HomePage() {
   return (
-    <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-12 px-6 py-12 md:px-12">
+    <div className="flex flex-col">
+      {/* O fundo ocupa toda a largura; o conteúdo segue a largura das outras
+          páginas, alinhado aos atalhos. */}
       <section
         aria-labelledby="home-title"
-        className="relative overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary"
+        className="relative overflow-hidden bg-background-secondary"
         style={{ backgroundImage: heroBackground }}
       >
-        <div className="grid items-center gap-14 px-8 py-14 md:px-12 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+        <div className="mx-auto grid w-full max-w-[1120px] items-center gap-14 px-6 py-14 md:px-12 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div className="flex flex-col items-start gap-6">
-            <span className="rounded-full border border-border-accent-soft bg-background-primary/70 px-3 py-1 text-label-small text-text-accent-standard">
-              Station Zero Lab
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}brand/s0l-logo-secondary.svg`}
+              alt="Station Zero Lab"
+              className="h-20 w-auto"
+            />
             <h1
               id="home-title"
               className="text-heading-x-large text-text-primary md:text-[3.25rem] md:leading-[1.1]"
@@ -163,13 +175,13 @@ export function HomePage() {
 
       <section
         aria-label="Comece por aqui"
-        className="grid gap-6 md:grid-cols-3"
+        className="mx-auto grid w-full max-w-[1120px] gap-6 px-6 py-12 md:grid-cols-3 md:px-12"
       >
         <Shortcut
           href="#/foundations/color"
           icon={PaintBoardIcon}
           title="Foundations"
-          description="Cores, tipografia, ícones, layout e temas: a base visual de tudo."
+          description="Cores, tipografia, espaçamento, bordas, sombras e breakpoints: a base visual de tudo."
         />
         <Shortcut
           href="#/components/button"
