@@ -4,6 +4,7 @@ import { AccordionPage } from "./pages/accordion"
 import { AlertPage } from "./pages/alert"
 import { AvatarPage } from "./pages/avatar"
 import { BadgePage } from "./pages/badge"
+import { BorderPage } from "./pages/border"
 import { BottomBarPage } from "./pages/bottom-bar"
 import { BottomSheetPage } from "./pages/bottom-sheet"
 import { BreadcrumbPage } from "./pages/breadcrumb"
@@ -15,6 +16,7 @@ import { ChartDonutPage } from "./pages/chart-donut"
 import { ChartLinePage } from "./pages/chart-line"
 import { CheckboxPage } from "./pages/checkbox"
 import { ChipPage } from "./pages/chip"
+import { ColorPage } from "./pages/color"
 import { DataItemPage } from "./pages/data-item"
 import { DataTablePage } from "./pages/data-table"
 import { DatePickerPage } from "./pages/date-picker"
@@ -52,6 +54,10 @@ import { TimelinePage } from "./pages/timeline"
 import { ToastPage } from "./pages/toast"
 import { ToggleSwitchPage } from "./pages/toggle-switch"
 import { TooltipPage } from "./pages/tooltip"
+import { TypographyPage } from "./pages/typography"
+import { BreakpointsPage } from "./pages/breakpoints"
+import { ShadowPage } from "./pages/shadow"
+import { SpacePage } from "./pages/space"
 import { ButtonPage } from "./pages/button"
 
 export type NavItem = {
@@ -73,11 +79,12 @@ export const nav: NavGroup[] = [
     slug: "foundations",
     label: "Foundations",
     items: [
-      { slug: "color", label: "Cores" },
-      { slug: "typography", label: "Tipografia" },
-      { slug: "icons", label: "Ícones" },
-      { slug: "layout", label: "Layout" },
-      { slug: "theming", label: "Temas" },
+      { slug: "color", label: "Cores", page: ColorPage },
+      { slug: "typography", label: "Tipografia", page: TypographyPage },
+      { slug: "space", label: "Espaçamento", page: SpacePage },
+      { slug: "border", label: "Bordas", page: BorderPage },
+      { slug: "shadow", label: "Sombras", page: ShadowPage },
+      { slug: "breakpoints", label: "Breakpoints", page: BreakpointsPage },
     ],
   },
   {

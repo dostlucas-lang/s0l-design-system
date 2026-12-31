@@ -34,6 +34,7 @@ export function DocPage({
   description,
   storyTitle,
   children,
+  extraTabs = [],
   accessibility,
 }: {
   title: string
@@ -42,6 +43,8 @@ export function DocPage({
   storyTitle?: string
   /** Conteúdo da aba "Regras de uso". */
   children: ReactNode
+  /** Abas entre as duas (as listas de tokens das páginas de Foundations). */
+  extraTabs?: { value: string; label: string; content: ReactNode }[]
   /** Conteúdo da aba "Acessibilidade". */
   accessibility?: ReactNode
 }) {
@@ -77,11 +80,25 @@ export function DocPage({
         {/* A linha de baixo das Tabs ocupa toda a largura da página. */}
         <TabsList className="w-full">
           <TabsTrigger value="rules">Regras de uso</TabsTrigger>
+          {extraTabs.map(({ value, label }) => (
+            <TabsTrigger key={value} value={value}>
+              {label}
+            </TabsTrigger>
+          ))}
           <TabsTrigger value="accessibility">Acessibilidade</TabsTrigger>
         </TabsList>
         <TabsContent value="rules" className="flex flex-col gap-16 pt-12">
           {children}
         </TabsContent>
+        {extraTabs.map(({ value, content }) => (
+          <TabsContent
+            key={value}
+            value={value}
+            className="flex flex-col gap-16 pt-12"
+          >
+            {content}
+          </TabsContent>
+        ))}
         <TabsContent
           value="accessibility"
           className="flex flex-col gap-16 pt-12"
