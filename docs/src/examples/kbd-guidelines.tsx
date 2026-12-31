@@ -122,19 +122,13 @@ const menuShortcuts = [
   { label: "Imprimir", keyName: "P" },
 ]
 
-/**
- * O Dropdown com um atalho em cada item. O `DropdownItem` não tem um lugar
- * para o atalho à direita: ele vai junto do texto, que ocupa a linha toda.
- */
+/** O Dropdown com um atalho em cada item (`kbd` do `DropdownItem`). */
 function ShortcutMenu() {
   return (
     <StaticDropdown label="Ações" className="w-80">
       {menuShortcuts.map(({ label, keyName }) => (
-        <DropdownItem key={label}>
-          <span className="flex items-center justify-between gap-3">
-            {label}
-            <CommandKeys>{keyName}</CommandKeys>
-          </span>
+        <DropdownItem key={label} kbd={<CommandKeys>{keyName}</CommandKeys>}>
+          {label}
         </DropdownItem>
       ))}
     </StaticDropdown>

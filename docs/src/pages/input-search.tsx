@@ -29,10 +29,16 @@ import { InputSearchStatesExample } from "../examples/input-search-variants"
 // - Diferenças do board: o placeholder genérico passou de Não fazer a
 //   Cuidado (decisão da pessoa), e "estado vazio (Empty State)" virou Empty
 //   State.
+// - Kbd, na Anatomia: entrou com a prop `kbd` do componente (Show Kbd no
+//   Figma do DS). Texto aprovado.
+// - Action Inset, na Anatomia: difere do texto do Input Text ("ação referente
+//   ao texto inserido no campo"), para combinar com o microfone do exemplo;
+//   texto aprovado.
 // - Novos: na Anatomia, Icon, Placeholder/Value e Text Help; no Transbordo,
 //   as duas regras do placeholder. A descrição é a da story.
 // - Mínimo de 140px, e não os 60px do Input Text: levado ao componente
 //   (decisão da pessoa), para sobrar espaço para o texto entre os ícones.
+//   Com o Kbd, o mínimo do componente é 212px; texto aprovado.
 
 export function InputSearchPage() {
   return (
@@ -55,6 +61,10 @@ export function InputSearchPage() {
                   "O placeholder indica o tipo de informação que pode ser buscada. Já o value é o termo inserido.",
               },
               {
+                term: "Kbd (opcional)",
+                description: "Mostra o atalho de teclado que leva à busca.",
+              },
+              {
                 term: "Button Clear (opcional)",
                 description:
                   "Permite limpar o campo rapidamente, removendo o texto inserido.",
@@ -62,7 +72,7 @@ export function InputSearchPage() {
               {
                 term: "Action Inset (opcional)",
                 description:
-                  "Permite realizar uma ação referente ao texto inserido no campo.",
+                  "Permite realizar uma ação complementar à busca, como buscar por voz.",
               },
               {
                 term: "Text Help (opcional)",
@@ -107,7 +117,10 @@ export function InputSearchPage() {
         <DocRow example={<WidthDoExample />}>
           <GuidanceLabel kind="do" />
           <BulletList
-            items={["Padrão/Máxima: 100% do contêiner pai.", "Mínima: 140px."]}
+            items={[
+              "Padrão/Máxima: 100% do contêiner pai.",
+              "Mínima: 140px, ou 212px com o Kbd.",
+            ]}
           />
         </DocRow>
         <DocRow example={<WidthDontExample />}>

@@ -13,17 +13,22 @@ Serve para encontrar conteúdo relevante ao inserir palavras-chave.
 From the Storybook story; names like `args` or `label` are the story controls.
 
 ```tsx
-<div className="grid w-fit grid-cols-2 gap-x-10 gap-y-8">
-  <InputSearch className="w-60" placeholder="Buscar" />
-  <InputSearch className="w-60" placeholder="Buscar" disabled />
-  <InputSearch className="w-60" defaultValue="Value" />
-  <InputSearch className="w-60" defaultValue="Value" readOnly />
-</div>
+<InputSearch {...args} kbd={showKbd && shortcut} />
 ```
 
 ## Figma notes
 
-Mirrors the Figma Input Search component: Input Text with the Search icon, no label and no error state. The browser's own clear button is hidden so only Button Clear shows. With no visible label, the field is named by `aria-label`, which defaults to the placeholder. The root keeps a 140px minimum width, wider than the Input Text: the icon and Button Clear take 93px.
+Mirrors the Figma Input Search component: Input Text with the Search icon, no label and no error state. The browser's own clear button is hidden so only Button Clear shows. With no visible label, the field is named by `aria-label`, which defaults to the placeholder. The root keeps a 140px minimum width, wider than the Input Text: the icon and Button Clear take 93px. Show Kbd is `kbd`: the shortcut that goes to the search, after the text and before Button Clear, in every state. It only shows the shortcut: the page handles the keys. With it, the minimum width is 212px (a two-key KbdGroup and its gap take 73px). Hidden inside a mobile Dropdown.
+
+## Props
+
+Documented props only; every component also accepts the props of the element or Base UI part it renders (`className`, events, ARIA…).
+
+`InputSearchProps`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `kbd?` | `React.ReactNode` | Figma "Kbd" (Show Kbd): the shortcut that goes to the search, as a `Kbd` or a `KbdGroup`. |
 
 ## Types
 
