@@ -1,6 +1,6 @@
 # Notas de versão
 
-## 2.0.0 (ainda não publicada)
+## 2.0.0 (31 de dezembro de 2026)
 
 Comparada com a 1.0.0 publicada no npm.
 
