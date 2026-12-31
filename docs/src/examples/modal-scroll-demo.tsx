@@ -56,7 +56,7 @@ export function PageScrollDemo() {
     <OverlayScreen>
       <div
         ref={page}
-        className="absolute inset-0 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] overflow-y-auto"
+        className="absolute inset-0 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] overflow-y-auto"
       >
         <div className="flex justify-center py-4">
           <StaticModal>

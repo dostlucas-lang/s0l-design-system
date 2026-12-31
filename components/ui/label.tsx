@@ -13,6 +13,9 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
+// Internal part of the Input components, which already include it: it has no
+// story or docs page of its own.
+//
 // Mirrors the Figma .Label, .Label Read Only and .Label Disabled components,
 // which are one component here: `state` picks the colors. The Input components
 // render this Label through InputLabel.

@@ -170,8 +170,9 @@ function TooltipPositioner({
 //   (side="top") has the pointer at the bottom.
 // - Pointer Align follows `align` (center / start / end): centered on the
 //   trigger, or 12px from the start / end edge (centered on a small trigger).
-// - Background/Inverse/Default, Medium radius, Shadow/Small, 32px min height,
-//   12 / 4px padding, up to 240px wide, centered Label/Small in Text/Inverse.
+// - Background/Inverse/Primary, Medium radius, Shadow/Small, 32px min height,
+//   12 / 4px padding, up to 240px wide, centered Label/Small in Text/Inverse/Primary.
+// - With a Kbd, the padding stays the same, and the text and the keys are 8px apart.
 // - 16px between the trigger and the box (the pointer sits inside that gap).
 // - At least 24px from the edges of the screen: it slides or changes sides.
 //   A trigger closer than that to the edge brings the tooltip along, so the
@@ -207,7 +208,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "z-50 flex min-h-8 w-fit max-w-60 origin-(--transform-origin) items-center justify-center gap-1.5 rounded-md bg-background-inverse-default px-3 py-1 text-center text-label-small text-text-inverse shadow-sm has-data-[slot=kbd]:pr-1",
+            "z-50 flex min-h-8 w-fit max-w-60 origin-(--transform-origin) items-center justify-center gap-2 rounded-md bg-background-inverse-primary px-3 py-1 text-center text-label-small text-text-inverse-primary shadow-sm",
             "data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             className
           )}
@@ -217,7 +218,7 @@ function TooltipContent({
           <TooltipPrimitive.Arrow
             data-slot="tooltip-pointer"
             className={cn(
-              "h-1.5 w-3 bg-background-inverse-default [clip-path:polygon(0_0,100%_0,50%_100%)]",
+              "h-1.5 w-3 bg-background-inverse-primary [clip-path:polygon(0_0,100%_0,50%_100%)]",
               "data-[side=top]:-bottom-1.5",
               "data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180",
               // Pointer Align=Left / Right: 12px from that edge, as in Figma.

@@ -195,7 +195,7 @@ const meta = {
     },
     groups: {
       description:
-        "Figma Groups. In code, one `LevelIndicatorGroup` child per group.",
+        'Figma Groups: the ranges of one scale. In code, one `LevelIndicatorGroup` child per group. Screen readers get their total ("4 de 6"), unless a group has its own `aria-label`.',
       control: "select",
       options: [1, 2, 3],
       ...inIndicator("children"),

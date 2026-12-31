@@ -24,11 +24,11 @@ const buttonVariants = cva(
         secondary:
           "text-button-secondary-standard-label inset-ring inset-ring-button-secondary-standard-border hover:after:bg-background-hover active:after:bg-background-pressed not-data-loading:data-disabled:text-text-disabled not-data-loading:data-disabled:inset-ring-border-disabled-soft [&_svg]:text-button-secondary-standard-icon not-data-loading:data-disabled:[&_svg]:text-icon-disabled",
         "secondary-inverse":
-          "text-text-inverse inset-ring inset-ring-border-inverse-strong hover:after:bg-background-inverse-hover active:after:bg-background-inverse-pressed not-data-loading:data-disabled:text-text-inverse-disabled not-data-loading:data-disabled:inset-ring-border-inverse-soft [&_svg]:text-icon-inverse not-data-loading:data-disabled:[&_svg]:text-icon-inverse-disabled",
+          "text-text-inverse-primary inset-ring inset-ring-border-inverse-strong hover:after:bg-background-inverse-hover active:after:bg-background-inverse-pressed not-data-loading:data-disabled:text-text-inverse-disabled not-data-loading:data-disabled:inset-ring-border-inverse-primary [&_svg]:text-icon-inverse-primary not-data-loading:data-disabled:[&_svg]:text-icon-inverse-disabled",
         ghost:
           "text-button-ghost-standard-label hover:after:bg-background-hover active:after:bg-background-pressed not-data-loading:data-disabled:text-text-disabled [&_svg]:text-button-ghost-standard-icon not-data-loading:data-disabled:[&_svg]:text-icon-disabled",
         inverse:
-          "text-text-inverse hover:after:bg-background-inverse-hover active:after:bg-background-inverse-pressed not-data-loading:data-disabled:text-text-inverse-disabled [&_svg]:text-icon-inverse not-data-loading:data-disabled:[&_svg]:text-icon-inverse-disabled",
+          "text-text-inverse-primary hover:after:bg-background-inverse-hover active:after:bg-background-inverse-pressed not-data-loading:data-disabled:text-text-inverse-disabled [&_svg]:text-icon-inverse-primary not-data-loading:data-disabled:[&_svg]:text-icon-inverse-disabled",
       },
       size: {
         sm: "h-8 px-5 text-label-small has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 [&_svg:not([class*='size-'])]:size-4",

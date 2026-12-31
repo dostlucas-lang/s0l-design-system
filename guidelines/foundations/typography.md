@@ -18,7 +18,7 @@ Families:
 
 - `font-primary` (Barlow) is the default for everything (`font-sans`).
 - `font-secondary` (Inter) only where the Figma file uses it.
-- `font-mono` (Geist Mono) for code and keyboard keys (`Kbd`).
+- `font-mono` (Geist Mono) for code. Keyboard keys (`Kbd`) use Barlow.
 
 ## Rules
 

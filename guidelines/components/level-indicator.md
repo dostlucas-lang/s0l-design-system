@@ -58,13 +58,14 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `getValueText?` | `(active: number, count: number) => string` | The value for screen readers: "2 de 3" by default. |
+| `getValueText?` | `(active: number, count: number) => string` | The value for screen readers: "2 de 3" by default. With several groups, set it on the `LevelIndicator`. |
 
 `LevelIndicatorProps`:
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `size?` | `LevelIndicatorSize` | The item width of every group. |
+| `getValueText?` | `(active: number, count: number) => string` | With several groups, the value of the whole scale for screen readers: "4 de 6" by default. |
 
 `LevelIndicatorLabelProps`:
 

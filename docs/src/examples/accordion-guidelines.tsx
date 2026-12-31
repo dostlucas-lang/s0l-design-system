@@ -164,7 +164,7 @@ function ScrollBar({
     >
       <span
         ref={thumb}
-        className="block w-1.5 rounded-full bg-background-inverse-default opacity-30"
+        className="block w-1.5 rounded-full bg-background-inverse-primary opacity-30"
         style={{ height }}
       />
     </span>

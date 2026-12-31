@@ -18,13 +18,14 @@ From the Storybook story; names like `args` or `label` are the story controls.
     <HugeiconsIcon icon={CommandIcon} />
   </Kbd>
   <Kbd {...args} label="Shift">
-    <HugeiconsIcon icon={ArrowUp02Icon} />
+    <HugeiconsIcon icon={ArrowUpBigIcon} />
   </Kbd>
 </div>
 ```
 
 ## Figma notes
 
+Mirrors the Figma Kbd. Each key (.Kbd Key) is 20px high, with a 1px Border/Secondary on Background/Secondary, and shows a Label/Small text in Text/Secondary or a 16px icon in Icon/Secondary. Inverse=True (.Kbd Key Inverse) is for dark surfaces: Background, Border, Text and Icon / Inverse / Secondary. Inside a Tooltip it applies on its own; anywhere else, use `inverse`. KbdGroup is the combination (Keys=2 / 3): keys 4px apart with a "+" between them (Show Plus), in Text/Secondary or, on Inverse, Text/Inverse/Primary. `inverse` on the group applies to its keys. The icon classes are `!important`: inside a Button, the Button sizes and colors every svg, and the key would take a 20px icon.
 A key drawn as an icon (⌘, ⇧) needs its name for screen readers: pass it as `label` ("Command", "Shift"). The icon itself is decorative.
 
 ## Props
@@ -36,6 +37,14 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label?` | `string` | The key's name for screen readers, when it shows an icon. |
+| `inverse?` | `boolean` | Figma Inverse: for dark surfaces. Automatic inside a Tooltip. |
+
+`KbdGroup`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `showPlus?` | `boolean` | Figma Show Plus: the "+" between the keys. |
+| `inverse?` | `boolean` | Figma Inverse, for every key of the group. Automatic inside a Tooltip. |
 
 ## Rules
 

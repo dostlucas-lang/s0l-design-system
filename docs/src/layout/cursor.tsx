@@ -48,7 +48,7 @@ export function Cursor({
 // O toque dos gestos de arrastar (swipe, rolagem): a mão apontando é o
 // cursor de clique; num gesto de arrastar numa tela de celular, o ponto de
 // toque é um círculo de 40px, como nas gravações de tela de celular, com
-// Background/Inverse/Default a 25% e borda de Background/Primary, para
+// Background/Inverse/Primary a 25% e borda de Background/Primary, para
 // aparecer sobre qualquer conteúdo.
 // É também o toque simples numa tela sem mouse (o Tooltip): sem cursor, o
 // círculo aparece ao encostar e some ao soltar. O centro do círculo fica no
@@ -65,7 +65,7 @@ export function TouchPoint({
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none block size-10 -translate-1/2 rounded-full border-2 border-background-primary/80 bg-background-inverse-default/25 shadow-sm",
+        "pointer-events-none block size-10 -translate-1/2 rounded-full border-2 border-background-primary/80 bg-background-inverse-primary/25 shadow-sm",
         className
       )}
       style={style}

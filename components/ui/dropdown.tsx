@@ -161,7 +161,7 @@ const popupClassName =
 // Sections: 8px padding and 8px between items, scrolling with the Figma
 // Scroll Bar colors when the list is taller than the available space.
 const bodyClassName =
-  "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2 [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] [scrollbar-width:thin]"
+  "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2 [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] [scrollbar-width:thin]"
 
 // Mobile: Arrow Up / Down, Home and End move between the enabled items,
 // like the Menu does on desktop.
@@ -959,7 +959,7 @@ function SheetRadioItem({
 }
 
 // Figma .Dropdown Item Single: a trailing check circle when selected
-// (Background/Accent/Strong circle, Icon/Inverse check).
+// (Background/Accent/Strong circle, Icon/Inverse/Primary check).
 function DropdownRadioItem({
   className,
   icon,
@@ -1015,7 +1015,7 @@ function DropdownRadioItem({
 
 function ItemCheck() {
   return (
-    <span className="flex size-5.5 items-center justify-center rounded-full bg-background-accent-strong text-icon-inverse group-data-disabled/dropdown-item:bg-background-disabled-strong group-data-disabled/dropdown-item:text-icon-disabled">
+    <span className="flex size-5.5 items-center justify-center rounded-full bg-background-accent-strong text-icon-inverse-primary group-data-disabled/dropdown-item:bg-background-disabled-strong group-data-disabled/dropdown-item:text-icon-disabled">
       <HugeiconsIcon
         icon={Tick02Icon}
         size={14}

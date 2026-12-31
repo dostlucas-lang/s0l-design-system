@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import {
-  ArrowLeft01Icon,
+  ArrowLeft02Icon,
   Calendar03Icon,
   Download01Icon,
   File01Icon,
@@ -177,7 +177,7 @@ export function TileActionDemo() {
             data-demo="back"
             {...forced("back")}
           >
-            <HugeiconsIcon icon={ArrowLeft01Icon} />
+            <HugeiconsIcon icon={ArrowLeft02Icon} />
           </Button>
           <p className="text-heading-small text-text-primary">Agenda</p>
         </div>

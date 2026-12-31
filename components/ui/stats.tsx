@@ -20,8 +20,11 @@ import {
 // Mirrors the Figma Stats component: Size (Small / Medium / Large) sets the
 // value's Heading style; the rest is the same in every size.
 // - Label: Label/Small in Text/Primary, with the 16px Info icon (Icon/Primary)
-//   8px after it.
-// - Value: Text/Primary, with the .Stats Trend 8px after it.
+//   8px after it. Required: a number without a label has no meaning (Figma has
+//   a Show Label toggle).
+// - Value: Text/Primary, with the .Stats Trend 8px after it: the arrow
+//   is the direction (Figma Negative) and the color is the meaning (Figma
+//   Color). By default up is green and down is red.
 // - Description: Body/Small in Text/Secondary.
 // - The rows are 4px apart.
 const statsValueVariants = cva("text-text-primary", {
@@ -41,11 +44,11 @@ type StatsProps = Omit<React.ComponentProps<"div">, "children"> &
   VariantProps<typeof statsValueVariants> & {
     /** Figma Value: the number, in the Heading style of the size. */
     value: React.ReactNode
-    /** Figma Show Label: Label/Small in Text/Primary. */
-    label?: React.ReactNode
+    /** Names the metric: Label/Small in Text/Primary. Always shown. */
+    label: Exclude<React.ReactNode, boolean | null | undefined>
     /**
      * Figma Show Info Icon: the tooltip text. Shows the Info icon after the
-     * label, which opens it on hover and focus.
+     * label, which opens it on hover, focus or a tap.
      */
     info?: React.ReactNode
     /** Accessible name of the info icon. */
@@ -54,6 +57,12 @@ type StatsProps = Omit<React.ComponentProps<"div">, "children"> &
     description?: React.ReactNode
     /** Figma Show Trend: the direction (Figma Negative=False / True). */
     trend?: ListItemTrend
+    /**
+     * Figma Color: the meaning of the change, whatever its direction. Defaults
+     * to "success" when it goes up and "danger" when it goes down; set it for
+     * metrics where a drop is good (response time, cancellations).
+     */
+    trendColor?: "success" | "danger"
     /** Figma Trend Value: the change next to the trend icon, e.g. "12%". */
     trendValue?: React.ReactNode
   }
@@ -72,6 +81,7 @@ function Stats({
   infoLabel = "Mais informações",
   description,
   trend,
+  trendColor = trend === "negative" ? "danger" : "success",
   trendValue,
   ...props
 }: StatsProps) {
@@ -82,38 +92,34 @@ function Stats({
       className={cn("flex flex-col gap-1", className)}
       {...props}
     >
-      {(isShown(label) || isShown(info)) && (
-        <div className="flex items-center gap-2">
-          {isShown(label) && (
-            <span
-              data-slot="stats-label"
-              className="text-label-small text-text-primary"
+      <div className="flex items-center gap-2">
+        <span
+          data-slot="stats-label"
+          className="text-label-small text-text-primary"
+        >
+          {label}
+        </span>
+        {isShown(info) && (
+          <Tooltip>
+            <TooltipTrigger
+              data-slot="stats-info"
+              aria-label={infoLabel}
+              description={info}
+              className={cn(
+                tooltipHitAreaClassName,
+                "flex shrink-0 rounded-full text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+              )}
             >
-              {label}
-            </span>
-          )}
-          {isShown(info) && (
-            <Tooltip>
-              <TooltipTrigger
-                data-slot="stats-info"
-                aria-label={infoLabel}
-                description={info}
-                className={cn(
-                  tooltipHitAreaClassName,
-                  "flex shrink-0 rounded-full text-icon-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
-                )}
-              >
-                <HugeiconsIcon
-                  icon={InformationCircleIcon}
-                  aria-hidden="true"
-                  className="size-4"
-                />
-              </TooltipTrigger>
-              <TooltipContent>{info}</TooltipContent>
-            </Tooltip>
-          )}
-        </div>
-      )}
+              <HugeiconsIcon
+                icon={InformationCircleIcon}
+                aria-hidden="true"
+                className="size-4"
+              />
+            </TooltipTrigger>
+            <TooltipContent>{info}</TooltipContent>
+          </Tooltip>
+        )}
+      </div>
       <div className="flex items-start gap-2">
         <span data-slot="stats-value" className={statsValueVariants({ size })}>
           {value}
@@ -124,9 +130,10 @@ function Stats({
           <span
             data-slot="stats-trend"
             data-trend={trend}
+            data-color={trendColor}
             className={cn(
               "flex items-center gap-1 py-1 text-label-small",
-              trend === "positive"
+              trendColor === "success"
                 ? "text-text-success-standard"
                 : "text-text-danger-standard"
             )}
@@ -134,7 +141,12 @@ function Stats({
             <ListItemTrendIcon
               data-slot="stats-trend-icon"
               trend={trend}
-              className="size-4"
+              className={cn(
+                "size-4",
+                trendColor === "success"
+                  ? "text-icon-success-standard"
+                  : "text-icon-danger-standard"
+              )}
             />
             {trendValue}
           </span>

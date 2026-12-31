@@ -16,7 +16,8 @@ Tailwind utilities take the token name: `bg-<token>`, `text-<token>`,
 | `background-overlay` | Behind modals and sheets (use `Backdrop`). |
 | `background-accent-soft` / `-strong` | Accent highlight / accent fill. |
 | `background-{info,success,warning,danger}-soft` / `-strong` | Status highlight / status fill. |
-| `background-inverse-default` | Dark-on-light (or light-on-dark) blocks. |
+| `background-inverse-primary` | Dark-on-light (or light-on-dark) blocks. |
+| `background-inverse-secondary` | Secondary areas inside those blocks (the `Kbd` in a Tooltip). |
 | `background-disabled-soft` / `-strong` | Disabled controls. |
 
 ## Text (`text-text-*`)
@@ -26,7 +27,7 @@ Tailwind utilities take the token name: `bg-<token>`, `text-<token>`,
 | `text-primary` | Body text and titles. |
 | `text-secondary` | Supporting text, captions, placeholders. |
 | `text-on-color` | Text on an accent or status `-strong` fill. |
-| `text-inverse` | Text on `background-inverse-default`. |
+| `text-inverse-primary` / `-secondary` / `-disabled` | Text on `background-inverse-primary`: main / supporting / disabled. |
 | `text-accent-standard` / `-display` | Accent text: small / large (headings, numbers). |
 | `text-{info,success,warning,danger}-standard` / `-display` | Status text. |
 | `text-disabled`, `text-read-only` | Disabled and read-only values. |
@@ -38,13 +39,14 @@ Tailwind utilities take the token name: `bg-<token>`, `text-<token>`,
 | `border-secondary` | Default dividers and card outlines (the default `border` color). |
 | `border-primary` | Input outlines. |
 | `border-strong` | Emphasized outlines. |
+| `border-inverse-primary` / `-secondary` / `-strong` | The same outlines on `background-inverse-primary`. |
 | `border-accent-strong` | Focus and selected outlines. |
 | `border-{info,success,warning,danger}-soft` / `-strong` | Status outlines. |
 
 ## Icon (`text-icon-*`)
 
 Same roles as text: `icon-primary`, `icon-secondary`, `icon-on-color`,
-`icon-inverse`, `icon-accent-standard`, `icon-{status}-standard`,
+`icon-inverse-primary`, `icon-inverse-secondary`, `icon-accent-standard`, `icon-{status}-standard`,
 `icon-disabled`. Icons take `currentColor`, so set the icon color with
 `text-icon-*` on the icon or its parent.
 
@@ -52,6 +54,17 @@ Same roles as text: `icon-primary`, `icon-secondary`, `icon-on-color`,
 
 `chart-1` … `chart-5` (and the `--chart-*` variables) for data series. Use the
 `ChartBar`, `ChartLine` and `ChartDonut` components, which already use them.
+
+## Deprecated
+
+These names still work as aliases and will be removed in 3.0.0:
+
+| Deprecated | Use |
+| --- | --- |
+| `background-inverse-default` | `background-inverse-primary` |
+| `text-inverse` | `text-inverse-primary` |
+| `icon-inverse` | `icon-inverse-primary` |
+| `border-inverse-soft` | `border-inverse-primary` |
 
 ## Rules
 

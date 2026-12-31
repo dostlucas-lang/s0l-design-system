@@ -15,10 +15,11 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ```tsx
 <Stats
   size={args.size}
-  label={args.showLabel ? args.label : undefined}
+  label={args.label}
   info={args.showInfo ? args.info : undefined}
   value={args.value}
   trend={args.showTrend ? args.trend : undefined}
+  trendColor={args.trendColor === "default" ? undefined : args.trendColor}
   trendValue={args.trendValue}
   description={args.showDescription ? args.description : undefined}
 />
@@ -27,8 +28,8 @@ From the Storybook story; names like `args` or `label` are the story controls.
 ## Figma notes
 
 Mirrors the Figma Stats component: Size (Small / Medium / Large) sets the value's Heading style; the rest is the same in every size.
-- Label: Label/Small in Text/Primary, with the 16px Info icon (Icon/Primary) 8px after it.
-- Value: Text/Primary, with the .Stats Trend 8px after it.
+- Label: Label/Small in Text/Primary, with the 16px Info icon (Icon/Primary) 8px after it. Required: a number without a label has no meaning (Figma has a Show Label toggle).
+- Value: Text/Primary, with the .Stats Trend 8px after it: the arrow is the direction (Figma Negative) and the color is the meaning (Figma Color). By default up is green and down is red.
 - Description: Body/Small in Text/Secondary.
 - The rows are 4px apart.
 
@@ -49,11 +50,12 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `value` | `React.ReactNode` | Figma Value: the number, in the Heading style of the size. |
-| `label?` | `React.ReactNode` | Figma Show Label: Label/Small in Text/Primary. |
-| `info?` | `React.ReactNode` | Figma Show Info Icon: the tooltip text. Shows the Info icon after the label, which opens it on hover and focus. |
+| `label` | `Exclude<React.ReactNode, boolean \| null \| undefined>` | Names the metric: Label/Small in Text/Primary. Always shown. |
+| `info?` | `React.ReactNode` | Figma Show Info Icon: the tooltip text. Shows the Info icon after the label, which opens it on hover, focus or a tap. |
 | `infoLabel?` | `string` | Accessible name of the info icon. |
 | `description?` | `React.ReactNode` | Figma Show Description: Body/Small in Text/Secondary. |
 | `trend?` | `ListItemTrend` | Figma Show Trend: the direction (Figma Negative=False / True). |
+| `trendColor?` | `"success" \| "danger"` | Figma Color: the meaning of the change, whatever its direction. Defaults to "success" when it goes up and "danger" when it goes down; set it for metrics where a drop is good (response time, cancellations). |
 | `trendValue?` | `React.ReactNode` | Figma Trend Value: the change next to the trend icon, e.g. "12%". |
 
 ## Types

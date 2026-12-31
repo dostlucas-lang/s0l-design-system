@@ -427,7 +427,7 @@ function Table({
   const table = (
     <div
       data-slot="table-container"
-      className="relative w-full [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] overflow-x-auto"
+      className="relative w-full [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] overflow-x-auto"
     >
       <table
         data-slot="table"

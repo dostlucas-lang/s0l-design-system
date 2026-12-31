@@ -1,4 +1,4 @@
-// The Label controls, shared by its own story and the Inputs that render it.
+// The Label controls, shared by the stories of the Inputs that render it.
 export const labelArgs = {
   label: "Label",
   // Off by default, but listed: the panel follows this order.

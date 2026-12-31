@@ -46,7 +46,7 @@ function BadgeStory({ color, showLabel, label, ...args }: BadgeStoryArgs) {
   )
 }
 
-// The whole story box, Background/Inverse/Default behind the dark colors.
+// The whole story box, Background/Inverse/Primary behind the dark colors.
 function Surface({
   dark,
   fill,
@@ -62,7 +62,7 @@ function Surface({
       className={cn(
         "flex w-full flex-1 items-center justify-center gap-6 p-6",
         fill ? "min-h-dvh" : "min-h-24",
-        dark && "bg-background-inverse-default"
+        dark && "bg-background-inverse-primary"
       )}
     >
       {children}

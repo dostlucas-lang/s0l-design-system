@@ -83,7 +83,7 @@ function surfaceFor(path: string) {
   }
 
   if (path.includes("Inverse")) {
-    return varOf("Mode", "Background/Inverse/Default")
+    return varOf("Mode", "Background/Inverse/Primary")
   }
 
   if (path.includes("On Color")) {

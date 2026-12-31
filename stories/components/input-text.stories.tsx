@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Serve para inserir dados textuais. Pode ser adaptado para diferentes casos de uso, como texto comum, senhas, telefones, entre outros.",
+          "Serve para inserir dados textuais. Pode ser adaptado para diferentes casos de uso, como texto comum, telefones, entre outros.",
       },
     },
   },

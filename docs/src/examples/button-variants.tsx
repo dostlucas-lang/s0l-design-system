@@ -170,7 +170,7 @@ export function ButtonStyleExample() {
             </NumberedStack>
           </div>
         </div>
-        <div className="flex justify-center bg-background-inverse-default p-10">
+        <div className="flex justify-center bg-background-inverse-primary p-10">
           <div className={stackGrid}>
             <NumberedStack number={3}>
               <ActionButton action="edit" variant="secondary-inverse" />

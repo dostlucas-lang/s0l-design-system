@@ -1186,7 +1186,7 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   por fundo, as colunas alinhadas entre as faixas e a numeração contínua.
   Use só os fundos que o componente pede: clara (o fundo do box), branca
   (Background/Primary) para o que some no fundo do box (o ponto do Neutral
-  do Badge), escura (Background/Inverse/Default) para Inverse **e** On
+  do Badge), escura (Background/Inverse/Primary) para Inverse **e** On
   Color. Não invente uma faixa colorida para diferenciar variantes que
   ficam iguais no escuro (o On Color voltou para a faixa do Inverse).
   Receita em `references/examples.md`.

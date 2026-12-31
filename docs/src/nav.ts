@@ -4,8 +4,10 @@ import { AccordionPage } from "./pages/accordion"
 import { AlertPage } from "./pages/alert"
 import { AvatarPage } from "./pages/avatar"
 import { BadgePage } from "./pages/badge"
+import { BottomBarPage } from "./pages/bottom-bar"
 import { BottomSheetPage } from "./pages/bottom-sheet"
 import { BreadcrumbPage } from "./pages/breadcrumb"
+import { CalendarPage } from "./pages/calendar"
 import { CardPage } from "./pages/card"
 import { CarouselPage } from "./pages/carousel"
 import { ChartBarPage } from "./pages/chart-bar"
@@ -16,6 +18,7 @@ import { ChipPage } from "./pages/chip"
 import { DataItemPage } from "./pages/data-item"
 import { DataTablePage } from "./pages/data-table"
 import { DatePickerPage } from "./pages/date-picker"
+import { DividerPage } from "./pages/divider"
 import { DrawerPage } from "./pages/drawer"
 import { DropdownPage } from "./pages/dropdown"
 import { EmptyStatePage } from "./pages/empty-state"
@@ -24,8 +27,12 @@ import { InputAreaPage } from "./pages/input-area"
 import { InputFilePage } from "./pages/input-file"
 import { InputNumberPage } from "./pages/input-number"
 import { InputOtpPage } from "./pages/input-otp"
+import { InputPasswordPage } from "./pages/input-password"
+import { InputSearchPage } from "./pages/input-search"
 import { InputSelectPage } from "./pages/input-select"
 import { InputTextPage } from "./pages/input-text"
+import { KbdPage } from "./pages/kbd"
+import { LevelIndicatorPage } from "./pages/level-indicator"
 import { LinkPage } from "./pages/link"
 import { ListItemPage } from "./pages/list-item"
 import { ModalPage } from "./pages/modal"
@@ -35,6 +42,7 @@ import { RadioButtonPage } from "./pages/radio-button"
 import { SkeletonPage } from "./pages/skeleton"
 import { SliderPage } from "./pages/slider"
 import { SpinnerPage } from "./pages/spinner"
+import { StatsPage } from "./pages/stats"
 import { StepperPage } from "./pages/stepper"
 import { TablePage } from "./pages/table"
 import { TabsPage } from "./pages/tabs"
@@ -79,13 +87,12 @@ export const nav: NavGroup[] = [
       { slug: "accordion", label: "Accordion", page: AccordionPage },
       { slug: "alert", label: "Alert", page: AlertPage },
       { slug: "avatar", label: "Avatar", page: AvatarPage },
-      { slug: "backdrop", label: "Backdrop" },
       { slug: "badge", label: "Badge", page: BadgePage },
-      { slug: "bottom-bar", label: "Bottom Bar" },
+      { slug: "bottom-bar", label: "Bottom Bar", page: BottomBarPage },
       { slug: "bottom-sheet", label: "Bottom Sheet", page: BottomSheetPage },
       { slug: "breadcrumb", label: "Breadcrumb", page: BreadcrumbPage },
       { slug: "button", label: "Button", page: ButtonPage },
-      { slug: "calendar", label: "Calendar" },
+      { slug: "calendar", label: "Calendar", page: CalendarPage },
       { slug: "card", label: "Card", page: CardPage },
       { slug: "carousel", label: "Carousel", page: CarouselPage },
       { slug: "chart-bar", label: "Chart Bar", page: ChartBarPage },
@@ -96,7 +103,7 @@ export const nav: NavGroup[] = [
       { slug: "data-item", label: "Data Item", page: DataItemPage },
       { slug: "data-table", label: "Data Table", page: DataTablePage },
       { slug: "date-picker", label: "Date Picker", page: DatePickerPage },
-      { slug: "divider", label: "Divider" },
+      { slug: "divider", label: "Divider", page: DividerPage },
       { slug: "drawer", label: "Drawer", page: DrawerPage },
       { slug: "dropdown", label: "Dropdown", page: DropdownPage },
       { slug: "empty-state", label: "Empty State", page: EmptyStatePage },
@@ -105,24 +112,30 @@ export const nav: NavGroup[] = [
       { slug: "input-file", label: "Input File", page: InputFilePage },
       { slug: "input-number", label: "Input Number", page: InputNumberPage },
       { slug: "input-otp", label: "Input OTP", page: InputOtpPage },
-      { slug: "input-password", label: "Input Password" },
-      { slug: "input-search", label: "Input Search" },
+      {
+        slug: "input-password",
+        label: "Input Password",
+        page: InputPasswordPage,
+      },
+      { slug: "input-search", label: "Input Search", page: InputSearchPage },
       { slug: "input-select", label: "Input Select", page: InputSelectPage },
       { slug: "input-text", label: "Input Text", page: InputTextPage },
-      { slug: "kbd", label: "Kbd" },
-      { slug: "label", label: "Label" },
-      { slug: "level-indicator", label: "Level Indicator" },
+      { slug: "kbd", label: "Kbd", page: KbdPage },
+      {
+        slug: "level-indicator",
+        label: "Level Indicator",
+        page: LevelIndicatorPage,
+      },
       { slug: "link", label: "Link", page: LinkPage },
       { slug: "list-item", label: "List Item", page: ListItemPage },
       { slug: "modal", label: "Modal", page: ModalPage },
       { slug: "pagination", label: "Pagination", page: PaginationPage },
-      { slug: "popover", label: "Popover" },
       { slug: "progress-bar", label: "Progress Bar", page: ProgressBarPage },
       { slug: "radio-button", label: "Radio Button", page: RadioButtonPage },
       { slug: "skeleton", label: "Skeleton", page: SkeletonPage },
       { slug: "slider", label: "Slider", page: SliderPage },
       { slug: "spinner", label: "Spinner", page: SpinnerPage },
-      { slug: "stats", label: "Stats" },
+      { slug: "stats", label: "Stats", page: StatsPage },
       { slug: "stepper", label: "Stepper", page: StepperPage },
       { slug: "table", label: "Table", page: TablePage },
       { slug: "tabs", label: "Tabs", page: TabsPage },

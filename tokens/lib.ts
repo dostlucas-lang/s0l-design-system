@@ -49,6 +49,18 @@ export const sizeKeys: Record<string, string> = {
   Focus: "focus",
 }
 
+// Mode tokens renamed in Figma, old name → new name. The old CSS variables and
+// Tailwind utilities stay as aliases of the new ones until 3.0.0. They live here
+// and not in s0l.tokens.json, which only mirrors what exists in Figma.
+// Text/Inverse Disabled and Icon/Inverse Disabled became Inverse/Disabled: the
+// CSS name is the same, so they need no alias.
+export const deprecatedTokens: Record<string, string> = {
+  "Text/Inverse": "Text/Inverse/Primary",
+  "Icon/Inverse": "Icon/Inverse/Primary",
+  "Background/Inverse/Default": "Background/Inverse/Primary",
+  "Border/Inverse/Soft": "Border/Inverse/Primary",
+}
+
 export function slug(path: string) {
   return path
     .toLowerCase()

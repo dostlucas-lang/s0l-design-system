@@ -47,7 +47,7 @@ Documented props only; every component also accepts the props of the element or 
 | `actions?` | `TableAction[]` | Figma .Action List Actions, from Action 1, the rightmost one. |
 | `moreActions?` | `TableAction[]` | Figma More Actions: the options of the menu at the end. |
 | `primary?` | `boolean` | Figma Primary: Action 1 is a Button Primary. |
-| `inverse?` | `boolean` | Figma .Action List Inverse, on Background/Inverse/Default. |
+| `inverse?` | `boolean` | Figma .Action List Inverse, on Background/Inverse/Primary. |
 
 `DataTableMenuProps`:
 

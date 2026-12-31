@@ -6,47 +6,9 @@
 import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@lucasdost/design-system"
 ```
 
-Rich content in a floating panel anchored to a trigger.
+## Figma notes
 
-## Example
-
-From the Storybook story; names like `args` or `label` are the story controls.
-
-```tsx
-<Popover
-  {...args}
-  onOpenChange={(open, details) => {
-    updateArgs({ open })
-    args.onOpenChange?.(open, details)
-  }}
->
-  <PopoverTrigger render={<Button variant="secondary" />}>
-    {title}
-  </PopoverTrigger>
-  <PopoverContent side={side} align={align} sideOffset={sideOffset}>
-    <PopoverHeader>
-      <PopoverTitle>{title}</PopoverTitle>
-      {description && (
-        <PopoverDescription>{description}</PopoverDescription>
-      )}
-    </PopoverHeader>
-    <div className="grid grid-cols-3 items-center gap-2">
-      <Label htmlFor="story-popover-width" label="Width" />
-      <InputText
-        id="story-popover-width"
-        defaultValue="100%"
-        className="col-span-2"
-      />
-      <Label htmlFor="story-popover-height" label="Height" />
-      <InputText
-        id="story-popover-height"
-        defaultValue="25px"
-        className="col-span-2"
-      />
-    </div>
-  </PopoverContent>
-</Popover>
-```
+Internal part of the Date Picker, which already includes it: it has no story or docs page of its own.
 
 ## Rules
 

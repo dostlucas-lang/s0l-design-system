@@ -5,17 +5,19 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 
 const sizes = ["sm", "md", "lg"] as const
 const trends = ["positive", "negative"] as const
+// "default": without `trendColor`, the color follows the direction.
+const trendColors = ["default", "success", "danger"] as const
 
 // Story-only args: the Figma Stats properties as flat controls.
 type StatsStoryArgs = {
   size: (typeof sizes)[number]
-  showLabel: boolean
   label: string
   showInfo: boolean
   info: string
   value: string
   showTrend: boolean
   trend: (typeof trends)[number]
+  trendColor: (typeof trendColors)[number]
   trendValue: string
   showDescription: boolean
   description: string
@@ -35,13 +37,13 @@ const meta = {
   },
   args: {
     size: "sm",
-    showLabel: true,
     label: "Label",
     showInfo: false,
     info: "How this number is calculated",
     value: "1.000",
     showTrend: false,
     trend: "positive",
+    trendColor: "default",
     trendValue: "100%",
     showDescription: true,
     description: "Description",
@@ -56,15 +58,10 @@ const meta = {
         defaultValue: { summary: '"sm"' },
       },
     },
-    showLabel: {
-      description: "Figma Show Label: pass `label`.",
-      control: "boolean",
-      table: { type: { summary: "boolean" } },
-    },
     label: {
-      description: "`label`: Label/Small in Text/Primary.",
+      description:
+        "`label`: Label/Small in Text/Primary. Required, unlike the Figma Show Label toggle.",
       control: "text",
-      if: { arg: "showLabel" },
       table: { type: { summary: "ReactNode" } },
     },
     showInfo: {
@@ -96,6 +93,14 @@ const meta = {
       if: { arg: "showTrend" },
       table: { type: { summary: '"positive" | "negative"' } },
     },
+    trendColor: {
+      description:
+        "Figma Color: `trendColor`. By default, success when it goes up and danger when it goes down; set it for metrics where a drop is good.",
+      control: "inline-radio",
+      options: trendColors,
+      if: { arg: "showTrend" },
+      table: { type: { summary: '"success" | "danger"' } },
+    },
     trendValue: {
       description: "Figma Trend Value: `trendValue`, Label/Small.",
       control: "text",
@@ -126,10 +131,11 @@ const meta = {
   render: (args) => (
     <Stats
       size={args.size}
-      label={args.showLabel ? args.label : undefined}
+      label={args.label}
       info={args.showInfo ? args.info : undefined}
       value={args.value}
       trend={args.showTrend ? args.trend : undefined}
+      trendColor={args.trendColor === "default" ? undefined : args.trendColor}
       trendValue={args.trendValue}
       description={args.showDescription ? args.description : undefined}
     />
@@ -154,6 +160,30 @@ export const PositiveTrend: Story = {
 
 export const NegativeTrend: Story = {
   args: { showTrend: true, trend: "negative" },
+}
+
+export const NegativeTrendSuccess: Story = {
+  args: {
+    label: "Tempo de resposta",
+    value: "8 min",
+    showTrend: true,
+    trend: "negative",
+    trendColor: "success",
+    trendValue: "12%",
+    description: "vs. mês anterior",
+  },
+}
+
+export const PositiveTrendDanger: Story = {
+  args: {
+    label: "Cancelamentos",
+    value: "38",
+    showTrend: true,
+    trend: "positive",
+    trendColor: "danger",
+    trendValue: "5%",
+    description: "vs. mês anterior",
+  },
 }
 
 export const WithInfo: Story = { args: { showInfo: true } }

@@ -65,7 +65,7 @@ export function LinkStatesExample() {
 
 // Estilo (no board, "Estilos"): as cores do componente (a prop `color`).
 // "Brand" é a cor Accent. O Inverse, que só o board APP tem, fica numa
-// faixa escura (Background/Inverse/Default) de ponta a ponta, como no
+// faixa escura (Background/Inverse/Primary) de ponta a ponta, como no
 // Estilo do Button; a numeração continua.
 export function LinkStyleExample() {
   return (
@@ -80,7 +80,7 @@ export function LinkStyleExample() {
             items={[<DetailsLink />, <DocumentLink />, <CancelLink />]}
           />
         </div>
-        <div className="flex justify-center bg-background-inverse-default p-10">
+        <div className="flex justify-center bg-background-inverse-primary p-10">
           {/* A mesma grade de cima: o número e o Link alinhados com os
               da faixa clara. */}
           <div className={styleGrid}>

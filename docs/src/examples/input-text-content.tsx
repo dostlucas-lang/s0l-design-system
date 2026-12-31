@@ -9,8 +9,7 @@ import { useForcedStates } from "../layout/forced-states"
 // (Rascunho), seção Doc Input Text (node 354:24961), board da BMP adaptado ao
 // componente do DS (a label fica acima do campo; no board, dentro dele).
 // Conteúdo genérico no lugar dos termos da BMP (aprovado): o e-mail
-// "amanda.lima@bmp.com.br" virou "amanda.lima@email.com", e a busca por
-// "favorecido cadastrado", por "pessoa cadastrada". Os nomes inventados do
+// "amanda.lima@bmp.com.br" virou "amanda.lima@email.com". Os nomes inventados do
 // board (Amanda Lima, Nome completo, Usuário) ficam. A largura dos exemplos
 // é a do board (280px; 320px no Action Inset).
 
@@ -22,8 +21,8 @@ export const ERROR =
 
 export const NAME = { label: "Nome completo", value: "Amanda Lima" }
 export const USER = { label: "Usuário", value: "Amanda Lima" }
-export const PASSWORD = { label: "Senha", value: "senhasegura123" }
-export const SEARCH = "Buscar pessoa cadastrada"
+export const USERNAME = "amandalima01"
+export const PHONE = { label: "Telefone", value: "(11) 98765-4321" }
 
 /** O Input Text "E-mail" com 280px, como no board. */
 export function Field({ className, ...props }: InputTextProps) {

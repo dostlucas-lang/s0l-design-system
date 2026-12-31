@@ -12,11 +12,11 @@ import { Button } from "@/components/ui/button"
 import { HugeiconsIcon, type IconSvgElement } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
 
-// Usado na página do Toast, no Modal ("Modal ou Toast?") e no Tile (a ação
-// executada).
+// Usado na página do Toast, no Modal ("Modal ou Toast?"), no Tile (a ação
+// executada) e no Input Text (Ação interna).
 
 const toastStyles = {
-  neutral: { icon: InformationCircleIcon, text: "text-icon-inverse" },
+  neutral: { icon: InformationCircleIcon, text: "text-icon-inverse-primary" },
   accent: {
     icon: InformationCircleIcon,
     text: "text-toast-icon-accent",
@@ -83,7 +83,7 @@ export function StaticToast({
     <div
       data-slot="toast"
       className={cn(
-        "flex w-95 items-stretch overflow-hidden rounded-md bg-background-inverse-default text-text-inverse",
+        "flex w-95 items-stretch overflow-hidden rounded-md bg-background-inverse-primary text-text-inverse-primary",
         className
       )}
     >
@@ -112,7 +112,7 @@ export function StaticToast({
                 className={cn("size-5", style.text)}
               />
             ) : (
-              <Spinner size={20} className="text-icon-inverse" />
+              <Spinner size={20} className="text-icon-inverse-primary" />
             )}
           </span>
         )}

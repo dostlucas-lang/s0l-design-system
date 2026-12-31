@@ -20,7 +20,7 @@ type Style = { color: NonNullable<BadgeProps["color"]>; numeric: boolean }
  * - Clara (Background/Secondary, o fundo do box): Brand a Danger.
  * - Branca (Background/Primary): Neutral, cujo ponto é Background/Secondary
  *   e sumiria na faixa clara.
- * - Escura (Background/Inverse/Default): Inverse e On Color, que no claro
+ * - Escura (Background/Inverse/Primary): Inverse e On Color, que no claro
  *   quase somem.
  */
 const bands: { surface: string; styles: Style[] }[] = [
@@ -39,7 +39,7 @@ const bands: { surface: string; styles: Style[] }[] = [
     styles: [{ color: "neutral", numeric: true }],
   },
   {
-    surface: "bg-background-inverse-default",
+    surface: "bg-background-inverse-primary",
     styles: [
       { color: "inverse", numeric: true },
       { color: "on-color", numeric: true },

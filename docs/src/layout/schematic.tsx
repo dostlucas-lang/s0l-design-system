@@ -25,7 +25,7 @@ const tooltipPointerAlign: Record<TooltipAlign, string> = {
 /**
  * A caixa do Tooltip com o pointer, sem trigger (Largura, Label concisa).
  * Copia o visual do Tooltip do DS (components/ui/tooltip.tsx): fundo
- * Background/Inverse/Default, raio Medium, Shadow/Small, 32px de altura
+ * Background/Inverse/Primary, raio Medium, Shadow/Small, 32px de altura
  * mínima, até 240px de largura, Label/Small e o pointer de 12 × 6px.
  */
 export function TooltipBox({
@@ -43,7 +43,7 @@ export function TooltipBox({
     <span
       data-part="tooltip"
       className={cn(
-        "relative flex min-h-8 w-max max-w-60 items-center justify-center rounded-md bg-background-inverse-default px-3 py-1 text-center text-label-small text-text-inverse shadow-sm",
+        "relative flex min-h-8 w-max max-w-60 items-center justify-center rounded-md bg-background-inverse-primary px-3 py-1 text-center text-label-small text-text-inverse-primary shadow-sm",
         className
       )}
     >
@@ -51,7 +51,7 @@ export function TooltipBox({
       <span
         data-part="tooltip-pointer"
         className={cn(
-          "absolute h-1.5 w-3 bg-background-inverse-default [clip-path:polygon(0_0,100%_0,50%_100%)]",
+          "absolute h-1.5 w-3 bg-background-inverse-primary [clip-path:polygon(0_0,100%_0,50%_100%)]",
           tooltipPointer[side],
           tooltipPointerAlign[align]
         )}
@@ -626,7 +626,7 @@ export function MiniToast({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "flex h-7 w-30 items-center gap-1.5 rounded-[3px] bg-background-inverse-default px-2 shadow-md",
+        "flex h-7 w-30 items-center gap-1.5 rounded-[3px] bg-background-inverse-primary px-2 shadow-md",
         className
       )}
     >

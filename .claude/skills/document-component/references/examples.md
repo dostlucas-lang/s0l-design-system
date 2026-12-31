@@ -204,7 +204,7 @@ para a outra. Fundos usados:
 - clara: sem cor (o fundo do box, Background/Secondary);
 - branca: `bg-background-primary`, para o que tem a cor do box (o ponto do
   Neutral do Badge);
-- escura: `bg-background-inverse-default`, para Inverse e On Color juntos.
+- escura: `bg-background-inverse-primary`, para Inverse e On Color juntos.
 
 O `label` do exemplo diz em que faixa está cada variante.
 
@@ -1087,7 +1087,7 @@ rápido e desacelera (`cubic-bezier(0.15, 0.75, 0.3, 1)`, ~1s) para descer
 até o fim, pausa, e outro para voltar; não precisa dar tempo de leitura. A
 barra segue o ".Scroll Bar Vertical" do Figma: coluna de 12px com 4px de
 respiro em cima e embaixo, pílula de 6px em
-`bg-background-inverse-default` a 30%, com altura proporcional à parte
+`bg-background-inverse-primary` a 30%, com altura proporcional à parte
 visível. A distância vem do conteúdo medido (`offsetHeight`), então vale
 para qualquer largura.
 

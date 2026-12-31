@@ -18,8 +18,8 @@ import { Spinner } from "@/components/ui/spinner"
 // Mirrors the Figma Toast component: Color (Neutral / Accent / Info / Success
 // / Warning / Danger) × Decoration (Icon / Avatar / Image), with Show Title,
 // Show Actions (1 or 2) and Dismissable.
-// - Up to 380px wide (at least 280px) on Background/Inverse/Default, Medium
-//   radius, text in Text/Inverse: Title in bold, Description in Body/Medium.
+// - Up to 380px wide (at least 280px) on Background/Inverse/Primary, Medium
+//   radius, text in Text/Inverse/Primary: Title in bold, Description in Body/Medium.
 // - Position: at the bottom right on large screens, 32px from the bottom and
 //   24px from the side; at the bottom center on small ones, with 16px margins.
 // - Color: the `type` passed to toast.add(). Neutral (no type) has a white
@@ -102,7 +102,10 @@ const toastIcons: Record<
   Exclude<ToastColor, "loading">,
   { icon: IconSvgElement; className: string; ribbon?: string }
 > = {
-  neutral: { icon: InformationCircleIcon, className: "text-icon-inverse" },
+  neutral: {
+    icon: InformationCircleIcon,
+    className: "text-icon-inverse-primary",
+  },
   accent: {
     icon: InformationCircleIcon,
     className: "text-toast-icon-accent",
@@ -159,7 +162,7 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
     <ToastPrimitive.Root
       data-slot="toast"
       className={cn(
-        "group/toast pointer-events-auto relative w-full shrink-0 overflow-hidden rounded-md bg-background-inverse-default text-text-inverse will-change-transform outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
+        "group/toast pointer-events-auto relative w-full shrink-0 overflow-hidden rounded-md bg-background-inverse-primary text-text-inverse-primary will-change-transform outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid",
         "[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--toast-swipe-movement-y))] [transition:transform_300ms_cubic-bezier(0.22,1,0.36,1),opacity_300ms]",
         // Enters from below and fades out; a swipe throws it off that side.
         "data-ending-style:opacity-0 data-limited:hidden data-starting-style:[transform:translateY(100%)] data-starting-style:opacity-0",
@@ -190,7 +193,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
     <ToastPrimitive.Title
       data-slot="toast-title"
       className={cn(
-        "text-body-medium font-(--s0l-text-font-weight-bold) text-text-inverse",
+        "text-body-medium font-(--s0l-text-font-weight-bold) text-text-inverse-primary",
         className
       )}
       {...props}
@@ -205,15 +208,15 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("text-body-medium text-text-inverse", className)}
+      className={cn("text-body-medium text-text-inverse-primary", className)}
       {...props}
     />
   )
 }
 
-// Figma Action: a Label/Medium text button in Text/Inverse.
+// Figma Action: a Label/Medium text button in Text/Inverse/Primary.
 const toastActionClassName =
-  "inline-flex min-h-5 shrink-0 cursor-pointer items-center rounded-xs text-label-medium text-text-inverse underline-offset-4 outline-none hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
+  "inline-flex min-h-5 shrink-0 cursor-pointer items-center rounded-xs text-label-medium text-text-inverse-primary underline-offset-4 outline-none hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-border-accent-strong focus-visible:outline-solid"
 
 function ToastAction({ className, ...props }: ToastPrimitive.Action.Props) {
   return (
@@ -257,7 +260,11 @@ function ToastIcon({
       className="flex min-h-6 shrink-0 items-center [&_svg]:pointer-events-none"
     >
       {color === "loading" ? (
-        <Spinner size={20} className="text-icon-inverse" aria-hidden="true" />
+        <Spinner
+          size={20}
+          className="text-icon-inverse-primary"
+          aria-hidden="true"
+        />
       ) : (
         <HugeiconsIcon
           icon={(color === "neutral" && icon) || toastIcons[color].icon}

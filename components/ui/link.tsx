@@ -29,7 +29,7 @@ const linkVariants = cva(
         neutral: "text-text-primary [&_svg]:text-icon-primary",
         accent: "text-text-accent-standard [&_svg]:text-icon-accent-standard",
         danger: "text-text-danger-standard [&_svg]:text-icon-danger-standard",
-        inverse: "text-text-inverse [&_svg]:text-icon-inverse",
+        inverse: "text-text-inverse-primary [&_svg]:text-icon-inverse-primary",
       },
       size: {
         sm: "min-h-4 gap-1 text-label-small [&_svg]:my-[2.5px] [&_svg:not([class*='size-'])]:size-4",
