@@ -474,7 +474,10 @@ function useFieldAnchor() {
 type DatePickerCommonProps = DateFieldProps & {
   /** Figma Mobile=True: the panel opens as a Bottom Sheet. */
   mobile?: boolean
-  /** Figma Show Footer: Cancelar / Aplicar under the calendar. */
+  /**
+   * Figma Show Footer: Cancelar / Aplicar under the calendar. On by default
+   * with `range` only: a single date applies and closes on click.
+   */
   showFooter?: boolean
   /** Mobile only: the ghost action that clears the picked date. */
   resetLabel?: React.ReactNode
@@ -547,7 +550,7 @@ function SingleDateField({
   defaultValue,
   onValueChange,
   mobile = false,
-  showFooter = true,
+  showFooter = false,
   resetLabel = "Limpar",
   cancelLabel = mobile ? "Voltar" : "Cancelar",
   applyLabel = "Aplicar",

@@ -186,7 +186,7 @@ export function WritingCautionExample() {
   return (
     <Example
       kind="caution"
-      label="Labels longas. Quebra de linha: a etapa Documentos obrigatórios do cadastro, em duas linhas, no Horizontal. Truncagem: a etapa Envio de todos os documentos obrigatórios, cortada com reticências, no Vertical"
+      label="Labels longas. Quebra de linha: a etapa Documentos obrigatórios do cadastro, em duas linhas, no Horizontal. Truncagem: a etapa Envio de todos os documentos obrigatórios, em duas linhas e cortada com reticências, no Vertical"
     >
       <div className="flex w-80 flex-col gap-10">
         <Scenario title="Quebra de linha">
@@ -199,7 +199,10 @@ export function WritingCautionExample() {
           <Stepper
             type="vertical"
             steps={[
-              { label: LONG_LABEL, description: "Envie um arquivo por vez." },
+              {
+                label: `${LONG_LABEL} da empresa e de cada responsável`,
+                description: "Envie um arquivo por vez.",
+              },
             ]}
             currentStep={1}
           />

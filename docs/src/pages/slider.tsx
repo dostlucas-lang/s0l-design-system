@@ -273,8 +273,9 @@ export function SliderPage() {
                 específico de valores ou uma grande quantidade de opções.
               </>,
               <>
-                Use <strong>Input Select</strong> quando as opções forem
-                discretas, nomeadas e limitadas (ex: “Baixo”, “Médio”, “Alto”).
+                Use <strong>Input Select</strong> quando houver mais de 6 opções
+                discretas e nomeadas (ex.: dias da semana). Com até 6 opções,
+                use <strong>Radio Button</strong>.
               </>,
             ]}
           />

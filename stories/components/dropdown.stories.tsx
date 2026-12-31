@@ -13,6 +13,9 @@ import {
   DropdownRadioGroup,
   DropdownRadioItem,
   DropdownSeparator,
+  DropdownSub,
+  DropdownSubContent,
+  DropdownSubTrigger,
   DropdownTrigger,
 } from "@/components/ui/dropdown"
 import { InputSearch } from "@/components/ui/input-search"
@@ -359,6 +362,39 @@ export const LongText: Story = {
               Autenticação com verificação por e-mail
             </DropdownRadioItem>
           </DropdownRadioGroup>
+        </DropdownContent>
+      </Dropdown>
+    )
+  },
+}
+
+// Figma Multi-Level. On mobile the submenu replaces the content of the same
+// Bottom Sheet, with a Back button.
+export const Submenu: Story = {
+  render: function Render({ side, align, ...args }) {
+    return (
+      <Dropdown mobile={args.mobile}>
+        <DropdownTrigger render={<Button variant="secondary" />}>
+          Projeto
+        </DropdownTrigger>
+        <DropdownContent side={side} align={align}>
+          <DropdownGroup>
+            <DropdownItem>Renomear</DropdownItem>
+            <DropdownSub>
+              <DropdownSubTrigger>Mover para</DropdownSubTrigger>
+              <DropdownSubContent>
+                <DropdownItem>Marketing</DropdownItem>
+                <DropdownItem>Produto</DropdownItem>
+                <DropdownSub>
+                  <DropdownSubTrigger>Outras equipes</DropdownSubTrigger>
+                  <DropdownSubContent>
+                    <DropdownItem>Atendimento</DropdownItem>
+                    <DropdownItem>Vendas</DropdownItem>
+                  </DropdownSubContent>
+                </DropdownSub>
+              </DropdownSubContent>
+            </DropdownSub>
+          </DropdownGroup>
         </DropdownContent>
       </Dropdown>
     )

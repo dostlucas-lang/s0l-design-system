@@ -131,7 +131,7 @@ export function ListDontExample() {
 }
 
 // Largura e transbordo --------------------------------------------------------
-// Board node 431:10284. O mínimo de 320px é do componente (`min-w-80`); o
+// Board node 431:10284. O mínimo de 280px é do componente (`min-w-70`); o
 // Não fazer tira o mínimo por classe (`min-w-0`) e solta a quebra de linha
 // do nome do arquivo, que o componente trunca. O nome longo, com o Tooltip
 // do navegador desenhado parado (`StaticTooltip`), é um cenário a mais: o
@@ -163,13 +163,13 @@ export function WidthDoExample() {
   return (
     <Example
       kind="do"
-      label={`Dois cenários. Largura: o Input File ${LABEL} com 320px, a Upload Area com o texto em duas linhas e um arquivo enviado. Nome longo: o nome ${LONG_FILE} truncado, com o nome inteiro num Tooltip acima`}
+      label={`Dois cenários. Largura: o Input File ${LABEL} com 280px, a Upload Area com o texto em duas linhas e um arquivo enviado. Nome longo: o nome ${LONG_FILE} truncado, com o nome inteiro num Tooltip acima`}
     >
       <div className="flex flex-col gap-10">
         <Scenario title="Largura">
-          <div className="flex w-80 flex-col gap-4">
-            <WidthMeasurement label="Mín: 320px" />
-            <Upload label={LABEL} className="w-80">
+          <div className="flex w-70 flex-col gap-4">
+            <WidthMeasurement label="Mín: 280px" />
+            <Upload label={LABEL} className="w-70">
               {items.uploaded()}
             </Upload>
           </div>
@@ -189,7 +189,7 @@ export function WidthDontExample() {
       label={`Input File ${LABEL} com 250px, menos que o mínimo: a Upload Area com o texto em quatro linhas e o nome do arquivo Relatório anual.pdf quebrando em duas linhas`}
     >
       <div className="flex w-62.5 flex-col gap-4">
-        <WidthMeasurement label="< 320px" />
+        <WidthMeasurement label="< 280px" />
         <Upload label={LABEL} className="w-62.5 min-w-0">
           {items.uploaded({
             className: "[&_[data-slot=file-item-name]]:whitespace-normal",

@@ -282,7 +282,7 @@ const legend =
   "absolute bg-[#9747ff] px-1 text-body-small whitespace-nowrap text-white"
 
 /** A Bottom Bar em miniatura: a barra e quatro itens, o primeiro ativo. */
-function MiniBottomBar({ className }: { className?: string }) {
+export function MiniBottomBar({ className }: { className?: string }) {
   return (
     <span
       className={cn(

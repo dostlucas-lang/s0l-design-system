@@ -1,13 +1,16 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import {
+  ArrowLeft01Icon,
   ArrowRight01Icon,
   MinusSignIcon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons"
 
+import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@/components/ui/icon"
 import { cn } from "@/lib/utils"
 import {
@@ -32,7 +35,7 @@ import {
 // Sheet instead (so it can be dragged down to close), and the items are
 // buttons with the menu roles that redo what the Menu did: close on click
 // (actions only, like Base UI), checked state and arrow-key navigation.
-// Submenus open a nested Bottom Sheet.
+// Submenus replace the content of the same sheet, with a Back button on top.
 // With a header or footer, the popup is a dialog and only the sections are
 // the menu: the search field and the actions are reached with Tab (WCAG
 // 4.1.2). The menu is named by the trigger, or by `aria-label` on
@@ -63,6 +66,26 @@ const DropdownContext = React.createContext<DropdownContextValue>({
 })
 
 const useDropdown = () => React.useContext(DropdownContext)
+
+// Mobile submenus: where a level renders the submenu that replaces it.
+const DropdownSlotContext = React.createContext<HTMLElement | null>(null)
+
+type DropdownSubContextValue = {
+  open: boolean
+  setOpen: (open: boolean, event: React.SyntheticEvent) => void
+  attachTrigger: (node: HTMLButtonElement | null) => void
+  /** The header title, where the trigger writes its label. */
+  titleNode: HTMLElement | null
+  setTitleNode: (node: HTMLElement | null) => void
+}
+
+const DropdownSubContext = React.createContext<DropdownSubContextValue>({
+  open: false,
+  setOpen: () => {},
+  attachTrigger: () => {},
+  titleNode: null,
+  setTitleNode: () => {},
+})
 
 // Whether the open content has a footer: single selection then waits for its
 // actions instead of closing on click.
@@ -169,6 +192,8 @@ const bodyClassName =
 function moveFocus(event: React.KeyboardEvent<HTMLElement>) {
   const keys = ["ArrowDown", "ArrowUp", "Home", "End"]
   if (!keys.includes(event.key)) return
+  // The keys of an open submenu bubble through React to the level it hides.
+  if (!event.currentTarget.contains(event.target as Node)) return
 
   const items = Array.from(
     event.currentTarget.querySelectorAll<HTMLElement>(
@@ -188,6 +213,72 @@ function moveFocus(event: React.KeyboardEvent<HTMLElement>) {
           ? (index + 1) % items.length
           : (index - 1 + items.length) % items.length
   items[next]?.focus()
+}
+
+// One level of the mobile dropdown: its search, sections and footer. While a
+// submenu is open it fills the slot before this level, which hides it.
+// Hidden, not unmounted: the items keep their state.
+function SheetLevel({
+  slotName,
+  className,
+  top,
+  header,
+  footer,
+  children,
+  onKeyDown,
+  ...name
+}: {
+  slotName?: string
+  className?: string
+  /** The Back row of a submenu. */
+  top?: React.ReactNode
+  header?: React.ReactNode
+  footer?: React.ReactNode
+  children?: React.ReactNode
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
+  "aria-label"?: string
+  "aria-labelledby"?: string
+}) {
+  const [slot, setSlot] = React.useState<HTMLElement | null>(null)
+
+  return (
+    <>
+      <div ref={setSlot} className="peer contents" />
+      <div
+        data-slot={slotName}
+        className={cn(
+          "flex min-h-0 flex-1 flex-col peer-[:not(:empty)]:hidden",
+          className
+        )}
+        onKeyDown={onKeyDown}
+      >
+        {top}
+        {header && (
+          <BottomSheetSearch data-slot="dropdown-header">
+            {header}
+          </BottomSheetSearch>
+        )}
+        <BottomSheetBody
+          data-slot="dropdown-body"
+          role="menu"
+          {...name}
+          className="gap-2"
+          onKeyDown={moveFocus}
+        >
+          <DropdownSlotContext.Provider value={slot}>
+            <DropdownFooterContext.Provider value={Boolean(footer)}>
+              {children}
+            </DropdownFooterContext.Provider>
+          </DropdownSlotContext.Provider>
+        </BottomSheetBody>
+        {footer && (
+          <BottomSheetFooter data-slot="dropdown-footer">
+            {footer}
+          </BottomSheetFooter>
+        )}
+      </div>
+    </>
+  )
 }
 
 function DropdownContent({
@@ -226,27 +317,9 @@ function DropdownContent({
         className={staticClassName(className)}
         {...name}
       >
-        {header && (
-          <BottomSheetSearch data-slot="dropdown-header">
-            {header}
-          </BottomSheetSearch>
-        )}
-        <BottomSheetBody
-          data-slot="dropdown-body"
-          role="menu"
-          {...name}
-          className="gap-2"
-          onKeyDown={moveFocus}
-        >
-          <DropdownFooterContext.Provider value={Boolean(footer)}>
-            {children}
-          </DropdownFooterContext.Provider>
-        </BottomSheetBody>
-        {footer && (
-          <BottomSheetFooter data-slot="dropdown-footer">
-            {footer}
-          </BottomSheetFooter>
-        )}
+        <SheetLevel header={header} footer={footer} {...name}>
+          {children}
+        </SheetLevel>
       </BottomSheetContent>
     )
   }
@@ -576,6 +649,133 @@ function DropdownItem({
   )
 }
 
+// Mobile: keeps the open state and swaps the levels inside the same sheet.
+function SheetSub({
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+}: Pick<
+  MenuPrimitive.SubmenuRoot.Props,
+  "open" | "defaultOpen" | "onOpenChange" | "children"
+>) {
+  const [uncontrolled, setUncontrolled] = React.useState(defaultOpen)
+  const [titleNode, setTitleNode] = React.useState<HTMLElement | null>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const attachTrigger = React.useCallback((node: HTMLButtonElement | null) => {
+    triggerRef.current = node
+  }, [])
+  const open = openProp ?? uncontrolled
+
+  // Back returns the focus to the item that opened the submenu.
+  const wasOpen = React.useRef(open)
+  React.useEffect(() => {
+    if (wasOpen.current && !open) triggerRef.current?.focus()
+    wasOpen.current = open
+  }, [open])
+
+  const setOpen = (next: boolean, event: React.SyntheticEvent) => {
+    let canceled = false
+    const details = {
+      reason: "trigger-press",
+      event: event.nativeEvent,
+      trigger: triggerRef.current ?? undefined,
+      cancel: () => {
+        canceled = true
+      },
+      allowPropagation: () => {},
+      get isCanceled() {
+        return canceled
+      },
+      isPropagationAllowed: false,
+    }
+    onOpenChange?.(
+      next,
+      details as unknown as MenuPrimitive.SubmenuRoot.ChangeEventDetails
+    )
+    if (!canceled) setUncontrolled(next)
+  }
+
+  return (
+    <DropdownSubContext.Provider
+      value={{ open, setOpen, attachTrigger, titleNode, setTitleNode }}
+    >
+      {children}
+    </DropdownSubContext.Provider>
+  )
+}
+
+// Mobile: the submenu, in place of the level that opened it.
+function SheetSubContent({
+  header,
+  footer,
+  className,
+  children,
+  backLabel,
+  ...props
+}: React.ComponentProps<typeof DropdownContent> & { backLabel: string }) {
+  const { open, setOpen, setTitleNode } = React.useContext(DropdownSubContext)
+  const slot = React.useContext(DropdownSlotContext)
+  const titleId = React.useId()
+  const backRef = React.useRef<HTMLButtonElement>(null)
+  const shown = open && slot !== null
+
+  React.useEffect(() => {
+    if (shown) backRef.current?.focus()
+  }, [shown])
+
+  if (!slot || !shown) return null
+
+  const ariaLabel = props["aria-label"]
+
+  return createPortal(
+    <SheetLevel
+      slotName="dropdown-sub-content"
+      className={staticClassName(className)}
+      header={header}
+      footer={footer}
+      {...(ariaLabel
+        ? { "aria-label": ariaLabel }
+        : { "aria-labelledby": props["aria-labelledby"] ?? titleId })}
+      // Like the Menu on desktop: Escape and Arrow Left close this level only
+      // (Arrow Left still moves the caret in a search field).
+      onKeyDown={(event) => {
+        const typing = event.target instanceof HTMLInputElement
+        if (event.key !== "Escape" && (event.key !== "ArrowLeft" || typing)) {
+          return
+        }
+        event.preventDefault()
+        event.stopPropagation()
+        setOpen(false, event)
+      }}
+      top={
+        <div className="flex shrink-0 items-center gap-1 px-3 pb-2">
+          <Button
+            ref={backRef}
+            data-slot="dropdown-sub-back"
+            variant="ghost"
+            iconOnly
+            aria-label={backLabel}
+            className="text-icon-primary"
+            onClick={(event) => setOpen(false, event)}
+          >
+            <HugeiconsIcon icon={ArrowLeft01Icon} />
+          </Button>
+          <span
+            ref={setTitleNode}
+            id={titleId}
+            data-slot="dropdown-sub-title"
+            className="line-clamp-2 min-w-0 text-label-medium wrap-break-word text-text-primary"
+          />
+        </div>
+      }
+    >
+      {children}
+    </SheetLevel>,
+    slot
+  )
+}
+
 function DropdownSub({
   open,
   defaultOpen,
@@ -585,21 +785,15 @@ function DropdownSub({
 }: MenuPrimitive.SubmenuRoot.Props) {
   const { mobile } = useDropdown()
 
-  // Mobile: a nested Bottom Sheet over the first one.
   if (mobile) {
     return (
-      <BottomSheet
-        data-slot="dropdown-sub"
+      <SheetSub
         open={open}
         defaultOpen={defaultOpen}
-        onOpenChange={
-          onOpenChange as React.ComponentProps<
-            typeof BottomSheet
-          >["onOpenChange"]
-        }
+        onOpenChange={onOpenChange}
       >
         {children}
-      </BottomSheet>
+      </SheetSub>
     )
   }
 
@@ -629,6 +823,8 @@ function DropdownSubTrigger({
     nested?: boolean
   }) {
   const { mobile } = useDropdown()
+  const { open, setOpen, attachTrigger, titleNode } =
+    React.useContext(DropdownSubContext)
   const content = (
     <>
       {nested && <span aria-hidden="true" className="w-5 shrink-0" />}
@@ -649,27 +845,25 @@ function DropdownSubTrigger({
       false
     )
     return (
-      <BottomSheetTrigger
-        render={
-          <button
-            type="button"
-            role="menuitem"
-            aria-haspopup="menu"
-            data-dropdown-item=""
-            data-slot="dropdown-sub-trigger"
-            data-disabled={sheetProps.disabled || undefined}
-            {...sheetProps}
-            className={cn(
-              itemClassName,
-              sheetItemClassName,
-              "data-popup-open:bg-background-hover",
-              sheetProps.className
-            )}
-          />
-        }
-      >
-        {content}
-      </BottomSheetTrigger>
+      <>
+        <SheetItem
+          ref={attachTrigger}
+          role="menuitem"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          data-slot="dropdown-sub-trigger"
+          {...sheetProps}
+          closeOnClick={false}
+          onClick={(event) => {
+            sheetProps.onClick?.(event)
+            if (!event.defaultPrevented) setOpen(true, event)
+          }}
+        >
+          {content}
+        </SheetItem>
+        {/* The submenu header repeats the label. */}
+        {titleNode && createPortal(children, titleNode)}
+      </>
     )
   }
 
@@ -694,8 +888,20 @@ function DropdownSubContent({
   side = "right",
   sideOffset = 4,
   className,
+  backLabel = "Voltar",
   ...props
-}: React.ComponentProps<typeof DropdownContent>) {
+}: React.ComponentProps<typeof DropdownContent> & {
+  /** Mobile only: accessible name of the button that leaves the submenu. */
+  backLabel?: string
+}) {
+  const { mobile } = useDropdown()
+
+  if (mobile) {
+    return (
+      <SheetSubContent className={className} backLabel={backLabel} {...props} />
+    )
+  }
+
   return (
     <DropdownContent
       data-slot="dropdown-sub-content"

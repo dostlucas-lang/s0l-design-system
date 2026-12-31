@@ -4,7 +4,7 @@ import * as React from "react"
 import {
   Cancel01Icon,
   InformationCircleIcon,
-  MoreVerticalIcon,
+  MoreHorizontalIcon,
 } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
@@ -197,7 +197,7 @@ function DataTableActions({
             />
           }
         >
-          <HugeiconsIcon icon={MoreVerticalIcon} />
+          <HugeiconsIcon icon={MoreHorizontalIcon} />
         </DataTableMenu>
       )}
     </div>
@@ -297,7 +297,7 @@ function DataTableHeader({
                 <Button variant="ghost" iconOnly aria-label={moreLabel} />
               }
             >
-              <HugeiconsIcon icon={MoreVerticalIcon} />
+              <HugeiconsIcon icon={MoreHorizontalIcon} />
             </DataTableMenu>
           </div>
         )}
@@ -445,7 +445,7 @@ function DataTableBulkActionBar({
                 <Button variant="inverse" iconOnly aria-label={moreLabel} />
               }
             >
-              <HugeiconsIcon icon={MoreVerticalIcon} />
+              <HugeiconsIcon icon={MoreHorizontalIcon} />
             </DataTableMenu>
           )}
         </div>

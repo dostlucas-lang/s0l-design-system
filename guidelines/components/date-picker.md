@@ -54,7 +54,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `mobile?` | `boolean` | Figma Mobile=True: the panel opens as a Bottom Sheet. |
-| `showFooter?` | `boolean` | Figma Show Footer: Cancelar / Aplicar under the calendar. |
+| `showFooter?` | `boolean` | Figma Show Footer: Cancelar / Aplicar under the calendar. On by default with `range` only: a single date applies and closes on click. |
 | `resetLabel?` | `React.ReactNode` | Mobile only: the ghost action that clears the picked date. |
 | `cancelLabel?` | `React.ReactNode` | "Cancelar" by default, "Voltar" on mobile. |
 | `calendarLabel?` | `string` | Accessible name of the calendar button. |

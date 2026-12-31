@@ -12,6 +12,7 @@ import { Example, Scenario } from "../layout/doc"
 import { FitWidth } from "../layout/fit-width"
 import { MiniScreen, MiniToast, WidthMeasurement } from "../layout/schematic"
 import { StaticToast } from "../layout/static-toast"
+import { MiniBottomBar } from "./bottom-bar-guidelines"
 import { TimeDoDemo, TimeDontDemo } from "./toast-time-demo"
 
 // Regras de uso do Toast. Figma: Documentações DS IB (Rascunho), node
@@ -234,7 +235,7 @@ export function PositionDoExample() {
   return (
     <Example
       kind="do"
-      label="Dois esquemas de tela, com o Toast flutuando sobre a página. Web: no canto inferior direito, a 32px do fundo e a 24px da lateral. Mobile: embaixo e no centro, na largura da tela, com 16px de margem dos lados e do fundo"
+      label="Três esquemas de tela, com o Toast flutuando sobre a página. Web: no canto inferior direito, a 32px do fundo e a 24px da lateral. Mobile: embaixo e no centro, na largura da tela, com 16px de margem dos lados e do fundo. Mobile com Bottom Bar: 16px acima da barra"
     >
       <div className="flex flex-col items-start gap-10">
         <Scenario title="Web">
@@ -273,6 +274,21 @@ export function PositionDoExample() {
                 label="16px"
                 className="top-[calc(100%+8px)] left-1/2 -translate-x-1/2"
               />
+            </div>
+          </MiniScreen>
+        </Scenario>
+        <Scenario title="Mobile com Bottom Bar">
+          <MiniScreen device="mobile" overlay={false}>
+            <div className="absolute inset-x-2 bottom-2 flex flex-col gap-2">
+              <div className="relative flex">
+                <MiniToast className="w-full" />
+                <span className={cn(line, "top-full left-1/2 h-2 w-px")} />
+                <MarginBadge
+                  label="16px"
+                  className="top-full left-[calc(100%+16px)] -translate-y-1/4"
+                />
+              </div>
+              <MiniBottomBar />
             </div>
           </MiniScreen>
         </Scenario>

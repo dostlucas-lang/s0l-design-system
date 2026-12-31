@@ -95,6 +95,7 @@ export function ShadowPage() {
             items={[
               <>
                 <strong>X-Small e Small:</strong> Na página, como Cards e Tiles.
+                Small também serve aos Tooltips.
               </>,
               <>
                 <strong>Medium:</strong> Sobre a página, aberto a partir de um

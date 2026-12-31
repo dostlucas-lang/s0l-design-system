@@ -480,7 +480,7 @@ export function TablePage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "A paginação só deve ser exibida a partir de 11 itens (mais de uma página).",
+              "A paginação só deve ser exibida quando houver mais de uma página (ex.: a partir de 11 itens, com 10 por página).",
               "Sempre exiba a quantidade total de itens na tabela e o intervalo exibido na página (ex.: “1 a 10 de 100 itens”).",
             ]}
           />
@@ -501,7 +501,7 @@ export function TablePage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Priorize colunas essenciais em telas menores.",
+              "Priorize colunas essenciais em telas menores. As demais podem ser ocultadas.",
               "Permita rolagem horizontal quando necessário.",
               "Considere transformar em List Item ou Card no mobile.",
             ]}

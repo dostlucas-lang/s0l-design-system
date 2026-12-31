@@ -688,8 +688,8 @@ Veja `ActionListRow` em "Lista de ações".
 
 ```tsx
 <div className="flex w-100 flex-col gap-10">
-  <div className="mx-auto flex w-80 flex-col gap-6">
-    <WidthMeasurement label="Mín: 320px" />
+  <div className="mx-auto flex w-70 flex-col gap-6">
+    <WidthMeasurement label="Mín: 280px" />
     <EventsTimeline events={longEvent} />
   </div>
   <div className="flex flex-col gap-6">
@@ -705,8 +705,8 @@ Veja `ActionListRow` em "Lista de ações".
   largura toda: a legenda fica no tamanho real e a linha continua certa em
   qualquer tela.
 - O mesmo conteúdo nas duas larguras, com um texto que mostre a diferença
-  (o título quebra em 320px e cabe em uma linha em 560px).
-- **Não fazer:** "< 320px" com `w-70 min-w-0` e "> 560px" com `w-160
+  (o título quebra em 280px e cabe em uma linha em 560px).
+- **Não fazer:** "< 280px" com `w-55 min-w-0` e "> 560px" com `w-160
   max-w-none`. Passe pouco do máximo: quanto mais largo, mais o texto
   encolhe (com 720px, ficou difícil de ler).
 
@@ -719,7 +719,7 @@ do arquivo de documentação).
 - **Cota** (`WidthMeasurement`, o ".Measurements Width Top" do Figma): a
   legenda em Body/Medium roxo e, 8px abaixo, uma linha de 8px de altura com
   marcas nas pontas; 40px no total. A legenda é o texto do Figma
-  ("Máximo: 100% do contêiner pai", "Mínimo: 320px"). A cota fica 16px
+  ("Máximo: 100% do contêiner pai", "Mínimo: 280px"). A cota fica 16px
   acima do que mede. Com `labelBelow`, é o ".Measurements Width Bottom":
   a linha em cima e a legenda embaixo, para medir um item logo abaixo dele
   (os 200px do item truncado do Breadcrumb, 4px abaixo do item).
@@ -731,7 +731,7 @@ do arquivo de documentação).
   Figma. Ache a escala dividindo uma medida do Figma pela real (ex.: padding
   de 16px que aparece com 6,675px). A largura real é a da tela dividida pela
   escala. Escreva a escala numa constante com um comentário.
-- **Mínimo:** o componente em tamanho real, com a largura mínima (320px),
+- **Mínimo:** o componente em tamanho real, com a largura mínima (280px),
   na direção que ele usa em espaço estreito (Stacked no Alert).
 - **Não fazer:** o mesmo cenário. "Largura excessiva": o componente avança
   sobre a área de margem da moldura. "Muito estreito": o componente com

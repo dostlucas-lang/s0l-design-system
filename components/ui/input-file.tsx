@@ -28,7 +28,7 @@ import {
 // Item, and comes back when it's removed.
 //
 // Usage rules taken to the component (Largura e transbordo in the docs): the
-// Input File is never narrower than 320px; a long file name truncates and shows
+// Input File is never narrower than 280px; a long file name truncates and shows
 // the whole name in the browser tooltip; the Text Error of a File Item wraps,
 // while the progress and the type and size truncate.
 
@@ -313,9 +313,9 @@ function InputFile({
       state={base.state}
       invalid={base.invalid}
       filled={false}
-      // 320px minimum. A fixed minimum also keeps a long file name from
+      // 280px minimum. A fixed minimum also keeps a long file name from
       // widening it inside a grid or flex parent.
-      className={cn("min-w-80 gap-6", className)}
+      className={cn("min-w-70 gap-6", className)}
     >
       <div className="flex flex-col gap-4">
         <InputLabel

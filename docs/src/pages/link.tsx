@@ -103,7 +103,8 @@ export function LinkPage() {
               },
               {
                 term: "Danger",
-                description: "Ações destrutivas ou irreversíveis.",
+                description:
+                  "Inicia uma ação destrutiva, que só acontece depois de confirmada em um Modal.",
               },
               {
                 term: "Inverse",

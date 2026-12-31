@@ -1,5 +1,8 @@
 import type { ReactNode } from "react"
-import { ArrowRight02Icon, MoreVerticalIcon } from "@hugeicons/core-free-icons"
+import {
+  ArrowRight02Icon,
+  MoreHorizontalIcon,
+} from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
@@ -63,7 +66,7 @@ const noop = () => {}
 
 const More = () => (
   <Button variant="ghost" iconOnly aria-label="Mais ações">
-    <HugeiconsIcon icon={MoreVerticalIcon} />
+    <HugeiconsIcon icon={MoreHorizontalIcon} />
   </Button>
 )
 

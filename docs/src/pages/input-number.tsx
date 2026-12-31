@@ -196,6 +196,10 @@ export function InputNumberPage() {
                 intervalo contínuo e conhecido, quando a precisão exata não é
                 crítica.
               </>,
+              <>
+                Exceção: ao lado de um Slider, o campo para digitar o valor é o{" "}
+                <strong>Input Text</strong>.
+              </>,
             ]}
           />
         </DocRow>
@@ -226,8 +230,9 @@ export function InputNumberPage() {
                 de regras definidas.
               </>,
               <>
-                Prefira <strong>Input Select</strong> quando houver poucas
-                opções pré-definidas.
+                Prefira <strong>Input Select</strong> quando houver mais de 6
+                opções pré-definidas. Com até 6, use{" "}
+                <strong>Radio Button</strong>.
               </>,
             ]}
           />

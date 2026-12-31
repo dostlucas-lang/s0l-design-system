@@ -8,7 +8,7 @@ import { AnnotationNumber, Example } from "../layout/doc"
 import { FitWidth } from "../layout/fit-width"
 import { useForcedStates } from "../layout/forced-states"
 
-import { PhoneScreen, SheetFooter, StaticSheet } from "./bottom-sheet-static"
+import { PhoneScreen, StaticSheet } from "./bottom-sheet-static"
 import {
   DAY,
   DateField,
@@ -146,12 +146,12 @@ export function DatePickerTypesExample() {
 
 // Mobile -------------------------------------------------------------------
 // Desktop: o painel embaixo do campo. Mobile: o Bottom Sheet do componente
-// (`mobile`), com o Calendar que ocupa a largura e o footer com Limpar,
-// Voltar e Aplicar, na tela de 360px dos exemplos do Bottom Sheet.
+// (`mobile`), com o Calendar que ocupa a largura, na tela de 360px dos
+// exemplos do Bottom Sheet. Data única: sem footer.
 
 export function DatePickerMobileExample() {
   return (
-    <Example label="Date Picker no desktop e no mobile: 1. Desktop, o campo Data com o painel flutuante logo abaixo, com Cancelar e Aplicar; 2. Mobile, uma tela de celular com o fundo escurecido e o Bottom Sheet preso à base, com o calendário de janeiro de 2026 e os botões Limpar, Voltar e Aplicar">
+    <Example label="Date Picker no desktop e no mobile: 1. Desktop, o campo Data com o painel flutuante logo abaixo; 2. Mobile, uma tela de celular com o fundo escurecido e o Bottom Sheet preso à base, com o calendário de janeiro de 2026">
       <div className="grid grid-cols-[auto_auto] items-start gap-x-8 gap-y-10">
         <AnnotationNumber number={1} />
         <FieldWithPanel />
@@ -166,7 +166,6 @@ export function DatePickerMobileExample() {
                 today={DAY}
               />
             </BottomSheetBody>
-            <SheetFooter />
           </StaticSheet>
         </PhoneScreen>
       </div>

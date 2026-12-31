@@ -37,7 +37,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 Mirrors the Figma Toast component: Color (Neutral / Accent / Info / Success / Warning / Danger) × Decoration (Icon / Avatar / Image), with Show Title, Show Actions (1 or 2) and Dismissable.
 - Up to 380px wide (at least 280px) on Background/Inverse/Primary, Medium radius, text in Text/Inverse/Primary: Title in bold, Description in Body/Medium.
-- Position: at the bottom right on large screens, 32px from the bottom and 24px from the side; at the bottom center on small ones, with 16px margins.
+- Position: at the bottom right on large screens, 32px from the bottom and 24px from the side; at the bottom center on small ones, with 16px margins, or 16px above the Bottom Bar when it is pinned to the bottom of the screen.
 - Color: the `type` passed to toast.add(). Neutral (no type) has a white icon, the only one that can be changed (`data.icon`); the others add a 6px ribbon and tint the icon with Toast/Icon/*. "loading" shows the Spinner as the icon. "error" is kept as an alias of "danger".
 - Decoration: the icon by default, `data.avatar` (a 32px Avatar) or `data.image` (an 80px image along the left edge).
 - Actions: `actionProps` (Action 1) and `data.secondaryAction` (Action 2), as Label/Medium text buttons 16px apart.

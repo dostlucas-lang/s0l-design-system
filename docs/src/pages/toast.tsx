@@ -51,6 +51,8 @@ import {
 //   com "Ou largura muito estreita".
 // - Posicionamento: a regra de telas grandes é do IB, e a de telas pequenas,
 //   do APP, com as margens do componente.
+// - Danger: só para falhas que dá para repetir, e o Toast acima da Bottom Bar
+//   em telas pequenas (decisões da pessoa).
 // - Tempo de exibição: os 10 segundos com ação são do componente; o cursor é
 //   do IB, e o toque, do APP. Texto aprovado.
 // - Uso de ação → Ação, como no Alert. "ex:" → "ex.:".
@@ -131,7 +133,7 @@ export function ToastPage() {
               {
                 term: "Danger",
                 description:
-                  "Indica falha, erro ou situação crítica que requer correção ou atenção imediata.",
+                  "Indica a falha de uma ação que a pessoa usuária pode tentar de novo. Para situações críticas, use Modal ou Alert.",
               },
               {
                 // Não está nos boards: escrito e aprovado.
@@ -254,7 +256,7 @@ export function ToastPage() {
             items={[
               "No caso de telas grandes, posicione o Toast sempre na parte inferior da página a 32px do fundo e alinhado à direita, a 24px da lateral.",
               // Do APP, com as margens do componente.
-              "Em telas pequenas, posicione o Toast sempre na parte inferior central da tela, com 16px de margem.",
+              "Em telas pequenas, posicione o Toast sempre na parte inferior central da tela, com 16px de margem. Se houver uma Bottom Bar, posicione o Toast 16px acima dela.",
               "O Toast deve ser sempre flutuante e não ocupar espaço no layout principal.",
             ]}
           />
@@ -326,7 +328,8 @@ export function ToastPage() {
           <GuidanceLabel kind="dont" />
           <BulletList
             items={[
-              "Não forneça feedback crítico sem fornecer possibilidade de correção em caso de erro.",
+              "Não informe uma falha sem oferecer uma ação para tentar de novo.",
+              "Não use Toast para situações críticas: ele some sozinho. Use Modal ou Alert.",
               "Não inclua ações que exigem múltiplos passos ou raciocínio complexo.",
             ]}
           />

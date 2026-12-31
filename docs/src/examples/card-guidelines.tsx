@@ -165,10 +165,11 @@ function OverflowPair({
         fixedHeight ? "flex items-stretch gap-4" : "flex items-start gap-4"
       }
     >
-      <ProjectCard actions onClick={noop} className={card} />
+      <ProjectCard actions repeated onClick={noop} className={card} />
       <ProjectCard
         project={projects.campaigns}
         actions
+        repeated
         onClick={noop}
         className={
           truncate
@@ -268,10 +269,11 @@ export function CardOrListItemDoExample() {
       <div className="flex w-90 flex-col gap-10">
         <Scenario title="Card">
           <div className="flex flex-col gap-6">
-            <ProjectCard actions onClick={noop} className="w-full" />
+            <ProjectCard actions repeated onClick={noop} className="w-full" />
             <ProjectCard
               project={projects.app}
               actions
+              repeated
               onClick={noop}
               className="w-full"
             />
@@ -302,7 +304,7 @@ export function CardOrListItemCautionExample() {
               description={person.role}
               details={`Último acesso: ${person.lastSeen}`}
               moreActions={<CardMoreActions />}
-              footer={<Button>Ver perfil</Button>}
+              footer={<Button variant="secondary">Ver perfil</Button>}
             />
           ))}
         </div>

@@ -54,7 +54,7 @@ export function DocPage({
           ao título). Em telas estreitas, o link desce para baixo do texto. */}
       <header className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-12">
         <div className="flex flex-col gap-3">
-          <h1 className="text-heading-x-large text-text-primary">{title}</h1>
+          <h1 className="text-heading-large text-text-primary">{title}</h1>
           <p className="max-w-[640px] text-body-large text-text-secondary">
             {description}
           </p>

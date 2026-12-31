@@ -27,6 +27,8 @@ import {
 } from "@/components/ui/dropdown"
 import { InputSearch } from "@/components/ui/input-search"
 
+import { argGates } from "../arg-gates"
+
 const contents = [
   "custom",
   "actions",
@@ -49,6 +51,12 @@ type BottomSheetStoryArgs = {
   showScrollBar: boolean
   showFooter: boolean
 }
+
+// A single date has no footer: it applies on click.
+const gates = argGates<BottomSheetStoryArgs>({
+  gateShowFooter: ({ content }) =>
+    !content.startsWith("date-picker") || content === "date-picker-range",
+})
 
 function CustomSheet({
   title,
@@ -192,9 +200,15 @@ function BottomSheetStory({ content, ...args }: BottomSheetStoryArgs) {
   if (content === "custom") return <CustomSheet {...args} />
 
   if (content.startsWith("date-picker")) {
-    const common = { mobile: true, showFooter: args.showFooter }
     if (content === "date-picker-range") {
-      return <DatePicker {...common} range label="Data inicial" />
+      return (
+        <DatePicker
+          mobile
+          showFooter={args.showFooter}
+          range
+          label="Data inicial"
+        />
+      )
     }
     const type =
       content === "date-picker-month"
@@ -202,7 +216,7 @@ function BottomSheetStory({ content, ...args }: BottomSheetStoryArgs) {
         : content === "date-picker-year"
           ? "year"
           : "day"
-    return <DatePicker {...common} type={type} label="Data" />
+    return <DatePicker mobile type={type} label="Data" />
   }
 
   return <DropdownSheet content={content} showFooter={args.showFooter} />
@@ -221,7 +235,7 @@ const meta = {
     },
   },
   globals: { viewport: { value: "mobile1", isRotated: false } },
-  args: {
+  args: gates.withGates({
     content: "custom",
     title: "Title",
     showHandler: true,
@@ -229,8 +243,10 @@ const meta = {
     showSearch: false,
     showScrollBar: false,
     showFooter: true,
-  },
+  }),
   argTypes: {
+    ...gates.argTypes,
+    showFooter: { if: { arg: "gateShowFooter" } },
     content: { control: "select", options: contents },
     title: { if: { arg: "content", eq: "custom" } },
     showHandler: { if: { arg: "content", eq: "custom" } },
@@ -238,6 +254,7 @@ const meta = {
     showSearch: { if: { arg: "content", eq: "custom" } },
     showScrollBar: { if: { arg: "content", eq: "custom" } },
   },
+  decorators: [gates.decorator],
 } satisfies Meta<typeof BottomSheetStory>
 
 export default meta

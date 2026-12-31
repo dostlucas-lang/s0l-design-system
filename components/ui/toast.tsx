@@ -21,7 +21,8 @@ import { Spinner } from "@/components/ui/spinner"
 // - Up to 380px wide (at least 280px) on Background/Inverse/Primary, Medium
 //   radius, text in Text/Inverse/Primary: Title in bold, Description in Body/Medium.
 // - Position: at the bottom right on large screens, 32px from the bottom and
-//   24px from the side; at the bottom center on small ones, with 16px margins.
+//   24px from the side; at the bottom center on small ones, with 16px margins, or 16px above
+//   the Bottom Bar when it is pinned to the bottom of the screen.
 // - Color: the `type` passed to toast.add(). Neutral (no type) has a white
 //   icon, the only one that can be changed (`data.icon`); the others add a 6px ribbon and tint the icon with Toast/Icon/*.
 //   "loading" shows the Spinner as the icon. "error" is kept as an alias of
@@ -141,15 +142,66 @@ function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
   return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />
 }
 
-function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
+// Where the toasts start on small screens when a Bottom Bar is pinned to the
+// bottom of the screen: 16px above it. Bars in the middle of the content (or
+// hidden) don't count. Measured when the toasts change and on resize.
+function bottomBarOffset() {
+  for (const bar of document.querySelectorAll<HTMLElement>(
+    "[data-slot=bottom-bar]"
+  )) {
+    const rect = bar.getBoundingClientRect()
+    if (rect.height === 0 || rect.top < window.innerHeight / 2) continue
+
+    for (let node: HTMLElement | null = bar; node; node = node.parentElement) {
+      const { position } = getComputedStyle(node)
+      if (position === "fixed" || position === "sticky") {
+        return window.innerHeight - rect.top + 16
+      }
+    }
+  }
+  return undefined
+}
+
+function useBottomBarOffset() {
+  const { toasts } = ToastPrimitive.useToastManager<ToastData>()
+  const [offset, setOffset] = React.useState<number>()
+  const count = toasts.length
+
+  React.useLayoutEffect(() => {
+    if (count === 0) return
+    const measure = () => setOffset(bottomBarOffset())
+    measure()
+    window.addEventListener("resize", measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [count])
+
+  return offset
+}
+
+function ToastViewport({
+  className,
+  style,
+  ...props
+}: ToastPrimitive.Viewport.Props) {
+  const offset = useBottomBarOffset()
+  const offsetStyle =
+    offset === undefined
+      ? undefined
+      : ({ "--toast-bottom-bar-offset": `${offset}px` } as React.CSSProperties)
+
   return (
     <ToastPrimitive.Viewport
+      style={
+        typeof style === "function"
+          ? (state) => ({ ...offsetStyle, ...style(state) })
+          : { ...offsetStyle, ...style }
+      }
       data-slot="toast-viewport"
       aria-label="Notificações"
       className={cn(
         // Newest toast first in the list, so the column is reversed: the oldest
         // sits on top and the newest at the bottom, 12px apart.
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto flex w-auto max-w-[380px] min-w-70 flex-col-reverse gap-3 outline-none sm:right-6 sm:bottom-8 sm:left-auto sm:mx-0 sm:w-[380px]",
+        "pointer-events-none fixed inset-x-4 bottom-(--toast-bottom-bar-offset,1rem) z-50 mx-auto flex w-auto max-w-[380px] min-w-70 flex-col-reverse gap-3 outline-none sm:right-6 sm:bottom-8 sm:left-auto sm:mx-0 sm:w-[380px]",
         className
       )}
       {...props}

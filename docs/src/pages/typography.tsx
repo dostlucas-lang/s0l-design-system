@@ -117,7 +117,7 @@ function Tokens() {
         {
           group: "Label",
           description:
-            "Textos curtos de interface. Os mesmos tamanhos de Body, com peso Medium.",
+            "Textos curtos de interface. Os mesmos tamanhos de Body, com peso Medium, e o X-Small, de 12px, só para componentes compactos.",
         },
       ].map(({ group, description }) => (
         <DocTopic key={group} title={group}>
@@ -251,7 +251,7 @@ function Accessibility() {
             "Os tamanhos são em rem. Não fixe a altura de caixas com texto: ele precisa caber com a fonte em 200% (WCAG 1.4.4).",
             "Deixe a caixa crescer se a pessoa aumentar o espaço entre linhas, letras e palavras (WCAG 1.4.12).",
             "Texto abaixo de 24px precisa de contraste de 4,5:1 com o fundo; a partir de 24px, 3:1 (WCAG 1.4.3). Os pares aprovados estão na aba Acessibilidade de Cores.",
-            "Não use tamanhos abaixo de Body/Small e Label/Small (14px) em conteúdo que precisa ser lido.",
+            "Não use tamanhos abaixo de Body/Small e Label/Small (14px) em telas. Label/X-Small (12px) é só para componentes compactos, como o Badge e a Bottom Bar.",
             "Alinhe parágrafos à esquerda e limite as linhas a cerca de 80 caracteres.",
           ]}
         />
@@ -264,7 +264,7 @@ export function TypographyPage() {
   return (
     <DocPage
       title="Tipografia"
-      description="Dez estilos de texto, em três grupos, cobrem toda a interface. Cada um define tamanho, peso e altura de linha juntos."
+      description="Onze estilos de texto, em três grupos, cobrem toda a interface. Cada um define tamanho, peso e altura de linha juntos."
       storyTitle="Foundations/Design Tokens"
       extraTabs={[{ value: "tokens", label: "Tokens", content: <Tokens /> }]}
       accessibility={<Accessibility />}
@@ -320,7 +320,7 @@ export function TypographyPage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Use um Heading/Large por tela e tamanhos menores para as seções.",
+              "Use um Heading/Large por tela, no título da página, e tamanhos menores para as seções.",
               "Diferencie textos vizinhos pelo estilo e pela cor, como Text/Primary no título e Text/Secondary na descrição.",
             ]}
           />
@@ -329,6 +329,7 @@ export function TypographyPage() {
           <GuidanceLabel kind="dont" />
           <BulletList
             items={[
+              "Não use Heading/X-Large no título da página. Ele é para números de destaque e páginas de apresentação.",
               "Não use um título de seção maior que o da página.",
               "Não crie tamanhos, pesos ou alturas de linha fora dos estilos.",
             ]}

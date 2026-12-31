@@ -44,6 +44,9 @@ import {
 // - Anatomia do Input Date: entrou o Icon (prop `icon`), como item 1, e os
 //   outros foram renumerados. Texto aprovado.
 // - Estados do Input Date: numerados de 1 a 6 (o board repete o "5.").
+// - Footer: só no intervalo de datas. A data única é aplicada e fecha ao
+//   selecionar (decisão da pessoa, a mesma regra do Bottom Sheet), e a
+//   Anatomia passou a mostrar um intervalo.
 // - Mobile: tópico novo (prop `mobile`, o Bottom Sheet). Texto aprovado.
 // - "Comportamento" virou "Abertura e seleção", título que diz o que a
 //   regra decide. O calendário abre pelo botão do calendário, não pelo
@@ -121,7 +124,7 @@ export function DatePickerPage() {
               {
                 term: "Footer (opcional)",
                 description:
-                  "Área para ações complementares como Cancelar e Aplicar.",
+                  "Área com Cancelar e Aplicar. Só no intervalo de datas.",
               },
             ]}
           />
@@ -238,7 +241,7 @@ export function DatePickerPage() {
               {
                 term: "Mobile",
                 description:
-                  "O Date Picker abre num Bottom Sheet, com Limpar, Voltar e Aplicar no footer.",
+                  "O Date Picker abre num Bottom Sheet. No intervalo de datas, o footer tem Limpar, Voltar e Aplicar.",
               },
             ]}
           />
@@ -253,7 +256,7 @@ export function DatePickerPage() {
             items={[
               "O calendário abre ao clicar no botão do calendário, no fim do input.",
               "Permita entrada manual + seleção via calendário.",
-              "Feche o calendário após seleção (ou ao aplicar).",
+              "Feche o calendário ao selecionar uma data única, sem footer, ou ao aplicar um intervalo.",
             ]}
           />
         </DocRow>

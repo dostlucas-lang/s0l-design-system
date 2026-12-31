@@ -101,7 +101,7 @@ function BottomBarItem({
             />
             <span
               data-slot="bottom-bar-item-label"
-              className="w-full truncate text-center text-[length:var(--s0l-text-font-size-100)] leading-[1.5] font-medium"
+              className="w-full truncate text-center text-label-x-small"
             >
               {label}
             </span>

@@ -308,7 +308,7 @@ export function ColorPage() {
           <BulletList
             items={[
               "Não use uma cor que contradiz a mensagem.",
-              "Não use cores de status para decorar ou separar categorias.",
+              "Não use cores de status para decorar ou separar categorias. Há duas exceções: o Ribbon do Accordion e do List Item, que pode usá-las para indicar categorias, e o Avatar, que usa cores parecidas só para diferenciar pessoas.",
             ]}
           />
         </DocRow>

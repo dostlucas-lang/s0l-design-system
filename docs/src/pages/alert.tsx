@@ -147,7 +147,7 @@ export function AlertPage() {
           <BulletList
             items={[
               "Largura padrão/máxima: 100% do contêiner pai.",
-              "Largura mínima: 320px.",
+              "Largura mínima: 280px.",
               "Altura: deve se adaptar ao conteúdo, respeitando espaçamento e legibilidade.",
               // WEB: "Use empilhamento vertical…"; trocado pelo nome da direção.
               "Use a direção Stacked quando o espaço horizontal for limitado.",

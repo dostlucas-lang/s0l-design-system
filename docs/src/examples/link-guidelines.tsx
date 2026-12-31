@@ -219,7 +219,7 @@ export function CompareDoExample() {
   return (
     <Example
       kind="do"
-      label="Button: Novo pedido, Primary; Ver relatório, Secondary; Baixar arquivo, Ghost; Excluir conta, Primary Danger; Apagar arquivo, Secondary Danger; Remover item, Ghost Danger. Link: Ver detalhes e Abrir documento"
+      label="Button: Novo pedido, Primary; Ver relatório, Secondary; Baixar arquivo, Ghost; Remover item, Ghost Danger. Link: Ver detalhes e Abrir documento"
     >
       <div className="flex w-56 flex-col gap-10">
         <Scenario title="Button">
@@ -235,13 +235,6 @@ export function CompareDoExample() {
               svg={Download01Icon}
               label="Baixar arquivo"
             />
-            <ActionButton
-              variant="primary"
-              danger
-              svg={Delete01Icon}
-              label="Excluir conta"
-            />
-            <ActionButton variant="secondary" danger label="Apagar arquivo" />
             <ActionButton
               variant="ghost"
               danger

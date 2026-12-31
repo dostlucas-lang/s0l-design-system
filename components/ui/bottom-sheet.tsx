@@ -19,10 +19,8 @@ import { HugeiconsIcon } from "@/components/ui/icon"
 // and Footer, each one optional. Built on the Base UI Drawer (the shadcn
 // Sheet), so it can be dragged down by the Handler to close.
 //
-// Content=Custom is this component, and the Date Picker uses it for
-// Mobile=True. The Mobile=True Dropdown keeps its Base UI Menu popup (its
-// items need the menu) and reuses the surface classes exported below, so it
-// looks the same but can't be dragged.
+// Content=Custom is this component. The Date Picker and the Dropdown use it
+// for Mobile=True.
 
 // Background/Primary, Border/Secondary, 16px top corners and Shadow/Large.
 const surfaceClassName =

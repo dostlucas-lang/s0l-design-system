@@ -200,7 +200,7 @@ export function DataTablePage() {
             items={[
               "Use para ações que valem para a tabela inteira (ex.: criar, exportar).",
               "Destaque no máximo uma ação, a principal.",
-              "Ordene as ações da direita para a esquerda, com a principal na ponta direita.",
+              "Ordene as ações da direita para a esquerda: o menu “Mais ações”, quando houver, fica na ponta direita, e a ação principal, logo antes dele.",
               "Mantenha até 3 ações visíveis e agrupe as demais no menu.",
             ]}
           />
@@ -240,7 +240,7 @@ export function DataTablePage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Exiba a navegação entre páginas (setas e botões) só a partir de 11 itens, quando há mais de uma página.",
+              "Exiba a navegação entre páginas (setas e botões) só quando houver mais de uma página (ex.: a partir de 11 itens, com 10 por página).",
               "Sempre exiba a quantidade total de itens na tabela e o intervalo exibido na página (ex.: “1 a 10 de 100”), mesmo com uma página só.",
             ]}
           />

@@ -7,7 +7,7 @@ import {
   ArrowRight02Icon,
   ArrowUp02Icon,
   HelpCircleIcon,
-  MoreVerticalIcon,
+  MoreHorizontalIcon,
 } from "@hugeicons/core-free-icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
@@ -1282,7 +1282,7 @@ function TableActions({
           <DropdownTrigger
             render={<Button variant="ghost" iconOnly aria-label={moreLabel} />}
           >
-            <HugeiconsIcon icon={MoreVerticalIcon} />
+            <HugeiconsIcon icon={MoreHorizontalIcon} />
           </DropdownTrigger>
           <DropdownContent align="end">
             <DropdownGroup>

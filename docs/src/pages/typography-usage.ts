@@ -7,7 +7,7 @@ import type { TextStyleName } from "../layout/token-names"
 
 export const textStyleUsage = {
   "Heading/X-Large":
-    "Título de página em telas grandes e números de maior destaque, como o Stats.",
+    "Números de maior destaque, como o Stats, e títulos de páginas de apresentação.",
   "Heading/Large": "Título da página. Use um só por tela.",
   "Heading/Medium":
     "Título de seção e números de destaque, como o total do Chart Donut.",
@@ -24,6 +24,8 @@ export const textStyleUsage = {
     "Texto curto de interface: Button, Link, Tabs, título do Card e do List Item.",
   "Label/Small":
     "Texto curto em espaços compactos: label dos campos, Tag, Chip, Tooltip.",
+  "Label/X-Small":
+    "Só dentro de componentes compactos: a contagem do Badge e a label da Bottom Bar.",
 } satisfies Record<TextStyleName, string>
 
 /** Uso dos pesos da coleção Primitives. Sem texto: o peso não é usado. */

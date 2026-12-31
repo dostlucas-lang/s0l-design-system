@@ -314,6 +314,7 @@
   --s0l-text-label-font-size-large: var(--s0l-text-font-size-400);
   --s0l-text-label-font-size-medium: var(--s0l-text-font-size-300);
   --s0l-text-label-font-size-small: var(--s0l-text-font-size-200);
+  --s0l-text-label-font-size-x-small: var(--s0l-text-font-size-100);
 }
 
 /* Accent — set data-accent="brand | orange | pink | fuchsia | purple | indigo | cyan | teal | lime" on any element */
@@ -1212,6 +1213,10 @@
   --text-label-small--line-height: 1.5;
   --text-label-small--letter-spacing: 0em;
   --text-label-small--font-weight: var(--s0l-text-font-weight-medium);
+  --text-label-x-small: var(--s0l-text-label-font-size-x-small);
+  --text-label-x-small--line-height: 1.5;
+  --text-label-x-small--letter-spacing: 0em;
+  --text-label-x-small--font-weight: var(--s0l-text-font-weight-medium);
 
   --shadow-xs: 0px 1px 2px 0px var(--s0l-shadow), 0px 1px 3px 1px var(--s0l-shadow);
   --shadow-sm: 0px 1px 2px 0px var(--s0l-shadow), 0px 2px 6px 2px var(--s0l-shadow);

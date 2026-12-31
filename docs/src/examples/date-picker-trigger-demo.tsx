@@ -164,7 +164,6 @@ export function DatePickerTriggerDemo({
   return (
     <div ref={ref} className="relative flex w-max flex-col items-start gap-3">
       <DatePicker
-        showFooter={false}
         value={value}
         trigger={
           showValue ? (
@@ -192,7 +191,6 @@ export function DatePickerTriggerDemo({
         )}
       >
         <DayPanel
-          footer={false}
           // Com `onSelect`, o `selected` do DayPicker é controlado (sem ele,
           // só vale o valor inicial).
           calendar={{ selected: value, onSelect: () => {} }}

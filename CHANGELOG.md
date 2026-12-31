@@ -6,6 +6,18 @@
 
 - **Dropdown:** `kbd` no `DropdownItem`, com o atalho da ação à direita. Não aparece no mobile.
 - **Input Search:** `kbd`, com o atalho que leva à busca. Com ele, a largura mínima passa de 140px para 212px.
+- **Tipografia:** estilo `text-label-x-small` (12px), só para componentes compactos. O Badge e a Bottom Bar já o usam.
+
+### Mudanças de comportamento
+
+| O que mudou                                                                                                                                   | Como manter o de antes                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Date Picker de data única:** não tem mais footer. A data é aplicada e o painel fecha ao clicar.                                             | `showFooter`                                                       |
+| **Dropdown no mobile:** um submenu troca o conteúdo do mesmo Bottom Sheet, com um botão para voltar. Antes abria outro Bottom Sheet por cima. | Sem equivalente. `backLabel` no `DropdownSubContent` muda o texto. |
+| **Toast em telas pequenas:** com uma Bottom Bar fixa embaixo, fica 16px acima dela.                                                           | `className="bottom-4"` no `ToastViewport`                          |
+| **Card, Table e Data Table:** o ícone de "Mais ações" passa de vertical para horizontal.                                                      | Sem equivalente.                                                   |
+| **Input File e Timeline:** a largura mínima cai de 320px para 280px.                                                                          | `className="min-w-80"`                                             |
+| **Stepper Vertical:** a label ocupa até 2 linhas antes de ser cortada. Antes, uma.                                                            | Sem equivalente.                                                   |
 
 ### Correções
 

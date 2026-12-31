@@ -29,7 +29,6 @@ const types = [
   </StaticSheet>,
   <StaticSheet key="date">
     <DatePickerBody />
-    <SheetFooter reset="Hoje" />
   </StaticSheet>,
   <StaticSheet key="custom">
     <SheetHeader title={customTitle} />
@@ -40,7 +39,7 @@ const types = [
 
 export function BottomSheetTypesExample() {
   return (
-    <Example label="Tipos do Bottom Sheet, um embaixo do outro: 1. Actions, com Compartilhar, Baixar PDF e Copiar link; 2. Selection Single, com Mais recentes marcado; 3. Selection Multiple, com Concluídas e Pendentes marcadas e as ações Limpar, Voltar e Aplicar; 4. Date Picker, com o calendário de janeiro de 2026 e as ações Hoje, Voltar e Aplicar; 5. Custom, com o título Nova lista, um formulário com os campos Nome e Categoria e as ações Limpar, Voltar e Aplicar">
+    <Example label="Tipos do Bottom Sheet, um embaixo do outro: 1. Actions, com Compartilhar, Baixar PDF e Copiar link; 2. Selection Single, com Mais recentes marcado; 3. Selection Multiple, com Concluídas e Pendentes marcadas e as ações Limpar, Voltar e Aplicar; 4. Date Picker, com o calendário de janeiro de 2026; 5. Custom, com o título Nova lista, um formulário com os campos Nome e Categoria e as ações Limpar, Voltar e Aplicar">
       <div className="flex flex-col gap-10">
         {types.map((sheet, i) => (
           <div key={i} className="flex flex-col gap-4">
