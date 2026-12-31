@@ -129,6 +129,7 @@ Text/Inverse/Secondary, Icon/Inverse/Secondary, Background/Inverse/Secondary e B
 - **Alto contraste do Windows:** os estados e valores continuam visíveis.
 - **Teclado:** as grades de mês e ano do Calendar e o conteúdo com rolagem do Modal e do Bottom Sheet são alcançados pelo teclado.
 - **Área de toque:** Checkbox, Radio Button e Toggle Switch com label têm 40px de altura clicável, com a label em uma linha.
+- **Level Indicator:** vários grupos sem nome próprio são lidos como uma escala só ("4 de 6"), e não um por um.
 - **Ícones:** são ignorados pelo leitor de tela, a menos que tenham `aria-label`.
 - **Avisos no console:** em desenvolvimento, Modal, Bottom Sheet, Checkbox e Radio Button avisam quando estão sem nome acessível.
 
