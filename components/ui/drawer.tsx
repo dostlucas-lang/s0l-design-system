@@ -122,13 +122,13 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
 }
 
 // The Slot: scrolls on overflow with the Figma Scroll Bar colors
-// (Background/Inverse/Default thumb on a Background/Secondary track).
+// (Background/Inverse/Primary thumb on a Background/Secondary track).
 function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-body"
       className={cn(
-        "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] flex-col gap-6 overflow-y-auto px-6 text-body-medium last:pb-6",
+        "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] flex-col gap-6 overflow-y-auto px-6 text-body-medium last:pb-6",
         className
       )}
       {...props}

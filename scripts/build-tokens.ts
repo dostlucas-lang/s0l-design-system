@@ -6,6 +6,7 @@ import path from "node:path"
 
 import {
   cssVar,
+  deprecatedTokens,
   getCollection,
   isColor,
   modeValues,
@@ -53,6 +54,42 @@ function assertUniqueNames() {
       seen.set(variable, id)
     }
   }
+
+  for (const [name, replacement] of Object.entries(deprecatedTokens)) {
+    const variable = cssVar({ collection: "Mode", path: name })
+
+    if (seen.has(variable)) {
+      throw new Error(
+        `Deprecated ${name} and ${seen.get(variable)} both map to ${variable}`
+      )
+    }
+
+    if (!seen.has(cssVar({ collection: "Mode", path: replacement }))) {
+      throw new Error(`Deprecated ${name} points at unknown ${replacement}`)
+    }
+  }
+}
+
+// Declared next to the tokens they point at, on every scope: declared only at
+// :root, they would keep the light values inside .dark.
+function deprecatedDeclarations() {
+  return [
+    "  /* Deprecated — removed in 3.0.0 */",
+    ...Object.entries(deprecatedTokens).map(
+      ([name, replacement]) =>
+        `  ${cssVar({ collection: "Mode", path: name })}: var(${cssVar({ collection: "Mode", path: replacement })});`
+    ),
+  ]
+}
+
+function deprecatedColorBridge() {
+  return [
+    "  /* Deprecated — removed in 3.0.0 */",
+    ...Object.keys(deprecatedTokens).map(
+      (name) =>
+        `  --color-${slug(name)}: var(${cssVar({ collection: "Mode", path: name })});`
+    ),
+  ]
 }
 
 // Every alias must point at an existing variable.
@@ -103,11 +140,14 @@ function mode() {
 
   return [
     `/* Mode · ${light} / ${dark} — semantic tokens */`,
-    block([":root", ".light", "[data-accent]"], declarations(collection, 0)),
+    block(
+      [":root", ".light", "[data-accent]"],
+      [...declarations(collection, 0), ...deprecatedDeclarations()]
+    ),
     "",
     block(
       [".dark", ".dark [data-accent]", ".dark[data-accent]"],
-      declarations(collection, 1)
+      [...declarations(collection, 1), ...deprecatedDeclarations()]
     ),
   ].join("\n")
 }
@@ -188,6 +228,7 @@ function tailwindBridge() {
     ...colorBridge("Primitives"),
     "",
     ...colorBridge("Mode"),
+    ...deprecatedColorBridge(),
     "",
     ...radiusBridge(),
     "",

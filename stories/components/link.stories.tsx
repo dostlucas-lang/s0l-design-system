@@ -34,7 +34,7 @@ function LinkStory({ label, iconLeft, iconRight, ...args }: LinkStoryArgs) {
   )
 }
 
-// The whole story box: Background/Inverse/Default behind Inverse, as in
+// The whole story box: Background/Inverse/Primary behind Inverse, as in
 // Figma. The stories use the fullscreen layout, so it fills the canvas (or
 // the story box on the Docs page) edge to edge.
 function Surface({
@@ -54,7 +54,7 @@ function Surface({
       className={cn(
         "flex w-full flex-1 items-center justify-center gap-6 p-6",
         fill ? "min-h-dvh" : "min-h-32",
-        inverse && "bg-background-inverse-default",
+        inverse && "bg-background-inverse-primary",
         className
       )}
     >
@@ -119,7 +119,7 @@ export const Size: Story = {
   ),
 }
 
-// Every Color: the top half light, the bottom half Background/Inverse/Default
+// Every Color: the top half light, the bottom half Background/Inverse/Primary
 // edge to edge for Inverse.
 export const Colors: Story = {
   argTypes: { color: { table: { disable: true } } },

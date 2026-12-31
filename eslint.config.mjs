@@ -33,7 +33,27 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  globalIgnores(["dist/**", "storybook-static/**", "consumer-test/**", "examples/**"]),
+  // The Inverse tokens renamed in Figma (deprecatedTokens in tokens/lib.ts). The
+  // old names still work until 3.0.0, so nothing else would catch them here.
+  {
+    files: ["components/**", "docs/**", "stories/**", "src/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
+          selector: `${node}/(text|icon)-inverse(?!-(primary|secondary|disabled))|background-inverse-default|border-inverse-soft/]`,
+          message:
+            "Deprecated token: use text-inverse-primary, icon-inverse-primary, background-inverse-primary or border-inverse-primary.",
+        })),
+      ],
+    },
+  },
+  globalIgnores([
+    "dist/**",
+    "storybook-static/**",
+    "consumer-test/**",
+    "examples/**",
+  ]),
 ])
 
 export default eslintConfig

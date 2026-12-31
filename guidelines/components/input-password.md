@@ -18,7 +18,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Input Password component: Input Text with Button View in the Action Inset slot, which toggles between hidden and visible characters.
+Mirrors the Figma Input Password component: Input Text with Button View in the Action Inset slot, which toggles between hidden and visible characters. The root keeps a 140px minimum width, wider than the Input Text: Button Clear and Button View take 93px.
 
 ## Props
 

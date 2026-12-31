@@ -104,7 +104,7 @@ type DataTableActionsProps = {
   moreLabel?: string
   /** Figma Primary: Action 1 is a Button Primary. */
   primary?: boolean
-  /** Figma .Action List Inverse, on Background/Inverse/Default. */
+  /** Figma .Action List Inverse, on Background/Inverse/Primary. */
   inverse?: boolean
 }
 
@@ -373,7 +373,7 @@ function DataTableBulkActionBar({
     <>
       <span
         aria-hidden="true"
-        className="size-1 shrink-0 rounded-full bg-icon-inverse"
+        className="size-1 shrink-0 rounded-full bg-icon-inverse-primary"
       />
       <Link
         render={<button type="button" />}
@@ -391,7 +391,7 @@ function DataTableBulkActionBar({
     <div
       data-slot="data-table-bulk-action-bar"
       className={cn(
-        "@container rounded-md border border-border-secondary bg-background-inverse-default",
+        "@container rounded-md border border-border-secondary bg-background-inverse-primary",
         className
       )}
       {...props}
@@ -407,7 +407,7 @@ function DataTableBulkActionBar({
           >
             <HugeiconsIcon icon={Cancel01Icon} />
           </Button>
-          <p className="min-w-0 truncate text-body-medium text-text-inverse">
+          <p className="min-w-0 truncate text-body-medium text-text-inverse-primary">
             {text.selected(selectedCount)}
           </p>
           <div className="hidden items-center gap-2 @4xl:flex">

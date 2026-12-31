@@ -51,7 +51,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Lets users pick a day, a month, a year or a range of days. Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year, plus Range. It isn't a floating element, so it has no border or shadow; the Date Picker adds them around it.",
+          "Lets users pick a day, a month, a year or a range of days. Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year, plus Range. It isn't a floating element, so it has no background, border or shadow; the Date Picker adds them around it.",
       },
     },
   },

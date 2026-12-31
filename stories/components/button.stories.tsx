@@ -32,7 +32,7 @@ type ButtonStoryArgs = {
   disabled: boolean
 }
 
-// The Inverse buttons sit on Background/Inverse/Default, as in Figma, filling the
+// The Inverse buttons sit on Background/Inverse/Primary, as in Figma, filling the
 // whole story area: the canvas of a single story (`fill="canvas"`) or the
 // story block on the Docs page (`fill="block"`). The block can't be reached
 // with positioning (its zoom wrapper is transformed), so there a solid
@@ -51,17 +51,17 @@ function Surface({
     <div
       className={cn(
         "flex flex-wrap items-center gap-4",
-        inverse && !fill && "rounded-md bg-background-inverse-default p-6",
+        inverse && !fill && "rounded-md bg-background-inverse-primary p-6",
         inverse &&
           fill === "block" &&
-          "bg-background-inverse-default shadow-[0_0_0_100vmax_var(--color-background-inverse-default)]"
+          "bg-background-inverse-primary shadow-[0_0_0_100vmax_var(--color-background-inverse-primary)]"
       )}
     >
       {inverse && fill === "canvas" && (
         <div
           aria-hidden
           data-slot="inverse-surface"
-          className="fixed inset-0 -z-10 bg-background-inverse-default"
+          className="fixed inset-0 -z-10 bg-background-inverse-primary"
         />
       )}
       {children}
@@ -215,7 +215,7 @@ export const Disabled: Story = {
   render: allLevels,
 }
 
-// The whole story area takes Background/Inverse/Default (Storybook backgrounds),
+// The whole story area takes Background/Inverse/Primary (Storybook backgrounds),
 // so the buttons sit on it directly instead of in a dark box.
 const inverseStory: Story = {
   parameters: {
@@ -223,7 +223,7 @@ const inverseStory: Story = {
       options: {
         inverse: {
           name: "Inverse",
-          value: "var(--s0l-background-inverse-default)",
+          value: "var(--s0l-background-inverse-primary)",
         },
       },
     },

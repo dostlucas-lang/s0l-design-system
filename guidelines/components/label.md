@@ -6,21 +6,9 @@
 import { Label, labelVariants } from "@lucasdost/design-system"
 ```
 
-Serve para identificar um campo de formulário, indicando sua obrigatoriedade e oferecendo informações complementares quando necessário.
-
-## Example
-
-From the Storybook story; names like `args` or `label` are the story controls.
-
-```tsx
-<div className="flex w-80 flex-col gap-2">
-  <Label {...args} htmlFor="story-label-input" />
-  <InputText id="story-label-input" placeholder="Placeholder" />
-</div>
-```
-
 ## Figma notes
 
+Internal part of the Input components, which already include it: it has no story or docs page of its own.
 Mirrors the Figma .Label, .Label Read Only and .Label Disabled components, which are one component here: `state` picks the colors. The Input components render this Label through InputLabel. Figma's Info isn't drawn like the Hugeicons one.
 
 ## Variants

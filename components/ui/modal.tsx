@@ -145,7 +145,7 @@ function ModalTitle({ className, ...props }: ModalPrimitive.Title.Props) {
 }
 
 // Body: 24px side/bottom padding; scrolls on overflow with the Figma Scroll
-// Bar colors (Background/Inverse/Default thumb on a Background/Secondary track).
+// Bar colors (Background/Inverse/Primary thumb on a Background/Secondary track).
 // While it overflows it joins the Tab order, so it scrolls by keyboard.
 function ModalBody({
   className,
@@ -160,7 +160,7 @@ function ModalBody({
       ref={attachRegion}
       tabIndex={regionTabIndex}
       className={cn(
-        "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] flex-col overflow-y-auto px-6 pb-6 text-body-medium",
+        "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] flex-col overflow-y-auto px-6 pb-6 text-body-medium",
         scrollRegionFocusClassName,
         className
       )}

@@ -92,7 +92,7 @@ const tagVariants = cva(
         emphasis: "strong",
         color: "neutral",
         className:
-          "bg-background-inverse-default text-text-inverse [--tag-icon:var(--s0l-icon-inverse)]",
+          "bg-background-inverse-primary text-text-inverse-primary [--tag-icon:var(--s0l-icon-inverse-primary)]",
       },
       {
         emphasis: "strong",

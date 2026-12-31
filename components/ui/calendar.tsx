@@ -10,6 +10,7 @@ import {
   type Matcher,
   type MonthCaptionProps,
   type PropsBase,
+  type RootProps,
 } from "react-day-picker"
 import { ptBR } from "react-day-picker/locale"
 import { format, startOfMonth, type Locale } from "date-fns"
@@ -29,7 +30,8 @@ import { HugeiconsIcon } from "@/components/ui/icon"
 // own arrows on each month, as in Figma. The two months stay side by side,
 // never stacked: when the screen is too narrow for both (under 640px), Range
 // shows one month instead (`fitScreen`). The panel surface (border, radius,
-// shadow) comes from the Popover, so the Calendar stays flat.
+// shadow) comes from the Popover, so the Calendar stays flat,
+// with no background of its own (none in Figma either).
 
 type CalendarView = "day" | "month" | "year"
 
@@ -180,6 +182,13 @@ function CalendarHeader({
       </Button>
     </div>
   )
+}
+
+// Declared here, not inline in `components`: a new function on every render
+// would be a new component type, and React would rebuild the whole grid on each
+// selection, dropping the keyboard focus.
+function CalendarRoot({ rootRef, ...props }: RootProps) {
+  return <div data-slot="calendar" ref={rootRef} {...props} />
 }
 
 // Day / Range caption. Every month gets both arrows, which move the whole
@@ -357,7 +366,7 @@ function CalendarGridView({
     <div
       data-slot="calendar"
       className={cn(
-        "flex flex-col bg-background-primary text-text-primary",
+        "flex flex-col text-text-primary",
         mobile ? "w-full" : panelWidthClassName,
         className
       )}
@@ -660,7 +669,7 @@ function Calendar({
         locale={locale}
         hideNavigation
         className={cn(
-          "bg-background-primary text-text-primary",
+          "text-text-primary",
           mobile ? "w-full" : "w-fit",
           className
         )}
@@ -711,14 +720,7 @@ function Calendar({
           ...classNames,
         }}
         components={{
-          Root: ({ className, rootRef, ...props }) => (
-            <div
-              data-slot="calendar"
-              ref={rootRef}
-              className={className}
-              {...props}
-            />
-          ),
+          Root: CalendarRoot,
           MonthCaption: CalendarMonthCaption,
           DayButton: CalendarDayButton,
           ...components,

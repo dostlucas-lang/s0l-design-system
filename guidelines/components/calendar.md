@@ -6,7 +6,7 @@
 import { Calendar, CalendarButton, CalendarDayButton } from "@lucasdost/design-system"
 ```
 
-Lets users pick a day, a month, a year or a range of days. Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year, plus Range. It isn't a floating element, so it has no border or shadow; the Date Picker adds them around it.
+Lets users pick a day, a month, a year or a range of days. Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year, plus Range. It isn't a floating element, so it has no background, border or shadow; the Date Picker adds them around it.
 
 ## Example
 
@@ -18,7 +18,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year / Range. Day is the DayPicker grid; its caption button opens Month, whose caption opens Year. Range (mode="range", two months) has a plain caption and its own arrows on each month, as in Figma. The two months stay side by side, never stacked: when the screen is too narrow for both (under 640px), Range shows one month instead (`fitScreen`). The panel surface (border, radius, shadow) comes from the Popover, so the Calendar stays flat.
+Mirrors the Figma Date Picker panel: Property 1 = Day / Month / Year / Range. Day is the DayPicker grid; its caption button opens Month, whose caption opens Year. Range (mode="range", two months) has a plain caption and its own arrows on each month, as in Figma. The two months stay side by side, never stacked: when the screen is too narrow for both (under 640px), Range shows one month instead (`fitScreen`). The panel surface (border, radius, shadow) comes from the Popover, so the Calendar stays flat, with no background of its own (none in Figma either).
 
 ## Props
 

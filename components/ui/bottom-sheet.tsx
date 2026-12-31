@@ -218,7 +218,7 @@ function BottomSheetSearch({
 }
 
 // Figma Body (the Slot): scrolls on overflow with the Figma Scroll Bar
-// colors (Background/Inverse/Default thumb on a Background/Secondary track).
+// colors (Background/Inverse/Primary thumb on a Background/Secondary track).
 // While it overflows it joins the Tab order, so it scrolls by keyboard.
 function BottomSheetBody({
   className,
@@ -233,7 +233,7 @@ function BottomSheetBody({
       ref={attachRegion}
       tabIndex={regionTabIndex}
       className={cn(
-        "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-default)_var(--s0l-background-secondary)] flex-col overflow-y-auto overscroll-contain text-body-medium",
+        "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] flex-col overflow-y-auto overscroll-contain text-body-medium",
         bottomSheetBodyClassName,
         scrollRegionFocusClassName,
         className

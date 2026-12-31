@@ -57,6 +57,10 @@ type LevelIndicatorGroupProps = Omit<React.ComponentProps<"div">, "color"> &
     active?: number
   }
 
+// One group is a meter. Several groups are ranges of a single scale, so the
+// LevelIndicator is the meter instead and adds them up ("4 de 6"), unless a
+// group has a name of its own (`aria-label` or `aria-labelledby`): then each
+// one is a separate meter.
 // The meter is named by the visible labels of LevelIndicatorLabel around it,
 // or by `aria-label` ("Nível" by default), and its value reads "2 de 3"
 // (`getValueText`).
@@ -64,12 +68,53 @@ const LevelIndicatorLabelContext = React.createContext<string | undefined>(
   undefined
 )
 
-const defaultValueText = (active: number, count: number) =>
+// True inside a LevelIndicator that is the meter of all its groups.
+const LevelIndicatorScaleContext = React.createContext(false)
+
+const DEFAULT_COUNT = 3
+const DEFAULT_ACTIVE = 1
+
+const clampActive = (active: number, count: number) =>
+  Math.min(Math.max(active, 0), count)
+
+type GetValueText = (active: number, count: number) => string
+
+const defaultValueText: GetValueText = (active, count) =>
   `${active} de ${count}`
 
+type MeterOptions = {
+  active: number
+  count: number
+  getValueText: GetValueText
+  labelIds?: string
+  "aria-label"?: string
+  "aria-labelledby"?: string
+}
+
+function getMeterProps({
+  active,
+  count,
+  getValueText,
+  labelIds,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+}: MeterOptions) {
+  const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : labelIds)
+
+  return {
+    role: "meter",
+    "aria-label": labelledBy ? undefined : (ariaLabel ?? "Nível"),
+    "aria-labelledby": labelledBy,
+    "aria-valuemin": 0,
+    "aria-valuemax": count,
+    "aria-valuenow": active,
+    "aria-valuetext": getValueText(active, count),
+  } as const
+}
+
 function LevelIndicatorGroup({
-  count = 3,
-  active = 1,
+  count = DEFAULT_COUNT,
+  active = DEFAULT_ACTIVE,
   color = "accent",
   className,
   "aria-label": ariaLabel,
@@ -77,23 +122,28 @@ function LevelIndicatorGroup({
   getValueText = defaultValueText,
   ...props
 }: LevelIndicatorGroupProps & {
-  /** The value for screen readers: "2 de 3" by default. */
+  /**
+   * The value for screen readers: "2 de 3" by default. With several groups,
+   * set it on the `LevelIndicator`.
+   */
   getValueText?: (active: number, count: number) => string
 }) {
   const size = React.useContext(LevelIndicatorSizeContext)
   const labelIds = React.useContext(LevelIndicatorLabelContext)
-  const activeItems = Math.min(Math.max(active, 0), count)
-  const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : labelIds)
+  const inScale = React.useContext(LevelIndicatorScaleContext)
+  const activeItems = clampActive(active, count)
 
   return (
     <div
-      role="meter"
-      aria-label={labelledBy ? undefined : (ariaLabel ?? "Nível")}
-      aria-labelledby={labelledBy}
-      aria-valuemin={0}
-      aria-valuemax={count}
-      aria-valuenow={activeItems}
-      aria-valuetext={getValueText(activeItems, count)}
+      {...(!inScale &&
+        getMeterProps({
+          active: activeItems,
+          count,
+          getValueText,
+          labelIds,
+          "aria-label": ariaLabel,
+          "aria-labelledby": ariaLabelledBy,
+        }))}
       data-slot="level-indicator-group"
       data-color={color}
       className={cn("flex w-fit max-w-full items-center gap-1", className)}
@@ -114,16 +164,66 @@ function LevelIndicatorGroup({
 type LevelIndicatorProps = React.ComponentProps<"div"> & {
   /** The item width of every group. */
   size?: LevelIndicatorSize
+  /**
+   * With several groups, the value of the whole scale for screen readers:
+   * "4 de 6" by default.
+   */
+  getValueText?: (active: number, count: number) => string
+}
+
+const flattenChildren = (children: React.ReactNode): React.ReactNode[] =>
+  React.Children.toArray(children).flatMap((child) =>
+    React.isValidElement<React.PropsWithChildren>(child) &&
+    child.type === React.Fragment
+      ? flattenChildren(child.props.children)
+      : [child]
+  )
+
+const isUnnamedGroup = (
+  child: React.ReactNode
+): child is React.ReactElement<LevelIndicatorGroupProps> =>
+  React.isValidElement<LevelIndicatorGroupProps>(child) &&
+  child.type === LevelIndicatorGroup &&
+  !child.props["aria-label"] &&
+  !child.props["aria-labelledby"]
+
+// The total of the groups when they form one scale: two or more, none of them
+// named. Otherwise null, and each group is its own meter.
+function getScale(children: React.ReactNode) {
+  const groups = flattenChildren(children)
+  if (groups.length < 2 || !groups.every(isUnnamedGroup)) return null
+
+  return groups.reduce(
+    (total, { props }) => {
+      const { count = DEFAULT_COUNT, active = DEFAULT_ACTIVE } = props
+      return {
+        count: total.count + count,
+        active: total.active + clampActive(active, count),
+      }
+    },
+    { count: 0, active: 0 }
+  )
 }
 
 function LevelIndicator({
   size = "medium",
+  getValueText = defaultValueText,
   className,
+  children,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ...props
 }: LevelIndicatorProps) {
+  const labelIds = React.useContext(LevelIndicatorLabelContext)
+  const scale = getScale(children)
+  const names = { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy }
+
   return (
     <LevelIndicatorSizeContext.Provider value={size}>
       <div
+        {...(scale
+          ? getMeterProps({ ...scale, getValueText, labelIds, ...names })
+          : names)}
         data-slot="level-indicator"
         data-size={size}
         className={cn(
@@ -131,7 +231,11 @@ function LevelIndicator({
           className
         )}
         {...props}
-      />
+      >
+        <LevelIndicatorScaleContext.Provider value={scale !== null}>
+          {children}
+        </LevelIndicatorScaleContext.Provider>
+      </div>
     </LevelIndicatorSizeContext.Provider>
   )
 }
