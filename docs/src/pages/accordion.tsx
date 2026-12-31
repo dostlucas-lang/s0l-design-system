@@ -23,6 +23,7 @@ import {
   AccordionStatesExample,
   AccordionStyleExample,
 } from "../examples/accordion-variants"
+import { AccordionAccessibility } from "./accordion-accessibility"
 
 // Textos sintetizados das duas páginas "Accordion" do Notion (WEB e APP).
 // As regras de uso são iguais nas duas; a Anatomia junta as partes de ambas,
@@ -34,6 +35,7 @@ export function AccordionPage() {
       title="Accordion"
       description="Serve para organizar conteúdos em seções expansíveis, exibindo ou ocultando informações sob demanda para reduzir a complexidade visual."
       storyTitle="Components/Accordion"
+      accessibility={<AccordionAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<AccordionAnatomyExample />}>

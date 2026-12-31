@@ -26,6 +26,7 @@ import {
   GuidanceLabel,
   TermList,
 } from "../layout/doc"
+import { LevelIndicatorAccessibility } from "./level-indicator-accessibility"
 
 // O Level Indicator não tem board de documentação no Figma. Os textos foram
 // escritos a partir do componente, de boas práticas de mercado e das
@@ -43,6 +44,7 @@ export function LevelIndicatorPage() {
       title="Level Indicator"
       description="Serve para representar visualmente um nível em uma escala segmentada, facilitando a identificação e a comparação de valores."
       storyTitle="Components/Level Indicator"
+      accessibility={<LevelIndicatorAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<LevelIndicatorAnatomyExample />}>

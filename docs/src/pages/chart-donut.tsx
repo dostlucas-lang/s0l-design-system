@@ -27,6 +27,7 @@ import {
   ChartDonutLegendExample,
   ChartDonutSizesExample,
 } from "../examples/chart-donut-variants"
+import { ChartDonutAccessibility } from "./chart-donut-accessibility"
 
 // Textos do board do Chart Donut no Figma (Documentações DS APP (Rascunho),
 // node 2460:320), na ordem do board, conferidos com o componente e
@@ -55,6 +56,7 @@ export function ChartDonutPage() {
       title="Chart Donut"
       description="Serve para destacar a participação relativa de cada categoria em um conjunto de dados, mantendo o valor consolidado em evidência no centro."
       storyTitle="Components/Chart Donut"
+      accessibility={<ChartDonutAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ChartDonutAnatomyExample />}>

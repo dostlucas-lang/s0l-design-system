@@ -23,6 +23,7 @@ import {
   GuidanceLabel,
   TermList,
 } from "../layout/doc"
+import { CalendarAccessibility } from "./calendar-accessibility"
 
 // O Calendar não tem board de documentação no Figma. Os textos partem dos já
 // aprovados na página do Date Picker, do componente e de boas práticas de
@@ -39,6 +40,7 @@ export function CalendarPage() {
       title="Calendar"
       description="Serve para consultar e selecionar datas num calendário sempre visível na página."
       storyTitle="Components/Calendar"
+      accessibility={<CalendarAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<CalendarAnatomyExample />}>

@@ -16,6 +16,7 @@ import {
   TransitionCautionExample,
 } from "../examples/carousel-guidelines"
 import { CarouselItemsExample } from "../examples/carousel-variants"
+import { CarouselAccessibility } from "./carousel-accessibility"
 
 // Textos do board do Carousel no Figma (Documentações DS IB (Rascunho),
 // node 844:5550), na ordem do board, conferidos com o componente e
@@ -43,6 +44,7 @@ export function CarouselPage() {
       title="Carousel"
       description="Serve para exibir conteúdos em sequência horizontal, navegáveis por interação, economizando espaço e organizando informações relacionadas."
       storyTitle="Components/Carousel"
+      accessibility={<CarouselAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<CarouselAnatomyExample />}>

@@ -31,6 +31,7 @@ import {
   StepperStatesExample,
   StepperTypesExample,
 } from "../examples/stepper-variants"
+import { StepperAccessibility } from "./stepper-accessibility"
 
 // Textos dos boards do Stepper no Figma: Documentações DS IB (Rascunho), node
 // 891:8594, e Documentações DS APP (Rascunho), node 2405:19247, copiados
@@ -56,6 +57,7 @@ export function StepperPage() {
       title="Stepper"
       description="Serve para indicar o progresso de um fluxo dividido em etapas sequenciais, ajudando a entender a posição atual e o que falta concluir."
       storyTitle="Components/Stepper"
+      accessibility={<StepperAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<StepperHorizontalAnatomyExample />}>

@@ -18,6 +18,7 @@ import {
   ResponsiveDontExample,
 } from "../examples/breadcrumb-guidelines"
 import { BreadcrumbStatesExample } from "../examples/breadcrumb-variants"
+import { BreadcrumbAccessibility } from "./breadcrumb-accessibility"
 
 // Textos do board "Doc. Breadcrumb" do Figma (Documentações DS IB
 // (Rascunho), node 61:45587), copiados literalmente, na ordem do board.
@@ -33,6 +34,7 @@ export function BreadcrumbPage() {
       title="Breadcrumb"
       description="Serve para exibir a hierarquia de navegação, indicando a localização atual do usuário dentro da estrutura do sistema e facilitando o retorno a níveis anteriores."
       storyTitle="Components/Breadcrumb"
+      accessibility={<BreadcrumbAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<BreadcrumbAnatomyExample />}>

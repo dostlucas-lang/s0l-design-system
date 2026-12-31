@@ -19,6 +19,7 @@ import {
   OverlapDoExample,
   OverlapDontExample,
 } from "../examples/drawer-guidelines"
+import { DrawerAccessibility } from "./drawer-accessibility"
 
 // Textos do board "Documentações DS IB (Rascunho)" (Figma: seção 1398:4788),
 // na ordem dele. O board é de outra marca: os exemplos usam os textos e os
@@ -50,6 +51,7 @@ export function DrawerPage() {
       title="Drawer"
       description="Serve para exibir conteúdos complementares ou permitir a execução de tarefas sem abandonar o contexto da página."
       storyTitle="Components/Drawer"
+      accessibility={<DrawerAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<DrawerAnatomyExample />}>

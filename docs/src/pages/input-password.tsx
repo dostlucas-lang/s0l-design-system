@@ -24,6 +24,7 @@ import {
   InputPasswordVisibilityExample,
 } from "../examples/input-password-variants"
 import { ViewDoExample } from "../examples/input-password-view-demo"
+import { InputPasswordAccessibility } from "./input-password-accessibility"
 
 // Página separada da do Input Text (o Input Password é feito sobre ele). De
 // onde vêm os textos, todos aprovados:
@@ -45,6 +46,7 @@ export function InputPasswordPage() {
       title="Input Password"
       description="Serve para inserir senhas de forma segura, permitindo exibir ou ocultar os caracteres digitados."
       storyTitle="Components/Input Password"
+      accessibility={<InputPasswordAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputPasswordAnatomyExample />}>

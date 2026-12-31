@@ -17,6 +17,7 @@ import {
   AvatarColorsExample,
   AvatarSizesExample,
 } from "../examples/avatar-variants"
+import { AvatarAccessibility } from "./avatar-accessibility"
 
 // Textos do texto colado pela pessoa (uma fonte só), copiados literalmente.
 // Diferenças em relação à fonte:
@@ -32,6 +33,7 @@ export function AvatarPage() {
       title="Avatar"
       description="Serve para representar usuários, contas ou entidades por meio de imagem ou iniciais, facilitando identificação visual rápida dos usuários."
       storyTitle="Components/Avatar"
+      accessibility={<AvatarAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<AvatarAnatomyExample />}>

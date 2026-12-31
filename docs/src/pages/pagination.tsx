@@ -24,6 +24,7 @@ import {
   PaginationStatesExample,
   PaginationTypesExample,
 } from "../examples/pagination-variants"
+import { PaginationAccessibility } from "./pagination-accessibility"
 
 // Textos do board "Doc Pagination" do Figma (Documentações DS IB (Rascunho),
 // node 514:2853), copiados literalmente, na ordem do board. Diferenças:
@@ -46,6 +47,7 @@ export function PaginationPage() {
       title="Pagination"
       description="Serve para dividir grandes volumes de conteúdo em múltiplas páginas, permitindo navegação entre elas."
       storyTitle="Components/Pagination"
+      accessibility={<PaginationAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<PaginationAnatomyExample />}>

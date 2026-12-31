@@ -21,6 +21,7 @@ import {
   TagSizesExample,
   TagStatesExample,
 } from "../examples/tag-variants"
+import { TagAccessibility } from "./tag-accessibility"
 
 // Textos dos boards da Tag no Figma: Documentações DS IB (Rascunho) e
 // Documentações DS APP (Rascunho), node 61:45586 nos dois, quase iguais.
@@ -42,6 +43,7 @@ export function TagPage() {
       title="Tag"
       description="Serve para representar itens, categorias ou atributos de forma compacta, facilitando a identificação e organização de informações na interface."
       storyTitle="Components/Tag"
+      accessibility={<TagAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<TagAnatomyExample />}>

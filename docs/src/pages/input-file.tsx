@@ -22,6 +22,7 @@ import {
   FileItemStatesExample,
   InputFileStatesExample,
 } from "../examples/input-file-variants"
+import { InputFileAccessibility } from "./input-file-accessibility"
 
 // Textos do board "Documentações DS IB (Rascunho)", seção Input file (node
 // 74:20682). Diferenças da fonte:
@@ -43,6 +44,7 @@ export function InputFilePage() {
       title="Input File"
       description="Serve para importar um ou mais arquivos por seleção manual ou arrastar e soltar, exibindo o status ao longo do carregamento."
       storyTitle="Components/Input File"
+      accessibility={<InputFileAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputFileAnatomyExample />}>

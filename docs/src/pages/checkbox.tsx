@@ -33,6 +33,7 @@ import {
   CheckboxLabelPositionExample,
   CheckboxStatesExample,
 } from "../examples/checkbox-variants"
+import { CheckboxAccessibility } from "./checkbox-accessibility"
 
 // Textos do board do Checkbox no Figma (Documentações DS APP (Rascunho),
 // node 61:45588), na ordem do board, conferidos com o componente e
@@ -60,6 +61,7 @@ export function CheckboxPage() {
       title="Checkbox"
       description="Serve para selecionar um ou mais itens de uma lista, ou ativar e desativar um item em particular."
       storyTitle="Components/Checkbox"
+      accessibility={<CheckboxAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<CheckboxAnatomyExample />}>

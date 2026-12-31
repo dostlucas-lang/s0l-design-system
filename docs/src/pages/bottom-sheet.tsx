@@ -22,6 +22,7 @@ import {
   WhenDontExample,
 } from "../examples/bottom-sheet-guidelines"
 import { BottomSheetTypesExample } from "../examples/bottom-sheet-variants"
+import { BottomSheetAccessibility } from "./bottom-sheet-accessibility"
 
 // Textos enviados pela pessoa (sem board do Figma ainda), na ordem dela. Os
 // exemplos seguem as imagens de referência enviadas por ela.
@@ -45,6 +46,7 @@ export function BottomSheetPage() {
       title="Bottom Sheet"
       description="Serve para exibir conteúdos, ações ou seletores em dispositivos móveis, substituindo menus flutuantes em geral."
       storyTitle="Components/Bottom Sheet"
+      accessibility={<BottomSheetAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<BottomSheetAnatomyExample />}>

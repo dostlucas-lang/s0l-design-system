@@ -33,6 +33,7 @@ import {
   DatePickerMobileExample,
   DatePickerTypesExample,
 } from "../examples/date-picker-variants"
+import { DatePickerAccessibility } from "./date-picker-accessibility"
 
 // Fonte: Figma "Documentações DS IB (Rascunho)", seção Date Picker (node
 // 74:20712), board da BMP adaptado aos componentes e às medidas do DS.
@@ -78,6 +79,7 @@ export function DatePickerPage() {
       title="Date Picker"
       description="Serve para selecionar uma data ou intervalo de datas."
       storyTitle="Components/Date Picker"
+      accessibility={<DatePickerAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<DatePickerPanelAnatomyExample />}>

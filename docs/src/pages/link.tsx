@@ -22,6 +22,7 @@ import {
   LinkStatesExample,
   LinkStyleExample,
 } from "../examples/link-variants"
+import { LinkAccessibility } from "./link-accessibility"
 
 // Textos de dois boards da BMP: "Documentações DS IB (Rascunho)", seção Doc.
 // Link (node 74:35932), a fonte principal, e "Documentações DS APP
@@ -43,6 +44,7 @@ export function LinkPage() {
       title="Link"
       description="Serve para navegar para outra página, acessar recursos ou desencadear ações."
       storyTitle="Components/Link"
+      accessibility={<LinkAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<LinkAnatomyExample />}>

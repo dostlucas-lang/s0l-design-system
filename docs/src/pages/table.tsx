@@ -41,6 +41,7 @@ import {
   TermList,
 } from "../layout/doc"
 import { tableOrDataTable } from "./table-or-data-table"
+import { TableAccessibility } from "./table-accessibility"
 
 // Textos do board da Table/Data Table no Figma: Documentações DS IB
 // (Rascunho), node 1098:14394. Diferenças:
@@ -69,6 +70,7 @@ export function TablePage() {
       title="Table"
       description="Serve para exibir dados estruturados em formato tabular, permitindo leitura, comparação, análise e, quando necessário, interação com os dados."
       storyTitle="Components/Table"
+      accessibility={<TableAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<TableAnatomyExample />}>

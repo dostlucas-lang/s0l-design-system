@@ -15,6 +15,7 @@ import {
   WidthDoExample,
   WidthDontExample,
 } from "../examples/timeline-guidelines"
+import { TimelineAccessibility } from "./timeline-accessibility"
 
 // Textos do board da Timeline no Figma: Documentações DS IB (Rascunho), node
 // 919:940. Diferenças:
@@ -34,6 +35,7 @@ export function TimelinePage() {
       title="Timeline"
       description="Serve para organizar eventos em ordem cronológica, facilitando a leitura de histórico, progresso ou sequência de ações ao longo do tempo."
       storyTitle="Components/Timeline"
+      accessibility={<TimelineAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<TimelineAnatomyExample />}>

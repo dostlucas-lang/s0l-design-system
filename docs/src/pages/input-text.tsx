@@ -28,6 +28,7 @@ import {
 } from "../examples/input-text-guidelines"
 import { ActionDoExample } from "../examples/input-text-copy-demo"
 import { InputTextStatesExample } from "../examples/input-text-variants"
+import { InputTextAccessibility } from "./input-text-accessibility"
 
 // Textos do board da BMP "Documentações DS IB (Rascunho)", seção Doc Input
 // Text (node 354:24961), aprovados. Diferenças da fonte:
@@ -68,6 +69,7 @@ export function InputTextPage() {
       title="Input Text"
       description="Serve para inserir dados textuais. Pode ser adaptado para diferentes casos de uso, como texto comum, telefones, entre outros."
       storyTitle="Components/Input Text"
+      accessibility={<InputTextAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputTextAnatomyExample />}>

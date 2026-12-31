@@ -26,7 +26,7 @@ const principles: Principle[] = [
         application: "Como o critério se aplica a este componente.",
         responsibility: "Componente",   // | "Produto" | "Compartilhada"
         validation: "axe (color-contrast) em todas as stories, Light e Dark",
-        status: "pass",                 // | "review" | "fail"
+        status: "pass",                 // | "review" | "accepted" | "fail"
       },
     ],
   },
@@ -50,5 +50,11 @@ export function XAccessibility() {
   depende de quem usa, "Compartilhada" quando os dois.
 - `status: "review"` aparece como "Necessita validação"; o resumo calcula os
   totais e porcentagens sozinho.
+- `status: "accepted"` aparece como "Risco aceito": Design decidiu manter o
+  comportamento, conhecendo o risco. O total dele só entra no resumo das
+  páginas que têm esse status.
+- **Documento e componente divergem**: vale o componente, como nos outros
+  textos. Reescreva a `application` (e a `responsibility` ou o `status`, se
+  mudarem), comente a diferença em cima dela e liste todas na resposta.
 - Sem documento ainda: não passe `accessibility` ao `DocPage`; a aba mostra
   "Documentação de acessibilidade em construção."

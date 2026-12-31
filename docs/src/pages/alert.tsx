@@ -31,6 +31,7 @@ import {
   AlertDirectionExample,
   AlertStyleExample,
 } from "../examples/alert-variants"
+import { AlertAccessibility } from "./alert-accessibility"
 
 // Textos sintetizados das duas páginas "Alert" do Notion (WEB e APP), que são
 // quase iguais. Diferenças resolvidas na síntese:
@@ -52,6 +53,7 @@ export function AlertPage() {
       title="Alert"
       description="Serve para exibir mensagens iniciadas pelo sistema, persistentes e contextuais dentro do fluxo da interface."
       storyTitle="Components/Alert"
+      accessibility={<AlertAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<AlertAnatomyExample />}>

@@ -31,6 +31,7 @@ import {
   RadioButtonLabelPositionExample,
   RadioButtonStatesExample,
 } from "../examples/radio-button-variants"
+import { RadioButtonAccessibility } from "./radio-button-accessibility"
 
 // Textos dos boards do Radio Button no Figma: Documentações DS IB (Rascunho)
 // e Documentações DS APP (Rascunho), node 61:45594 nos dois, quase iguais.
@@ -61,6 +62,7 @@ export function RadioButtonPage() {
       title="Radio Button"
       description="Serve para selecionar uma única opção dentro de um conjunto de opções mutuamente exclusivas."
       storyTitle="Components/Radio Button"
+      accessibility={<RadioButtonAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<RadioButtonAnatomyExample />}>

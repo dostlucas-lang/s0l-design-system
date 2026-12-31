@@ -18,6 +18,7 @@ import {
   LayoutDontExample,
 } from "../examples/tile-guidelines"
 import { TileSizesExample, TileStatesExample } from "../examples/tile-variants"
+import { TileAccessibility } from "./tile-accessibility"
 
 // Textos dos boards do Tile no Figma: Documentações DS IB (Rascunho), node
 // 522:334, a fonte principal, e Documentações DS APP (Rascunho), node 2230:5772.
@@ -38,6 +39,7 @@ export function TilePage() {
       title="Tile"
       description="Serve para destacar ações, atalhos ou caminhos principais de navegação dentro de uma página, facilitando acesso rápido às funcionalidades mais importantes do fluxo."
       storyTitle="Components/Tile"
+      accessibility={<TileAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<TileAnatomyExample />}>

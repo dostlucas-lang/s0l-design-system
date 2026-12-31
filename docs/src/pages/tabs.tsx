@@ -20,6 +20,7 @@ import {
   WidthDontExample,
 } from "../examples/tabs-guidelines"
 import { TabsLevelExample, TabsStatesExample } from "../examples/tabs-variants"
+import { TabsAccessibility } from "./tabs-accessibility"
 
 // Textos dos boards das Tabs no Figma: Documentações DS IB (Rascunho), node
 // 62:45648, e Documentações DS APP (Rascunho), node 2240:2264, quase iguais.
@@ -40,6 +41,7 @@ export function TabsPage() {
       title="Tabs"
       description="Serve para organizar o conteúdo em seções e permitir a navegação entre elas."
       storyTitle="Components/Tabs"
+      accessibility={<TabsAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<TabsAnatomyExample />}>

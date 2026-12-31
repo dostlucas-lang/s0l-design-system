@@ -18,6 +18,7 @@ import {
   SpacingDontExample,
 } from "../examples/divider-guidelines"
 import { DividerOrientationExample } from "../examples/divider-variants"
+import { DividerAccessibility } from "./divider-accessibility"
 
 // Página sem board de referência no Figma: os textos foram escritos do zero,
 // por boas práticas de mercado e pelas convenções das outras páginas, e
@@ -31,6 +32,7 @@ export function DividerPage() {
       title="Divider"
       description="Serve para separar visualmente conteúdos ou seções, facilitando a organização e a leitura das informações."
       storyTitle="Components/Divider"
+      accessibility={<DividerAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<DividerAnatomyExample />}>

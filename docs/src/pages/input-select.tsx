@@ -21,6 +21,7 @@ import {
   WidthDontExample,
 } from "../examples/input-select-guidelines"
 import { InputSelectStatesExample } from "../examples/input-select-variants"
+import { InputSelectAccessibility } from "./input-select-accessibility"
 
 // Textos de dois boards da BMP: "Documentações DS IB (Rascunho)", seção Doc
 // Input Select (node 1346:3553), e "Documentações DS APP (Rascunho)" (node
@@ -56,6 +57,7 @@ export function InputSelectPage() {
       title="Input Select"
       description="Serve para selecionar uma ou mais opções a partir de uma lista flutuante."
       storyTitle="Components/Input Select"
+      accessibility={<InputSelectAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputSelectAnatomyExample />}>

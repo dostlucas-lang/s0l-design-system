@@ -27,6 +27,7 @@ import {
   TermList,
 } from "../layout/doc"
 import { tableOrDataTable } from "./table-or-data-table"
+import { DataTableAccessibility } from "./data-table-accessibility"
 
 // Textos do board da Table/Data Table no Figma: Documentações DS IB
 // (Rascunho), node 1098:14394. Só entra o que não está na página da Table: a
@@ -50,6 +51,7 @@ export function DataTablePage() {
       title="Data Table"
       description="Serve para exibir dados estruturados em formato tabular, permitindo análise e interação por meio de recursos como ordenação, filtros e seleção."
       storyTitle="Components/Data Table"
+      accessibility={<DataTableAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<DataTableAnatomyExample />}>

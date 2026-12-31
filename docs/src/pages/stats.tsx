@@ -30,6 +30,7 @@ import {
   GuidanceLabel,
   TermList,
 } from "../layout/doc"
+import { StatsAccessibility } from "./stats-accessibility"
 
 // O Stats não tem board de documentação no Figma. Os textos foram escritos a
 // partir do componente, das práticas de painéis de indicadores e das
@@ -49,6 +50,7 @@ export function StatsPage() {
       title="Stats"
       description="Serve para apresentar indicadores numéricos de alta relevância, permitindo a compreensão rápida de métricas importantes da aplicação."
       storyTitle="Components/Stats"
+      accessibility={<StatsAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<StatsAnatomyExample />}>
