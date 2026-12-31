@@ -21,6 +21,7 @@ import {
 
 // Mirrors the Figma Dropdown component:
 // - Type=Actions → DropdownItem (+ Sub/SubTrigger for Multi-Level)
+// - Show Kbd → `kbd` on DropdownItem, a Kbd or KbdGroup with the shortcut
 // - Type=Selection Single → DropdownRadioGroup + DropdownRadioItem
 // - Type=Selection Multiple → DropdownCheckboxItem
 // - Sections → DropdownGroup separated by DropdownSeparator
@@ -360,8 +361,10 @@ function DropdownSeparator({
 
 // Shared by every item type: 40px row (8/12 padding), 12px gap, Medium radius,
 // Background/Hover when highlighted and Background/Pressed while pressed.
+// Everything sits at the top, in 24px containers (the height of a label line):
+// next to the label on one line, and at the top when the text takes more.
 const itemClassName =
-  "group/dropdown-item relative flex w-full cursor-default items-center gap-3 rounded-md px-3 py-2 text-left outline-none select-none data-highlighted:bg-background-hover active:bg-background-pressed focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-border-accent-strong focus-visible:outline-solid data-disabled:pointer-events-none"
+  "group/dropdown-item relative flex w-full cursor-default items-start gap-3 rounded-md px-3 py-2 text-left outline-none select-none data-highlighted:bg-background-hover active:bg-background-pressed focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-border-accent-strong focus-visible:outline-solid data-disabled:pointer-events-none"
 
 // Mobile items have no Base UI highlight, so hover paints it.
 const sheetItemClassName = "hover:bg-background-hover"
@@ -462,7 +465,7 @@ function ItemText({
   )
 }
 
-// Figma "Icon" (Show Icon): 20px, Icon/Secondary.
+// Figma "Icon" (Show Icon): 20px, Icon/Secondary, in a 24px container.
 function ItemIcon({ icon }: { icon?: React.ReactNode }) {
   if (!icon) {
     return null
@@ -471,7 +474,7 @@ function ItemIcon({ icon }: { icon?: React.ReactNode }) {
   return (
     <span
       data-slot="dropdown-item-icon"
-      className="flex shrink-0 text-icon-secondary group-data-[destructive=true]/dropdown-item:text-icon-danger-standard group-data-disabled/dropdown-item:text-icon-disabled [&_svg:not([class*='size-'])]:size-5"
+      className="flex min-h-6 shrink-0 items-center text-icon-secondary group-data-[destructive=true]/dropdown-item:text-icon-danger-standard group-data-disabled/dropdown-item:text-icon-disabled [&_svg:not([class*='size-'])]:size-5"
     >
       {icon}
     </span>
@@ -485,17 +488,41 @@ type ItemContentProps = {
   description?: React.ReactNode
 }
 
+// Figma "Kbd" (Show Kbd): on the right, in a 24px container, and 50% opacity
+// on Disabled. It only shows the shortcut: the page handles the keys. Hidden
+// on mobile, where there is no keyboard.
+function ItemKbd({ children }: { children?: React.ReactNode }) {
+  if (!children) {
+    return null
+  }
+
+  return (
+    <span
+      data-slot="dropdown-item-kbd"
+      className="flex min-h-6 shrink-0 items-center group-data-disabled/dropdown-item:opacity-50 in-data-mobile:hidden"
+    >
+      {children}
+    </span>
+  )
+}
+
 // Figma .Dropdown Item Action.
 function DropdownItem({
   className,
   icon,
   description,
+  kbd,
   destructive = false,
   nested = false,
   children,
   ...props
 }: MenuPrimitive.Item.Props &
   ItemContentProps & {
+    /**
+     * Figma "Kbd" (Show Kbd): the shortcut of the action, as a `Kbd` or a
+     * `KbdGroup`. Hidden on mobile.
+     */
+    kbd?: React.ReactNode
     /** Figma "Destructive". */
     destructive?: boolean
     /** Figma "Nested": indents the item 20px. */
@@ -507,6 +534,7 @@ function DropdownItem({
       {nested && <span aria-hidden="true" className="w-5 shrink-0" />}
       <ItemIcon icon={icon} />
       <ItemText description={description}>{children}</ItemText>
+      <ItemKbd>{kbd}</ItemKbd>
     </>
   )
   const destructiveClassName =
@@ -606,10 +634,12 @@ function DropdownSubTrigger({
       {nested && <span aria-hidden="true" className="w-5 shrink-0" />}
       <ItemIcon icon={icon} />
       <ItemText description={description}>{children}</ItemText>
-      <HugeiconsIcon
-        icon={ArrowRight01Icon}
-        className="size-5 shrink-0 text-icon-secondary group-data-disabled/dropdown-item:text-icon-disabled"
-      />
+      <span className="flex min-h-6 shrink-0 items-center">
+        <HugeiconsIcon
+          icon={ArrowRight01Icon}
+          className="size-5 shrink-0 text-icon-secondary group-data-disabled/dropdown-item:text-icon-disabled"
+        />
+      </span>
     </>
   )
 

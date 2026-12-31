@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Settings01Icon } from "@hugeicons/core-free-icons"
+import { CommandIcon, Settings01Icon } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@/components/ui/icon"
@@ -16,28 +16,64 @@ import {
   DropdownTrigger,
 } from "@/components/ui/dropdown"
 import { InputSearch } from "@/components/ui/input-search"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+
+import { argGates } from "../arg-gates"
 
 // Story-only args matching the Figma Dropdown: Type × Sections × Mobile, plus
-// the item and content toggles (Show Icon / Description / Header / Footer).
+// the item and content toggles (Show Icon / Description / Kbd / Header /
+// Footer).
 type DropdownStoryArgs = React.ComponentProps<typeof Dropdown> & {
   type: "actions" | "single" | "multiple"
   sections: number
   showIcon: boolean
   showDescription: boolean
+  showKbd: boolean
   showHeader: boolean
   showFooter: boolean
   side: "top" | "right" | "bottom" | "left"
   align: "start" | "center" | "end"
 }
 
+const defaultArgs = {
+  mobile: false,
+  type: "actions",
+  sections: 2,
+  showIcon: false,
+  showDescription: false,
+  showKbd: false,
+  showHeader: false,
+  showFooter: false,
+  side: "bottom",
+  align: "start",
+} satisfies Partial<DropdownStoryArgs>
+
+// Only the action items have a Kbd, and it is hidden on mobile.
+const gates = argGates<DropdownStoryArgs>({
+  gateShowKbd: (args) => args.type === "actions" && !args.mobile,
+})
+
+const shortcut = (key: string) => (
+  <KbdGroup>
+    <Kbd label="Command">
+      <HugeiconsIcon icon={CommandIcon} />
+    </Kbd>
+    <Kbd>{key}</Kbd>
+  </KbdGroup>
+)
+
 function Items({
   type,
   section,
   showIcon,
   showDescription,
+  showKbd,
   checked,
   onToggle,
-}: Pick<DropdownStoryArgs, "type" | "showIcon" | "showDescription"> & {
+}: Pick<
+  DropdownStoryArgs,
+  "type" | "showIcon" | "showDescription" | "showKbd"
+> & {
   section: number
   checked: string[]
   onToggle: (key: string, next: boolean) => void
@@ -66,7 +102,9 @@ function Items({
       )
     }
 
-    return <DropdownItem key={key} {...content} />
+    return (
+      <DropdownItem key={key} kbd={showKbd && shortcut("B")} {...content} />
+    )
   })
 }
 
@@ -82,18 +120,10 @@ const meta = {
       },
     },
   },
-  args: {
-    mobile: false,
-    type: "actions",
-    sections: 2,
-    showIcon: false,
-    showDescription: false,
-    showHeader: false,
-    showFooter: false,
-    side: "bottom",
-    align: "start",
-  },
+  args: gates.withGates(defaultArgs),
   argTypes: {
+    ...gates.argTypes,
+    showKbd: { control: "boolean", if: { arg: "gateShowKbd" } },
     mobile: { control: "boolean" },
     type: {
       control: "inline-radio",
@@ -115,12 +145,14 @@ const meta = {
     defaultOpen: { table: { disable: true } },
     onOpenChange: { table: { disable: true } },
   },
+  decorators: [gates.decorator],
   // The menu opens and closes on its own; the selection is local state.
   render: function Render({
     type,
     sections,
     showIcon,
     showDescription,
+    showKbd,
     showHeader,
     showFooter,
     side,
@@ -139,6 +171,7 @@ const meta = {
             section={section}
             showIcon={showIcon}
             showDescription={showDescription}
+            showKbd={showKbd}
             checked={checked}
             onToggle={(key, next) =>
               setChecked((current) =>
@@ -202,19 +235,55 @@ type Story = StoryObj<typeof meta>
 export const Actions: Story = {}
 
 export const SelectionSingle: Story = {
-  args: { type: "single" },
+  args: gates.withGates({ type: "single" }, defaultArgs),
 }
 
 export const SelectionMultiple: Story = {
-  args: { type: "multiple" },
+  args: gates.withGates({ type: "multiple" }, defaultArgs),
 }
 
 export const HeaderAndFooter: Story = {
-  args: { type: "multiple", sections: 1, showHeader: true, showFooter: true },
+  args: gates.withGates(
+    { type: "multiple", sections: 1, showHeader: true, showFooter: true },
+    defaultArgs
+  ),
 }
 
 export const IconsAndDescriptions: Story = {
   args: { showIcon: true, showDescription: true },
+}
+
+// Figma Show Kbd, in the Default, Disabled and Destructive items.
+export const WithKbd: Story = {
+  render: function Render({ side, align, ...args }) {
+    return (
+      <Dropdown mobile={args.mobile}>
+        <DropdownTrigger render={<Button variant="secondary" />}>
+          Editar
+        </DropdownTrigger>
+        <DropdownContent side={side} align={align} className="min-w-60">
+          <DropdownGroup>
+            <DropdownItem kbd={shortcut("C")}>Copiar</DropdownItem>
+            <DropdownItem
+              kbd={shortcut("D")}
+              description="Cria uma cópia na mesma pasta"
+            >
+              Duplicar
+            </DropdownItem>
+            <DropdownItem kbd={shortcut("V")} disabled>
+              Colar
+            </DropdownItem>
+          </DropdownGroup>
+          <DropdownSeparator />
+          <DropdownGroup>
+            <DropdownItem kbd={<Kbd>Del</Kbd>} destructive>
+              Excluir
+            </DropdownItem>
+          </DropdownGroup>
+        </DropdownContent>
+      </Dropdown>
+    )
+  },
 }
 
 const projects = ["Site institucional", "Aplicativo", "Campanhas"]
@@ -222,7 +291,7 @@ const projects = ["Site institucional", "Aplicativo", "Campanhas"]
 // Usage rule: "Selecionar todos" in the first section, indeterminate while
 // only some options are selected.
 export const SelectAll: Story = {
-  args: { type: "multiple" },
+  args: gates.withGates({ type: "multiple" }, defaultArgs),
   render: function Render({ side, align, ...args }) {
     const [checked, setChecked] = React.useState<string[]>([projects[0]])
     const all = checked.length === projects.length
@@ -298,6 +367,9 @@ export const LongText: Story = {
 
 // Figma Dropdown on Bottom Sheet.
 export const Mobile: Story = {
-  args: { mobile: false, type: "multiple", showFooter: true },
+  args: gates.withGates(
+    { mobile: false, type: "multiple", showFooter: true },
+    defaultArgs
+  ),
   globals: { viewport: { value: "mobile1", isRotated: false } },
 }

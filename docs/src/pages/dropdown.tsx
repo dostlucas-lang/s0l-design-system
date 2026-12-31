@@ -46,7 +46,9 @@ import {
 //   descrição da página.
 // - Anatomia: sem o Section title (o 9 do board): o Dropdown não tem título
 //   de seção. Entrou o Icon (prop `icon` dos itens), depois do Dropdown
-//   item; texto aprovado. A lista foi renumerada.
+//   item; texto aprovado. A lista foi renumerada. O Kbd (prop `kbd` do
+//   DropdownItem, Show Kbd no Figma do DS) é o 11, num segundo diagrama no
+//   mesmo box: só os itens de ação têm Kbd. Texto aprovado.
 // - Estados: sem o Empty state (o 6 do board): o Dropdown não tem esse
 //   estado.
 // - Mobile: tópico novo (prop `mobile`, o Bottom Sheet); texto aprovado.
@@ -134,6 +136,11 @@ export function DropdownPage() {
                 term: "Footer (opcional)",
                 description:
                   "Área para ações complementares (ex.: aplicar, limpar).",
+              },
+              {
+                term: "Kbd (opcional)",
+                description:
+                  "Mostra o atalho de teclado da ação. Disponível só nos itens de ação.",
               },
             ]}
           />

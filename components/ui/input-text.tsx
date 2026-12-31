@@ -37,6 +37,9 @@ type InputTextProps = Omit<InputPrimitive.Props, "prefix" | "className"> &
     action?: React.ReactNode
   }
 
+// Input Search only: Figma has no Kbd on the Input Text itself.
+type InputTextInternalProps = InputTextProps & { kbd?: React.ReactNode }
+
 function InputText({
   className,
   fieldClassName,
@@ -51,6 +54,7 @@ function InputText({
   clearLabel,
   onClear,
   action,
+  kbd,
   id,
   value,
   defaultValue,
@@ -61,7 +65,7 @@ function InputText({
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
   ...props
-}: InputTextProps) {
+}: InputTextInternalProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
   const base = useInputBase({
     id,
@@ -145,6 +149,20 @@ function InputText({
               {...props}
             />
           </div>
+          {kbd && (
+            // 50% opacity on Disabled and Read Only. A click on it goes to the
+            // input, like on the rest of the text.
+            <span
+              data-slot="input-text-kbd"
+              className="flex shrink-0 cursor-text group-data-[state=disabled]/input:cursor-not-allowed group-data-[state=disabled]/input:opacity-50 group-data-[state=read-only]/input:opacity-50 in-data-mobile:hidden"
+              onMouseDown={(event) => {
+                event.preventDefault()
+                inputRef.current?.focus()
+              }}
+            >
+              {kbd}
+            </span>
+          )}
         </div>
         {(showClear || action) && (
           // 3px + the 1px border = the 4px Action Inset padding in Figma.

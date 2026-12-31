@@ -1,5 +1,16 @@
 # Notas de versão
 
+## Próxima versão
+
+### Novidades
+
+- **Dropdown:** `kbd` no `DropdownItem`, com o atalho da ação à direita. Não aparece no mobile.
+- **Input Search:** `kbd`, com o atalho que leva à busca. Com ele, a largura mínima passa de 140px para 212px.
+
+### Correções
+
+- **Dropdown e Input Select:** ícone, checkbox, seta e marca de seleção ficam na primeira linha do item quando o texto ocupa mais de uma, e não no meio.
+
 ## 2.0.0 (31 de dezembro de 2026)
 
 Comparada com a 1.0.0 publicada no npm.

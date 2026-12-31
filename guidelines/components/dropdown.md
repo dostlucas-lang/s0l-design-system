@@ -57,6 +57,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 Mirrors the Figma Dropdown component:
 - Type=Actions → DropdownItem (+ Sub/SubTrigger for Multi-Level)
+- Show Kbd → `kbd` on DropdownItem, a Kbd or KbdGroup with the shortcut
 - Type=Selection Single → DropdownRadioGroup + DropdownRadioItem
 - Type=Selection Multiple → DropdownCheckboxItem
 - Sections → DropdownGroup separated by DropdownSeparator
@@ -97,6 +98,7 @@ Documented props only; every component also accepts the props of the element or 
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `kbd?` | `React.ReactNode` | Figma "Kbd" (Show Kbd): the shortcut of the action, as a `Kbd` or a `KbdGroup`. Hidden on mobile. |
 | `destructive?` | `boolean` | Figma "Destructive". |
 | `nested?` | `boolean` | Figma "Nested": indents the item 20px. |
 
