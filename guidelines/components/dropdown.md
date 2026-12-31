@@ -63,7 +63,7 @@ Mirrors the Figma Dropdown component:
 - Sections → DropdownGroup separated by DropdownSeparator
 - Show Header / Show Footer → `header` / `footer` on DropdownContent
 - Mobile=True → the same parts inside the Bottom Sheet
-Desktop is the Base UI Menu. On mobile every part renders on the Bottom Sheet instead (so it can be dragged down to close), and the items are buttons with the menu roles that redo what the Menu did: close on click (actions only, like Base UI), checked state and arrow-key navigation. Submenus open a nested Bottom Sheet. With a header or footer, the popup is a dialog and only the sections are the menu: the search field and the actions are reached with Tab (WCAG 4.1.2). The menu is named by the trigger, or by `aria-label` on DropdownContent.
+Desktop is the Base UI Menu. On mobile every part renders on the Bottom Sheet instead (so it can be dragged down to close), and the items are buttons with the menu roles that redo what the Menu did: close on click (actions only, like Base UI), checked state and arrow-key navigation. Submenus replace the content of the same sheet, with a Back button on top. With a header or footer, the popup is a dialog and only the sections are the menu: the search field and the actions are reached with Tab (WCAG 4.1.2). The menu is named by the trigger, or by `aria-label` on DropdownContent.
 Usage rules (docs page):
 - 12px between the trigger and the popup; at least 160px wide, otherwise as wide as the trigger.
 - Actions and single selection close on click; single selection stays open when the footer has the actions (an "Aplicar" button). Multiple selection stays open.
@@ -79,6 +79,12 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `mobile?` | `boolean` | Figma Mobile=True: opens as a Bottom Sheet over an overlay. |
+
+`SheetLevel`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `top?` | `React.ReactNode` | The Back row of a submenu. |
 
 `DropdownContent`:
 
@@ -101,6 +107,12 @@ Documented props only; every component also accepts the props of the element or 
 | `kbd?` | `React.ReactNode` | Figma "Kbd" (Show Kbd): the shortcut of the action, as a `Kbd` or a `KbdGroup`. Hidden on mobile. |
 | `destructive?` | `boolean` | Figma "Destructive". |
 | `nested?` | `boolean` | Figma "Nested": indents the item 20px. |
+
+`DropdownSubContent`:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `backLabel?` | `string` | Mobile only: accessible name of the button that leaves the submenu. |
 
 `DropdownCheckboxItem`:
 

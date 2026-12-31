@@ -14,8 +14,8 @@ import { useForcedStates } from "../layout/forced-states"
 // O painel real abre num portal (Popover), fora da moldura: `StaticPanel` é
 // uma cópia parada com a superfície do PopoverContent (Background/Primary,
 // Border/Secondary, Border/Radius/Medium, Shadow/Medium, sem padding, como o
-// `panelClassName` do Date Picker), o Calendar real dentro e o footer com os
-// Buttons reais (o `DatePickerFooter` não é exportado). O campo é o
+// `panelClassName` do Date Picker), o Calendar real dentro e, no intervalo, o
+// footer com os Buttons reais (o `DatePickerFooter` não é exportado). O campo é o
 // DatePicker real, fechado.
 //
 // As datas são as do board: 16/01/2026 selecionado e marcado como hoje (o
@@ -71,20 +71,17 @@ export function MonthCalendar(props: CalendarProps) {
   )
 }
 
-/** O painel com o Calendar de um mês e, se pedido, o footer. */
+/** O painel de uma data só: o Calendar de um mês, sem footer. */
 export function DayPanel({
-  footer = true,
   calendar,
   className,
 }: {
-  footer?: boolean
   calendar?: CalendarProps
   className?: string
 }) {
   return (
     <StaticPanel className={className}>
       <MonthCalendar {...calendar} />
-      {footer && <PanelFooter />}
     </StaticPanel>
   )
 }
@@ -100,17 +97,15 @@ export function DateField(props: Exclude<DatePickerProps, { range: true }>) {
  */
 export function FieldWithPanel({
   value = DAY,
-  footer = true,
   className,
 }: {
   value?: Date
-  footer?: boolean
   className?: string
 }) {
   return (
     <div className={cn("flex w-max flex-col items-start gap-3", className)}>
       <DateField defaultValue={value} />
-      <DayPanel footer={footer} />
+      <DayPanel />
     </div>
   )
 }

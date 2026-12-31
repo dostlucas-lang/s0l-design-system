@@ -19,8 +19,7 @@ import { cn } from "@/lib/utils"
 // are Success, it is Active and the ones after are Default. A step's
 // `disabled` replaces it with Disabled (Text/Disabled and
 // Border/Disabled/Soft), and with `accordion` it doesn't open or close.
-// Long labels: horizontal wraps at 200px, up to 2 lines; vertical keeps one
-// line. A truncated label shows the whole text as a tooltip on hover.
+// Long labels wrap up to 2 lines (horizontal, at 200px). A truncated label shows the whole text as a tooltip on hover.
 // Narrow screens: horizontal doesn't wrap (five steps need about 850px), so
 // below that width use `simple`, or `vertical`, to avoid horizontal
 // scrolling (WCAG 1.4.10 Reflow).
@@ -161,7 +160,10 @@ function StepText({ status, step }: { status: StepStatus; step: StepperStep }) {
       <span
         data-slot="stepper-label"
         onPointerEnter={showFullTextIfTruncated}
-        className={cn("min-h-6 truncate text-label-medium", labelColor[status])}
+        className={cn(
+          "line-clamp-2 min-h-6 text-label-medium wrap-break-word",
+          labelColor[status]
+        )}
       >
         {step.label}
       </span>

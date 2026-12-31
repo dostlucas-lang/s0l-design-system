@@ -139,12 +139,12 @@ export function CardPage() {
               {
                 term: "Button Primary",
                 description:
-                  "Uma ação principal relacionada ao conteúdo do Card.",
+                  "A ação principal de um Card único ou em destaque na tela.",
               },
               {
                 term: "Button Secondary",
                 description:
-                  "Uma ação relacionada ao conteúdo, com menos ênfase.",
+                  "Uma ação com menos ênfase. Use em Cards repetidos, como numa lista ou grade, para não repetir o botão Primary.",
               },
               {
                 term: "Buttons",
@@ -154,7 +154,7 @@ export function CardPage() {
               {
                 term: "Button Ghost",
                 description:
-                  "Uma ação discreta, separada do conteúdo por uma linha.",
+                  "Uma ação discreta, separada do conteúdo por uma linha. Também serve a Cards repetidos.",
               },
             ]}
           />

@@ -32,8 +32,8 @@ already have theirs; use these only on your own containers.
 
 ## Shadow
 
-`shadow-xs` … `shadow-xl` are the S0L elevations. Use `shadow-sm` for raised
-cards, `shadow-lg` for floating panels; overlays from the package
+`shadow-xs` … `shadow-xl` are the S0L elevations. Use `shadow-xs` for
+cards on the page, `shadow-md` for panels that open from an element; overlays from the package
 (`Modal`, `Popover`, `Dropdown`, `Toast`) already have theirs.
 
 ## Page structure
@@ -41,6 +41,9 @@ cards, `shadow-lg` for floating panels; overlays from the package
 - Page background: `bg-background-primary`. Sections that need separation:
   `bg-background-secondary`. Cards: use `Card`.
 - Lay out with flex and grid (`flex flex-col gap-6`,
-  `grid grid-cols-1 gap-4 md:grid-cols-3`).
+  `grid grid-cols-1 gap-4 lg:grid-cols-3`).
+- S0L breakpoints: 1024px (`lg:`), 1366px, 1500px and 1920px. `sm:`, `md:` and
+  `xl:` are Tailwind widths, not S0L ones.
 - Mobile screens: `BottomBar` for main navigation, `BottomSheet` instead of
-  `Modal`, `Drawer` for side panels.
+  floating menus (`Dropdown`, `DatePicker`: pass `mobile`). `Modal` stays a
+  `Modal`.

@@ -46,7 +46,7 @@ export function App() {
           <Page />
         ) : (
           <div className="mx-auto flex max-w-[1120px] flex-col gap-3 px-6 py-12 md:px-12">
-            <h1 className="text-heading-x-large text-text-primary">
+            <h1 className="text-heading-large text-text-primary">
               {match?.item.label ?? "Página não encontrada"}
             </h1>
             <p className="text-body-large text-text-secondary">

@@ -9,9 +9,9 @@ Tailwind utilities take the token name: `bg-<token>`, `text-<token>`,
 
 | Token | Use for |
 | --- | --- |
-| `background-primary` | The page. |
+| `background-primary` | The page, modals, drawers and bottom sheets. |
 | `background-secondary` | Secondary areas: side panels, page sections, wells. |
-| `background-surface` | Raised surfaces: cards, panels, sheets. |
+| `background-surface` | Raised surfaces: cards, panels. |
 | `background-hover`, `background-pressed` | Overlays for hover and pressed states. |
 | `background-overlay` | Behind modals and sheets (use `Backdrop`). |
 | `background-accent-soft` / `-strong` | Accent highlight / accent fill. |
@@ -52,7 +52,7 @@ Same roles as text: `icon-primary`, `icon-secondary`, `icon-on-color`,
 
 ## Charts
 
-`chart-1` … `chart-5` (and the `--chart-*` variables) for data series. Use the
+`chart-1` … `chart-10` (and the `--chart-*` variables) for data series. Use the
 `ChartBar`, `ChartLine` and `ChartDonut` components, which already use them.
 
 ## Deprecated

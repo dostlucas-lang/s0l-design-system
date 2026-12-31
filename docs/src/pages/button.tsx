@@ -363,7 +363,7 @@ export function ButtonPage() {
           <BulletList
             items={[
               "Os botões podem se expandir para a preencher a largura total do contêiner pai, mantendo label e ícones centralizados.",
-              "Use essa propriedade apenas em telas de Smartphone, preferencialmente dentro de um rodapé fixo.",
+              "Use essa propriedade em telas de Smartphone, preferencialmente dentro de um rodapé fixo, ou em contêineres estreitos, como um rodapé com ações empilhadas.",
             ]}
           />
         </DocRow>

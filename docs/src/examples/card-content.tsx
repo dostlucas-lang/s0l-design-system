@@ -40,15 +40,18 @@ export const projects = {
 
 /**
  * Um Card de projeto. `actions` liga o More Actions e o Footer com "Abrir
- * projeto" (os Buttons não disparam o Card).
+ * projeto" (os Buttons não disparam o Card). `repeated`: um de vários Cards,
+ * com o botão Secondary no lugar do Primary.
  */
 export function ProjectCard({
   project = projects.site,
   actions = false,
+  repeated = false,
   ...props
 }: {
   project?: Project
   actions?: boolean
+  repeated?: boolean
 } & Omit<CardProps, "label" | "description" | "details" | "tag">) {
   return (
     <Card
@@ -57,7 +60,13 @@ export function ProjectCard({
       details={project.details}
       tag={project.tag}
       moreActions={actions && <CardMoreActions />}
-      footer={actions && <Button variant="primary">Abrir projeto</Button>}
+      footer={
+        actions && (
+          <Button variant={repeated ? "secondary" : "primary"}>
+            Abrir projeto
+          </Button>
+        )
+      }
       {...props}
     />
   )

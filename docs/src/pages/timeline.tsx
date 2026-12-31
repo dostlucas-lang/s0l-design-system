@@ -22,7 +22,7 @@ import {
 // - Ordenação: "Não alterne a ordem entre telas similares" saiu (pedido da
 //   pessoa).
 // - Largura e transbordo: a máxima (560px) é do componente e não está no board
-//   (aprovada). A mínima (320px) foi levada ao componente (decisão da pessoa).
+//   (aprovada). A mínima (280px, antes 320px) foi levada ao componente (decisão da pessoa).
 //   "description" → "descrição", o nome da parte na Anatomia.
 // - Timeline ou Stepper?: "orientado a tarefa, a pessoa usuária precisa" →
 //   "em que a pessoa usuária precisa".
@@ -84,7 +84,7 @@ export function TimelinePage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Largura mínima: 320px.",
+              "Largura mínima: 280px.",
               // Do componente; não está no board.
               "Largura máxima: 560px.",
               "Priorize títulos curtos, que caibam em uma linha. Se necessário, use quebra de linha.",
@@ -96,7 +96,7 @@ export function TimelinePage() {
           <GuidanceLabel kind="dont" />
           <BulletList
             items={[
-              "Não use larguras menores que 320px.",
+              "Não use larguras menores que 280px.",
               // Pedido da pessoa; não está no board.
               "Não use larguras maiores que 560px.",
               "Não use truncagem.",
@@ -119,7 +119,7 @@ export function TimelinePage() {
                 Use <strong>Stepper</strong> para representar um fluxo
                 estruturado e orientado a tarefa, em que a pessoa usuária
                 precisa avançar passo a passo e há estado explícito de progresso
-                (atual, concluído, erro, próximo).
+                (atual, concluído, próximo).
               </>,
             ]}
           />

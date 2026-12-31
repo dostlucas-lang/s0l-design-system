@@ -157,7 +157,7 @@ export function InputSearchPage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Ao contrário de outros tipos de Input, o Input Search não exige label externa, pois o contexto da busca geralmente está claro.",
+              "Ao contrário de outros tipos de Input, o Input Search não usa label externa, pois o contexto da busca geralmente está claro.",
               "No entanto, o uso de placeholder é obrigatório, e deve indicar o tipo de informação que pode ser buscada.",
             ]}
           />

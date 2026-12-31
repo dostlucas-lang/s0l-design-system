@@ -359,11 +359,22 @@ export function InputTextDontExample() {
 
 const frequencies = ["Nunca", "Raramente", "Sempre"]
 
+// Mais de 6 opções: até 6, seria um Radio Button.
+const weekdays = [
+  "Segunda-feira",
+  "Terça-feira",
+  "Quarta-feira",
+  "Quinta-feira",
+  "Sexta-feira",
+  "Sábado",
+  "Domingo",
+]
+
 export function SelectDoExample() {
   return (
     <Example
       kind="do"
-      label="Dois cenários. Slider: Brilho da tela, em porcentagem, com 50 no Input Text e no Slider, numa escala de 0 a 100. Input Select: Frequência das notificações, com Nunca, e o Dropdown aberto com Nunca, Raramente e Sempre"
+      label="Dois cenários. Slider: Brilho da tela, em porcentagem, com 50 no Input Text e no Slider, numa escala de 0 a 100. Input Select: Dia do resumo semanal, com Segunda-feira, e o Dropdown aberto com os sete dias da semana"
     >
       <div className="flex w-80 flex-col gap-10">
         <Scenario title="Slider">
@@ -371,15 +382,15 @@ export function SelectDoExample() {
         </Scenario>
         <Scenario title="Input Select">
           <SelectWithMenu
-            label="Frequência das notificações"
+            label="Dia do resumo semanal"
             placeholder="Selecione"
-            value="Nunca"
+            value="Segunda-feira"
             width="w-80"
           >
-            <DropdownRadioGroup value="Nunca">
-              {frequencies.map((frequency) => (
-                <DropdownRadioItem key={frequency} value={frequency}>
-                  {frequency}
+            <DropdownRadioGroup value="Segunda-feira">
+              {weekdays.map((weekday) => (
+                <DropdownRadioItem key={weekday} value={weekday}>
+                  {weekday}
                 </DropdownRadioItem>
               ))}
             </DropdownRadioGroup>

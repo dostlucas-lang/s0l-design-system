@@ -210,6 +210,7 @@ export function BottomBarPage() {
               "Fixe a Bottom Bar na parte inferior central da tela, com 16px de margem.",
               "Mantenha a barra visível durante a rolagem.",
               "Deixe um espaço no fim do conteúdo, para a barra não cobrir o último item.",
+              "Mostre os Toasts 16px acima da barra.",
             ]}
           />
         </DocRow>

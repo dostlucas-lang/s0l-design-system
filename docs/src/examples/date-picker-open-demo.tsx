@@ -216,7 +216,6 @@ export function DatePickerOpenDemo() {
         )}
       >
         <DayPanel
-          footer={false}
           // Com `onSelect`, o `selected` do DayPicker é controlado.
           calendar={{ selected: reduced ? DAY : picked, onSelect: () => {} }}
         />

@@ -210,7 +210,7 @@ export function DropdownPage() {
               {
                 term: "Mobile",
                 description:
-                  "O Dropdown abre num Bottom Sheet, que pode ser arrastado para baixo para fechar.",
+                  "O Dropdown abre num Bottom Sheet, que pode ser arrastado para baixo para fechar. Um submenu troca o conteúdo do mesmo Bottom Sheet, com um botão para voltar.",
               },
             ]}
           />

@@ -161,7 +161,7 @@ export function RangeDontExample() {
   return (
     <Example
       kind="dont"
-      label="Os campos Data inicial e Data final lado a lado, cada um com o próprio painel de janeiro de 2026 aberto embaixo, o dia 16 selecionado nos dois, e os botões Cancelar e Aplicar em cada painel"
+      label="Os campos Data inicial e Data final lado a lado, cada um com o próprio painel de janeiro de 2026 aberto embaixo, o dia 16 selecionado nos dois"
     >
       <div className="flex w-max items-start gap-4">
         {["Data inicial", "Data final"].map((label) => (
@@ -229,12 +229,12 @@ export function PositionDoExample() {
           <div className="flex w-max flex-col items-start">
             <DateField defaultValue={DAY} />
             <Offset />
-            <DayPanel footer={false} />
+            <DayPanel />
           </div>
         </Scenario>
         <Scenario title="Acima do trigger, com flip">
           <div className="flex w-max flex-col items-start">
-            <DayPanel footer={false} />
+            <DayPanel />
             <Offset />
             {/* Sem a label: o painel se ancora na borda do campo e, virado
                 para cima, ficaria sobre a label. */}
@@ -253,7 +253,7 @@ export function PositionDontExample() {
       label="O campo Data com o painel aberto embaixo, cortado pela borda de baixo da tela no meio da terceira semana"
     >
       <div className="h-[280px] overflow-hidden">
-        <FieldWithPanel footer={false} />
+        <FieldWithPanel />
       </div>
     </Example>
   )
@@ -320,7 +320,7 @@ export function DisabledDoExample() {
       label="O painel de janeiro de 2026 com o dia 16 selecionado; os dias 29 e 30 de dezembro e 1 e 2 de fevereiro aparecem apagados e desabilitados, com contornos roxos em volta"
     >
       <OutsideHighlights>
-        <DayPanel footer={false} />
+        <DayPanel />
       </OutsideHighlights>
     </Example>
   )
@@ -346,7 +346,6 @@ export function DisabledDontExample() {
       label="O painel de janeiro de 2026 com o dia 29 de dezembro, do mês anterior, selecionado"
     >
       <DayPanel
-        footer={false}
         calendar={{
           selected: new Date(2025, 11, 29),
           components: { DayButton: AnyDayButton },

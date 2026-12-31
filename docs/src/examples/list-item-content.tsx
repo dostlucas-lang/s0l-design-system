@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import {
   Copy01Icon,
   Delete01Icon,
-  MoreVerticalIcon,
+  MoreHorizontalIcon,
   PencilEdit02Icon,
   Share08Icon,
 } from "@hugeicons/core-free-icons"
@@ -45,7 +45,7 @@ const actions = {
   share: { label: "Compartilhar", icon: Share08Icon, danger: false },
   edit: { label: "Renomear", icon: PencilEdit02Icon, danger: false },
   delete: { label: "Excluir", icon: Delete01Icon, danger: true },
-  more: { label: "Mais ações", icon: MoreVerticalIcon, danger: false },
+  more: { label: "Mais ações", icon: MoreHorizontalIcon, danger: false },
 } satisfies Record<
   string,
   { label: string; icon: IconSvgElement; danger: boolean }

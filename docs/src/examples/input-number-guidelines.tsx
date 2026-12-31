@@ -246,13 +246,14 @@ export function SliderDontExample() {
 
 const BRL = { style: "currency", currency: "BRL" } as const
 const brl = new Intl.NumberFormat("pt-BR", BRL)
-const pageSizes = ["5", "10", "25", "50", "100"]
+// Mais de 6 opções: até 6, seria um Radio Button.
+const pageSizes = ["5", "10", "15", "20", "25", "50", "75", "100"]
 
 export function SelectDoExample() {
   return (
     <Example
       kind="do"
-      label="Dois cenários. Input Number: Orçamento, com R$ 1.250,00. Input Select: Resultados por página, com 10 e o Dropdown aberto com 5, 10, 25, 50 e 100"
+      label="Dois cenários. Input Number: Orçamento, com R$ 1.250,00. Input Select: Resultados por página, com 10 e o Dropdown aberto com 5, 10, 15, 20, 25, 50, 75 e 100"
     >
       <div className="flex w-70 flex-col gap-10">
         <Scenario title="Input Number">

@@ -320,7 +320,8 @@
         "Text/Body/Font Size/Small": "{Primitives:Text/Font Size/200}",
         "Text/Label/Font Size/Large": "{Primitives:Text/Font Size/400}",
         "Text/Label/Font Size/Medium": "{Primitives:Text/Font Size/300}",
-        "Text/Label/Font Size/Small": "{Primitives:Text/Font Size/200}"
+        "Text/Label/Font Size/Small": "{Primitives:Text/Font Size/200}",
+        "Text/Label/Font Size/X-Small": "{Primitives:Text/Font Size/100}"
       }
     },
     {
@@ -500,7 +501,8 @@
       "Body/Small": { "fontFamily": "{Primitives:Text/Font Family/Primary}", "fontSize": "{Device:Text/Body/Font Size/Small}", "fontWeight": "{Primitives:Text/Font Weight/Regular}", "lineHeight": 1.5, "letterSpacing": 0 },
       "Label/Large": { "fontFamily": "{Primitives:Text/Font Family/Primary}", "fontSize": "{Device:Text/Label/Font Size/Large}", "fontWeight": "{Primitives:Text/Font Weight/Medium}", "lineHeight": 1.5, "letterSpacing": 0 },
       "Label/Medium": { "fontFamily": "{Primitives:Text/Font Family/Primary}", "fontSize": "{Device:Text/Label/Font Size/Medium}", "fontWeight": "{Primitives:Text/Font Weight/Medium}", "lineHeight": 1.5, "letterSpacing": 0 },
-      "Label/Small": { "fontFamily": "{Primitives:Text/Font Family/Primary}", "fontSize": "{Device:Text/Label/Font Size/Small}", "fontWeight": "{Primitives:Text/Font Weight/Medium}", "lineHeight": 1.5, "letterSpacing": 0 }
+      "Label/Small": { "fontFamily": "{Primitives:Text/Font Family/Primary}", "fontSize": "{Device:Text/Label/Font Size/Small}", "fontWeight": "{Primitives:Text/Font Weight/Medium}", "lineHeight": 1.5, "letterSpacing": 0 },
+      "Label/X-Small": { "fontFamily": "{Primitives:Text/Font Family/Primary}", "fontSize": "{Device:Text/Label/Font Size/X-Small}", "fontWeight": "{Primitives:Text/Font Weight/Medium}", "lineHeight": 1.5, "letterSpacing": 0 }
     },
     "effect": {
       "Shadow/X-Small": { "color": "{Mode:Shadow}", "layers": [{ "x": 0, "y": 1, "blur": 2, "spread": 0 }, { "x": 0, "y": 1, "blur": 3, "spread": 1 }] },

@@ -123,12 +123,12 @@ export function WidthDoExample() {
   return (
     <Example
       kind="do"
-      label="Duas anotações de largura do Alert de aviso Plano vencendo, com a ação Renovar. Máximo: 100% do contêiner pai, com o Alert em uma linha ocupando toda a largura entre as áreas do contêiner. Mínimo: 320px, com o Alert na direção Stacked"
+      label="Duas anotações de largura do Alert de aviso Plano vencendo, com a ação Renovar. Máximo: 100% do contêiner pai, com o Alert em uma linha ocupando toda a largura entre as áreas do contêiner. Mínimo: 280px, com o Alert na direção Stacked"
     >
       <div className="flex flex-col items-center gap-10">
         <MaxWidthBlock label="Máximo: 100% do contêiner pai" alertWidth={300} />
-        <div className="flex w-80 flex-col gap-4">
-          <WidthMeasurement label="Mínimo: 320px" />
+        <div className="flex w-70 flex-col gap-4">
+          <WidthMeasurement label="Mínimo: 280px" />
           <PlanAlert direction="stacked" />
         </div>
       </div>
@@ -140,15 +140,15 @@ export function WidthDontExample() {
   return (
     <Example
       kind="dont"
-      label="Duas anotações de largura do Alert de aviso Plano vencendo, com a ação Renovar. Largura excessiva: maior que 100% do contêiner pai, com o Alert cobrindo a área do contêiner à direita. Muito estreito: menos de 320px, com o Alert de 280px e o texto quebrando em três linhas"
+      label="Duas anotações de largura do Alert de aviso Plano vencendo, com a ação Renovar. Largura excessiva: maior que 100% do contêiner pai, com o Alert cobrindo a área do contêiner à direita. Muito estreito: menos de 280px, com o Alert de 220px e o texto quebrando em quatro linhas"
     >
       <div className="flex flex-col items-center gap-10">
         <MaxWidthBlock
           label="Largura excessiva: > 100% do contêiner pai"
           alertWidth={310}
         />
-        <div className="flex w-70 flex-col gap-4">
-          <WidthMeasurement label="Muito estreito: < 320px" />
+        <div className="flex w-55 flex-col gap-4">
+          <WidthMeasurement label="Muito estreito: < 280px" />
           <PlanAlert direction="stacked" />
         </div>
       </div>

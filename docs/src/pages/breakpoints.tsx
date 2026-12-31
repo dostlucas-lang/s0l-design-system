@@ -46,7 +46,7 @@ export function BreakpointsPage() {
             <BulletList
               items={[
                 "O conteúdo precisa caber em 320px de largura sem rolar na horizontal, exceto tabelas e gráficos (WCAG 1.4.10).",
-                "O zoom do navegador também muda o breakpoint: uma tela de 1366px com zoom de 200% se comporta como uma de 683px. Não retire conteúdo nem funções nas larguras menores.",
+                "O zoom do navegador também muda o breakpoint: uma tela de 1366px com zoom de 200% se comporta como uma de 683px. Não retire conteúdo nem funções nas larguras menores. A exceção são as tabelas, que podem ocultar colunas não essenciais.",
                 "Mantenha a ordem de leitura e do foco quando os blocos mudarem de lugar (WCAG 1.3.2 e 2.4.3).",
                 "Não bloqueie a tela em uma orientação (WCAG 1.3.4).",
               ]}
@@ -105,7 +105,8 @@ export function BreakpointsPage() {
               </>,
               <>
                 <strong>Toast:</strong> Fica no canto da tela a partir de 640px,
-                e centralizado embaixo nas menores.
+                e centralizado embaixo nas menores, acima da Bottom Bar quando
+                ela existe.
               </>,
               <>
                 <strong>Data Table:</strong> Mostra a versão completa quando ele

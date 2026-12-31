@@ -26,7 +26,7 @@ Mirrors the Figma Card: State (Default / Hover / Pressed / Disabled) + Focus, wi
 - A clickable card isn't a button itself, so the More Actions and footer Buttons aren't nested inside one: a transparent <button> (CardAction) covers the surface, under the content, and the content lets clicks through to it except on its own controls.
 
 Parts:
-- `CardMoreActions`: Figma Show More Actions: the Small icon-only Ghost Button with More Vertical. Clicks don't reach the card; use it as a Dropdown trigger.
+- `CardMoreActions`: Figma Show More Actions: the Small icon-only Ghost Button with More Horizontal. Clicks don't reach the card; use it as a Dropdown trigger.
 
 ## Variants
 

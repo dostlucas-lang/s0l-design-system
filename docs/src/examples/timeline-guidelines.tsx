@@ -65,11 +65,11 @@ export function WidthDoExample() {
   return (
     <Example
       kind="do"
-      label="A mesma Timeline em duas larguras. Mínima, 320px: o título quebra em duas linhas e a descrição, em várias. Máxima, 560px: o título cabe em uma linha e a descrição, em duas"
+      label="A mesma Timeline em duas larguras. Mínima, 280px: o título quebra em duas linhas e a descrição, em várias. Máxima, 560px: o título cabe em uma linha e a descrição, em duas"
     >
       <div className="flex w-100 flex-col gap-10">
-        <div className="mx-auto flex w-80 flex-col gap-6">
-          <WidthMeasurement label="Mín: 320px" />
+        <div className="mx-auto flex w-70 flex-col gap-6">
+          <WidthMeasurement label="Mín: 280px" />
           <EventsTimeline events={longEvent} />
         </div>
         <div className="flex flex-col gap-6">
@@ -90,11 +90,11 @@ export function WidthDontExample() {
   return (
     <Example
       kind="dont"
-      label="Dois erros de largura da mesma Timeline. Menos de 320px: o título e a descrição cortados com reticências em uma linha. Mais de 560px: a Timeline larga demais, com linhas de texto muito longas"
+      label="Dois erros de largura da mesma Timeline. Menos de 280px: o título e a descrição cortados com reticências em uma linha. Mais de 560px: a Timeline larga demais, com linhas de texto muito longas"
     >
       <div className="flex w-100 flex-col gap-10">
-        <div className="mx-auto flex w-70 flex-col gap-6">
-          <WidthMeasurement label="< 320px" />
+        <div className="mx-auto flex w-55 flex-col gap-6">
+          <WidthMeasurement label="< 280px" />
           <EventsTimeline
             events={longEvent}
             className="min-w-0 [&_[data-slot=timeline-description]]:truncate [&_[data-slot=timeline-title]]:truncate"

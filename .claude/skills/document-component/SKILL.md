@@ -786,7 +786,7 @@ rolagem e a seleção do Chip Group passaram do exemplo para o componente.
   Base UI sozinho não garante a margem, e um pointer em posição fixa deixa
   de apontar para o trigger quando a caixa desliza. Espere cada overlay
   fechar antes da próxima medida.
-- **Largura mínima no componente** (os 320px do Input File, os 140px do
+- **Largura mínima no componente** (os 280px do Input File, os 140px do
   Input Area, os 132px do Input Number, os 60px do Input Text): `min-w-*` na raiz, junto do `className` de quem usa. O
   Não fazer abaixo do mínimo tira o limite por classe (`min-w-0`), e a
   regra que o componente impede no Não fazer (o nome do arquivo quebrando)
@@ -1047,7 +1047,7 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
   em `references/examples.md`.
 - **Mínima e máxima têm os dois lados:** se o Fazer diz "Largura mínima" e
   "Largura máxima", o Não fazer tem um texto e um exemplo para cada uma
-  ("Não use larguras menores que 320px.", "Não use larguras maiores que
+  ("Não use larguras menores que 280px.", "Não use larguras maiores que
   560px."), mesmo que o board só tenha um. Pedido da pessoa na Timeline. Um
   limite que só o componente tem entra na página com aprovação.
 - **Componentes se ajustam ao conteúdo** (hug contents), salvo quando a regra
@@ -1103,8 +1103,8 @@ Os detalhes e receitas estão em `references/examples.md`. O essencial:
     pode citá-la.
   - **Um cenário só não leva título** (o Não fazer da Responsividade do
     Carousel): o componente direto no box.
-  - **A cota já é o título** nos exemplos de largura ("Mín: 320px", "Máx:
-    560px", "< 320px"): não acrescente um título roxo em cima dela.
+  - **A cota já é o título** nos exemplos de largura ("Mín: 280px", "Máx:
+    560px", "< 280px"): não acrescente um título roxo em cima dela.
   - **Um cenário para cada regra do Não fazer**, quando o board tem um só
     para várias (o Tile ativo servia a Toggle, Tabs e filtro): "Tile como
     Toggle", "Tile como Tabs", "Tile como filtro", cada um com o contexto

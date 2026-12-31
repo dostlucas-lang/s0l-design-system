@@ -30,7 +30,7 @@ function Numbered({
 
 export function ToastColorExample() {
   return (
-    <Example label="Cores do Toast: 1. Neutral, sem faixa e com o ícone branco: O envio do documento está demorando mais do que o esperado; 2. Accent: Os relatórios agora têm modo de apresentação; 3. Info: O envio do documento pode demorar alguns minutos; 4. Success: Documento enviado com sucesso; 5. Warning: Alguns anexos estavam corrompidos e não foram salvos; 6. Danger: Ocorreu um erro ao enviar o documento; 7. Loading, com um Spinner no lugar do ícone: Enviando o documento">
+    <Example label="Cores do Toast: 1. Neutral, sem faixa e com o ícone branco: O envio do documento está demorando mais do que o esperado; 2. Accent: Os relatórios agora têm modo de apresentação; 3. Info: O envio do documento pode demorar alguns minutos; 4. Success: Documento enviado com sucesso; 5. Warning: Alguns anexos estavam corrompidos e não foram salvos; 6. Danger: Ocorreu um erro ao enviar o documento, com a ação Tentar novamente; 7. Loading, com um Spinner no lugar do ícone: Enviando o documento">
       <div className="flex flex-col gap-10">
         <Numbered number={1}>
           <StaticToast>
@@ -58,7 +58,7 @@ export function ToastColorExample() {
           </StaticToast>
         </Numbered>
         <Numbered number={6}>
-          <StaticToast color="danger">
+          <StaticToast color="danger" actions={["Tentar novamente"]}>
             Ocorreu um erro ao enviar o documento.
           </StaticToast>
         </Numbered>

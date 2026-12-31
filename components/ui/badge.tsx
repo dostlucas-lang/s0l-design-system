@@ -24,7 +24,7 @@ const badgeVariants = cva(
         "on-color": "",
       },
       showLabel: {
-        true: "min-h-4 min-w-4 rounded-full px-1 text-[length:var(--s0l-text-font-size-100)] leading-none font-medium whitespace-nowrap forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText]",
+        true: "min-h-4 min-w-4 rounded-full px-1 text-label-x-small leading-none whitespace-nowrap forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText]",
         // The dot is drawn by ::before, 8px in the middle of the 16px box.
         false:
           "size-4 before:size-2 before:rounded-full before:bg-(--badge-dot) before:content-['']",

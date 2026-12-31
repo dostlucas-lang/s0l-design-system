@@ -5,14 +5,15 @@ weight and letter spacing together. Combine one of them with a text color.
 
 | Utility | Use for |
 | --- | --- |
-| `text-heading-x-large` | Page title on large screens, hero numbers. |
-| `text-heading-large` | Page title. |
+| `text-heading-x-large` | Hero numbers and presentation pages. |
+| `text-heading-large` | Page title, always. |
 | `text-heading-medium` | Section title. |
-| `text-heading-small` | Card and panel titles. |
+| `text-heading-small` | Panel and overlay titles: Modal, Drawer, Bottom Sheet. |
 | `text-body-large` | Lead paragraphs. |
 | `text-body-medium` | Default body text. |
 | `text-body-small` | Captions, helper text, metadata. |
-| `text-label-large` / `-medium` / `-small` | Short UI text: labels, tabs, table headers, values. |
+| `text-label-large` / `-medium` / `-small` | Short UI text: labels, tabs, table headers, card titles (`-medium`), values. |
+| `text-label-x-small` | 12px. Only inside compact components (Badge, Bottom Bar), never in screens. |
 
 Families:
 

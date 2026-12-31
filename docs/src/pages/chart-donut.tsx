@@ -249,7 +249,7 @@ export function ChartDonutPage() {
           </p>
           <BulletList
             items={[
-              "Existem muitas categorias.",
+              "Existem mais de cinco categorias, até 10. Reúna as demais em “Outros”.",
               "A comparação entre valores é importante.",
               "Os rótulos precisam ser facilmente legíveis.",
             ]}

@@ -167,6 +167,7 @@ export function ColorAccessibility() {
             items={[
               "Não use só a cor para passar uma informação (WCAG 1.4.1). Junte um texto ou um ícone: um campo com erro tem a borda vermelha e também a mensagem.",
               "Mantenha o anel de foco em Border/Accent/Strong. Em ações destrutivas e campos com erro, ele usa Border/Danger/Strong.",
+              "Pendente: a borda dos campos, como o Input Text e o Input Select, usa Border/Primary, que fica abaixo de 3:1. No tema claro, com o campo branco sobre a página branca, ela é a única marca do campo (WCAG 1.4.11). A correção ainda não foi definida.",
               "Os tokens Disabled não precisam atingir o contraste mínimo. Por isso, não coloque neles nada que a pessoa precise ler. Para um valor que não pode ser editado, use Read Only.",
               "Nas tabelas, o valor dos tokens Accent é o menor entre as nove cores. O contraste sobre um fundo com transparência considera Background/Primary embaixo.",
             ]}

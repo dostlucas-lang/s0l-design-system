@@ -6,7 +6,14 @@ import { Calendar04Icon } from "@hugeicons/core-free-icons"
 import { Chip } from "@/components/ui/chip"
 import { DatePicker } from "@/components/ui/date-picker"
 import { HugeiconsIcon } from "@/components/ui/icon"
+import { argGates } from "../arg-gates"
 import { inputLabelArgTypes, labelArgs } from "./label.args"
+
+// The footer is on by default with `range` only, and Limpar only exists on
+// mobile.
+const gates = argGates<{ range?: boolean; mobile?: boolean }>({
+  gateResetLabel: (args) => Boolean(args.range && args.mobile),
+})
 
 const meta = {
   title: "Components/Date Picker",
@@ -26,12 +33,12 @@ const meta = {
     mobile: false,
     label: "Data",
     icon: false,
-    showFooter: true,
     disabled: false,
     readOnly: false,
     clearable: true,
   },
   argTypes: {
+    ...gates.argTypes,
     type: {
       control: "inline-radio",
       options: ["day", "month", "year"],
@@ -40,7 +47,10 @@ const meta = {
     range: { control: "boolean" },
     singleField: { control: "boolean", if: { arg: "range" } },
     mobile: { control: "boolean" },
-    resetLabel: { control: "text", if: { arg: "mobile" } },
+    showFooter: { control: "boolean", if: { arg: "range" } },
+    resetLabel: { control: "text", if: { arg: "gateResetLabel" } },
+    cancelLabel: { control: "text", if: { arg: "range" } },
+    applyLabel: { control: "text", if: { arg: "range" } },
     icon: { control: "boolean" },
     ...inputLabelArgTypes,
     helpText: { control: "text" },
@@ -53,6 +63,7 @@ const meta = {
     onValueChange: { table: { disable: true } },
     onClear: { table: { disable: true } },
   },
+  decorators: [gates.decorator],
 } satisfies Meta<typeof DatePicker>
 
 export default meta
@@ -73,8 +84,8 @@ export const WithIcon: Story = {
   args: { icon: true },
 }
 
-export const WithoutFooter: Story = {
-  args: { showFooter: false },
+export const RangeWithoutFooter: Story = {
+  args: { range: true, label: "Data inicial", showFooter: false },
 }
 
 export const WithError: Story = {

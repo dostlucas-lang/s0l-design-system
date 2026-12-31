@@ -32,7 +32,8 @@ import {
 //   Hover, como no componente (no board, uma borda mais grossa).
 // - Validação e erros: "File Input" virou Input File; "description" e "text
 //   error" viraram Description e Text Error.
-// - Largura e transbordo: o mínimo de 320px, o Tooltip do nome truncado e a
+// - Largura e transbordo: o mínimo de 280px (era 320px; decisão da
+//   pessoa, para caber em telas de 320px), o Tooltip do nome truncado e a
 //   quebra de linha do Text Error do File Item foram levados ao componente.
 // - Em todo o texto: maiúscula depois dos dois-pontos e ponto final.
 
@@ -217,7 +218,7 @@ export function InputFilePage() {
           <GuidanceLabel kind="do" />
           <BulletList
             items={[
-              "Largura mínima: 320px.",
+              "Largura mínima: 280px.",
               "Use quebra de linha para Text Help, Text Error, Title e Description da Upload Area, quando necessário.",
               "Use quebra de linha para o Text Error do File Item, quando necessário.",
               "Use truncagem com Tooltip para o nome do arquivo, quando necessário.",

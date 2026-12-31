@@ -290,12 +290,12 @@ export function ModalPage() {
           <BulletList
             items={[
               <>
-                Use <strong>Modal</strong> para mensagens pontuais, confirmações
-                ou tarefas simples, com poucas etapas.
+                Use <strong>Modal</strong> para conteúdos curtos, que caibam sem
+                rolagem: mensagens pontuais, confirmações ou tarefas simples.
               </>,
               <>
-                Para conteúdos mais longos ou complexos, que exijam rolagem
-                vertical, use o <strong>Drawer</strong>.
+                Use <strong>Drawer</strong> para conteúdos médios, em uma única
+                etapa, que exijam rolagem vertical.
               </>,
             ]}
           />
@@ -305,8 +305,8 @@ export function ModalPage() {
           <BulletList
             items={[
               <>
-                Não use <strong>Modal</strong> para conteúdos de maior
-                complexidade.
+                Não use <strong>Modal</strong> para conteúdos longos ou tarefas
+                com várias etapas.
               </>,
               <>
                 Não use <strong>Drawer</strong> para confirmações ou para exibir

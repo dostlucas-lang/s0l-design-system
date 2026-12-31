@@ -161,12 +161,12 @@ export function DrawerPage() {
           <BulletList
             items={[
               <>
-                Use <strong>Modal</strong> para mensagens pontuais, confirmações
-                ou tarefas simples, com poucas etapas.
+                Use <strong>Modal</strong> para conteúdos curtos, que caibam sem
+                rolagem: mensagens pontuais, confirmações ou tarefas simples.
               </>,
               <>
-                Use <strong>Drawer</strong> para conteúdos mais longos ou
-                complexos, que exijam rolagem vertical.
+                Use <strong>Drawer</strong> para conteúdos médios, em uma única
+                etapa, que exijam rolagem vertical.
               </>,
             ]}
           />
@@ -176,8 +176,8 @@ export function DrawerPage() {
           <BulletList
             items={[
               <>
-                Não use <strong>Modal</strong> para conteúdos de maior
-                complexidade.
+                Não use <strong>Modal</strong> para conteúdos longos ou tarefas
+                com várias etapas.
               </>,
               <>
                 Não use <strong>Drawer</strong> para confirmações ou para exibir
@@ -194,13 +194,12 @@ export function DrawerPage() {
           <BulletList
             items={[
               <>
-                Use <strong>Drawer</strong> para tarefas simples ou para exibir
-                detalhes preservando o contexto da página original.
+                Use <strong>Drawer</strong> para tarefas de uma única etapa ou
+                para exibir detalhes, preservando o contexto da página original.
               </>,
               <>
-                Crie uma <strong>nova página</strong> quando o fluxo exigir
-                navegação entre múltiplas etapas ou quando o conteúdo for muito
-                extenso.
+                Crie uma <strong>nova página</strong> quando o fluxo tiver
+                várias etapas ou quando o conteúdo tiver várias seções.
               </>,
             ]}
           />
@@ -210,8 +209,8 @@ export function DrawerPage() {
           <BulletList
             items={[
               <>
-                Não use <strong>Drawer</strong> para conteúdos extensos e para
-                tarefas complexas ou com múltiplas etapas.
+                Não use <strong>Drawer</strong> para conteúdos com várias seções
+                ou tarefas com várias etapas.
               </>,
             ]}
           />
