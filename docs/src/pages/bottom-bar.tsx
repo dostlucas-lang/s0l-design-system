@@ -27,6 +27,7 @@ import {
   GuidanceLabel,
   TermList,
 } from "../layout/doc"
+import { BottomBarAccessibility } from "./bottom-bar-accessibility"
 
 // A Bottom Bar não tem board de documentação no Figma. Os textos foram
 // escritos a partir do componente, das práticas de navegação em aplicativos e
@@ -46,6 +47,7 @@ export function BottomBarPage() {
       title="Bottom Bar"
       description="Serve para navegar entre as principais seções da aplicação por meio de uma barra na parte inferior da tela."
       storyTitle="Components/Bottom Bar"
+      accessibility={<BottomBarAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<BottomBarAnatomyExample />}>

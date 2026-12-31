@@ -24,6 +24,7 @@ import {
   WidthDontExample,
 } from "../examples/empty-state-guidelines"
 import { EmptyStateDirectionExample } from "../examples/empty-state-variants"
+import { EmptyStateAccessibility } from "./empty-state-accessibility"
 
 // Textos sintetizados dos boards "Documentações DS APP (Rascunho)" (node
 // 2397:1482) e "Documentações DS IB (Rascunho)" (node 61:45590), na ordem do
@@ -54,6 +55,7 @@ export function EmptyStatePage() {
       title="Empty State"
       description="Serve para representar a ausência de conteúdo ou resultados em uma interface, orientando o usuário sobre o motivo e o próximo passo a ser tomado."
       storyTitle="Components/Empty State"
+      accessibility={<EmptyStateAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<EmptyStateAnatomyExample />}>

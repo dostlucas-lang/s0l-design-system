@@ -39,6 +39,7 @@ import {
   ToastColorExample,
   ToastDecorationExample,
 } from "../examples/toast-variants"
+import { ToastAccessibility } from "./toast-accessibility"
 
 // Síntese de dois boards de outra marca: "Documentações DS IB (Rascunho)"
 // (Figma: seção 62:45649), a fonte principal, na ordem dele, e "Documentações
@@ -65,6 +66,7 @@ export function ToastPage() {
       title="Toast"
       description="Serve para exibir mensagens rápidas e flutuantes em resposta a ações do usuário, com mínima interrupção da interface."
       storyTitle="Components/Toast"
+      accessibility={<ToastAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ToastAnatomyExample />}>

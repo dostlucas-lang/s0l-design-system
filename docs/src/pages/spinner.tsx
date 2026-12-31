@@ -22,6 +22,7 @@ import {
   IndeterminateDontExample,
 } from "../examples/spinner-guidelines"
 import { SpinnerSizesExample } from "../examples/spinner-variants"
+import { SpinnerAccessibility } from "./spinner-accessibility"
 
 // Textos dos boards do Spinner no Figma: Documentações DS IB (Rascunho), node
 // 486:387, e Documentações DS APP (Rascunho), node 2218:20888, copiados
@@ -43,6 +44,7 @@ export function SpinnerPage() {
       title="Spinner"
       description="Serve para representar visualmente o processamento de uma operação rápida do sistema, em que a duração não importa ou não pode ser prevista."
       storyTitle="Components/Spinner"
+      accessibility={<SpinnerAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<SpinnerAnatomyExample />}>

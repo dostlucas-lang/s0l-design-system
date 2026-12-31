@@ -19,6 +19,7 @@ import {
   WidthDoExample,
   WidthDontExample,
 } from "../examples/tooltip-guidelines"
+import { TooltipAccessibility } from "./tooltip-accessibility"
 
 // Textos dos boards do Tooltip no Figma: Documentações DS IB (Rascunho) e
 // Documentações DS APP (Rascunho), node 62:45651 nos dois. O IB é a fonte
@@ -43,6 +44,7 @@ export function TooltipPage() {
       title="Tooltip"
       description="Serve para fornecer informações complementares de forma contextual e temporária, acionado por hover ou foco."
       storyTitle="Components/Tooltip"
+      accessibility={<TooltipAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<TooltipAnatomyExample />}>

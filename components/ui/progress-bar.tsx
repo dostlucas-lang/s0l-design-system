@@ -19,6 +19,8 @@ import { cn } from "@/lib/utils"
 //   them, and it narrows before Label Left does.
 // - A long Label Left truncates, 12px from Label Right, and shows the whole
 //   text in a browser tooltip. Label Right, the progress value, never shrinks.
+// Accessible name: Label Left names the bar (WCAG 1.3.1 and 4.1.2). Without it,
+// pass `aria-label` or `aria-labelledby`; when passed, they win over the label.
 const fillColors = {
   "brand-gradient":
     "bg-linear-to-r from-progress-bar-gradient-start to-progress-bar-gradient-end",
@@ -43,7 +45,8 @@ type ProgressBarProps = Omit<
   color?: ProgressBarColor
   /**
    * Figma "Label Left": the label at the start of the bar. Truncated when it
-   * doesn't fit, with the whole text on hover.
+   * doesn't fit, with the whole text on hover. It names the bar for screen
+   * readers, unless `aria-label` or `aria-labelledby` is passed.
    */
   labelLeft?: React.ReactNode
   /**
@@ -85,6 +88,10 @@ function ProgressBar({
   const hasLabelRight = showLabelRight && labelRight != null
   const hasLabels = hasLabelLeft || hasLabelRight
 
+  // Base UI's Label points the bar's aria-labelledby at it, which would win over
+  // an `aria-label`: with one, the label is plain text.
+  const LabelLeft = props["aria-label"] ? "span" : ProgressPrimitive.Label
+
   const bar = (
     <ProgressPrimitive.Track
       data-slot="progress-bar-track"
@@ -117,13 +124,13 @@ function ProgressBar({
       )}
     >
       {hasLabelLeft && (
-        <span
+        <LabelLeft
           data-slot="progress-bar-label-left"
           onPointerEnter={showFullTextIfTruncated}
           className={labelLeftClassName}
         >
           {labelLeft}
-        </span>
+        </LabelLeft>
       )}
       {hasLabelRight && (
         <span
@@ -151,13 +158,13 @@ function ProgressBar({
       {side ? (
         <>
           {hasLabelLeft && (
-            <span
+            <LabelLeft
               data-slot="progress-bar-label-left"
               onPointerEnter={showFullTextIfTruncated}
               className={cn(labelLeftClassName, "text-right")}
             >
               {labelLeft}
-            </span>
+            </LabelLeft>
           )}
           {bar}
           {hasLabelRight && (

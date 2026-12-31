@@ -20,6 +20,7 @@ import {
   WidthDontExample,
 } from "../examples/input-number-guidelines"
 import { InputNumberStatesExample } from "../examples/input-number-variants"
+import { InputNumberAccessibility } from "./input-number-accessibility"
 
 // Textos do board "Documentações DS IB (Rascunho)", seção Doc Input Number
 // (node 406:13684), da BMP. Diferenças da fonte:
@@ -47,6 +48,7 @@ export function InputNumberPage() {
       title="Input Number"
       description="Serve para inserir ou ajustar valores numéricos de forma controlada."
       storyTitle="Components/Input Number"
+      accessibility={<InputNumberAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputNumberAnatomyExample />}>

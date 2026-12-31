@@ -17,6 +17,7 @@ import {
   BadgeStyleExample,
   BadgeVariationsExample,
 } from "../examples/badge-variants"
+import { BadgeAccessibility } from "./badge-accessibility"
 
 // Textos do board "Badge" do Figma (Documentações DS APP (Rascunho), node
 // 2199:19075), copiados literalmente, na ordem do board. Diferenças:
@@ -31,6 +32,7 @@ export function BadgePage() {
       title="Badge"
       description="Serve para destacar informações complementares, status, notificações ou quantidades de forma rápida e contextual"
       storyTitle="Components/Badge"
+      accessibility={<BadgeAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<BadgeAnatomyExample />}>

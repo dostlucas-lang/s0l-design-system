@@ -12,6 +12,7 @@ import {
   ColorDontExample,
 } from "../examples/icon-colors-guidelines"
 import { IconColorsContainerExample } from "../examples/icon-colors-variants"
+import { IconColorsAccessibility } from "./icon-colors-accessibility"
 
 // Textos do board "Documentações DS APP (Rascunho)" (node 2283:10695).
 // Diferenças da fonte:
@@ -27,6 +28,7 @@ export function IconColorsPage() {
       title="Icon Colors"
       description="Serve para destacar um ícone, reforçando significado, hierarquia ou status."
       storyTitle="Components/Icon Colors"
+      accessibility={<IconColorsAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<IconColorsAnatomyExample />}>

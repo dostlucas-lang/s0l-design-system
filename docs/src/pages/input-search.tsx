@@ -19,6 +19,7 @@ import {
   WidthDontExample,
 } from "../examples/input-search-guidelines"
 import { InputSearchStatesExample } from "../examples/input-search-variants"
+import { InputSearchAccessibility } from "./input-search-accessibility"
 
 // Página separada da do Input Text, que juntava os dois (o Input Search é
 // feito sobre ele). De onde vêm os textos, todos aprovados:
@@ -46,6 +47,7 @@ export function InputSearchPage() {
       title="Input Search"
       description="Serve para encontrar conteúdo relevante ao inserir palavras-chave."
       storyTitle="Components/Input Search"
+      accessibility={<InputSearchAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputSearchAnatomyExample />}>

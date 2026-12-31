@@ -29,6 +29,7 @@ import {
   SliderStatesExample,
   SliderTypesExample,
 } from "../examples/slider-variants"
+import { SliderAccessibility } from "./slider-accessibility"
 
 // Textos dos boards "Documentações DS IB (Rascunho)", seção 941:24071, e
 // "Documentações DS APP (Rascunho)", seção 2284:22318, da BMP. Os textos dos
@@ -54,6 +55,7 @@ export function SliderPage() {
       title="Slider"
       description="Serve para selecionar valores dentro de um intervalo, por meio de interação direta com um controle deslizante."
       storyTitle="Components/Slider"
+      accessibility={<SliderAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<SliderAnatomyExample />}>

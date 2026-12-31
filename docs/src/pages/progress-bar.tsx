@@ -23,6 +23,7 @@ import {
   ProgressBarColorExample,
   ProgressBarLabelPositionExample,
 } from "../examples/progress-bar-variants"
+import { ProgressBarAccessibility } from "./progress-bar-accessibility"
 
 // Textos do board "Doc Progress Bar" do Figma (Documentações DS APP
 // (Rascunho), node 2118:5699), copiados literalmente, na ordem do board.
@@ -44,6 +45,7 @@ export function ProgressBarPage() {
       title="Progress Bar"
       description="Serve para representar visualmente o progresso de uma tarefa em relação a um total conhecido, permitindo entender quanto já foi concluído e quanto ainda falta."
       storyTitle="Components/Progress Bar"
+      accessibility={<ProgressBarAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ProgressBarAnatomyExample />}>

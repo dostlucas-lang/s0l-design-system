@@ -34,6 +34,7 @@ import {
   WidthDontExample,
 } from "../examples/chip-guidelines"
 import { ChipSizesExample, ChipStatesExample } from "../examples/chip-variants"
+import { ChipAccessibility } from "./chip-accessibility"
 
 // Textos do board do Chip no Figma (Documentações DS APP (Rascunho), node
 // 2247:9399), na ordem do board, conferidos com o componente. Diferenças:
@@ -63,6 +64,7 @@ export function ChipPage() {
       title="Chip"
       description="Serve para selecionar uma ou múltiplas opções dentre uma série de opções disponíveis."
       storyTitle="Components/Chip"
+      accessibility={<ChipAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ChipAnatomyExample />}>

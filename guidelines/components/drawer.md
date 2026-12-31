@@ -3,7 +3,7 @@
 # Drawer
 
 ```tsx
-import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody, DrawerFooter } from "@lucasdost/design-system"
+import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody, DrawerDescription, DrawerFooter } from "@lucasdost/design-system"
 ```
 
 Serve para exibir conteúdos complementares ou permitir a execução de tarefas sem abandonar o contexto da página.
@@ -28,6 +28,9 @@ From the Storybook story; names like `args` or `label` are the story controls.
       <DrawerTitle>{title}</DrawerTitle>
     </DrawerHeader>
     <DrawerBody>
+      {description && (
+        <DrawerDescription>{description}</DrawerDescription>
+      )}
       {Array.from({ length: paragraphs }, (_, index) => (
         <p key={index} className="text-text-secondary">
           Paragraph {index + 1}. Long content scrolls inside the body
@@ -56,7 +59,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 ## Figma notes
 
-Mirrors the Figma Drawer: a 460px side panel with Header (Title + close), a scrolling Body (the Slot) and an optional Footer (.Actions Footer).
+Mirrors the Figma Drawer: a 460px side panel with Header (Title + close), a scrolling Body (the Slot) and an optional Footer (.Actions Footer). DrawerDescription isn't in Figma: like the ModalDescription, it's a text in the Body that screen readers announce with the title.
 
 ## Props
 

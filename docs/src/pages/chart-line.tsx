@@ -23,6 +23,7 @@ import {
   WritingDoExample,
   WritingDontExample,
 } from "../examples/chart-line-guidelines"
+import { ChartLineAccessibility } from "./chart-line-accessibility"
 
 // Textos do board do Chart Line no Figma (Documentações DS APP (Rascunho),
 // node 2465:1471), na ordem do board, conferidos com o componente e
@@ -49,6 +50,7 @@ export function ChartLinePage() {
       title="Chart Line"
       description="Serve para representar a variação de um ou mais conjuntos de dados ao longo do tempo."
       storyTitle="Components/Chart Line"
+      accessibility={<ChartLineAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ChartLineAnatomyExample />}>

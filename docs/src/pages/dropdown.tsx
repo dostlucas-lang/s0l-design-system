@@ -38,6 +38,7 @@ import {
   DropdownStatesExample,
   DropdownTypesExample,
 } from "../examples/dropdown-variants"
+import { DropdownAccessibility } from "./dropdown-accessibility"
 
 // Fonte: Figma "Documentações DS IB (Rascunho)", seção Doc. Dropdown (node
 // 61:45589), board da BMP adaptado aos componentes e às medidas do DS.
@@ -88,6 +89,7 @@ export function DropdownPage() {
       title="Dropdown"
       description="Serve para exibir uma lista de opções ou ações de forma contextual, permitindo seleção única, múltipla ou execução de ações."
       storyTitle="Components/Dropdown"
+      accessibility={<DropdownAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<DropdownAnatomyExample />}>

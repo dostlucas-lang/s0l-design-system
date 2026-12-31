@@ -28,7 +28,7 @@ From the Storybook story; names like `args` or `label` are the story controls.
 
 Mirrors the Figma Slider component: one value (Property 1=False) or a range with two handles (Property 1=True), plus the optional Scale below.
 - Track: 8px pill. Figma points it at an unpublished "Background/Alpha Color*" variable, so it uses Background/Disabled/Soft, the closest token.
-- Fill and .Slider Handle (20px): Background/Accent/Strong, Shadow/X-Small. The handle is centered on the value, overflowing the 8px track, and the root keeps 10px at each end so it stays inside, like the Figma frame.
+- Fill and .Slider Handle (20px): Background/Accent/Strong, Shadow/X-Small. The handle is centered on the value, overflowing the 8px track, and the root keeps 10px at each end so it stays inside, like the Figma frame. Its touch area is 24px (::before), 2px past the drawing (WCAG 2.5.8).
 - Scale: Body/Small labels in Text/Secondary, 12px below the track. Disabled isn't in Figma; it swaps the accent for the disabled tokens, with a Surface fill under the translucent handle so the track doesn't show through. Horizontal only: the Figma Slider has no vertical variant. Usage rule from the docs: never narrower than 160px with one value, or 200px with a range, so the handles stay easy to place. Accessible name: each handle is an <input type="range"> and needs one. Pass `aria-label` (or `aria-labelledby`, the id of a visible label); a range names each handle with `getThumbLabel`, such as "Minimum" and "Maximum".
 
 ## Props

@@ -19,6 +19,7 @@ import {
   WritingDoExample,
   WritingDontExample,
 } from "../examples/chart-bar-guidelines"
+import { ChartBarAccessibility } from "./chart-bar-accessibility"
 
 // Textos do board do Chart Bar no Figma (Documentações DS APP (Rascunho),
 // node 2444:33637), na ordem do board, conferidos com o componente e
@@ -42,6 +43,7 @@ export function ChartBarPage() {
       title="Chart Bar"
       description="Serve para representar visualmente a composição de um valor total por meio de segmentos proporcionais."
       storyTitle="Components/Chart Bar"
+      accessibility={<ChartBarAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ChartBarAnatomyExample />}>

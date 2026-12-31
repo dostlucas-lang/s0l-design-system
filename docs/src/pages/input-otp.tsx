@@ -16,6 +16,7 @@ import {
   ValidationDontExample,
 } from "../examples/input-otp-guidelines"
 import { InputOtpStatesExample } from "../examples/input-otp-variants"
+import { InputOTPAccessibility } from "./input-otp-accessibility"
 
 // Textos do board "Documentações DS IB (Rascunho)", seção Doc Input OTP
 // (node 56:43814), da BMP. Diferenças da fonte:
@@ -37,6 +38,7 @@ export function InputOtpPage() {
       title="Input OTP"
       description="Serve para inserir códigos de verificação segmentados, distribuindo cada caractere em campos individuais."
       storyTitle="Components/Input OTP"
+      accessibility={<InputOTPAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputOtpAnatomyExample />}>

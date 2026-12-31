@@ -19,6 +19,7 @@ import {
   StatsDoExample,
   StatsDontExample,
 } from "../examples/data-item-guidelines"
+import { DataItemAccessibility } from "./data-item-accessibility"
 
 // Textos do board do Data Block no Figma (Documentações DS IB (Rascunho),
 // section 493:353), na ordem do board, conferidos com o componente.
@@ -43,6 +44,7 @@ export function DataItemPage() {
       title="Data Item"
       description="Serve para exibir informações importantes de forma estruturada, legível e não editável."
       storyTitle="Components/Data Item"
+      accessibility={<DataItemAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<DataItemAnatomyExample />}>

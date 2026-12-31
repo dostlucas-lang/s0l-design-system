@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { Stats } from "@/components/ui/stats"
 import { Tag } from "@/components/ui/tag"
+import { cn } from "@/lib/utils"
 
 import { slugify } from "./doc"
 
@@ -10,7 +11,8 @@ import { slugify } from "./doc"
 // colunas, nome do campo e valor, num box com cantos arredondados.
 // Cada página passa só os dados; o layout é o mesmo para todos.
 
-export type CriterionStatus = "pass" | "review" | "fail"
+/** `accepted`: Design decidiu manter o comportamento, conhecendo o risco. */
+export type CriterionStatus = "pass" | "review" | "accepted" | "fail"
 
 export type Criterion = {
   /** Número do critério na WCAG, ex.: "1.1.1". */
@@ -37,6 +39,7 @@ export type Principle = {
 const statuses = {
   pass: { label: "Passa", color: "success" },
   review: { label: "Necessita validação", color: "warning" },
+  accepted: { label: "Risco aceito", color: "info" },
   fail: { label: "Falha", color: "danger" },
 } as const satisfies Record<CriterionStatus, { label: string; color: string }>
 
@@ -137,12 +140,14 @@ function levelList(criteria: Criterion[]) {
  * avaliado e quantos passam, necessitam validação ou falham, cada um com a
  * porcentagem do total, com o valor na cor do status (Text/Success,
  * Warning e Danger Display). Os quatro aparecem sempre, mesmo com zero, para que
- * todas as páginas de componente tenham o mesmo resumo.
+ * todas as páginas de componente tenham o mesmo resumo. O "Risco aceito" (Text/
+ * Info Display) só entra quando algum critério tem esse status.
  */
 function ComplianceStats({ criteria }: { criteria: Criterion[] }) {
   const total = criteria.length
   const count = (status: CriterionStatus) =>
     criteria.filter((c) => c.status === status).length
+  const hasAccepted = count("accepted") > 0
   const share = (n: number) =>
     `${total ? Math.round((n / total) * 100) : 0}% dos critérios`
 
@@ -156,20 +161,26 @@ function ComplianceStats({ criteria }: { criteria: Criterion[] }) {
       [
         ["pass", "Passam", "text-text-success-display"],
         ["review", "Necessitam validação", "text-text-warning-display"],
+        ["accepted", "Com risco aceito", "text-text-info-display"],
         ["fail", "Falham", "text-text-danger-display"],
       ] as const
-    ).map(([status, label, color]) => ({
-      label,
-      // Só o valor ganha a cor do status, para reforçar o significado.
-      value: <span className={color}>{count(status)}</span>,
-      description: share(count(status)),
-    })),
+    )
+      .filter(([status]) => status !== "accepted" || hasAccepted)
+      .map(([status, label, color]) => ({
+        label,
+        // Só o valor ganha a cor do status, para reforçar o significado.
+        value: <span className={color}>{count(status)}</span>,
+        description: share(count(status)),
+      })),
   ]
 
   return (
     <ul
       aria-label="Resumo dos critérios"
-      className="grid grid-cols-2 gap-4 lg:grid-cols-4"
+      className={cn(
+        "grid grid-cols-2 gap-4",
+        hasAccepted ? "lg:grid-cols-5" : "lg:grid-cols-4"
+      )}
     >
       {items.map((item) => (
         <li

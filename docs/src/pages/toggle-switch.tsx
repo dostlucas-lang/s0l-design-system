@@ -35,6 +35,7 @@ import {
   ToggleSwitchLabelPositionExample,
   ToggleSwitchStatesExample,
 } from "../examples/toggle-switch-variants"
+import { ToggleSwitchAccessibility } from "./toggle-switch-accessibility"
 
 // Textos dos boards do Toggle Switch no Figma: Documentações DS IB (Rascunho),
 // node 62:45652, e Documentações DS APP (Rascunho), node 2112:10233, quase
@@ -61,6 +62,7 @@ export function ToggleSwitchPage() {
       title="Toggle Switch"
       description="Serve para ativar ou desativar uma configuração de forma imediata, representando uma escolha binária entre dois estados: ligado e desligado."
       storyTitle="Components/Toggle Switch"
+      accessibility={<ToggleSwitchAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ToggleSwitchAnatomyExample />}>

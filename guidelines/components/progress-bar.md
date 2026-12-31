@@ -13,7 +13,12 @@ Serve para representar visualmente o progresso de uma tarefa em relação a um t
 From the Storybook story; names like `args` or `label` are the story controls.
 
 ```tsx
-<ProgressBar {...args} aria-label="Progresso" />
+<ProgressBar
+  {...args}
+  aria-label={
+    args.showLabelLeft && args.labelLeft ? undefined : "Progresso"
+  }
+/>
 ```
 
 ## Figma notes
@@ -25,7 +30,7 @@ Mirrors the Figma Progress Bar and Progress Bar Label components:
 - Show Label Left / Show Label Right: which of the two labels show.
 - Labels: Body/Small in Text/Primary. Usage rules applied here (documentation board, not in the Figma component):
 - Width: 120px at least and 240px by default. In Side it's the bar that takes them, and it narrows before Label Left does.
-- A long Label Left truncates, 12px from Label Right, and shows the whole text in a browser tooltip. Label Right, the progress value, never shrinks.
+- A long Label Left truncates, 12px from Label Right, and shows the whole text in a browser tooltip. Label Right, the progress value, never shrinks. Accessible name: Label Left names the bar (WCAG 1.3.1 and 4.1.2). Without it, pass `aria-label` or `aria-labelledby`; when passed, they win over the label.
 
 ## Props
 
@@ -36,7 +41,7 @@ Documented props only; every component also accepts the props of the element or 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `color?` | `ProgressBarColor` | Figma "Color": Brand Gradient or Chart/1 to Chart/9. |
-| `labelLeft?` | `React.ReactNode` | Figma "Label Left": the label at the start of the bar. Truncated when it doesn't fit, with the whole text on hover. |
+| `labelLeft?` | `React.ReactNode` | Figma "Label Left": the label at the start of the bar. Truncated when it doesn't fit, with the whole text on hover. It names the bar for screen readers, unless `aria-label` or `aria-labelledby` is passed. |
 | `labelRight?` | `React.ReactNode` | Figma "Label Right": the label at the end of the bar. Use it for the progress value: it never truncates. |
 | `labelPosition?` | `"top" \| "bottom" \| "side"` | Figma "Label Position": above, below or beside the bar. |
 | `showLabelLeft?` | `boolean` | Figma "Show Label Left". |

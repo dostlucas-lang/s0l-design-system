@@ -24,6 +24,7 @@ import {
   WidthDontExample,
 } from "../examples/input-area-guidelines"
 import { InputAreaStatesExample } from "../examples/input-area-variants"
+import { InputAreaAccessibility } from "./input-area-accessibility"
 
 // Textos do board "Documentações DS IB (Rascunho)", seção Doc Input Area
 // (node 406:10009). Diferenças da fonte:
@@ -49,6 +50,7 @@ export function InputAreaPage() {
       title="Input Area"
       description="Serve para inserir uma quantidade maior de texto do que um Input Text. Indicado para comentários, descrições, observações ou respostas dissertativas. Suporta múltiplas linhas e possui redimensionamento manual opcional."
       storyTitle="Components/Input Area"
+      accessibility={<InputAreaAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<InputAreaAnatomyExample />}>

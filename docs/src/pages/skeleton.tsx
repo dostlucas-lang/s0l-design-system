@@ -22,6 +22,7 @@ import {
   SpinnerDontExample,
 } from "../examples/skeleton-guidelines"
 import { SkeletonFormatsExample } from "../examples/skeleton-variants"
+import { SkeletonAccessibility } from "./skeleton-accessibility"
 
 // Textos dos boards do Skeleton no Figma: Documentações DS IB (Rascunho), node
 // 491:916, e Documentações DS APP (Rascunho), node 2218:29421. Os dois têm os
@@ -39,6 +40,7 @@ export function SkeletonPage() {
       title="Skeleton"
       description="Serve para representar visualmente o carregamento de conteúdo, simulando a estrutura da interface antes que os dados reais sejam exibidos."
       storyTitle="Components/Skeleton"
+      accessibility={<SkeletonAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<SkeletonAnatomyExample />}>

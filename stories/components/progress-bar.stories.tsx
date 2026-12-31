@@ -65,7 +65,7 @@ const meta = {
     },
     labelLeft: {
       description:
-        "Figma Label Left: the label at the start of the bar. Truncated when it doesn't fit, with the whole text on hover.",
+        "Figma Label Left: the label at the start of the bar. Truncated when it doesn't fit, with the whole text on hover. It names the bar for screen readers.",
       control: "text",
       if: { arg: "showLabelLeft" },
       table: { type: { summary: "ReactNode" } },
@@ -86,7 +86,15 @@ const meta = {
       table: { type: { summary: "ReactNode" } },
     },
   },
-  render: (args) => <ProgressBar {...args} aria-label="Progresso" />,
+  // Label Left names the bar; without it, the bar needs an aria-label.
+  render: (args) => (
+    <ProgressBar
+      {...args}
+      aria-label={
+        args.showLabelLeft && args.labelLeft ? undefined : "Progresso"
+      }
+    />
+  ),
 } satisfies Meta<ProgressBarStoryArgs>
 
 export default meta
@@ -125,7 +133,6 @@ export const Loading: Story = {
           value={value}
           labelLeft="Enviando arquivo"
           labelRight={`${value}%`}
-          aria-label="Enviando arquivo"
         />
         <Button
           variant="secondary"

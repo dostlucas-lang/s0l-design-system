@@ -7,6 +7,7 @@ import {
   Drawer,
   DrawerBody,
   DrawerContent,
+  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
@@ -18,6 +19,7 @@ import {
 type DrawerStoryArgs = React.ComponentProps<typeof Drawer> & {
   side: "top" | "right" | "bottom" | "left"
   title: string
+  description: string
   showCloseButton: boolean
   actions: 0 | 1 | 2 | 3
   destructive: "none" | "primary" | "ghost"
@@ -40,6 +42,7 @@ const meta = {
     open: false,
     side: "right",
     title: "Title",
+    description: "",
     showCloseButton: true,
     actions: 2,
     destructive: "none",
@@ -50,6 +53,11 @@ const meta = {
     side: {
       control: "inline-radio",
       options: ["top", "right", "bottom", "left"],
+    },
+    description: {
+      description:
+        "DrawerDescription: a text in the Body, read by screen readers with the title when the Drawer opens.",
+      control: "text",
     },
     actions: { control: "inline-radio", options: [0, 1, 2, 3] },
     destructive: {
@@ -62,6 +70,7 @@ const meta = {
   render: function Render({
     side,
     title,
+    description,
     showCloseButton,
     actions,
     destructive,
@@ -86,6 +95,9 @@ const meta = {
             <DrawerTitle>{title}</DrawerTitle>
           </DrawerHeader>
           <DrawerBody>
+            {description && (
+              <DrawerDescription>{description}</DrawerDescription>
+            )}
             {Array.from({ length: paragraphs }, (_, index) => (
               <p key={index} className="text-text-secondary">
                 Paragraph {index + 1}. Long content scrolls inside the body
@@ -126,6 +138,11 @@ export const ThreeActions: Story = {
 
 export const DestructivePrimary: Story = {
   args: { destructive: "primary" },
+}
+
+// The description is announced with the title when the Drawer opens.
+export const WithDescription: Story = {
+  args: { description: "Description" },
 }
 
 export const WithoutFooter: Story = {

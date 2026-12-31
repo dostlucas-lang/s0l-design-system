@@ -18,6 +18,7 @@ import {
   KeyNameDontExample,
 } from "../examples/kbd-guidelines"
 import { KbdColorExample, KbdContentExample } from "../examples/kbd-variants"
+import { KbdAccessibility } from "./kbd-accessibility"
 
 // Página sem board de referência no Figma: os textos foram escritos do zero,
 // por boas práticas de mercado e pelas convenções das outras páginas, e
@@ -32,6 +33,7 @@ export function KbdPage() {
       title="Kbd"
       description="Serve para representar teclas ou atalhos de teclado, facilitando a identificação dos comandos disponíveis na interface."
       storyTitle="Components/Kbd"
+      accessibility={<KbdAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<KbdAnatomyExample />}>

@@ -32,6 +32,7 @@ import {
   TaskDontExample,
 } from "../examples/modal-guidelines"
 import { ModalContentExample } from "../examples/modal-variants"
+import { ModalAccessibility } from "./modal-accessibility"
 
 // Síntese de dois boards de outra marca: "Documentações DS IB (Rascunho)"
 // (Figma: seção 1382:5196), a fonte principal, na ordem dele, e
@@ -60,6 +61,7 @@ export function ModalPage() {
       title="Modal"
       description="Serve para interromper momentaneamente a interação com o restante da tela, voltando a atenção da pessoa usuária para uma informação importante."
       storyTitle="Components/Modal"
+      accessibility={<ModalAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ModalAnatomyExample />}>

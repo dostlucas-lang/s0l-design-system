@@ -8,9 +8,16 @@ import { Backdrop } from "@/components/ui/backdrop"
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@/components/ui/icon"
 import { cn } from "@/lib/utils"
+import {
+  scrollRegionFocusClassName,
+  useDialogNameWarning,
+  useScrollRegion,
+} from "@/lib/use-scroll-region"
 
 // Mirrors the Figma Drawer: a 460px side panel with Header (Title + close),
 // a scrolling Body (the Slot) and an optional Footer (.Actions Footer).
+// DrawerDescription isn't in Figma: like the ModalDescription, it's a text in
+// the Body that screen readers announce with the title.
 function Drawer({ ...props }: DrawerPrimitive.Root.Props) {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />
 }
@@ -46,10 +53,12 @@ function DrawerContent({
   /** Figma shows the right side; the other edges reuse the same styles. */
   side?: "top" | "right" | "bottom" | "left"
 }) {
+  const ref = useDialogNameWarning<HTMLDivElement>("Drawer")
   return (
     <DrawerPortal>
       <DrawerOverlay />
       <DrawerPrimitive.Popup
+        ref={ref}
         data-slot="drawer-content"
         data-side={side}
         className={cn(
@@ -123,14 +132,39 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
 
 // The Slot: scrolls on overflow with the Figma Scroll Bar colors
 // (Background/Inverse/Primary thumb on a Background/Secondary track).
-function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
+// While it overflows with nothing focusable inside, it joins the Tab order, so
+// it scrolls by keyboard.
+function DrawerBody({
+  className,
+  ref: refProp,
+  ...props
+}: React.ComponentProps<"div">) {
+  const [attachRegion, regionTabIndex] =
+    useScrollRegion<HTMLDivElement>(refProp)
   return (
     <div
       data-slot="drawer-body"
+      ref={attachRegion}
+      tabIndex={regionTabIndex}
       className={cn(
         "flex min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--s0l-background-inverse-primary)_var(--s0l-background-secondary)] flex-col gap-6 overflow-y-auto px-6 text-body-medium last:pb-6",
+        scrollRegionFocusClassName,
         className
       )}
+      {...props}
+    />
+  )
+}
+
+// "Body/Medium" text in Text/Primary, linked to the panel (aria-describedby).
+function DrawerDescription({
+  className,
+  ...props
+}: DrawerPrimitive.Description.Props) {
+  return (
+    <DrawerPrimitive.Description
+      data-slot="drawer-description"
+      className={cn("text-body-medium text-text-primary", className)}
       {...props}
     />
   )
@@ -159,5 +193,6 @@ export {
   DrawerHeader,
   DrawerTitle,
   DrawerBody,
+  DrawerDescription,
   DrawerFooter,
 }

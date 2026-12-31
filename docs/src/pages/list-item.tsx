@@ -32,6 +32,7 @@ import {
   ListItemStatesExample,
   ListItemTypesExample,
 } from "../examples/list-item-variants"
+import { ListItemAccessibility } from "./list-item-accessibility"
 
 // Textos do board "Doc" do List Item no Figma (Documentações DS APP
 // (Rascunho), node 2422:5586), na ordem do board, adaptados ao componente
@@ -54,6 +55,7 @@ export function ListItemPage() {
       title="List Item"
       description="Serve para exibir conteúdos em formato sequencial, priorizando leitura, varredura rápida e ações associadas a cada item."
       storyTitle="Components/List Item"
+      accessibility={<ListItemAccessibility />}
     >
       <DocTopic title="Anatomia">
         <DocRow example={<ListItemAnatomyExample />}>

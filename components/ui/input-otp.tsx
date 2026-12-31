@@ -22,6 +22,7 @@ import {
 // Focus ring 2px away from its border and the .Type Indicator caret; Error
 // paints the Focus Error ring on every item. Label, Text Help and Text Error
 // come from the shared Input pieces, as do the Disabled and Read Only colors.
+// Read Only stays in the tab order with the Focus ring, without the caret.
 type InputOTPProps = Omit<
   React.ComponentProps<typeof OTPInput>,
   "render" | "children" | "className"
@@ -73,6 +74,16 @@ function InputOTP({
       invalid={base.invalid}
       filled={base.filled}
       className={cn("w-fit", className)}
+      // On iOS and with `pasteTransformer`, input-otp handles the paste itself
+      // and ignores `readonly`.
+      onPasteCapture={
+        readOnly
+          ? (event) => {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+          : undefined
+      }
     >
       <InputLabel
         state={base.state}
@@ -89,7 +100,6 @@ function InputOTP({
         defaultValue={defaultValue}
         disabled={disabled}
         readOnly={readOnly}
-        tabIndex={readOnly ? -1 : undefined}
         maxLength={maxLength}
         aria-invalid={base.invalid || undefined}
         aria-describedby={cn(ariaDescribedBy, base.messageId) || undefined}
@@ -151,7 +161,7 @@ function InputOTPSlot({
       data-filled={char != null || undefined}
       className={cn(
         "relative isolate flex aspect-square w-[clamp(2.5rem,calc((100vw-5rem)/6),3.5rem)] shrink-0 items-center justify-center rounded-md border border-border-primary bg-background-surface text-body-medium text-text-primary transition-colors after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:transition-colors group-data-[state=default]/input:data-hover:after:bg-background-hover",
-        "outline-offset-2 outline-border-accent-strong group-data-invalid/input:outline-3 group-data-invalid/input:outline-border-danger-strong group-data-invalid/input:outline-solid group-data-[state=default]/input:data-[active=true]:outline-3 group-data-[state=default]/input:data-[active=true]:outline-solid",
+        "outline-offset-2 outline-border-accent-strong group-data-invalid/input:outline-3 group-data-invalid/input:outline-border-danger-strong group-data-invalid/input:outline-solid group-data-[state=default]/input:data-[active=true]:outline-3 group-data-[state=default]/input:data-[active=true]:outline-solid group-data-[state=read-only]/input:data-[active=true]:outline-3 group-data-[state=read-only]/input:data-[active=true]:outline-solid",
         "group-data-[state=disabled]/input:border-border-disabled-soft group-data-[state=disabled]/input:text-text-disabled group-data-[state=read-only]/input:border-border-disabled-soft group-data-[state=read-only]/input:text-text-read-only",
         className
       )}
@@ -163,7 +173,7 @@ function InputOTPSlot({
         <span
           aria-hidden
           data-slot="input-otp-caret"
-          className="h-4 w-[1.5px] animate-caret-blink bg-icon-primary"
+          className="h-4 w-[1.5px] animate-caret-blink bg-icon-primary group-data-[state=read-only]/input:hidden"
         />
       )}
     </div>

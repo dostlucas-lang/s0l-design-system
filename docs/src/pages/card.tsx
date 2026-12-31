@@ -24,6 +24,7 @@ import {
   CardOverflowDoExample,
   CardOverflowDontExample,
 } from "../examples/card-guidelines"
+import { CardAccessibility } from "./card-accessibility"
 
 // Textos do board "Doc" do Card no Figma (Documentações DS APP (Rascunho),
 // node 2358:1366), na ordem do board, adaptados ao componente
@@ -49,6 +50,7 @@ export function CardPage() {
       title="Card"
       description="Serve para agrupar informações relacionadas e ações associadas em uma única unidade visual. Ele facilita a leitura, a organização do conteúdo e a execução de ações contextuais."
       storyTitle="Components/Card"
+      accessibility={<CardAccessibility />}
     >
       <DocTopic title="Anatomia">
         {/* Default e Custom num bloco só, com a numeração contínua: o Container
