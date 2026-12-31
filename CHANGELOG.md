@@ -15,47 +15,47 @@ Comparada com a 1.0.0 publicada no npm.
 
 #### Erros de TypeScript
 
-| O que mudou | O que fazer |
-|---|---|
+| O que mudou                                                                                                                                                                              | O que fazer                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Data Table:** saem `actionsDirection`, `bulkActionsDirection`, `direction` (em `DataTableActions`, `DataTableHeader` e `DataTableBulkActionBar`) e o tipo `DataTableActionsDirection`. | Remova as props. As ações vão sempre da direita para a esquerda: a primeira da lista fica mais à direita. Quem usava `left-to-right` deve inverter a lista. |
-| **Stats:** `label` é obrigatória. | Informe a label. |
-| **Slider:** `className` aceita só texto, não mais uma função. | Passe as classes como texto. |
+| **Stats:** `label` é obrigatória.                                                                                                                                                        | Informe a label.                                                                                                                                            |
+| **Slider:** `className` aceita só texto, não mais uma função.                                                                                                                            | Passe as classes como texto.                                                                                                                                |
 
 #### Mudanças de comportamento, sem erro de compilação
 
-| O que mudou | Como manter o de antes |
-|---|---|
-| **Textos padrão em português:** nomes acessíveis e textos visíveis, como o placeholder "Buscar" do Input Search. Antes eram em inglês. | Passe os textos nas props (`closeLabel`, `dismissLabel`, `labels`, `placeholder`…). |
-| **Accordion:** vários itens podem ficar abertos ao mesmo tempo. | `allowMultiple={false}` |
-| **Chip Group:** uma linha só, que rola na horizontal. Antes quebrava em várias linhas. | `overflow="wrap"` |
-| **Tile e Tile Group:** o tamanho padrão passa de Small para Medium. | `size="sm"` |
-| **Kbd Group:** mostra o sinal de + entre as teclas. Quem já escrevia o "+" à mão o verá duplicado. | `showPlus={false}`, ou remova o "+" escrito à mão. |
-| **Dropdown:** a seleção única fecha ao clicar, a menos que haja um footer. | `closeOnClick={false}` no `DropdownRadioItem` |
-| **Dropdown, Input Select e Date Picker:** abrem a 12px do campo ou botão, e não a 4px. A largura mínima do Dropdown cai de 268px para 160px. | No Dropdown, `sideOffset={4}` e `className="min-w-67"` no `DropdownContent`. |
-| **Carousel:** os indicadores só mostram a posição e não respondem mais ao clique. | Sem equivalente. A navegação é pelas setas, pelo teclado ou pelo arraste. |
-| **Calendar e Date Picker:** os dias de outros meses não podem mais ser escolhidos. | Sem equivalente. |
-| **Calendar:** não tem mais fundo próprio. | Coloque-o sobre uma superfície. O Date Picker já faz isso. |
-| **Date Picker com intervalo:** mostra um mês só em telas com menos de 640px. | `calendarProps={{ fitScreen: false }}` |
-| **Pagination:** vira Simple quando os botões não cabem no contêiner. | Dê mais largura ao contêiner (352px em Small, 424px em Medium). |
-| **Data Table:** com menos de 896px de largura, a paginação fica simples e sem o campo de linhas por página. Com uma página só, a navegação some. | Sem equivalente. |
-| **Toast:** com uma ação, fica 10 segundos na tela, e não 5. Toasts Danger são anunciados na hora pelo leitor de tela. | `timeout` e `priority` no `toast.add()` |
-| **Read Only:** campos, Checkbox, Radio Button e Toggle Switch entram na ordem do Tab. O Input Select e o Input OTP continuam fora. | Sem equivalente. |
-| **Card e List Item clicáveis:** o clique e o foco ficam num botão transparente dentro do componente, e não mais na raiz com `role="button"`. | Ajuste testes e seletores que procuravam o papel de botão na raiz. |
-| **Dropdown com header ou footer:** o painel vira `dialog`, e o papel `menu` passa para a lista. | Ajuste testes e seletores. |
+| O que mudou                                                                                                                                      | Como manter o de antes                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| **Textos padrão em português:** nomes acessíveis e textos visíveis, como o placeholder "Buscar" do Input Search. Antes eram em inglês.           | Passe os textos nas props (`closeLabel`, `dismissLabel`, `labels`, `placeholder`…). |
+| **Accordion:** vários itens podem ficar abertos ao mesmo tempo.                                                                                  | `allowMultiple={false}`                                                             |
+| **Chip Group:** uma linha só, que rola na horizontal. Antes quebrava em várias linhas.                                                           | `overflow="wrap"`                                                                   |
+| **Tile e Tile Group:** o tamanho padrão passa de Small para Medium.                                                                              | `size="sm"`                                                                         |
+| **Kbd Group:** mostra o sinal de + entre as teclas. Quem já escrevia o "+" à mão o verá duplicado.                                               | `showPlus={false}`, ou remova o "+" escrito à mão.                                  |
+| **Dropdown:** a seleção única fecha ao clicar, a menos que haja um footer.                                                                       | `closeOnClick={false}` no `DropdownRadioItem`                                       |
+| **Dropdown, Input Select e Date Picker:** abrem a 12px do campo ou botão, e não a 4px. A largura mínima do Dropdown cai de 268px para 160px.     | No Dropdown, `sideOffset={4}` e `className="min-w-67"` no `DropdownContent`.        |
+| **Carousel:** os indicadores só mostram a posição e não respondem mais ao clique.                                                                | Sem equivalente. A navegação é pelas setas, pelo teclado ou pelo arraste.           |
+| **Calendar e Date Picker:** os dias de outros meses não podem mais ser escolhidos.                                                               | Sem equivalente.                                                                    |
+| **Calendar:** não tem mais fundo próprio.                                                                                                        | Coloque-o sobre uma superfície. O Date Picker já faz isso.                          |
+| **Date Picker com intervalo:** mostra um mês só em telas com menos de 640px.                                                                     | `calendarProps={{ fitScreen: false }}`                                              |
+| **Pagination:** vira Simple quando os botões não cabem no contêiner.                                                                             | Dê mais largura ao contêiner (352px em Small, 424px em Medium).                     |
+| **Data Table:** com menos de 896px de largura, a paginação fica simples e sem o campo de linhas por página. Com uma página só, a navegação some. | Sem equivalente.                                                                    |
+| **Toast:** com uma ação, fica 10 segundos na tela, e não 5. Toasts Danger são anunciados na hora pelo leitor de tela.                            | `timeout` e `priority` no `toast.add()`                                             |
+| **Read Only:** campos, Checkbox, Radio Button e Toggle Switch entram na ordem do Tab. O Input Select e o Input OTP continuam fora.               | Sem equivalente.                                                                    |
+| **Card e List Item clicáveis:** o clique e o foco ficam num botão transparente dentro do componente, e não mais na raiz com `role="button"`.     | Ajuste testes e seletores que procuravam o papel de botão na raiz.                  |
+| **Dropdown com header ou footer:** o painel vira `dialog`, e o papel `menu` passa para a lista.                                                  | Ajuste testes e seletores.                                                          |
 
 #### Larguras mínimas
 
 Quem usa estes componentes em espaços menores vai vê-los crescer. Para voltar ao tamanho livre, passe `className="min-w-0"`.
 
-| Componente | Mínimo |
-|---|---|
-| Input Text | 60px |
-| Input Select | 96px |
-| Progress Bar | 120px |
-| Input Number | 132px |
-| Input Area, Input Search e Input Password | 140px |
-| Slider | 160px com um valor, 200px com um intervalo |
-| Input File e Timeline | 320px |
+| Componente                                | Mínimo                                     |
+| ----------------------------------------- | ------------------------------------------ |
+| Input Text                                | 60px                                       |
+| Input Select                              | 96px                                       |
+| Progress Bar                              | 120px                                      |
+| Input Number                              | 132px                                      |
+| Input Area, Input Search e Input Password | 140px                                      |
+| Slider                                    | 160px com um valor, 200px com um intervalo |
+| Input File e Timeline                     | 320px                                      |
 
 #### Textos longos
 
@@ -73,14 +73,14 @@ Quando um destes componentes trunca o texto, o texto completo aparece ao passar 
 
 #### Nomes novos
 
-| Antes | Agora | Nome antigo no CSS e no Tailwind |
-|---|---|---|
-| Text/Inverse | Text/Inverse/Primary | `text-inverse`, até a 3.0.0 |
-| Icon/Inverse | Icon/Inverse/Primary | `icon-inverse`, até a 3.0.0 |
+| Antes                      | Agora                      | Nome antigo no CSS e no Tailwind          |
+| -------------------------- | -------------------------- | ----------------------------------------- |
+| Text/Inverse               | Text/Inverse/Primary       | `text-inverse`, até a 3.0.0               |
+| Icon/Inverse               | Icon/Inverse/Primary       | `icon-inverse`, até a 3.0.0               |
 | Background/Inverse/Default | Background/Inverse/Primary | `background-inverse-default`, até a 3.0.0 |
-| Border/Inverse/Soft | Border/Inverse/Primary | `border-inverse-soft`, até a 3.0.0 |
-| Text/Inverse Disabled | Text/Inverse/Disabled | Não muda: `text-inverse-disabled` |
-| Icon/Inverse Disabled | Icon/Inverse/Disabled | Não muda: `icon-inverse-disabled` |
+| Border/Inverse/Soft        | Border/Inverse/Primary     | `border-inverse-soft`, até a 3.0.0        |
+| Text/Inverse Disabled      | Text/Inverse/Disabled      | Não muda: `text-inverse-disabled`         |
+| Icon/Inverse Disabled      | Icon/Inverse/Disabled      | Não muda: `icon-inverse-disabled`         |
 
 Exemplo de troca: `bg-background-inverse-default text-text-inverse` vira `bg-background-inverse-primary text-text-inverse-primary`.
 
@@ -137,8 +137,8 @@ Text/Inverse/Secondary, Icon/Inverse/Secondary, Background/Inverse/Secondary e B
 
 Continua funcionando nesta versão.
 
-| Em desuso | Use | Remoção |
-|---|---|---|
-| Os quatro nomes antigos dos tokens Inverse | Os nomes novos, na tabela acima | 3.0.0 |
-| `contentLeft` (List Item e Accordion) | `contentCustom` | Sem data |
-| `contentRight` (List Item) | `contentCustomRight` | Sem data |
+| Em desuso                                  | Use                             | Remoção  |
+| ------------------------------------------ | ------------------------------- | -------- |
+| Os quatro nomes antigos dos tokens Inverse | Os nomes novos, na tabela acima | 3.0.0    |
+| `contentLeft` (List Item e Accordion)      | `contentCustom`                 | Sem data |
+| `contentRight` (List Item)                 | `contentCustomRight`            | Sem data |
